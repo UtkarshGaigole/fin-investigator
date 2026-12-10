@@ -1,0 +1,9 @@
+# Day 1: acquisition + ingestion
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+pdfplumber>=0.11
+PyYAML>=6.0
+pytest>=8.0
+# Later days add: numpy, scikit-learn, sentence-transformers, torch (CUDA 12.8 build for RTX 50xx),
+# transformers, datasets, streamlit. Each addition is recorded in docs/adr with its reason.

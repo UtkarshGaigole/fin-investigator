@@ -1,0 +1,56 @@
+"""Ingest one file: load -> duplicate check -> store document -> chunk -> store chunks/facts.
+
+Incremental by design (requirement A7): ingesting a new file only touches that file's rows.
+Nothing already stored is re-processed. (Retrieval indexes get the same property on Friday.)
+"""
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+from pathlib import Path
+
+from ..store.metadata_store import MetadataStore
+from .chunker import chunk_document
+from .loaders import detect_format, load_html, load_pdf, load_txt, load_xbrl_json
+
+log = logging.getLogger(__name__)
+
+
+@dataclass
+class IngestResult:
+    path: str
+    doc_id: int
+    status: str          # "added" | "exact_duplicate"
+    n_chunks: int = 0
+    n_facts: int = 0
+
+
+def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
+                chunk_words: int = 250, overlap_words: int = 50) -> IngestResult:
+    path = Path(path)
+    fmt = (metadata or {}).get("file_format") or detect_format(path)
+    facts = []
+    if fmt == "html":
+        doc = load_html(path, metadata)
+    elif fmt == "pdf":
+        doc = load_pdf(path, metadata)
+    elif fmt == "txt":
+        doc = load_txt(path, metadata)
+    elif fmt == "xbrl_json":
+        doc, facts = load_xbrl_json(path, metadata)
+    else:
+        raise ValueError(f"Unknown format {fmt}")
+
+    doc_id, is_new = store.add_document(doc)
+    if not is_new:
+        log.info("Exact duplicate of doc %s, skipped: %s", doc_id, path.name)
+        return IngestResult(str(path), doc_id, "exact_duplicate")
+
+    n_chunks = 0
+    if fmt != "xbrl_json":      # XBRL is structured: stored as facts, not text chunks
+        chunks = chunk_document(doc, doc_id, chunk_words, overlap_words)
+        n_chunks = store.add_chunks(chunks)
+    n_facts = store.add_facts(doc_id, facts) if facts else 0
+    store.commit()
+    log.info("Added doc %s (%s): %d chunks, %d facts", doc_id, path.name, n_chunks, n_facts)
+    return IngestResult(str(path), doc_id, "added", n_chunks, n_facts)

@@ -1,0 +1,49 @@
+# Financial Disclosure Investigator
+
+An NLP system that investigates SEC filings (10-K, 10-Q, 8-K earnings releases, XBRL data, PDFs) of
+Apple, Microsoft, NVIDIA, Intel and AMD. It answers questions across documents with source references,
+detects conflicting statements, and separates them from differences in reporting period, entity,
+scope or terminology.
+
+MSc NLP examination project (WS2026), Utkarsh Gaigole, SRH University Heidelberg.
+
+## Status
+| Component | Status |
+|---|---|
+| Corpus download (SEC EDGAR), provenance manifest | implemented, offline-tested; live run pending |
+| Loaders: HTML, PDF, XBRL JSON, TXT | implemented, tested on synthetic fixtures |
+| Metadata store (SQLite), exact-duplicate detection, incremental ingestion | implemented, tested |
+| Retrieval, transformer components, investigation, verifier, UI | not started |
+
+## Setup (Windows PowerShell)
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m pytest -q
+```
+On macOS/Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`.
+
+## Build the corpus
+1. Put your own name and e-mail in `config/config.yaml` under `sec.user_agent` (SEC requirement).
+2. `python scripts/download_corpus.py` downloads the filings plus `data/raw/manifest.jsonl` (provenance).
+3. `python scripts/ingest_corpus.py` extracts text, chunks it and stores everything in `data/processed/investigator.db`.
+4. `python scripts/inspect_store.py` prints a sanity report.
+
+To add a new document later (incremental, no rebuild):
+`python scripts/ingest_corpus.py path/to/file.pdf --skip-manifest --ticker AMD --form-type 10-K`
+
+## Project layout
+```
+config/            central configuration (all tunable values)
+src/investigator/  package: acquisition/, ingestion/, store/ (more modules added per phase)
+scripts/           command-line entry points
+tests/             unit tests with synthetic fixtures
+docs/              provenance record, architecture decision records (adr/), AI usage log
+eval/              evaluation queries and ground truth (held out from all training/tuning)
+data/              raw downloads and processed database (not committed; reproducible)
+```
+
+## Data and licensing
+See `docs/provenance.md`. Filings are public SEC EDGAR documents, downloaded under SEC's fair-access
+policy. The data is not redistributed in this repository; the download script reproduces it.

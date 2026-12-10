@@ -1,0 +1,136 @@
+"""SQLite store for documents, chunks and XBRL facts (requirement A6).
+
+Why SQLite: one file, no server, part of Python's standard library, supports SQL filters
+on metadata (company, form, period) that the temporal and exact-term retrieval will need.
+
+Exact-duplicate detection (requirement A3, first half): every document gets a hash of its
+*normalised* text. A second file with the same content (even with a different name or
+format wrapper) is rejected. Near-duplicates are handled separately (Friday).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sqlite3
+from pathlib import Path
+from typing import Iterable, Optional
+
+from ..ingestion.models import Chunk, Document, Fact
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS documents (
+    doc_id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    content_hash     TEXT NOT NULL UNIQUE,
+    source_path      TEXT NOT NULL,
+    file_format      TEXT NOT NULL,
+    ticker           TEXT,
+    company          TEXT,
+    cik              INTEGER,
+    form_type        TEXT,
+    doc_type         TEXT,
+    doc_class        TEXT,            -- filled later by the automatic classifier (A2)
+    accession        TEXT,
+    filing_date      TEXT,
+    period_of_report TEXT,
+    source_url       TEXT,
+    license          TEXT,
+    n_chars          INTEGER,
+    ingested_at      TEXT DEFAULT (datetime('now')),
+    extra_json       TEXT
+);
+CREATE TABLE IF NOT EXISTS chunks (
+    chunk_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+    doc_id      INTEGER NOT NULL REFERENCES documents(doc_id),
+    chunk_index INTEGER NOT NULL,
+    text        TEXT NOT NULL,
+    char_start  INTEGER NOT NULL,
+    char_end    INTEGER NOT NULL,
+    section     TEXT,
+    page        INTEGER,
+    UNIQUE (doc_id, chunk_index)
+);
+CREATE TABLE IF NOT EXISTS facts (
+    fact_id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    doc_id        INTEGER NOT NULL REFERENCES documents(doc_id),
+    cik           INTEGER, entity_name TEXT, taxonomy TEXT, concept TEXT, label TEXT,
+    unit          TEXT, value REAL, period_start TEXT, period_end TEXT,
+    fiscal_year   INTEGER, fiscal_period TEXT, form TEXT, accession TEXT, filed TEXT, frame TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_id);
+CREATE INDEX IF NOT EXISTS idx_docs_company ON documents(ticker, form_type, period_of_report);
+CREATE INDEX IF NOT EXISTS idx_facts_lookup ON facts(cik, concept, period_end);
+"""
+
+_DOC_COLUMNS = ["ticker", "company", "cik", "form_type", "doc_type", "accession",
+                "filing_date", "period_of_report", "source_url", "license"]
+
+
+def normalised_hash(text: str) -> str:
+    """Hash after lower-casing and collapsing whitespace, so formatting-only
+    differences still count as the same content."""
+    norm = re.sub(r"\s+", " ", text.lower()).strip()
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()
+
+
+class MetadataStore:
+    def __init__(self, db_path: Path | str):
+        Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+        self.conn = sqlite3.connect(str(db_path))
+        self.conn.row_factory = sqlite3.Row
+        self.conn.execute("PRAGMA foreign_keys = ON")
+        self.conn.executescript(SCHEMA)
+
+    def close(self) -> None:
+        self.conn.close()
+
+    # ---------- documents ----------
+    def find_by_hash(self, content_hash: str) -> Optional[int]:
+        row = self.conn.execute("SELECT doc_id FROM documents WHERE content_hash = ?", (content_hash,)).fetchone()
+        return row["doc_id"] if row else None
+
+    def add_document(self, doc: Document) -> tuple[int, bool]:
+        """Insert a document. Returns (doc_id, is_new). Exact duplicates return the existing id."""
+        h = normalised_hash(doc.text)
+        existing = self.find_by_hash(h)
+        if existing is not None:
+            return existing, False
+        meta = doc.metadata
+        extra = {k: v for k, v in meta.items() if k not in _DOC_COLUMNS}
+        cols = ["content_hash", "source_path", "file_format", "n_chars", "extra_json"] + _DOC_COLUMNS
+        vals = [h, doc.source_path, doc.file_format, len(doc.text), json.dumps(extra)] + [meta.get(c) for c in _DOC_COLUMNS]
+        cur = self.conn.execute(
+            f"INSERT INTO documents ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", vals)
+        return cur.lastrowid, True
+
+    # ---------- chunks & facts ----------
+    def add_chunks(self, chunks: Iterable[Chunk]) -> int:
+        rows = [(c.doc_id, c.chunk_index, c.text, c.char_start, c.char_end, c.section, c.page) for c in chunks]
+        self.conn.executemany(
+            "INSERT INTO chunks (doc_id, chunk_index, text, char_start, char_end, section, page) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)", rows)
+        return len(rows)
+
+    def add_facts(self, doc_id: int, facts: Iterable[Fact]) -> int:
+        rows = [(doc_id, f.cik, f.entity_name, f.taxonomy, f.concept, f.label, f.unit, f.value,
+                 f.period_start, f.period_end, f.fiscal_year, f.fiscal_period, f.form,
+                 f.accession, f.filed, f.frame) for f in facts]
+        self.conn.executemany(
+            "INSERT INTO facts (doc_id, cik, entity_name, taxonomy, concept, label, unit, value, "
+            "period_start, period_end, fiscal_year, fiscal_period, form, accession, filed, frame) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
+        return len(rows)
+
+    def commit(self) -> None:
+        self.conn.commit()
+
+    # ---------- inspection ----------
+    def stats(self) -> dict:
+        q = lambda sql: self.conn.execute(sql).fetchone()[0]  # noqa: E731
+        return {
+            "documents": q("SELECT COUNT(*) FROM documents"),
+            "chunks": q("SELECT COUNT(*) FROM chunks"),
+            "facts": q("SELECT COUNT(*) FROM facts"),
+            "by_format": {r[0]: r[1] for r in self.conn.execute(
+                "SELECT file_format, COUNT(*) FROM documents GROUP BY file_format")},
+        }

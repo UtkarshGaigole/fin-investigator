@@ -1,0 +1,4 @@
+query_id,query,query_type,companies,gold_answer,gold_evidence,confound_label,xbrl_check,verified_by,verified_on,notes
+Q001,,exact,,,,,,,,
+Q002,,multi_hop,AAPL,,,,,,,
+Q003,,contradiction,AAPL;MSFT,,,,,,,

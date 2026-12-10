@@ -1,0 +1,38 @@
+# Central configuration. Every tunable value lives here so experiments
+# (requirement G) change a setting, not the code.
+
+sec:
+  # SEC's fair-access policy requires a descriptive User-Agent with contact details.
+  # REPLACE with your own name and e-mail before downloading.
+  user_agent: "Utkarsh Gaigole utkarshgaigole@gmail.com"
+  requests_per_second: 5        # SEC allows up to 10; we stay well below
+  max_retries: 4
+
+corpus:
+  # CIKs are SEC's permanent company identifiers.
+  companies:
+    - {ticker: AAPL, name: Apple Inc., cik: 320193}
+    - {ticker: MSFT, name: Microsoft Corporation, cik: 789019}
+    - {ticker: NVDA, name: NVIDIA Corporation, cik: 1045810}
+    - {ticker: INTC, name: Intel Corporation, cik: 50863}
+    - {ticker: AMD, name: Advanced Micro Devices Inc., cik: 2488}
+  # How many of the most recent filings to fetch per company and form type.
+  filings_per_form:
+    "10-K": 2
+    "10-Q": 4
+    "8-K": 4          # only 8-Ks reporting results (Item 2.02); we fetch their EX-99.1 press release
+  download_companyfacts: true
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  manifest: data/raw/manifest.jsonl
+  database: data/processed/investigator.db
+
+chunking:
+  chunk_words: 250        # varied in the chunk-size experiment (req. G)
+  overlap_words: 50
+
+logging:
+  level: INFO
+  file: data/processed/investigator.log
