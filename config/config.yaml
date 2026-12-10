@@ -36,3 +36,60 @@ chunking:
 logging:
   level: INFO
   file: data/processed/investigator.log
+
+# Annual-report PDFs from the companies' own investor-relations websites (third source format, req. A1).
+# Downloaded by scripts/download_pdfs.py. landing_page = the public investor page to start from
+# if a direct URL ever changes (the file can then be found there by hand).
+pdf_sources:
+  - file: MSFT_FY2026_annual_report.pdf
+    ticker: MSFT
+    cik: 789019
+    doc_type: annual report (shareholder letter + 10-K excerpts)
+    period_of_report: "2026-06-30"
+    accession: 0001193125-26-427876
+    filing_date: "2026-10-21"
+    # Same report as on microsoft.com, but taken from SEC EDGAR (filed as form ARS):
+    # Microsoft's investor site (microsoft.gcs-web.com) answers scripts with 403 Forbidden.
+    url: https://www.sec.gov/Archives/edgar/data/789019/000119312526427876/d62902dars.pdf
+    landing_page: https://www.sec.gov/Archives/edgar/data/789019/000119312526427876/
+  - file: MSFT_FY2026_8K_segment_recast.pdf
+    ticker: MSFT
+    cik: 789019
+    doc_type: 8-K Item 8.01 recast of FY2026 10-K to FY2027 segments
+    period_of_report: "2026-06-30"
+    accession: 0001193125-26-436149
+    filing_date: "2026-10-28"
+    # Manual download: this site answers scripts with 403 Forbidden, but a normal browser works.
+    # (On EDGAR this 8-K exists only as HTML, so the PDF copy has to come from Microsoft's site.)
+    manual: true
+    url: https://microsoft.gcs-web.com/static-files/301b2d04-2f06-4c87-9a1a-d4c5b88f7d3c
+    landing_page: https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/
+  - file: AMD_FY2025_annual_report.pdf
+    ticker: AMD
+    cik: 2488
+    doc_type: annual report (shareholder letter + 10-K)
+    period_of_report: "2025-12-27"
+    accession: 0001193125-26-129106
+    url: https://ir.amd.com/financial-information/sec-filings/content/0001193125-26-129106/0001193125-26-129106.pdf
+    landing_page: https://ir.amd.com/
+  - file: NVDA_FY2026_annual_report.pdf
+    ticker: NVDA
+    cik: 1045810
+    doc_type: annual report (annual review + proxy statement + 10-K)
+    period_of_report: "2026-01-25"
+    url: https://s201.q4cdn.com/141608511/files/doc_financials/2026/ar/2026-Annual-Report-Web.pdf
+    landing_page: https://investor.nvidia.com/
+  - file: INTC_FY2025_annual_report.pdf
+    ticker: INTC
+    cik: 50863
+    doc_type: annual report
+    period_of_report: "2025-12-27"
+    url: https://d1io3yog0oux5.cloudfront.net/_a84879c1f29e30dc2eb3f84c153c7601/intel/db/888/9250/file/2025+annual+report+final.pdf
+    landing_page: https://www.intc.com/news-events/ir-calendar/detail/20260122-q4-2025-intel-corporation-earnings-conference-call
+  - file: AAPL_FY2026_10K.pdf
+    ticker: AAPL
+    cik: 320193
+    doc_type: 10-K as filed (PDF copy from investor site)
+    period_of_report: "2026-09-26"
+    url: https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf
+    landing_page: https://investor.apple.com/

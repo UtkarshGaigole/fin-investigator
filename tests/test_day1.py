@@ -116,3 +116,27 @@ def test_select_filings_keeps_only_results_8k():
 def test_find_exhibit_99_in_index():
     html = (FIX / "edgar_index.html").read_text()
     assert find_exhibit_in_index(html) == "a8-kex991q4202409282024.htm"
+
+
+# ---------- fixes after the first live run ----------
+def test_pdf_fake_bold_is_deduplicated():
+    doc = load_pdf(FIX / "fake_bold.pdf")
+    assert "All other revenue was $3.6 billion, down $38 million from 2024." in doc.text
+    assert "rreevveennuuee" not in doc.text
+    assert doc.section_offsets[0][1] == "Item 7. Management's Discussion and Analysis"
+
+
+def test_delete_and_reingest_keeps_metadata(tmp_path):
+    store = MetadataStore(tmp_path / "t.db")
+    meta = {"ticker": "INTC", "form_type": "Annual Report", "doc_type": "annual report",
+            "license": "Company publication", "custom_note": "kept in extra_json"}
+    r1 = ingest_file(store, FIX / "fake_bold.pdf", meta, 20, 5)
+    saved = store.document_metadata(r1.doc_id)
+    store.delete_document(r1.doc_id)
+    assert store.stats()["documents"] == 0 and store.stats()["chunks"] == 0
+    r2 = ingest_file(store, FIX / "fake_bold.pdf", saved, 20, 5)
+    assert r2.status == "added"
+    again = store.document_metadata(r2.doc_id)
+    for k, v in meta.items():
+        assert again[k] == v
+    store.close()

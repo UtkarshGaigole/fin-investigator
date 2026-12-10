@@ -27,6 +27,7 @@ On macOS/Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`.
 ## Build the corpus
 1. Put your own name and e-mail in `config/config.yaml` under `sec.user_agent` (SEC requirement).
 2. `python scripts/download_corpus.py` downloads the filings plus `data/raw/manifest.jsonl` (provenance).
+   Then `python scripts/download_pdfs.py` downloads the annual-report PDFs (sources in `docs/provenance.md`).
 3. `python scripts/ingest_corpus.py` extracts text, chunks it and stores everything in `data/processed/investigator.db`.
 4. `python scripts/inspect_store.py` prints a sanity report.
 

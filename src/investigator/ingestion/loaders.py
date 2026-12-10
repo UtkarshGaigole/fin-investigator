@@ -110,7 +110,11 @@ def load_pdf(path: Path, metadata: dict | None = None) -> Document:
     parts, page_offsets, offset = [], [], 0
     with pdfplumber.open(path) as pdf:
         for i, page in enumerate(pdf.pages, start=1):
-            page_text = clean_lines(page.extract_text() or "")
+            # Designed PDFs often fake bold text by drawing each letter twice at almost the
+            # same position. Without de-duplication we get "rreevveennuuee" instead of "revenue".
+            # extra_attrs=(): the two copies can differ in style info. tolerance 1.5 (pt): 2.0 also
+            # merges real narrow double letters ("ll" in "collectively"), checked on the Intel report.
+            page_text = clean_lines(page.dedupe_chars(tolerance=1.5, extra_attrs=()).extract_text() or "")
             page_offsets.append((i, offset))
             parts.append(page_text)
             offset += len(page_text) + 1
