@@ -293,7 +293,6 @@ tr307,Did Microsoft revise its June 2025 unrecognized tax benefits between the 2
 tr308,Is the stock-based compensation in Microsoft's press release cash flow consistent with the 10-Q?,contradiction,MSFT,32094,0001193125-26-027198,no,Claude Code
 tr309,Does the sales and marketing number in Microsoft's 10-Q line up with the earnings release for the same quarter?,contradiction,MSFT,31639,0001193125-26-191507,no,Claude Code
 tr310,Does the GAAP to non-GAAP reconciliation in Microsoft's release tie out to the 10-Q?,contradiction,MSFT,31809,0001193125-26-027207,no,Claude Code
-tr311,Were Microsoft's prior-quarter cash flow figures changed in a later press release?,contradiction,MSFT,32078,0001193125-26-191457,no,Claude Code
 tr312,Does Microsoft's annual report PDF give the same fiscal 2026 net income as the 10-K?,contradiction,MSFT,37812,0001193125-26-427876,no,Claude Code
 tr313,Microsoft says its investments are mostly investment-grade; is that consistent with the fair value tables?,contradiction,MSFT,31027,0001193125-26-323660,no,Claude Code
 tr314,Does NVIDIA's annual report PDF show the same fiscal 2026 operating cash flow as the 10-K?,contradiction,NVDA,33252,0001045810-26-000019,no,Claude Code
@@ -313,7 +312,6 @@ tr329,Is Intel's non-GAAP operating income reconciliation in the release interna
 tr330,Do Intel's hedge gains in the 10-K match the annual report PDF?,contradiction,INTC,33597,0000050863-26-000011,no,Claude Code
 tr331,Does AMD's 2025 annual report show the same stock-based compensation as the 10-K?,contradiction,AMD,34941,0000002488-26-000018,no,Claude Code
 tr332,AMD Q4 2025 press release vs 10-K: same full-year gross profit?,contradiction,AMD,36095,0000002488-26-000014,no,Claude Code
-tr333,Did AMD's 10-K/A change anything from the original 10-K?,contradiction,AMD,34937,0000002488-26-000018,no,Claude Code
 tr334,Are AMD's debt totals the same in the March 2026 10-Q and the Q1 2026 press release?,contradiction,AMD,35721,0000002488-26-000076,no,Claude Code
 tr336,Do AMD's Adjusted EBITDA figures for Q2 2026 reconcile to its net income?,contradiction,AMD,36063,0000002488-26-000121,no,Claude Code
 tr337,Is AMD's goodwill on the press release balance sheet consistent with the 10-Q?,contradiction,AMD,36084,0000002488-26-000072,no,Claude Code
@@ -419,3 +417,5 @@ tr445,What services margin does Apple project for 2029?,unanswerable,AAPL,,,no,C
 tr446,Who will be NVIDIA's largest customer in fiscal 2029?,unanswerable,NVDA,,,yes,Claude Code
 tr448,"Intel 10-K, Item 17: what's in it?",unanswerable,INTC,,,yes,Claude Code
 tr449,Did AMD's first-quarter 2027 results continue the ramp in its Instinct business?,unanswerable,AMD,,,yes,Claude Code
+tr450,Do Microsoft's 10-K and its annual report give the same date for the 2026 annual shareholders' meeting?,contradiction,MSFT,31139,0001193125-26-323660,no,Claude Code
+tr451,Is the upbeat outlook in AMD's 2025 shareholder letter consistent with the risks the same annual report lists?,contradiction,AMD,36124,0001193125-26-129106,no,Claude Code

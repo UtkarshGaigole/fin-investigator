@@ -55,6 +55,7 @@ Example boundary: a change between two periods that one table shows is *temporal
 | Leak check, rule 2: 5 or more consecutive words shared with an evaluation question | 13 removed |
 | Total removed (one question broke both rules), with the matched evaluation question: `removed_leaks.csv` | 29 of 449 written |
 | Replacements written for the removed questions, then checked again | 60 per type, 420 total |
+| Removed after the author's review: tr311 and tr333 (contradiction, about later changes to filed figures); replaced by tr450 and tr451 on other topics, then checked again | 60 per type, 420 total |
 | Highest similarity left | 0.848 (tr118 vs q11) |
 
 `eval/` was only read, never changed. Tests (`tests/test_train_split.py`) check that excluded chunks never
@@ -82,7 +83,7 @@ prints the agreement overall and per type, Cohen's kappa, and every disagreement
 |---|---|---|
 | `sample_passages.py` | | Step 1: sampling |
 | `sampled_passages.jsonl` | `sample_passages.py` | 300 source passages: chunk_id, accession_or_file, ticker, doc_type, section, text |
-| `query_types_draft.csv` | written by Claude | All 449 written questions, before the leak check |
+| `query_types_draft.csv` | written by Claude | All 449 written questions (minus tr311, tr333, plus tr450, tr451), before the leak check |
 | `check_leakage.py` | | Step 3: leak check |
 | `query_types.csv` | `check_leakage.py` | **The training set**: 420 questions |
 | `removed_leaks.csv` | `check_leakage.py` | The 29 removed questions, with their closest evaluation question and the reason |
