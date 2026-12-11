@@ -4,6 +4,10 @@
 thresholds, chunk size). Training/tuning data lives in `train/` and is written separately, from
 different templates, after this file is frozen. That separation is requirement EV4.
 
+**Known exception (ADR-009):** the rule-based router and the stop-word setting were designed with these
+questions in view, so their scores here are in-sample. The router is frozen; it must also be scored on
+new questions written after the freeze.
+
 ## Target mix (55 queries)
 | query_type | n | Tests | Example shape |
 |---|---|---|---|
@@ -16,13 +20,14 @@ different templates, after this file is frozen. That separation is requirement E
 | unanswerable | 5 | abstention | "What was Apple's revenue in fiscal 2030?" |
 
 ## Columns in queries.csv
-- `query_id`, `query`, `query_type`, `companies` (tickers, `;`-separated)
+- `id`, `query`, `query_type`, `companies` (tickers, `;`-separated)
 - `gold_answer`: short reference answer, written by me from the source
 - `gold_evidence`: `accession|section or page|short quote` per piece of evidence, `;`-separated
-- `confound_label` (contradiction queries only): genuine | period | entity | scope | terminology
-- `xbrl_check`: XBRL concept + period used to cross-check a number, if numeric
-- `verified_by`, `verified_on`: who checked the answer against the source, and when
+- `verified_by`, `verified_on` (DD-MM-YYYY): who checked the answer against the source, and when
 - `notes`
+
+Planned, not in the file yet: `confound_label` (contradiction queries only: genuine | period | entity | scope |
+terminology) and `xbrl_check` (XBRL concept + period used to cross-check a number, if numeric).
 
 ## Verification protocol (independent ground truth)
 1. Write the question **before** looking at system output.

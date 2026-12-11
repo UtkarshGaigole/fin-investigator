@@ -86,20 +86,48 @@ def gold_chunks(store: MetadataStore, gold_evidence: str, scoring: str = "strict
             for accession, quote in evidence_pieces(gold_evidence)]
 
 
+def judged_chunk_ids(store: MetadataStore, j: dict) -> set[int]:
+    """The chunk(s) a judgment row is about. Chunk ids change when documents are re-chunked or re-ingested,
+    so the stored chunk_id is used only while that chunk still holds the row's quote; otherwise every chunk of
+    the same document (accession_or_file) that contains the quote (with overlap, a quote can sit in two)."""
+    cid, quote, source = int(j["chunk_id"]), j.get("quote") or "", j.get("accession_or_file") or ""
+    row = store.conn.execute("SELECT text FROM chunks WHERE chunk_id = ?", (cid,)).fetchone()
+    if row and (not quote or contains(norm(row[0]), quote)):
+        return {cid}
+    if not quote:
+        return set()
+    doc_ids = [d for d, acc, src in store.conn.execute("SELECT doc_id, accession, source_path FROM documents")
+               if source in (acc, Path(src).name)]
+    return {c for d in doc_ids for c, text in store.conn.execute("SELECT chunk_id, text FROM chunks WHERE doc_id = ?", (d,))
+            if contains(norm(text), quote)}
+
+
 def apply_judgments(store: MetadataStore, rows: list[dict], path: Path) -> int:
     """Fold the hand judgments (eval/pooled_judgments.csv) into every piece's set of alternatives.
 
     Each evidence piece stays required; any one of its alternatives in the top k finds it. A chunk judged
     'yes' becomes an alternative of the piece from the same company; a chunk judged 'no' is removed even if it
     contains the quote (e.g. the same text in a 10-Q when the question asks for the latest 10-K).
-    Returns how many judgments were used.
+    If a question has several pieces from that company, the row's 'piece' column (1 = first piece in
+    gold_evidence) must say which one, else this stops: one chunk must not complete several required pieces.
+    Judged chunks are found again by their quote after re-chunking (judged_chunk_ids).
+    Returns how many judgment rows were used.
     """
     if not path.exists():
         return 0
-    judged: dict[str, dict[int, bool]] = defaultdict(dict)
+    judged: dict[str, dict[int, tuple[bool, int | None]]] = defaultdict(dict)  # query -> chunk -> (yes?, piece)
+    used = 0
     with open(path, encoding="utf-8", newline="") as fh:
         for j in csv.DictReader(fh):
-            judged[j["query_id"]][int(j["chunk_id"])] = j["relevant"].strip().lower() == "yes"
+            chunk_ids = judged_chunk_ids(store, j)
+            if not chunk_ids:
+                print(f"WARNING {j['query_id']}: judged chunk {j['chunk_id']} not found, not even by its quote; ignored")
+                continue
+            used += 1
+            new = (j["relevant"].strip().lower() == "yes", int(j["piece"]) if (j.get("piece") or "").strip() else None)
+            for c in chunk_ids:  # two judgments can land in one new chunk: a 'yes' wins
+                if not judged[j["query_id"]].get(c, (False, None))[0]:
+                    judged[j["query_id"]][c] = new
     ids = [c for js in judged.values() for c in js]
     ticker_of = dict(store.conn.execute(
         f"SELECT c.chunk_id, d.ticker FROM chunks c JOIN documents d USING (doc_id) "
@@ -111,16 +139,28 @@ def apply_judgments(store: MetadataStore, rows: list[dict], path: Path) -> int:
         tickers = [store.conn.execute("SELECT ticker FROM documents WHERE accession = ?", (acc,)).fetchone()
                    for acc, _ in evidence_pieces(row["gold_evidence"])]
         tickers = [t[0] if t else None for t in tickers]
-        for c, relevant in js.items():
-            if c not in ticker_of:
-                print(f"WARNING {row['id']}: judged chunk {c} is not in the store (re-chunked?); ignored")
-            elif relevant and ticker_of[c] not in tickers:
+        target: dict[int, int] = {}  # 'yes' chunk -> index of the one piece it counts for
+        for c, (relevant, piece_no) in js.items():
+            if not relevant:
+                continue
+            if piece_no is not None:
+                if not 1 <= piece_no <= len(tickers):
+                    raise ValueError(f"{row['id']}: chunk {c} has piece {piece_no}, but there are {len(tickers)} pieces")
+                target[c] = piece_no - 1
+                continue
+            same = [i for i, t in enumerate(tickers) if t == ticker_of[c]]
+            if len(same) > 1:
+                raise ValueError(f"{row['id']}: chunk {c} ({ticker_of[c]}) could count for pieces "
+                                 f"{[i + 1 for i in same]}; say which in the 'piece' column of {path.name}")
+            if same:
+                target[c] = same[0]
+            else:
                 print(f"WARNING {row['id']}: chunk {c} judged yes, but no evidence piece is from {ticker_of[c]}; ignored")
         for scoring in GOLD_SQL:
-            for piece, ticker in zip(row[scoring], tickers):
-                piece -= {c for c, rel in js.items() if not rel}
-                piece |= {c for c, rel in js.items() if rel and ticker_of.get(c) == ticker}
-    return sum(len(js) for js in judged.values())
+            for i, piece in enumerate(row[scoring]):
+                piece -= {c for c, (rel, _) in js.items() if not rel}
+                piece |= {c for c, t in target.items() if t == i}
+    return used
 
 
 def load_questions(store: MetadataStore) -> list[dict]:
@@ -232,7 +272,8 @@ def main() -> None:
     report(SimpleNamespace(search=lambda q, k: fused_search(indexes, q, k, n_cand, rrf_k)), questions, k)
 
     router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"])
-    print(f"\n=== Router (rules -> weighted RRF + company/date filters) ===\n")
+    print(f"\n=== Router (rules -> weighted RRF + company/date filters) ===")
+    print("In-sample: the rules were designed with these questions in view (docs/adr/ADR-009).\n")
     for row in questions:
         print(f"{row['id']:6} {router.route(row['query']).describe()}")
     print()

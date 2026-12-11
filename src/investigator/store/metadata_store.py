@@ -165,14 +165,15 @@ class MetadataStore:
     # ---------- facts reported with different values ----------
     def restatement_candidates(self) -> list[dict]:
         """Same company, concept and period reported with different USD values by the 10-K/10-Q filings
-        in our corpus (companyfacts also holds every older filing; those are left out).
+        in our corpus, amendments (10-K/A, 10-Q/A) included: they are where restatements are filed
+        (companyfacts also holds every older filing; those are left out).
         Blind spot: only us-gaap concepts are checked, so company-specific concepts
         (e.g. Microsoft's own msft: cash-flow lines) are missed."""
         rows = self.conn.execute("""
             SELECT cik, entity_name, concept, period_start, period_end, GROUP_CONCAT(DISTINCT value) vals
             FROM facts
             WHERE unit = 'USD' AND taxonomy = 'us-gaap'
-              AND accession IN (SELECT accession FROM documents WHERE form_type IN ('10-K', '10-Q'))
+              AND accession IN (SELECT accession FROM documents WHERE form_type IN ('10-K', '10-Q', '10-K/A', '10-Q/A'))
             GROUP BY cik, concept, period_start, period_end
             HAVING COUNT(DISTINCT value) > 1""").fetchall()
         out = []

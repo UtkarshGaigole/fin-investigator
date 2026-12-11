@@ -131,6 +131,7 @@ def test_restatement_candidates_labels_and_corpus_filter(tmp_path):
     store = MetadataStore(tmp_path / "t.db")
     doc_a, _ = store.add_document(Document("10-K text", "a.htm", "html", {"form_type": "10-K", "accession": "A"}))
     doc_b, _ = store.add_document(Document("10-Q text", "b.htm", "html", {"form_type": "10-Q", "accession": "B"}))
+    store.add_document(Document("10-K/A text", "c.htm", "html", {"form_type": "10-K/A", "accession": "C"}))
     xbrl, _ = store.add_document(Document("xbrl", "x.json", "xbrl_json", {"form_type": "XBRL companyfacts"}))
 
     def fact(concept, value, accession):
@@ -142,9 +143,11 @@ def test_restatement_candidates_labels_and_corpus_filter(tmp_path):
         fact("RoundConcept", 1000.0, "A"), fact("RoundConcept", 1004.0, "B"),       # 0.4% -> rounding
         fact("RealConcept", 100.0, "A"), fact("RealConcept", 200.0, "B"),           # material
         fact("OldConcept", 1.0, "A"), fact("OldConcept", 9.0, "OLD-FILING"),        # not in corpus
+        fact("AmendedConcept", 50.0, "A"), fact("AmendedConcept", 80.0, "C"),       # restated in a 10-K/A
     ])
     labels = {g["concept"]: g["label"] for g in store.restatement_candidates()}
-    assert labels == {"FlipConcept": "sign_flip", "RoundConcept": "rounding", "RealConcept": "material"}
+    assert labels == {"FlipConcept": "sign_flip", "RoundConcept": "rounding", "RealConcept": "material",
+                      "AmendedConcept": "material"}
     store.close()
 
 

@@ -43,7 +43,7 @@ def main() -> None:
         print(f"  {r['t']}: {r['pct']}% without section")
 
     print("\nPOSSIBLE RESTATEMENTS: same company, concept and period reported with different values")
-    print("  (only facts from the 10-K/10-Q filings in our corpus)")
+    print("  (only facts from the 10-K/10-Q filings in our corpus, amendments included)")
     groups = store.restatement_candidates()
     print(f"  total groups: {len(groups)}  by label: {dict(Counter(g['label'] for g in groups).most_common())}")
     per_co = Counter((g["entity_name"], g["label"]) for g in groups)

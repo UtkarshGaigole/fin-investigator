@@ -26,7 +26,10 @@ CHUNKS = [
 
 @pytest.fixture(scope="module")
 def index():
-    return DenseIndex(MODEL, PREFIX)
+    try:
+        return DenseIndex(MODEL, PREFIX)
+    except OSError as e:  # first run with no internet: the model cannot be downloaded
+        pytest.skip(f"{MODEL} not available offline: {e}")
 
 
 def test_paraphrase_is_closer_than_unrelated(index):

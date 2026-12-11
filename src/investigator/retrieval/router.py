@@ -42,7 +42,8 @@ class Route:
         w = " ".join(f"{m}={v:g}" for m, v in self.weights.items())
         date = (f"from {self.latest_from}" if self.latest_from else
                 f"years {sorted(self.years)}" if self.years else "-")
-        return f"{w} | companies {','.join(self.tickers) if self.tickers else 'all'} | date {date}"
+        why = "; ".join(self.reasons) or "no rule fired"
+        return f"{w} | companies {','.join(self.tickers) if self.tickers else 'all'} | date {date} | why: {why}"
 
 
 class Router:
