@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Iterable
 
@@ -25,6 +26,8 @@ SECTION_RE = re.compile(r"^(part\s+[ivx]+|item\s+\d{1,2}[a-c]?)\b[.:]?\s*(.{0,10
 # Leading symbols in SEC tables sit in their own cells: "$" | "1,234" | ")" ...
 _PREFIX_CELLS = {"$", "(", "($", "$("}
 _SUFFIX_CELLS = {"%", ")", "%)", ")%"}
+# SEC HTML puts the bullet in its own <span>; the gap after it is CSS padding, not a space.
+_GLUED_BULLET = re.compile(r"([•●▪◦■])(?=[^\W_]|\$)")
 
 
 def detect_format(path: Path) -> str:
@@ -41,8 +44,8 @@ def detect_format(path: Path) -> str:
 
 
 def clean_lines(text: str) -> str:
-    """Collapse whitespace inside lines and drop empty lines."""
-    lines = (re.sub(r"[ \t ​]+", " ", ln).strip() for ln in text.split("\n"))
+    """Collapse whitespace inside lines, put a space after a bullet glued to its text, drop empty lines."""
+    lines = (_GLUED_BULLET.sub(r"\1 ", re.sub(r"[ \t ​]+", " ", ln)).strip() for ln in text.split("\n"))
     return "\n".join(ln for ln in lines if ln)
 
 
@@ -104,20 +107,49 @@ def load_html(path: Path, metadata: dict | None = None) -> Document:
                     metadata=dict(metadata or {}), section_offsets=find_sections(text))
 
 
+def remove_page_headers(pages: list[str], edge: int = 3, min_pages: int = 5) -> list[str]:
+    """Drop running headers/footers ("Apple Inc. | 2026 Form 10-K | 45", "38 intel Risk Factors").
+    A line is a header/footer if it is among the first or last `edge` lines on >= min_pages pages and
+    never appears anywhere else on a page. That second condition keeps table headers that also repeat
+    mid-page ("(In millions)", "Year Ended ..."). Numbers are masked ("#") so changing page numbers match.
+    No share-of-pages threshold: NVIDIA's headers sit on only 14-18% of its 175 pages."""
+    def edge_idx(lines: list[str]) -> set[int]:
+        return set(range(min(edge, len(lines)))) | set(range(max(len(lines) - edge, 0), len(lines)))
+
+    def key(line: str) -> str:
+        return re.sub(r"\d+", "#", line)
+
+    split = [p.split("\n") if p else [] for p in pages]
+    at_edge, mid_page = Counter(), set()
+    for lines in split:
+        idx = edge_idx(lines)
+        at_edge.update({key(lines[i]) for i in idx})
+        mid_page.update(key(ln) for i, ln in enumerate(lines) if i not in idx)
+    repeated = {k for k, n in at_edge.items() if n >= min_pages and k not in mid_page}
+    return ["\n".join(ln for i, ln in enumerate(lines) if not (i in edge_idx(lines) and key(ln) in repeated))
+            for lines in split]
+
+
 def load_pdf(path: Path, metadata: dict | None = None) -> Document:
     import pdfplumber  # imported lazily: only needed for PDFs
 
-    parts, page_offsets, offset = [], [], 0
+    parts = []
     with pdfplumber.open(path) as pdf:
-        for i, page in enumerate(pdf.pages, start=1):
+        for page in pdf.pages:
             # Designed PDFs often fake bold text by drawing each letter twice at almost the
             # same position. Without de-duplication we get "rreevveennuuee" instead of "revenue".
             # extra_attrs=(): the two copies can differ in style info. tolerance 1.5 (pt): 2.0 also
             # merges real narrow double letters ("ll" in "collectively"), checked on the Intel report.
-            page_text = clean_lines(page.dedupe_chars(tolerance=1.5, extra_attrs=()).extract_text() or "")
-            page_offsets.append((i, offset))
-            parts.append(page_text)
-            offset += len(page_text) + 1
+            # x_tolerance=2 (default 3): the MSFT annual report has no space characters and word gaps
+            # of only 2.2-2.8 pt, so the default glued words together. 1.5 or less splits "Final y"
+            # (Intel). Measured on all six PDFs, see docs/adr/ADR-008-pdf-word-spacing.md.
+            parts.append(clean_lines(page.dedupe_chars(tolerance=1.5, extra_attrs=())
+                                     .extract_text(x_tolerance=2) or ""))
+    parts = remove_page_headers(parts)
+    page_offsets, offset = [], 0
+    for i, page_text in enumerate(parts, start=1):
+        page_offsets.append((i, offset))
+        offset += len(page_text) + 1
     text = "\n".join(parts)
     return Document(text=text, source_path=str(path), file_format="pdf",
                     metadata=dict(metadata or {}), page_offsets=page_offsets,

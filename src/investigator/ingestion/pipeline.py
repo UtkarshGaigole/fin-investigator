@@ -11,7 +11,8 @@ from pathlib import Path
 
 from ..store.metadata_store import MetadataStore
 from .chunker import chunk_document
-from .loaders import detect_format, load_html, load_pdf, load_txt, load_xbrl_json
+from .loaders import detect_format, find_sections, load_html, load_pdf, load_txt, load_xbrl_json
+from .models import Document
 
 log = logging.getLogger(__name__)
 
@@ -54,3 +55,14 @@ def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
         n_facts = store.add_facts(doc_id, facts) if facts else 0
     log.info("Added doc %s (%s): %d chunks, %d facts", doc_id, path.name, n_chunks, n_facts)
     return IngestResult(str(path), doc_id, "added", n_chunks, n_facts)
+
+
+def rechunk_document(store: MetadataStore, doc_id: int, chunk_words: int, overlap_words: int) -> int:
+    """Replace a document's chunks using its stored text: no file parsing (chunk-size experiment, req. G)."""
+    text, page_offsets = store.stored_text(doc_id)
+    if text is None:
+        raise ValueError(f"doc {doc_id} has no stored text: re-ingest it once with scripts/reingest_pdfs.py")
+    doc = Document(text, "", "", page_offsets=page_offsets, section_offsets=find_sections(text))
+    with store.conn:
+        store.delete_chunks(doc_id)
+        return store.add_chunks(chunk_document(doc, doc_id, chunk_words, overlap_words))

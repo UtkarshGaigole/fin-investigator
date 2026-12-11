@@ -37,7 +37,9 @@ CREATE TABLE IF NOT EXISTS documents (
     license          TEXT,
     n_chars          INTEGER,
     ingested_at      TEXT DEFAULT (datetime('now')),
-    extra_json       TEXT
+    extra_json       TEXT,
+    text             TEXT,            -- extracted text: re-chunking needs no re-parse
+    page_offsets_json TEXT            -- PDF: [[page_no, char_offset], ...]
 );
 CREATE TABLE IF NOT EXISTS chunks (
     chunk_id    INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -66,6 +68,15 @@ _DOC_COLUMNS = ["ticker", "company", "cik", "form_type", "doc_type", "accession"
                 "filing_date", "period_of_report", "source_url", "license"]
 
 
+def label_restatement(values: list[float]) -> str:
+    """Classify the different values reported for one fact: sign_flip | rounding | material."""
+    if len(values) == 2 and values[0] == -values[1]:
+        return "sign_flip"
+    if max(values) - min(values) <= 0.005 * max(abs(v) for v in values):
+        return "rounding"
+    return "material"
+
+
 def normalised_hash(text: str) -> str:
     """Hash after lower-casing and collapsing whitespace, so formatting-only
     differences still count as the same content."""
@@ -80,6 +91,11 @@ class MetadataStore:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.conn.executescript(SCHEMA)
+        # Databases created before text was stored: add the columns (old rows keep NULL until re-ingested).
+        have = {r["name"] for r in self.conn.execute("PRAGMA table_info(documents)")}
+        for col in ("text", "page_offsets_json"):
+            if col not in have:
+                self.conn.execute(f"ALTER TABLE documents ADD COLUMN {col} TEXT")
 
     def close(self) -> None:
         self.conn.close()
@@ -97,8 +113,10 @@ class MetadataStore:
             return existing, False
         meta = doc.metadata
         extra = {k: v for k, v in meta.items() if k not in _DOC_COLUMNS}
-        cols = ["content_hash", "source_path", "file_format", "n_chars", "extra_json"] + _DOC_COLUMNS
-        vals = [h, doc.source_path, doc.file_format, len(doc.text), json.dumps(extra)] + [meta.get(c) for c in _DOC_COLUMNS]
+        cols = ["content_hash", "source_path", "file_format", "n_chars", "extra_json", "text",
+                "page_offsets_json"] + _DOC_COLUMNS
+        vals = [h, doc.source_path, doc.file_format, len(doc.text), json.dumps(extra), doc.text,
+                json.dumps(doc.page_offsets)] + [meta.get(c) for c in _DOC_COLUMNS]
         cur = self.conn.execute(
             f"INSERT INTO documents ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})", vals)
         return cur.lastrowid, True
@@ -121,6 +139,14 @@ class MetadataStore:
             "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
         return len(rows)
 
+    def stored_text(self, doc_id: int) -> tuple[Optional[str], list]:
+        """The extracted text and PDF page offsets saved at ingest (text is None for rows from older runs)."""
+        row = self.conn.execute("SELECT text, page_offsets_json FROM documents WHERE doc_id = ?", (doc_id,)).fetchone()
+        return row["text"], [tuple(p) for p in json.loads(row["page_offsets_json"] or "[]")]
+
+    def delete_chunks(self, doc_id: int) -> None:
+        self.conn.execute("DELETE FROM chunks WHERE doc_id = ?", (doc_id,))
+
     def delete_document(self, doc_id: int) -> None:
         """Remove one document with its chunks and facts (used to re-process a single file).
         Does not commit: the caller commits once the replacement is stored."""
@@ -135,6 +161,28 @@ class MetadataStore:
         meta.update(json.loads(row.get("extra_json") or "{}"))
         meta["file_format"] = row["file_format"]
         return meta
+
+    # ---------- facts reported with different values ----------
+    def restatement_candidates(self) -> list[dict]:
+        """Same company, concept and period reported with different USD values by the 10-K/10-Q filings
+        in our corpus (companyfacts also holds every older filing; those are left out).
+        Blind spot: only us-gaap concepts are checked, so company-specific concepts
+        (e.g. Microsoft's own msft: cash-flow lines) are missed."""
+        rows = self.conn.execute("""
+            SELECT cik, entity_name, concept, period_start, period_end, GROUP_CONCAT(DISTINCT value) vals
+            FROM facts
+            WHERE unit = 'USD' AND taxonomy = 'us-gaap'
+              AND accession IN (SELECT accession FROM documents WHERE form_type IN ('10-K', '10-Q'))
+            GROUP BY cik, concept, period_start, period_end
+            HAVING COUNT(DISTINCT value) > 1""").fetchall()
+        out = []
+        for r in rows:
+            values = sorted(float(v) for v in r["vals"].split(","))
+            out.append({"cik": r["cik"], "entity_name": r["entity_name"], "concept": r["concept"],
+                        "period_start": r["period_start"], "period_end": r["period_end"], "values": values,
+                        "label": label_restatement(values),
+                        "rel_diff": (values[-1] - values[0]) / max(abs(v) for v in values)})
+        return out
 
     # ---------- inspection ----------
     def stats(self) -> dict:

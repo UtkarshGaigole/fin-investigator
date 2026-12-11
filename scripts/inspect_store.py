@@ -5,6 +5,7 @@ Usage:  python scripts/inspect_store.py
 from __future__ import annotations
 
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +16,7 @@ from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes default to cp1252, which has no "▪"
     store = MetadataStore(load_config()["paths"]["database"])
     c = store.conn
     print("STATS:", store.stats())
@@ -41,17 +43,20 @@ def main() -> None:
         print(f"  {r['t']}: {r['pct']}% without section")
 
     print("\nPOSSIBLE RESTATEMENTS: same company, concept and period reported with different values")
-    rows = c.execute("""
-        SELECT entity_name, concept, period_start, period_end, COUNT(DISTINCT value) nvals,
-               GROUP_CONCAT(DISTINCT value) vals
-        FROM facts WHERE unit='USD' AND taxonomy='us-gaap'
-        GROUP BY cik, concept, period_start, period_end HAVING nvals > 1
-        ORDER BY entity_name LIMIT 15""").fetchall()
-    for r in rows:
-        print(f"  {r['entity_name'][:20]:20} {r['concept'][:45]:45} {r['period_start']}..{r['period_end']}: {r['vals']}")
-    total = c.execute("""SELECT COUNT(*) FROM (SELECT 1 FROM facts WHERE unit='USD' AND taxonomy='us-gaap'
-        GROUP BY cik, concept, period_start, period_end HAVING COUNT(DISTINCT value) > 1)""").fetchone()[0]
-    print(f"  total candidate groups: {total}")
+    print("  (only facts from the 10-K/10-Q filings in our corpus)")
+    groups = store.restatement_candidates()
+    print(f"  total groups: {len(groups)}  by label: {dict(Counter(g['label'] for g in groups).most_common())}")
+    per_co = Counter((g["entity_name"], g["label"]) for g in groups)
+    for name in sorted({g["entity_name"] for g in groups}):
+        print(f"  {name[:30]:30} " + "  ".join(f"{lab}={per_co[(name, lab)]}"
+                                               for lab in ("material", "rounding", "sign_flip")))
+    print("  10 material groups with the largest relative difference:")
+    for g in sorted((g for g in groups if g["label"] == "material"), key=lambda g: -g["rel_diff"])[:10]:
+        vals = ", ".join(f"{v:,.0f}" for v in g["values"])
+        print(f"    {g['rel_diff']:6.1%}  {g['entity_name'][:20]:20} {g['concept'][:45]:45} "
+              f"{g['period_start']}..{g['period_end']}: {vals}")
+    print("  Note: only us-gaap concepts are checked; company-specific concepts "
+          "(e.g. Microsoft's own cash-flow lines) are missed.")
     store.close()
 
 

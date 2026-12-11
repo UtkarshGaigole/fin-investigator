@@ -35,6 +35,11 @@ On macOS/Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`.
 To add a new document later (incremental, no rebuild):
 `python scripts/ingest_corpus.py path/to/file.pdf --skip-manifest --ticker AMD --form-type 10-K`
 
+After a change to a loader or to `chunking` in the config, re-process the stored documents
+(`ingest_corpus.py` skips files that are already stored):
+`python scripts/reingest_pdfs.py html pdf` (no arguments: PDFs only). Metadata is kept; a failed file keeps its old version.
+Only the chunk size changed? `python scripts/rechunk.py` re-chunks from the stored text in seconds, without parsing.
+
 ## Project layout
 ```
 config/            central configuration (all tunable values)

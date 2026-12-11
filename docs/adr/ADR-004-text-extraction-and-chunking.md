@@ -32,3 +32,16 @@
 
 ## Storage
 SQLite (standard library, single file, SQL filters on company/form/period for temporal queries).
+
+## Known limitations (measured 11 Dec 2026)
+1. **Intel filings have no Item headings in the body.** Intel uses its own layout; Item numbers appear only
+   in a cross-reference index at the end. Intel causes 95% (10-K) / 91% (10-Q) of the chunks without a
+   section. Without Intel, 2.0% (10-K) / 2.4% (10-Q) of chunks have no section, and those are front matter
+   (cover page and table of contents).
+2. **Table-of-contents lines become headings.** "Part I / II / III / IV" lines in the table of contents
+   (Apple, NVIDIA) are detected as headings and mislabel 1–2 front-matter chunks per filing.
+3. **Table header split across chunks.** 743 of 1,484 table-heavy HTML chunks start in the middle of a table;
+   at least 101 of them contain no year at all, so their numbers have no period label.
+   Possible later fix: repeat the table's header row at the start of a chunk that continues a table.
+4. **PDF glyph noise.** Wingdings check marks become "ü" (NVIDIA proxy statement); the Intel report shows
+   "AIl" for "AI".

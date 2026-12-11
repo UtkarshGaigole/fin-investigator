@@ -1,9 +1,9 @@
-"""Re-process every PDF already in the database, keeping its metadata.
+"""Re-process every document of the given formats already in the database, keeping its metadata.
 
-Use this after a change to the PDF loader (e.g. the fake-bold fix).
-Only PDF documents are touched; HTML and XBRL documents stay as they are.
+Use this after a loader change (e.g. the fake-bold fix). Default: only PDFs; other formats stay as they are.
 
-Usage:  python scripts/reingest_pdfs.py
+Usage:  python scripts/reingest_pdfs.py            (PDFs)
+        python scripts/reingest_pdfs.py html pdf   (any of: html pdf txt)
 """
 from __future__ import annotations
 
@@ -27,8 +27,11 @@ def main() -> None:
     setup_logging(cfg["logging"]["level"], cfg["logging"]["file"])
     store = MetadataStore(cfg["paths"]["database"])
     ch = cfg["chunking"]
-    pdfs = store.conn.execute("SELECT doc_id, source_path FROM documents WHERE file_format='pdf'").fetchall()
-    log.info("Re-ingesting %d PDF documents", len(pdfs))
+    formats = sys.argv[1:] or ["pdf"]
+    pdfs = store.conn.execute(
+        f"SELECT doc_id, source_path FROM documents WHERE file_format IN ({', '.join('?' * len(formats))})",
+        formats).fetchall()
+    log.info("Re-ingesting %d documents (%s)", len(pdfs), ", ".join(formats))
     for row in pdfs:
         meta = store.document_metadata(row["doc_id"])
         try:
