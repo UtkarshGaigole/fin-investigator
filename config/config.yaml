@@ -22,6 +22,9 @@ corpus:
     "10-K": 2
     "10-Q": 4
     "8-K": 4          # only 8-Ks reporting results (Item 2.02); we fetch their EX-99.1 press release
+  # Single filings outside the "most recent N" rule, e.g. amendments. The form comes from SEC.
+  extra_filings:
+    - {ticker: AMD, accession: 0000002488-26-000021}   # 10-K/A
   download_companyfacts: true
 
 paths:
@@ -29,10 +32,16 @@ paths:
   processed_dir: data/processed
   manifest: data/raw/manifest.jsonl
   database: data/processed/investigator.db
+  bm25_index: data/processed/bm25_index.json
 
 chunking:
   chunk_words: 250        # varied in the chunk-size experiment (req. G)
   overlap_words: 50
+
+retrieval:
+  bm25:
+    k1: 1.5     # term-frequency saturation
+    b: 0.75     # length normalisation (0 = none, 1 = full)
 
 logging:
   level: INFO

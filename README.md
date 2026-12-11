@@ -40,6 +40,10 @@ After a change to a loader or to `chunking` in the config, re-process the stored
 `python scripts/reingest_pdfs.py html pdf` (no arguments: PDFs only). Metadata is kept; a failed file keeps its old version.
 Only the chunk size changed? `python scripts/rechunk.py` re-chunks from the stored text in seconds, without parsing.
 
+Keyword retrieval (BM25, written from scratch): `python scripts/eval_retrieval.py` prints Recall@10 and MRR on
+`eval/queries.csv`, overall and per question type. The index is saved in `data/processed/bm25_index.json`;
+new chunks are added to it, and it is rebuilt only when chunks were deleted (re-ingest, re-chunk).
+
 ## Project layout
 ```
 config/            central configuration (all tunable values)

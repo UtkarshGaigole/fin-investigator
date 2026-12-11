@@ -45,24 +45,33 @@ def main() -> None:
     for co in cfg["corpus"]["companies"]:
         cik, ticker = co["cik"], co["ticker"]
         rows = client.recent_filings(cik)
-        for form, limit in cfg["corpus"]["filings_per_form"].items():
-            for f in select_filings(rows, form, limit):
-                acc = f["accessionNumber"]
-                acc_nodash = acc.replace("-", "")
-                if form == "8-K":
-                    name = client.exhibit_99_name(cik, acc)
-                    if not name:
-                        log.warning("No EX-99 found in %s %s", ticker, acc)
-                        continue
-                    doc_type = "8-K EX-99.1 press release"
-                else:
-                    name = f["primaryDocument"]
-                    doc_type = form
-                url = ARCHIVE_URL.format(cik=cik, acc_nodash=acc_nodash, name=name)
-                dest = raw_dir / ticker / form.replace("-", "") / f"{acc}_{name}"
-                save(url, dest, file_format="html", ticker=ticker, company=co["name"], cik=cik,
-                     form_type=form, doc_type=doc_type, accession=acc,
-                     filing_date=f.get("filingDate"), period_of_report=f.get("reportDate"))
+        picks = [(form, f) for form, limit in cfg["corpus"]["filings_per_form"].items()
+                 for f in select_filings(rows, form, limit)]
+        for extra in cfg["corpus"].get("extra_filings", []):
+            if extra["ticker"] != ticker:
+                continue
+            found = [r for r in rows if r["accessionNumber"] == extra["accession"]]
+            if not found:
+                log.warning("Extra filing %s %s not in SEC's recent filings list", ticker, extra["accession"])
+                continue
+            picks.append((found[0]["form"], found[0]))
+        for form, f in picks:
+            acc = f["accessionNumber"]
+            acc_nodash = acc.replace("-", "")
+            if form == "8-K":
+                name = client.exhibit_99_name(cik, acc)
+                if not name:
+                    log.warning("No EX-99 found in %s %s", ticker, acc)
+                    continue
+                doc_type = "8-K EX-99.1 press release"
+            else:
+                name = f["primaryDocument"]
+                doc_type = form
+            url = ARCHIVE_URL.format(cik=cik, acc_nodash=acc_nodash, name=name)
+            dest = raw_dir / ticker / form.replace("-", "").replace("/", "_") / f"{acc}_{name}"
+            save(url, dest, file_format="html", ticker=ticker, company=co["name"], cik=cik,
+                 form_type=form, doc_type=doc_type, accession=acc,
+                 filing_date=f.get("filingDate"), period_of_report=f.get("reportDate"))
 
         if cfg["corpus"].get("download_companyfacts"):
             url = COMPANYFACTS_URL.format(cik=cik)

@@ -7,3 +7,4 @@ PyYAML>=6.0
 pytest>=8.0
 # Later days add: numpy, scikit-learn, sentence-transformers, torch (CUDA 12.8 build for RTX 50xx),
 # transformers, datasets, streamlit. Each addition is recorded in docs/adr with its reason.
+rank_bm25>=0.2      # tests only: reference to check our own BM25 against
