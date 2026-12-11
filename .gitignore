@@ -7,3 +7,5 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+# Temporary output of scripts/pool_judgments.py (regenerate when needed)
+pool.txt
