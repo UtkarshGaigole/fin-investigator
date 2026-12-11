@@ -122,11 +122,11 @@ class MetadataStore:
         return len(rows)
 
     def delete_document(self, doc_id: int) -> None:
-        """Remove one document with its chunks and facts (used to re-process a single file)."""
+        """Remove one document with its chunks and facts (used to re-process a single file).
+        Does not commit: the caller commits once the replacement is stored."""
         self.conn.execute("DELETE FROM chunks WHERE doc_id = ?", (doc_id,))
         self.conn.execute("DELETE FROM facts WHERE doc_id = ?", (doc_id,))
         self.conn.execute("DELETE FROM documents WHERE doc_id = ?", (doc_id,))
-        self.conn.commit()
 
     def document_metadata(self, doc_id: int) -> dict:
         """Return the stored metadata of a document in the form ingest_file() accepts."""
@@ -135,9 +135,6 @@ class MetadataStore:
         meta.update(json.loads(row.get("extra_json") or "{}"))
         meta["file_format"] = row["file_format"]
         return meta
-
-    def commit(self) -> None:
-        self.conn.commit()
 
     # ---------- inspection ----------
     def stats(self) -> dict:

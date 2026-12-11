@@ -54,8 +54,12 @@ def main() -> None:
     jobs += [(Path(p).resolve(), dict(extra_meta)) for p in args.files]
 
     t0 = time.perf_counter()
-    added = dupes = failed = 0
+    stored = {r[0] for r in store.conn.execute("SELECT source_path FROM documents")}
+    added = dupes = failed = skipped = 0
     for path, meta in jobs:
+        if str(path) in stored:  # already ingested: skip the slow parse (scripts/reingest_pdfs.py re-processes)
+            skipped += 1
+            continue
         try:
             res = ingest_file(store, path, meta, ch["chunk_words"], ch["overlap_words"])
             added += res.status == "added"
@@ -63,8 +67,8 @@ def main() -> None:
         except Exception:  # keep going; one bad file must not stop the corpus build
             failed += 1
             log.exception("Failed to ingest %s", path)
-    log.info("Ingested in %.1fs: %d added, %d duplicates, %d failed",
-             time.perf_counter() - t0, added, dupes, failed)
+    log.info("Ingested in %.1fs: %d added, %d duplicates, %d failed, %d already stored",
+             time.perf_counter() - t0, added, dupes, failed, skipped)
     log.info("Store stats: %s", store.stats())
     store.close()
 

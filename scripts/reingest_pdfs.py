@@ -31,8 +31,13 @@ def main() -> None:
     log.info("Re-ingesting %d PDF documents", len(pdfs))
     for row in pdfs:
         meta = store.document_metadata(row["doc_id"])
-        store.delete_document(row["doc_id"])
-        res = ingest_file(store, Path(row["source_path"]), meta, ch["chunk_words"], ch["overlap_words"])
+        try:
+            with store.conn:  # delete + re-add succeed together, or the old document stays
+                store.delete_document(row["doc_id"])
+                res = ingest_file(store, Path(row["source_path"]), meta, ch["chunk_words"], ch["overlap_words"])
+        except Exception:  # keep going; the failed document is left unchanged
+            log.exception("Failed to re-ingest %s, old version kept", row["source_path"])
+            continue
         log.info("%s -> doc %s, %d chunks", Path(row["source_path"]).name, res.doc_id, res.n_chunks)
     log.info("Store stats: %s", store.stats())
     store.close()

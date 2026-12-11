@@ -23,9 +23,9 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from investigator.acquisition.edgar_client import (  # noqa: E402
-    append_manifest, manifest_record, read_manifest, sha256,
+    LICENSE_NOTE as EDGAR_LICENSE_NOTE, append_manifest, manifest_record, read_manifest, sha256,
 )
-from investigator.config import load_config  # noqa: E402
+from investigator.config import PROJECT_ROOT, load_config  # noqa: E402
 from investigator.logging_setup import setup_logging  # noqa: E402
 
 log = logging.getLogger("download_pdfs")
@@ -52,7 +52,6 @@ def main() -> None:
     setup_logging(cfg["logging"]["level"], cfg["logging"]["file"])
     raw_dir: Path = cfg["paths"]["raw_dir"]
     manifest: Path = cfg["paths"]["manifest"]
-    project_root = raw_dir.parent.parent
     names = {c["ticker"]: c["name"] for c in cfg["corpus"]["companies"]}
     known = {r["local_path"] for r in read_manifest(manifest)}
 
@@ -67,7 +66,7 @@ def main() -> None:
     manual_missing = []
     for src in cfg.get("pdf_sources", []):
         dest = raw_dir / "pdf" / src["file"]
-        rel = dest.relative_to(project_root).as_posix()
+        rel = (dest.relative_to(PROJECT_ROOT) if dest.is_relative_to(PROJECT_ROOT) else dest).as_posix()
         try:
             if dest.exists():
                 content, fresh = dest.read_bytes(), False
@@ -79,7 +78,9 @@ def main() -> None:
             else:
                 content = fetch_pdf(session, src["url"], contact)
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(content)
+                part = dest.with_name(dest.name + ".part")  # an interrupted write never leaves a file at dest
+                part.write_bytes(content)
+                part.replace(dest)
                 fresh = True
                 time.sleep(1)  # be polite to the company websites
         except Exception as exc:  # keep going: one broken link should not stop the rest
@@ -94,7 +95,7 @@ def main() -> None:
                 ticker=src["ticker"], company=names.get(src["ticker"]), cik=src["cik"],
                 form_type="annual report PDF", doc_type=src["doc_type"],
                 accession=src.get("accession"), filing_date=src.get("filing_date"),
-                period_of_report=src["period_of_report"], license=LICENSE_NOTE))
+                period_of_report=src["period_of_report"], license=EDGAR_LICENSE_NOTE if "sec.gov" in src["url"] else LICENSE_NOTE))
             known.add(rel)
         log.info("%s %s (%.1f MB)", "downloaded" if fresh else "exists    ", rel, len(content) / 1e6)
 

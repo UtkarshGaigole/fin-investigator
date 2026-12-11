@@ -3,8 +3,9 @@
 
 sec:
   # SEC's fair-access policy requires a descriptive User-Agent with contact details.
-  # REPLACE with your own name and e-mail before downloading.
-  user_agent: "Utkarsh Gaigole utkarshgaigole@gmail.com"
+  # Set the environment variable SEC_USER_AGENT="Your Name you@mail.com"; it overrides this value.
+  # The placeholder has no e-mail on purpose, so downloads stop until the variable is set.
+  user_agent: "set SEC_USER_AGENT"
   requests_per_second: 5        # SEC allows up to 10; we stay well below
   max_retries: 4
 

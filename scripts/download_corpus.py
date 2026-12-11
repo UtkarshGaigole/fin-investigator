@@ -17,7 +17,7 @@ from investigator.acquisition.edgar_client import (  # noqa: E402
     ARCHIVE_URL, COMPANYFACTS_URL, EdgarClient, append_manifest, manifest_record,
     read_manifest, select_filings, sha256,
 )
-from investigator.config import load_config  # noqa: E402
+from investigator.config import PROJECT_ROOT, load_config  # noqa: E402
 from investigator.logging_setup import setup_logging  # noqa: E402
 
 log = logging.getLogger("download")
@@ -33,7 +33,7 @@ def main() -> None:
     client = EdgarClient(**cfg["sec"])
 
     def save(url: str, dest: Path, **meta) -> None:
-        rel = dest.relative_to(raw_dir.parent.parent).as_posix()
+        rel = (dest.relative_to(PROJECT_ROOT) if dest.is_relative_to(PROJECT_ROOT) else dest).as_posix()
         content, fresh = client.download_to(url, dest)
         if rel not in known:
             append_manifest(manifest, manifest_record(

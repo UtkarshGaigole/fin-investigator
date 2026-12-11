@@ -41,16 +41,16 @@ def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
     else:
         raise ValueError(f"Unknown format {fmt}")
 
-    doc_id, is_new = store.add_document(doc)
-    if not is_new:
-        log.info("Exact duplicate of doc %s, skipped: %s", doc_id, path.name)
-        return IngestResult(str(path), doc_id, "exact_duplicate")
+    with store.conn:  # document, chunks and facts are saved together or not at all
+        doc_id, is_new = store.add_document(doc)
+        if not is_new:
+            log.info("Exact duplicate of doc %s, skipped: %s", doc_id, path.name)
+            return IngestResult(str(path), doc_id, "exact_duplicate")
 
-    n_chunks = 0
-    if fmt != "xbrl_json":      # XBRL is structured: stored as facts, not text chunks
-        chunks = chunk_document(doc, doc_id, chunk_words, overlap_words)
-        n_chunks = store.add_chunks(chunks)
-    n_facts = store.add_facts(doc_id, facts) if facts else 0
-    store.commit()
+        n_chunks = 0
+        if fmt != "xbrl_json":      # XBRL is structured: stored as facts, not text chunks
+            chunks = chunk_document(doc, doc_id, chunk_words, overlap_words)
+            n_chunks = store.add_chunks(chunks)
+        n_facts = store.add_facts(doc_id, facts) if facts else 0
     log.info("Added doc %s (%s): %d chunks, %d facts", doc_id, path.name, n_chunks, n_facts)
     return IngestResult(str(path), doc_id, "added", n_chunks, n_facts)

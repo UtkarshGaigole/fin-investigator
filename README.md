@@ -25,7 +25,8 @@ python -m pytest -q
 On macOS/Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`.
 
 ## Build the corpus
-1. Put your own name and e-mail in `config/config.yaml` under `sec.user_agent` (SEC requirement).
+1. Set your name and e-mail for the SEC User-Agent (SEC requirement), so it never lands in git:
+   `$env:SEC_USER_AGENT = "Your Name you@mail.com"` (macOS/Linux: `export SEC_USER_AGENT="Your Name you@mail.com"`).
 2. `python scripts/download_corpus.py` downloads the filings plus `data/raw/manifest.jsonl` (provenance).
    Then `python scripts/download_pdfs.py` downloads the annual-report PDFs (sources in `docs/provenance.md`).
 3. `python scripts/ingest_corpus.py` extracts text, chunks it and stores everything in `data/processed/investigator.db`.

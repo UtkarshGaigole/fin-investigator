@@ -1,6 +1,7 @@
 """Load config/config.yaml once and resolve paths relative to the project root."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -18,4 +19,6 @@ def load_config(path: Path | str | None = None) -> dict[str, Any]:
     for key, value in cfg.get("paths", {}).items():
         p = Path(value)
         cfg["paths"][key] = p if p.is_absolute() else PROJECT_ROOT / p
+    # Contact e-mail comes from the environment so it never has to be committed.
+    cfg["sec"]["user_agent"] = os.environ.get("SEC_USER_AGENT", cfg["sec"]["user_agent"])
     return cfg

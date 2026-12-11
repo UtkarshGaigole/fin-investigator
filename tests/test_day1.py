@@ -140,3 +140,32 @@ def test_delete_and_reingest_keeps_metadata(tmp_path):
     for k, v in meta.items():
         assert again[k] == v
     store.close()
+
+
+def test_failed_chunking_leaves_no_half_document(tmp_path, monkeypatch):
+    import investigator.ingestion.pipeline as pipeline
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("chunking failed")
+    monkeypatch.setattr(pipeline, "chunk_document", broken)
+    store = MetadataStore(tmp_path / "t.db")
+    try:
+        ingest_file(store, FIX / "sample_10k.html", {}, 20, 5)
+    except RuntimeError:
+        pass
+    assert store.stats()["documents"] == 0
+    store.close()
+
+
+def test_failed_reingest_keeps_old_document(tmp_path):
+    store = MetadataStore(tmp_path / "t.db")
+    r1 = ingest_file(store, FIX / "fake_bold.pdf", {}, 20, 5)
+    before = store.stats()
+    try:
+        with store.conn:  # same pattern as scripts/reingest_pdfs.py
+            store.delete_document(r1.doc_id)
+            ingest_file(store, tmp_path / "moved_away.pdf", {}, 20, 5)
+    except Exception:
+        pass
+    assert store.stats() == before
+    store.close()

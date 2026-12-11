@@ -47,7 +47,14 @@ class EdgarClient:
             if wait > 0:
                 time.sleep(wait)
             self._last_request = time.monotonic()
-            resp = self.session.get(url, timeout=60)
+            try:
+                resp = self.session.get(url, timeout=60)
+            except (requests.ConnectionError, requests.Timeout) as exc:  # network blip: retry like a 503
+                if attempt == self.max_retries:
+                    raise
+                log.warning("%s for %s, retry in %ss", type(exc).__name__, url, 2 ** attempt)
+                time.sleep(2 ** attempt)
+                continue
             if resp.status_code == 200:
                 return resp
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
@@ -76,7 +83,9 @@ class EdgarClient:
             return dest.read_bytes(), False
         content = self.get(url).content
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(content)
+        part = dest.with_name(dest.name + ".part")  # an interrupted write never leaves a file at dest
+        part.write_bytes(content)
+        part.replace(dest)
         return content, True
 
 
