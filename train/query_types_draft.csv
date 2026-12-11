@@ -1,0 +1,450 @@
+train_id,question,query_type,ticker(s),source_chunk_id,source_accession_or_file,hard_case,created_by
+tr001,"Under ""Risk Factors"", what does Apple's 10-K say about major public health issues such as pandemics?",exact,AAPL,30310,0000320193-26-000026,no,Claude Code
+tr002,"What does ""Note 2 – Revenue"" in Apple's 2026 10-K say about how revenue is recognized?",exact,AAPL,30401,0000320193-26-000026,no,Claude Code
+tr003,"Apple 10-K, Item 3 Legal Proceedings: what is said about the Digital Markets Act?",exact,AAPL,30534,0000320193-25-000079,no,Claude Code
+tr004,"What do the ""Recently Adopted Accounting Pronouncements"" passages of Apple and Microsoft say about ASU 2023-07?",exact,AAPL;MSFT,30565,0000320193-25-000079,no,Claude Code
+tr005,"In Apple's 10-Q, what is described under the heading ""Manufacturing Purchase Obligations""?",exact,AAPL,30738,0000320193-26-000013,no,Claude Code
+tr006,"Summarize the paragraph titled ""Department of Justice Lawsuit"" in Apple's annual report.",exact,AAPL,37460,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr007,"Apple insider trading policy, ""Who is Covered by this Policy?"" section",exact,AAPL,37686,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr008,"According to Item 9A of Apple's 10-K, what reasonable assurance is internal control over financial reporting meant to provide?",exact,AAPL,37529,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr009,"Apple ""Critical Accounting Estimates"" on income tax reserves?",exact,AAPL,30553,0000320193-25-000079,no,Claude Code
+tr010,"What does section 18, ""Section Headings"", of Apple's RSU award agreement state?",exact,AAPL,37631,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr011,What does Item 10 of Microsoft's 10-K say about where to find information on the Audit Committee?,exact,MSFT,31139,0001193125-26-323660,no,Claude Code
+tr012,"Per the ""Recent Accounting Guidance"" note in Microsoft's 10-K, what did adopting the new segment disclosure standard add?",exact,MSFT,31321,0000950170-25-100235,no,Claude Code
+tr013,"In Microsoft's notes, the ""Variable Interest Entities"" paragraph: when would Microsoft have to consolidate an entity?",exact,MSFT,31893,0001193125-25-256321,no,Claude Code
+tr014,"Microsoft's 10-Q has an ""Income Taxes"" critical accounting estimate. When does it recognize the benefit of an uncertain tax position?",exact,MSFT,31489,0001193125-26-436133,no,Claude Code
+tr015,"What does Microsoft's 10-Q say about ""related party transactions"" with unconsolidated entities?",exact,MSFT,31816,0001193125-26-027207,no,Claude Code
+tr016,"Explain the ""Constant Currency"" definition given in Microsoft's earnings press release.",exact,MSFT,32085,0001193125-26-027198,no,Claude Code
+tr017,"In Microsoft's revenue recognition policy, what does the ""Product Revenue and Service and Other Revenue"" part say about consulting services?",exact,MSFT,37800,0001193125-26-427876,no,Claude Code
+tr018,"Microsoft accounting policies, ""Income Taxes"": what goes into income tax expense?",exact,MSFT,37808,0001193125-26-427876,no,Claude Code
+tr019,"How is ""Diluted EPS"" defined in Microsoft's 10-K earnings-per-share note?",exact,MSFT,31075,0001193125-26-323660,no,Claude Code
+tr020,"GILTI treatment, Microsoft 10-K income taxes policy",exact,MSFT,31064,0001193125-26-323660,no,Claude Code
+tr021,"What conclusion does Item 9A, ""Controls and Procedures"", of NVIDIA's 10-K reach about internal control?",exact,NVDA,32266,0001045810-26-000021,no,Claude Code
+tr022,Where does Item 10 of NVIDIA's 10-K send readers for its Code of Conduct?,exact,NVDA,32540,0001045810-25-000023,no,Claude Code
+tr023,"What does NVIDIA's segment note say the ""Compute & Networking"" segment includes?",exact,NVDA,32619,0001045810-25-000023,no,Claude Code
+tr024,NVIDIA leases note: what does it say about operating leases with terms over 12 months?,exact,NVDA,36923,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr025,"In the stock-based compensation note of NVIDIA's annual report, how do ""market-based PSUs"" vest?",exact,NVDA,36932,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr026,"What does the ""Facility Lease Guarantees"" paragraph in NVIDIA's annual report say?",exact,NVDA,36945,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr027,What reason does the non-GAAP measures section of NVIDIA's earnings release give for presenting those measures?,exact,NVDA,33184,0001045810-26-000088,no,Claude Code
+tr028,"In Item 1 of NVIDIA's 10-K, where are its SEC filings said to be available?",exact,NVDA,36767,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr029,"Quote me what NVIDIA's 10-Q risk factor on the ""gray market"" warns about.",exact,NVDA,33025,0001045810-26-000052,no,Claude Code
+tr030,"NVIDIA proxy statement, ""Vote Count"" section - what does it say?",exact,NVDA,36557,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr031,"What does Intel's 10-K say about its ""commercial paper program""?",exact,INTC,33584,0000050863-26-000011,no,Claude Code
+tr032,"In Intel's goodwill policy, what triggers the ""quantitative goodwill impairment test""?",exact,INTC,33476,0000050863-26-000011,no,Claude Code
+tr033,"What is written under ""Rule 10b5-1 Trading Arrangements"" in Intel's 10-Q?",exact,INTC,34416,0000050863-26-000079,no,Claude Code
+tr034,"Intel 10-Q litigation note on ""Downfall"": what happened to that case?",exact,INTC,34365,0000050863-26-000079,no,Claude Code
+tr035,"How are ""capital-related incentives"" recorded according to Intel's accounting policies?",exact,INTC,37224,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr036,"Which factors does Intel assess in the ""Variable Interest Entities"" note of its annual report?",exact,INTC,37237,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr037,"Intel earnings release: what is the ""Acquisition-related adjustments"" footnote about?",exact,INTC,34590,0000050863-26-000188,no,Claude Code
+tr038,"How does Intel's earnings release define ""net capital spending""?",exact,INTC,34683,0000050863-26-000009,no,Claude Code
+tr039,"According to ""Note 9: Investments"" in Intel's annual report, what do short-term investments include?",exact,INTC,37289,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr040,"Intel annual report, ""Debt Maturities"" paragraph",exact,INTC,37308,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr041,Some AMD operating leases have escalating payments. What does the 10-K lease note tie them to?,exact,AMD,34930,0000002488-26-000018,no,Claude Code
+tr042,Which limitations of internal control does Item 9A of AMD's 10-K mention?,exact,AMD,34968,0000002488-26-000018,no,Claude Code
+tr043,"How does AMD's 10-K accounting policy treat ""available-for-sale debt securities""?",exact,AMD,35192,0000002488-25-000012,no,Claude Code
+tr044,"What method does the ""Income Taxes"" note in AMD's 10-Q describe for the interim tax provision?",exact,AMD,35341,0000002488-26-000191,no,Claude Code
+tr045,"What is stated under ""ITEM 4. Controls and Procedures"" in AMD's 10-Q?",exact,AMD,35908,0000002488-25-000166,no,Claude Code
+tr046,"What caution does AMD's earnings release attach to ""Adjusted EBITDA""?",exact,AMD,36066,0000002488-26-000121,no,Claude Code
+tr047,Which senior notes are listed in the debt table of AMD's 10-Q?,exact,AMD,35864,0000002488-25-000166,no,Claude Code
+tr048,"What do AMD's 10-K risk factors say about the ""EU AI Act""?",exact,AMD,35113,0000002488-25-000012,no,Claude Code
+tr049,"AMD 10-K Item 1: consequences of failing to comply with ""government laws and regulations""?",exact,AMD,36184,0001193125-26-129106,no,Claude Code
+tr050,What do the Item 9A sections of NVIDIA's and AMD's 10-Ks say about the inherent limits of internal control?,exact,NVDA;AMD,34968,0000002488-26-000018,no,Claude Code
+tr051,"What does Intel's annual report say about ""Intel 14A""?",exact,INTC,37002,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr052,"In Microsoft's derivatives note, what is listed under ""Not Designated as Hedging Instruments""?",exact,MSFT,31086,0001193125-26-323660,no,Claude Code
+tr053,"NVIDIA's fair value of notes table: which notes are listed as ""Level 2""?",exact,NVDA,32593,0001045810-25-000023,no,Claude Code
+tr054,"How does the segment note in Apple's 10-K define the ""Europe"" segment?",exact,AAPL,30434,0000320193-26-000026,no,Claude Code
+tr055,"How does Apple's ""Risk Factors"" section characterize its access to third-party digital content?",exact,AAPL,30503,0000320193-25-000079,yes,Claude Code
+tr056,What does Item 1A of Microsoft's 10-K say about immigration laws?,exact,MSFT,31244,0000950170-25-100235,yes,Claude Code
+tr057,"In the Business section of NVIDIA's 10-K, how does the company explain what the GPU was first used for?",exact,NVDA,32106,0001045810-26-000021,yes,Claude Code
+tr058,"What does the phrase ""shell ahead"" mean in Intel's 10-K?",exact,INTC,33767,0000050863-25-000009,yes,Claude Code
+tr059,"What does AMD's risk factor on software and hardware ""incompatibility"" warn about?",exact,AMD,35424,0000002488-26-000191,yes,Claude Code
+tr060,Microsoft 10-Q Item 1A: what does it say about the costs users face when switching platforms?,exact,MSFT,31829,0001193125-26-027207,yes,Claude Code
+tr061,Why do Apple's profit margins swing so much from one product to another?,semantic,AAPL,30358,0000320193-26-000026,no,Claude Code
+tr062,Currency swings on Apple's foreign bonds: how does it guard against them?,semantic,AAPL,30427,0000320193-26-000026,no,Claude Code
+tr063,What could happen to Apple if it falls short of privacy and data rules?,semantic,AAPL,30759,0000320193-26-000013,no,Claude Code
+tr064,How does Apple talk about its workplace culture?,semantic,AAPL,37393,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr065,apple worried about gadgets going out of date fast?,semantic,AAPL,37415,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr066,What outside forces does Apple think could knock its share price around?,semantic,AAPL,37450,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr067,What has been driving growth in Apple's services business?,semantic,AAPL,30849,0000320193-25-000073,no,Claude Code
+tr068,What happens in Apple's books to gains and losses on hedges that don't qualify for hedge accounting?,semantic,AAPL,30411,0000320193-26-000026,no,Claude Code
+tr069,How exposed does Apple feel to natural disasters and other big disruptions?,semantic,AAPL,30310,0000320193-26-000026,no,Claude Code
+tr070,How cautious is Microsoft with the cash it invests?,semantic,MSFT,31027,0001193125-26-323660,no,Claude Code
+tr071,How does Microsoft go about valuing its business units when testing goodwill?,semantic,MSFT,31040,0001193125-26-323660,no,Claude Code
+tr072,What could go wrong for Microsoft if its online services go down?,semantic,MSFT,31223,0000950170-25-100235,no,Claude Code
+tr073,Why are government customers riskier for Microsoft than corporate ones?,semantic,MSFT,31540,0001193125-26-436133,no,Claude Code
+tr074,Microsoft concerns about customers misusing its AI tools,semantic,MSFT,31851,0001193125-26-027207,no,Claude Code
+tr075,How serious is Microsoft about shrinking its environmental footprint?,semantic,MSFT,37731,0001193125-26-427876,no,Claude Code
+tr076,How does Microsoft hope to reach new users for its productivity software?,semantic,MSFT,37890,0001193125-26-436149,no,Claude Code
+tr077,How does Microsoft connect demand for its products to the wider economy?,semantic,MSFT,37904,0001193125-26-436149,no,Claude Code
+tr078,What does Microsoft say about the fight for skilled employees?,semantic,MSFT,37905,0001193125-26-436149,no,Claude Code
+tr079,What things make NVIDIA's demand hard to predict?,semantic,NVDA,32151,0001045810-26-000021,no,Claude Code
+tr080,How does NVIDIA intend to keep its products safe from attackers?,semantic,NVDA,32170,0001045810-26-000021,no,Claude Code
+tr081,What does NVIDIA admit about defects in its complex hardware and software?,semantic,NVDA,32429,0001045810-25-000023,no,Claude Code
+tr082,How might tariffs and retaliation between countries hurt NVIDIA's plans?,semantic,NVDA,32461,0001045810-25-000023,no,Claude Code
+tr083,"Why does NVIDIA commit to supply so far ahead, and what can go wrong?",semantic,NVDA,33137,0001045810-25-000230,no,Claude Code
+tr084,Why does NVIDIA say AI inference is a systems problem rather than a chip problem?,semantic,NVDA,36509,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr085,How does NVIDIA justify using one architecture across so many markets?,semantic,NVDA,36734,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr086,second-hand GPU sales a problem for nvidia?,semantic,NVDA,36784,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr087,What kind of background does NVIDIA want its directors to bring?,semantic,NVDA,36569,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr088,How does Intel explain the squeeze on its server chip business from AI accelerators?,semantic,INTC,33391,0000050863-26-000011,no,Claude Code
+tr089,Why is Intel's chiplet-style design a supply chain risk?,semantic,INTC,33398,0000050863-26-000011,no,Claude Code
+tr090,Where do the assumptions behind Intel's discounted cash flow estimates come from?,semantic,INTC,33381,0000050863-26-000011,no,Claude Code
+tr091,Where does Intel see itself in American chip manufacturing?,semantic,INTC,34135,0000050863-26-000191,no,Claude Code
+tr092,What is Intel doing to cut factory waste?,semantic,INTC,37053,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr093,How uncertain does Intel feel about trade disputes between governments?,semantic,INTC,37148,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr094,"In plain terms, what is Intel's strategy built around?",semantic,INTC,36998,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr095,Why might existing Intel shareholders see their stake diluted?,semantic,INTC,34559,0000050863-25-000179,no,Claude Code
+tr096,What was the point of Intel's big cost-cutting plan?,semantic,INTC,33331,0000050863-26-000011,no,Claude Code
+tr097,"How does a weak economy affect AMD's customers, in AMD's view?",semantic,AMD,34755,0000002488-26-000018,no,Claude Code
+tr098,Why does software compatibility matter so much to AMD?,semantic,AMD,35044,0000002488-25-000012,no,Claude Code
+tr099,What does AMD say about intruders getting into its networks or those of partners?,semantic,AMD,35411,0000002488-26-000191,no,Claude Code
+tr100,How do environmental rules touch AMD's operations?,semantic,AMD,35452,0000002488-26-000191,no,Claude Code
+tr101,Why is AMD's semi-custom chip revenue partly out of its control?,semantic,AMD,35590,0000002488-26-000123,no,Claude Code
+tr102,Is AMD bothered by its chips being sold through unofficial channels?,semantic,AMD,36240,0001193125-26-129106,no,Claude Code
+tr103,How does AMD's shareholder letter describe what AI is doing to computing?,semantic,AMD,36124,0001193125-26-129106,no,Claude Code
+tr104,could outages or data leaks seriously hurt AMD,semantic,AMD,35592,0000002488-26-000123,no,Claude Code
+tr105,"What are the main sources and uses of AMD's operating cash, as AMD explains it?",semantic,AMD,36329,0001193125-26-129106,no,Claude Code
+tr106,"Apple's approach to reserves for uncertain tax positions, in its own words?",semantic,AAPL,30553,0000320193-25-000079,no,Claude Code
+tr107,What happens to Microsoft's reputation if it runs short of datacenter capacity?,semantic,MSFT,31530,0001193125-26-436133,no,Claude Code
+tr108,What does NVIDIA say about the danger of building up too much inventory?,semantic,NVDA,33140,0001045810-25-000230,no,Claude Code
+tr109,How has the rise of the public cloud changed Intel's competitive position?,semantic,INTC,37178,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr110,How does AMD describe the risk of depending on a few equipment and materials vendors?,semantic,AMD,35754,0000002488-26-000076,no,Claude Code
+tr111,"These days, how does Apple expect its gross margins to behave going forward?",semantic,AAPL,30665,0000320193-26-000020,yes,Claude Code
+tr112,How has NVIDIA's thinking on emissions from customers using its products evolved recently?,semantic,NVDA,36718,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,yes,Claude Code
+tr113,How does Microsoft's CFO characterize demand for its cloud services in the earnings releases?,semantic,MSFT,32081,0001193125-26-027198,yes,Claude Code
+tr114,How does Intel describe the supply situation for its server chips going into next year?,semantic,INTC,34133,0000050863-26-000191,yes,Claude Code
+tr115,How did AMD's chief executive sound about future growth in the latest earnings release?,semantic,AMD,36013,0000002488-26-000188,yes,Claude Code
+tr116,How do Apple and Microsoft each describe the risk of losing key people?,semantic,AAPL;MSFT,37905,0001193125-26-436149,yes,Claude Code
+tr117,What was Apple's net income for fiscal 2026?,temporal,AAPL,30562,0000320193-25-000079,no,Claude Code
+tr118,How much cash did Apple's investing activities generate in fiscal 2026?,temporal,AAPL,30563,0000320193-25-000079,no,Claude Code
+tr119,How much stock did Apple buy back in the third quarter of fiscal 2026?,temporal,AAPL,30634,0000320193-26-000020,no,Claude Code
+tr120,"Apple R&D as a percentage of net sales, Q1 2026",temporal,AAPL,30800,0000320193-26-000006,no,Claude Code
+tr121,What were Apple's Services net sales in the June 2025 quarter?,temporal,AAPL,30848,0000320193-25-000073,no,Claude Code
+tr122,What diluted EPS did Apple report for its fiscal second quarter of 2026?,temporal,AAPL,30890,0000320193-26-000011,no,Claude Code
+tr123,What was Apple's operating cash flow for fiscal 2026?,temporal,AAPL,30875,0000320193-26-000024,no,Claude Code
+tr124,How many Apple shares were outstanding at the end of March 2026?,temporal,AAPL,30892,0000320193-26-000011,no,Claude Code
+tr125,How large was the share repurchase program Apple authorized in 2026?,temporal,AAPL,30739,0000320193-26-000013,no,Claude Code
+tr126,apple cash and cash equivalents december 27 2025,temporal,AAPL,30899,0000320193-26-000005,no,Claude Code
+tr127,"What did Microsoft spend on sales and marketing in the quarter ended March 31, 2026?",temporal,MSFT,31639,0001193125-26-191507,no,Claude Code
+tr128,Microsoft research and development spending in the June 2026 quarter versus a year earlier?,temporal,MSFT,32057,0001193125-26-323632,no,Claude Code
+tr129,Microsoft's additions to property and equipment for fiscal 2026 came to what?,temporal,MSFT,32061,0001193125-26-323632,no,Claude Code
+tr130,"What was Microsoft's operating income for the nine months ended March 31, 2026?",temporal,MSFT,32074,0001193125-26-191457,no,Claude Code
+tr131,Stock-based comp at Microsoft in the December 2025 quarter?,temporal,MSFT,32094,0001193125-26-027198,no,Claude Code
+tr132,How did Microsoft's general and administrative expenses change in the September 2025 quarter versus the prior year?,temporal,MSFT,31953,0001193125-25-256321,no,Claude Code
+tr133,What was Microsoft's interest and dividends income for fiscal 2026?,temporal,MSFT,37948,0001193125-26-436149,no,Claude Code
+tr134,"Microsoft comprehensive income, quarter ended March 31, 2026",temporal,MSFT,31559,0001193125-26-191507,no,Claude Code
+tr135,"Microsoft capex, first nine months of fiscal 2026?",temporal,MSFT,32078,0001193125-26-191457,no,Claude Code
+tr136,By how much did NVIDIA's Professional Visualization revenue grow in fiscal 2026?,temporal,NVDA,32241,0001045810-26-000021,no,Claude Code
+tr137,What was NVIDIA's total current income tax provision for fiscal 2026?,temporal,NVDA,32336,0001045810-26-000021,no,Claude Code
+tr138,"How much cash and cash equivalents did NVIDIA hold on July 26, 2026?",temporal,NVDA,32827,0001045810-26-000075,no,Claude Code
+tr139,What was NVIDIA's income tax expense in the third quarter of fiscal 2026?,temporal,NVDA,33123,0001045810-25-000230,no,Claude Code
+tr140,NVIDIA net income for the second quarter of fiscal 2027?,temporal,NVDA,33209,0001045810-26-000073,no,Claude Code
+tr141,"In Q1 of fiscal 2027, what did NVIDIA return to shareholders through buybacks and dividends?",temporal,NVDA,33216,0001045810-26-000051,no,Claude Code
+tr142,NVIDIA non-GAAP gross margin Q4 FY26,temporal,NVDA,33234,0001045810-26-000019,no,Claude Code
+tr143,What was NVIDIA's operating cash flow for fiscal 2026?,temporal,NVDA,33252,0001045810-26-000019,no,Claude Code
+tr144,Did NVIDIA change its executives' base pay for fiscal 2026?,temporal,NVDA,36660,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr145,When did NVIDIA's CFO adopt her most recent trading plan?,temporal,NVDA,36893,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr146,What was Intel's construction in progress at the end of 2025?,temporal,INTC,33927,0000050863-25-000009,no,Claude Code
+tr147,"Intel hedging gains in other comprehensive income, 2025",temporal,INTC,33597,0000050863-26-000011,no,Claude Code
+tr148,By what amount did lower period charges reduce Intel's cost of sales in Q3 2026?,temporal,INTC,34137,0000050863-26-000191,no,Claude Code
+tr149,What was Intel's other DCAI revenue year-to-date in 2026?,temporal,INTC,34133,0000050863-26-000191,no,Claude Code
+tr150,"Intel non-GAAP operating income, second quarter 2026",temporal,INTC,34595,0000050863-26-000188,no,Claude Code
+tr151,How much cash and restricted cash did Intel have at the end of the first half of 2026?,temporal,INTC,34642,0000050863-26-000077,no,Claude Code
+tr152,What were Intel's retained earnings on its most recent balance sheet?,temporal,INTC,34640,0000050863-26-000077,no,Claude Code
+tr153,What did Intel report as total assets at the end of 2025?,temporal,INTC,34670,0000050863-26-000009,no,Claude Code
+tr154,Intel's unrealized gains on marketable equity investments in the third quarter of 2025?,temporal,INTC,34544,0000050863-25-000179,no,Claude Code
+tr155,What was Intel's pension projected benefit obligation at year-end 2025?,temporal,INTC,37320,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr156,"How many shares did AMD repurchase in 2025, and for how much?",temporal,AMD,34937,0000002488-26-000018,no,Claude Code
+tr157,AMD stock-based compensation net of tax for 2025,temporal,AMD,34941,0000002488-26-000018,no,Claude Code
+tr158,How much amortization of acquisition-related intangibles did AMD record in 2025?,temporal,AMD,35178,0000002488-25-000012,no,Claude Code
+tr159,What was AMD's total operating income in the third quarter of 2026?,temporal,AMD,35353,0000002488-26-000191,no,Claude Code
+tr160,AMD's non-marketable equity securities at its latest quarter-end were worth how much?,temporal,AMD,35694,0000002488-26-000076,no,Claude Code
+tr161,"What were AMD's total debt obligations on March 28, 2026?",temporal,AMD,35721,0000002488-26-000076,no,Claude Code
+tr162,Was AMD's GAAP gross profit higher in Q3 2026 than in Q2 2026?,temporal,AMD,36018,0000002488-26-000188,no,Claude Code
+tr163,AMD capital expenditures in Q2 2026?,temporal,AMD,36063,0000002488-26-000121,no,Claude Code
+tr164,What was AMD's gross margin percentage for full-year 2025?,temporal,AMD,36095,0000002488-26-000014,no,Claude Code
+tr165,AMD diluted share count in the latest quarter,temporal,AMD,36113,0000002488-26-000014,no,Claude Code
+tr166,What were AMD's retained earnings at the end of fiscal 2025?,temporal,AMD,36348,0001193125-26-129106,no,Claude Code
+tr167,How did Intel's cumulative stock return stand at the end of 2025?,temporal,INTC,33463,0000050863-26-000011,no,Claude Code
+tr168,"Microsoft diluted EPS growth, June 2026 quarter",temporal,MSFT,32052,0001193125-26-323632,no,Claude Code
+tr169,What was the balance of NVIDIA's non-marketable equity investments at the end of the latest period?,temporal,NVDA,32845,0001045810-26-000075,no,Claude Code
+tr170,"As of March 28, 2026, how much deferred revenue did Apple have, and what share does it expect to realize within a year?",temporal,AAPL,30709,0000320193-26-000013,yes,Claude Code
+tr171,"According to the ""Uncertain Tax Positions"" note in Microsoft's 10-K, how large were gross unrecognized tax benefits on June 30, 2026?",temporal,MSFT,31105,0001193125-26-323660,yes,Claude Code
+tr172,"In the ""Accrued and Other Current Liabilities"" table of NVIDIA's Q3 FY2027 10-Q, what were customer program accruals?",temporal,NVDA,32664,0001045810-26-000101,yes,Claude Code
+tr173,How much commercial paper did Intel issue and repay in 2025 compared with 2024?,temporal,INTC,33584,0000050863-26-000011,yes,Claude Code
+tr174,How did AMD's 2025 gross profit compare with 2024's?,temporal,AMD,36095,0000002488-26-000014,yes,Claude Code
+tr175,"Apple income before taxes, fourth quarter 2026 vs fourth quarter 2025: up by how much?",temporal,AAPL,30872,0000320193-26-000024,yes,Claude Code
+tr176,What is Apple's commercial arrangement with Google around search distribution?,relational,AAPL,30354,0000320193-26-000026,no,Claude Code
+tr177,Who manufactures and assembles Apple's products for it?,relational,AAPL,30738,0000320193-26-000013,no,Claude Code
+tr178,Which kinds of partners does Apple rely on for the content in its media services?,relational,AAPL,30503,0000320193-25-000079,no,Claude Code
+tr179,Who are Apple's main competitors in personal computers?,relational,AAPL,37415,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr180,Does Apple name any single customer that accounts for over 10% of its net sales?,relational,AAPL,30434,0000320193-26-000026,no,Claude Code
+tr181,Which subsidiaries does Apple list in its exhibits?,relational,AAPL,37534,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr182,Which banks or counterparties does Apple use for its derivative contracts?,relational,AAPL,37483,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\AAPL_FY2026_10K.pdf,no,Claude Code
+tr183,"Which gaming company did Microsoft acquire, according to its goodwill disclosures?",relational,MSFT,37832,0001193125-26-427876,no,Claude Code
+tr184,What kinds of companies compete with Microsoft's server operating systems?,relational,MSFT,37739,0001193125-26-427876,no,Claude Code
+tr185,Is the US government a significant customer for Microsoft?,relational,MSFT,31540,0001193125-26-436133,no,Claude Code
+tr186,Who does Microsoft compete against in devices and platforms?,relational,MSFT,31829,0001193125-26-027207,no,Claude Code
+tr187,Which hardware makers license Windows from Microsoft to preinstall it?,relational,MSFT,37800,0001193125-26-427876,no,Claude Code
+tr188,Which acquired businesses' goodwill did Microsoft reallocate across reporting units?,relational,MSFT,31434,0001193125-26-436133,no,Claude Code
+tr189,Which telecom companies did NVIDIA team up with on AI-RAN?,relational,NVDA,33221,0001045810-26-000051,no,Claude Code
+tr190,Which robotics companies are using NVIDIA's physical AI models?,relational,NVDA,33240,0001045810-26-000019,no,Claude Code
+tr191,At whose data center site is NVIDIA leasing gigawatts of IT capacity?,relational,NVDA,32678,0001045810-26-000101,no,Claude Code
+tr192,Who is NVIDIA's independent auditor?,relational,NVDA,36549,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr193,Which partners are building on NVIDIA's Isaac GR00T humanoid reference design?,relational,NVDA,33202,0001045810-26-000073,no,Claude Code
+tr194,Which partners' facility leases does NVIDIA guarantee in exchange for warrants?,relational,NVDA,36945,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr195,Which customer did NVIDIA move from ACIE to Hyperscale?,relational,NVDA,32723,0001045810-26-000101,no,Claude Code
+tr196,What is Intel's ownership relationship with Mobileye?,relational,INTC,34227,0000050863-26-000157,no,Claude Code
+tr197,Which customer group has gained the most bargaining power over Intel's data center business?,relational,INTC,37178,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr198,Does the US government hold Intel shares?,relational,INTC,34559,0000050863-25-000179,no,Claude Code
+tr199,Who is taking data center spending away from Intel?,relational,INTC,33391,0000050863-26-000011,no,Claude Code
+tr200,Which outside customers has Intel signed up for its foundry?,relational,INTC,37002,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr201,Which PC makers' products are named in Philips' patent dispute with Intel?,relational,INTC,34511,0000050863-25-000179,no,Claude Code
+tr202,How does AMD use distributors to reach its customers?,relational,AMD,34782,0000002488-26-000018,no,Claude Code
+tr203,What does AMD's ATMP joint venture do for AMD?,relational,AMD,35214,0000002488-25-000012,no,Claude Code
+tr204,How does AMD's x86 business depend on Microsoft?,relational,AMD,36232,0001193125-26-129106,no,Claude Code
+tr205,Which company did AMD buy for about $4.4 billion?,relational,AMD,35507,0000002488-26-000123,no,Claude Code
+tr206,Who are the customers for AMD's semi-custom chips?,relational,AMD,35590,0000002488-26-000123,no,Claude Code
+tr207,Who builds the graphics boards that carry AMD's GPUs?,relational,AMD,34721,0000002488-26-000018,no,Claude Code
+tr208,Which of the five companies runs a joint venture with another firm?,relational,AAPL;AMD;INTC;MSFT;NVDA,35214,0000002488-25-000012,no,Claude Code
+tr209,Which of these companies describe hyperscale cloud providers as major customers?,relational,AAPL;AMD;INTC;MSFT;NVDA,37178,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr210,Which of the five count the US government as a shareholder?,relational,AAPL;AMD;INTC;MSFT;NVDA,34559,0000050863-25-000179,no,Claude Code
+tr211,do amd and microsoft work together on operating system support,relational,AMD;MSFT,36232,0001193125-26-129106,no,Claude Code
+tr212,Is Microsoft among NVIDIA's largest direct customers?,relational,MSFT;NVDA,32894,0001045810-26-000075,no,Claude Code
+tr213,Which rivals does Intel name in data center computing?,relational,INTC;AMD;NVDA,33391,0000050863-26-000011,no,Claude Code
+tr214,"Which accounting firms audit Apple, Microsoft and NVIDIA?",relational,AAPL;MSFT;NVDA,37991,0001193125-26-436149,no,Claude Code
+tr215,Which of AMD and NVIDIA sell graphics cards through add-in-board partners?,relational,AMD;NVDA,34721,0000002488-26-000018,no,Claude Code
+tr216,Which corpus companies hold equity stakes in other companies?,relational,AAPL;AMD;INTC;MSFT;NVDA,36409,0001193125-26-129106,no,Claude Code
+tr217,Which cloud providers offer NVIDIA's systems to customers?,relational,NVDA,36521,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr218,Who did Intel sign confidential agreements with in August 2024?,relational,INTC,34005,0000050863-25-000009,no,Claude Code
+tr219,Which open-source operating system competitors does Microsoft mention?,relational,MSFT,37739,0001193125-26-427876,no,Claude Code
+tr220,Does Apple produce its own content or license it from studios?,relational,AAPL,30503,0000320193-25-000079,no,Claude Code
+tr221,"Is Caterpillar working with NVIDIA, and on what?",relational,NVDA,33240,0001045810-26-000019,no,Claude Code
+tr222,Which Intel subsidiary develops driver-assistance and self-driving technology?,relational,INTC,34534,0000050863-25-000179,no,Claude Code
+tr223,What role do AIB partners play in AMD's sales?,relational,AMD,34782,0000002488-26-000018,no,Claude Code
+tr224,Is Activision Blizzard now a Microsoft subsidiary?,relational,MSFT,37832,0001193125-26-427876,no,Claude Code
+tr225,Do Apple and Intel both outsource final assembly to partners?,relational,AAPL;INTC,30738,0000320193-26-000013,no,Claude Code
+tr226,"Which firm audits NVIDIA, and is it the same firm that audits Intel?",relational,NVDA;INTC,36549,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr227,Who is AMD's partner in the ATMP joint venture?,relational,AMD,35214,0000002488-25-000012,no,Claude Code
+tr228,Is Microsoft a customer of Intel Foundry?,relational,INTC;MSFT,37002,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr229,Nokia and NVIDIA: what's the partnership?,relational,NVDA,33221,0001045810-26-000051,no,Claude Code
+tr230,How concentrated were NVIDIA's direct customers in the first half of fiscal 2027?,relational,NVDA,32894,0001045810-26-000075,yes,Claude Code
+tr231,What does AMD's 10-K Business section say about its arrangements with AIB manufacturers?,relational,AMD,34721,0000002488-26-000018,yes,Claude Code
+tr232,Did any single customer account for 10% of AMD's sales in 2025?,relational,AMD,36388,0001193125-26-129106,yes,Claude Code
+tr233,What does Microsoft's annual report say about the goodwill from buying Activision Blizzard?,relational,MSFT,37832,0001193125-26-427876,yes,Claude Code
+tr234,How does Intel describe its dependence on large cloud customers?,relational,INTC,37178,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,yes,Claude Code
+tr235,How worried is Apple about its search deal with Google?,relational,AAPL,30354,0000320193-26-000026,yes,Claude Code
+tr236,Did Apple's R&D share of net sales rise from fiscal 2025 in the 10-K to the latest quarter in the 10-Q?,multi_hop,AAPL,30800,0000320193-26-000006,no,Claude Code
+tr237,How did Apple's buybacks in the first nine months of fiscal 2026 compare with all of fiscal 2025?,multi_hop,AAPL,30634,0000320193-26-000020,no,Claude Code
+tr238,Was Apple's cash balance higher at the end of fiscal 2026 than at the end of its first quarter?,multi_hop,AAPL,30899,0000320193-26-000005,no,Claude Code
+tr239,Did Apple's services grow faster in the first quarter of fiscal 2026 than over full-year fiscal 2025?,multi_hop,AAPL,30849,0000320193-25-000073,no,Claude Code
+tr240,"Using the 10-K and the March 2026 10-Q, did Apple's deferred revenue grow?",multi_hop,AAPL,30709,0000320193-26-000013,no,Claude Code
+tr241,"What share of Apple's fiscal 2026 net income was earned in the fourth quarter, using the 10-K and the third-quarter 10-Q?",multi_hop,AAPL,30562,0000320193-25-000079,no,Claude Code
+tr242,"Did Apple's share count fall between September 2025 and March 2026, and does the drop fit the buybacks?",multi_hop,AAPL,30892,0000320193-26-000011,no,Claude Code
+tr243,Did Apple's quarterly dividend go up between the 2025 and 2026 announcements?,multi_hop,AAPL,30739,0000320193-26-000013,no,Claude Code
+tr244,What's the trend in Apple's Mac sales across its three 2026 quarterly reports?,multi_hop,AAPL,30848,0000320193-25-000073,no,Claude Code
+tr245,Was Apple's gross margin percentage in the June 2026 quarter above its fiscal 2025 level?,multi_hop,AAPL,30665,0000320193-26-000020,no,Claude Code
+tr246,Did Microsoft's capex in the latest quarter exceed its average quarterly capex in fiscal 2026?,multi_hop,MSFT,32078,0001193125-26-191457,no,Claude Code
+tr247,How did Microsoft's R&D as a share of revenue change between its 2025 and 2026 10-Ks?,multi_hop,MSFT,32057,0001193125-26-323632,no,Claude Code
+tr248,Did Microsoft's sales and marketing costs grow faster in the March 2026 quarter than in fiscal 2025 overall?,multi_hop,MSFT,31639,0001193125-26-191507,no,Claude Code
+tr249,Track Microsoft's unrecognized tax benefits from June 2024 through the latest 10-Q: what is the total increase?,multi_hop,MSFT,31105,0001193125-26-323660,no,Claude Code
+tr250,Has Microsoft raised its quarterly dividend since the fiscal 2025 10-K?,multi_hop,MSFT,31559,0001193125-26-191507,no,Claude Code
+tr251,Did Microsoft's operating margin widen between the December 2025 and June 2026 quarters?,multi_hop,MSFT,32074,0001193125-26-191457,no,Claude Code
+tr252,"What portion of Microsoft's fiscal 2026 operating income came in the fourth quarter, based on the 10-K and the Q3 10-Q?",multi_hop,MSFT,32057,0001193125-26-323632,no,Claude Code
+tr253,"After Microsoft Cloud revenue first crossed $50 billion in a quarter, how much higher was it two quarters later?",multi_hop,MSFT,32081,0001193125-26-027198,no,Claude Code
+tr254,Compare growth in Microsoft's G&A expense in Q1 FY2026 with growth in Q1 FY2027.,multi_hop,MSFT,31953,0001193125-25-256321,no,Claude Code
+tr255,How did Microsoft's net investment gains swing from fiscal 2025 to the first quarter of fiscal 2027?,multi_hop,MSFT,37948,0001193125-26-436149,no,Claude Code
+tr256,How did NVIDIA's cash and equivalents change from the fiscal 2026 10-K to the Q3 fiscal 2027 10-Q?,multi_hop,NVDA,32827,0001045810-26-000075,no,Claude Code
+tr257,Did NVIDIA's non-GAAP gross margin improve from Q4 FY26 to Q2 FY27?,multi_hop,NVDA,33234,0001045810-26-000019,no,Claude Code
+tr258,"What did NVIDIA return to shareholders in total over the first three quarters of fiscal 2027, across the three press releases?",multi_hop,NVDA,33216,0001045810-26-000051,no,Claude Code
+tr259,NVIDIA operating expense growth: last full year vs the latest nine months?,multi_hop,NVDA,33213,0001045810-26-000073,no,Claude Code
+tr260,"How much did NVIDIA's inventory change between January and October 2026, and what did the 10-K say about inventory risk?",multi_hop,NVDA,33140,0001045810-25-000230,no,Claude Code
+tr261,Was NVIDIA's tax rate higher in Q3 fiscal 2026 than in fiscal 2025 as a whole?,multi_hop,NVDA,33123,0001045810-25-000230,no,Claude Code
+tr262,Did NVIDIA's gaming revenue grow faster in fiscal 2026 or in the first half of fiscal 2027?,multi_hop,NVDA,32241,0001045810-26-000021,no,Claude Code
+tr263,How does NVIDIA's latest-quarter automotive revenue compare with its fiscal 2026 full-year total?,multi_hop,NVDA,33239,0001045810-26-000019,no,Claude Code
+tr264,How many PSUs did NVIDIA grant in fiscal 2026 versus the first half of fiscal 2027?,multi_hop,NVDA,36932,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr265,Is NVIDIA's operating cash flow in the first half of fiscal 2027 already above its full fiscal 2025 figure?,multi_hop,NVDA,33252,0001045810-26-000019,no,Claude Code
+tr266,Did Intel's net capital spending fall from 2025 to the first-half 2026 run rate?,multi_hop,INTC,34683,0000050863-26-000009,no,Claude Code
+tr267,"How many jobs did Intel's 2024 restructuring cut, and what restructuring charges hit in Q3 2026?",multi_hop,INTC,33331,0000050863-26-000011,no,Claude Code
+tr268,Did Intel's DCAI revenue grow faster year-to-date in 2026 than over full-year 2025?,multi_hop,INTC,34133,0000050863-26-000191,no,Claude Code
+tr269,How did the cushion between Mobileye's fair value and carrying value change from the 10-K to the March 2026 10-Q?,multi_hop,INTC,34227,0000050863-26-000157,no,Claude Code
+tr270,"Intel total assets at end of 2024, end of 2025 and mid-2026?",multi_hop,INTC,34670,0000050863-26-000009,no,Claude Code
+tr271,Did Intel issue more commercial paper in 2025 than it has so far in 2026?,multi_hop,INTC,33584,0000050863-26-000011,no,Claude Code
+tr272,Has Intel's cash improved from the Q2 2026 release to the Q3 2026 10-Q?,multi_hop,INTC,34642,0000050863-26-000077,no,Claude Code
+tr273,Intel Foundry operating loss in Q3 2025 compared with its average quarter in full-year 2025?,multi_hop,INTC,34587,0000050863-26-000188,no,Claude Code
+tr274,"Using the 2025 annual report and the Q3 2026 release, did Intel's equity investments grow?",multi_hop,INTC,33329,0000050863-26-000011,no,Claude Code
+tr275,"How did Intel's share count change after it issued stock to the US government, comparing the 10-K and the latest 10-Q?",multi_hop,INTC,34559,0000050863-25-000179,no,Claude Code
+tr276,Did AMD's Data Center segment grow faster in Q3 2026 than in full-year 2025?,multi_hop,AMD,35353,0000002488-26-000191,no,Claude Code
+tr277,AMD capex: Q2 2026 versus its average quarter in 2025?,multi_hop,AMD,36063,0000002488-26-000121,no,Claude Code
+tr278,"Between the end of 2024 and its latest 10-Q, did AMD's non-marketable equity investments grow or shrink?",multi_hop,AMD,36409,0001193125-26-129106,no,Claude Code
+tr279,AMD buybacks: 2025 total versus the first nine months of 2026?,multi_hop,AMD,34937,0000002488-26-000018,no,Claude Code
+tr280,Was AMD's Q3 2026 gross margin better than its full-year 2025 gross margin?,multi_hop,AMD,36018,0000002488-26-000188,no,Claude Code
+tr281,Compare AMD's debt principal at the end of 2025 in the 10-K with the March 2026 10-Q.,multi_hop,AMD,35721,0000002488-26-000076,no,Claude Code
+tr282,"AMD Embedded segment: Q3 2026 operating income vs Q3 2025, and vs the full-year 2025 quarterly average?",multi_hop,AMD,35353,0000002488-26-000191,no,Claude Code
+tr283,Was AMD's effective tax rate in 2025 higher than in the first nine months of 2026?,multi_hop,AMD,35341,0000002488-26-000191,no,Claude Code
+tr284,Is AMD's stock-based compensation running higher in 2026 than in 2025?,multi_hop,AMD,34941,0000002488-26-000018,no,Claude Code
+tr285,"How much goodwill did AMD's $4.4 billion acquisition add, and how did total goodwill change by the latest quarter?",multi_hop,AMD,35507,0000002488-26-000123,no,Claude Code
+tr286,"Did Apple's operating cash flow cover both its buybacks and dividends in fiscal 2026, using the 10-K and the Q4 release?",multi_hop,AAPL,30875,0000320193-26-000024,no,Claude Code
+tr287,Have NVIDIA's customer program accruals more than doubled since the fiscal 2026 10-K?,multi_hop,NVDA,32664,0001045810-26-000101,no,Claude Code
+tr288,How did Intel's pension obligation change between the 2024 and 2025 annual reports?,multi_hop,INTC,37320,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr289,Did Microsoft's fiscal 2026 capex more than double compared with what its fiscal 2025 10-K reported?,multi_hop,MSFT,32061,0001193125-26-323632,no,Claude Code
+tr290,Did NVIDIA's customer concentration increase from fiscal 2026 to the first half of fiscal 2027?,multi_hop,NVDA,32894,0001045810-26-000075,yes,Claude Code
+tr291,"From the 10-K and the first-quarter 10-Q, how did Apple's cash and cash equivalents change?",multi_hop,AAPL,30899,0000320193-26-000005,yes,Claude Code
+tr292,Microsoft capex this quarter vs last fiscal year: up or down?,multi_hop,MSFT,32061,0001193125-26-323632,yes,Claude Code
+tr293,Which grew more at Intel from 2025 to year-to-date 2026: DCAI or CCG revenue?,multi_hop,INTC,34133,0000050863-26-000191,yes,Claude Code
+tr294,How did AMD's purchases from the ATMP joint venture change from 2024 to 2025 and into 2026?,multi_hop,AMD,35214,0000002488-25-000012,yes,Claude Code
+tr295,Is AMD's Q3 2026 operating income already larger than its full-year 2024 operating income?,multi_hop,AMD,35353,0000002488-26-000191,yes,Claude Code
+tr296,Does Apple's fourth-quarter press release report the same fiscal 2026 net income as the 10-K?,contradiction,AAPL,30562,0000320193-25-000079,no,Claude Code
+tr297,Did Apple reclassify any fiscal 2025 cash-flow figures in its 2026 10-K?,contradiction,AAPL,30563,0000320193-25-000079,no,Claude Code
+tr298,Do Apple's PDF annual report and the EDGAR 10-K show the same cash from operations?,contradiction,AAPL,30875,0000320193-26-000024,no,Claude Code
+tr299,Is the deferred revenue in Apple's March 2026 10-Q consistent with its press release?,contradiction,AAPL,30709,0000320193-26-000013,no,Claude Code
+tr300,"Apple Q2 FY26 EPS: press release vs 10-Q, any mismatch?",contradiction,AAPL,30890,0000320193-26-000011,no,Claude Code
+tr301,Did Apple change how it defines its geographic segments between 2025 and 2026?,contradiction,AAPL,30434,0000320193-26-000026,no,Claude Code
+tr302,Does the share count on Apple's press-release balance sheet match the 10-Q?,contradiction,AAPL,30892,0000320193-26-000011,no,Claude Code
+tr303,Are the buybacks in Apple's financing cash flows consistent with the repurchases shown in shareholders' equity?,contradiction,AAPL,30634,0000320193-26-000020,no,Claude Code
+tr304,Does Apple's 2026 10-K describe revenue recognition differently from the 2025 10-K?,contradiction,AAPL,30401,0000320193-26-000026,no,Claude Code
+tr305,Does the capex in Microsoft's fourth-quarter press release match the 10-K cash flow statement?,contradiction,MSFT,32061,0001193125-26-323632,no,Claude Code
+tr306,Are Microsoft's operating income figures in the June 2026 press release and the annual report PDF identical?,contradiction,MSFT,32057,0001193125-26-323632,no,Claude Code
+tr307,Did Microsoft revise its June 2025 unrecognized tax benefits between the 2025 and 2026 10-Ks?,contradiction,MSFT,31105,0001193125-26-323660,no,Claude Code
+tr308,Is the stock-based compensation in Microsoft's press release cash flow consistent with the 10-Q?,contradiction,MSFT,32094,0001193125-26-027198,no,Claude Code
+tr309,Does the sales and marketing number in Microsoft's 10-Q line up with the earnings release for the same quarter?,contradiction,MSFT,31639,0001193125-26-191507,no,Claude Code
+tr310,Does the GAAP to non-GAAP reconciliation in Microsoft's release tie out to the 10-Q?,contradiction,MSFT,31809,0001193125-26-027207,no,Claude Code
+tr311,Were Microsoft's prior-quarter cash flow figures changed in a later press release?,contradiction,MSFT,32078,0001193125-26-191457,no,Claude Code
+tr312,Does Microsoft's annual report PDF give the same fiscal 2026 net income as the 10-K?,contradiction,MSFT,37812,0001193125-26-427876,no,Claude Code
+tr313,Microsoft says its investments are mostly investment-grade; is that consistent with the fair value tables?,contradiction,MSFT,31027,0001193125-26-323660,no,Claude Code
+tr314,Does NVIDIA's annual report PDF show the same fiscal 2026 operating cash flow as the 10-K?,contradiction,NVDA,33252,0001045810-26-000019,no,Claude Code
+tr315,Same cash balance in NVIDIA's Q2 FY27 press release and 10-Q?,contradiction,NVDA,33208,0001045810-26-000073,no,Claude Code
+tr316,Do the diluted shares in NVIDIA's press release equal those in the 10-Q?,contradiction,NVDA,33213,0001045810-26-000073,no,Claude Code
+tr317,Is NVIDIA's non-GAAP gross margin in the Q4 FY26 release consistent with the 10-K's GAAP margin after the listed adjustments?,contradiction,NVDA,33234,0001045810-26-000019,no,Claude Code
+tr318,NVIDIA's proxy says fiscal 2026 results beat the stretch goal; does the 10-K agree?,contradiction,NVDA,36660,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr319,Did NVIDIA's fiscal 2025 tax expense change between the 2025 and 2026 10-Ks?,contradiction,NVDA,32336,0001045810-26-000021,no,Claude Code
+tr320,Are marketable equity securities on NVIDIA's July 2026 balance sheet the same in the release and the 10-Q?,contradiction,NVDA,33208,0001045810-26-000073,no,Claude Code
+tr321,Does the Professional Visualization growth in NVIDIA's 10-K match what the Q4 press release said?,contradiction,NVDA,32241,0001045810-26-000021,no,Claude Code
+tr322,Has NVIDIA's description of the Compute & Networking segment changed between its last two 10-Ks?,contradiction,NVDA,32619,0001045810-25-000023,no,Claude Code
+tr323,Does Intel's Q4 2025 release agree with the 10-K on total assets?,contradiction,INTC,34670,0000050863-26-000009,no,Claude Code
+tr324,Intel says the 2024 restructuring cut costs; do later operating expenses support that?,contradiction,INTC,33331,0000050863-26-000011,no,Claude Code
+tr325,Is the Mobileye goodwill in Intel's March 2026 10-Q consistent with the 10-K?,contradiction,INTC,34227,0000050863-26-000157,no,Claude Code
+tr326,Do the segment revenues in Intel's release add up to its reported total?,contradiction,INTC,34643,0000050863-26-000077,no,Claude Code
+tr327,"Does Intel's annual report PDF match the EDGAR 10-K on property, plant and equipment?",contradiction,INTC,33927,0000050863-25-000009,no,Claude Code
+tr328,Were Intel's prior-period segment results restated after its 2025 reorganization?,contradiction,INTC,37247,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr329,Is Intel's non-GAAP operating income reconciliation in the release internally consistent?,contradiction,INTC,34595,0000050863-26-000188,no,Claude Code
+tr330,Do Intel's hedge gains in the 10-K match the annual report PDF?,contradiction,INTC,33597,0000050863-26-000011,no,Claude Code
+tr331,Does AMD's 2025 annual report show the same stock-based compensation as the 10-K?,contradiction,AMD,34941,0000002488-26-000018,no,Claude Code
+tr332,AMD Q4 2025 press release vs 10-K: same full-year gross profit?,contradiction,AMD,36095,0000002488-26-000014,no,Claude Code
+tr333,Did AMD's 10-K/A change anything from the original 10-K?,contradiction,AMD,34937,0000002488-26-000018,no,Claude Code
+tr334,Are AMD's debt totals the same in the March 2026 10-Q and the Q1 2026 press release?,contradiction,AMD,35721,0000002488-26-000076,no,Claude Code
+tr335,Does AMD's Data Center revenue in the Q3 2026 release match the 10-Q segment note?,contradiction,AMD,35353,0000002488-26-000191,no,Claude Code
+tr336,Do AMD's Adjusted EBITDA figures for Q2 2026 reconcile to its net income?,contradiction,AMD,36063,0000002488-26-000121,no,Claude Code
+tr337,Is AMD's goodwill on the press release balance sheet consistent with the 10-Q?,contradiction,AMD,36084,0000002488-26-000072,no,Claude Code
+tr338,Do the stock-based compensation lines in AMD's equity statement and cash flow statement agree?,contradiction,AMD,36350,0001193125-26-129106,no,Claude Code
+tr339,"Do Apple and Microsoft mean the same months when they say ""fiscal 2026""?",contradiction,AAPL;MSFT,30565,0000320193-25-000079,no,Claude Code
+tr340,Intel and AMD both report a Q3 2026: do their quarters end on the same date?,contradiction,INTC;AMD,36012,0000002488-26-000188,no,Claude Code
+tr341,"NVIDIA and AMD both report ""Data Center"" revenue; is it defined the same way?",contradiction,NVDA;AMD,36096,0000002488-26-000014,no,Claude Code
+tr342,Do Apple's four quarterly press releases add up to the full-year net sales in the 10-K?,contradiction,AAPL,30873,0000320193-26-000024,no,Claude Code
+tr343,Did the new segment disclosure standard change any of Microsoft's previously reported totals?,contradiction,MSFT,31321,0000950170-25-100235,no,Claude Code
+tr344,Is the CFO trading plan disclosed in NVIDIA's annual report the same as in the 10-K?,contradiction,NVDA,36893,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\NVDA_FY2026_annual_report.pdf,no,Claude Code
+tr345,Do Intel's GAAP and non-GAAP gross profit figures for Q2 2026 reconcile?,contradiction,INTC,34623,0000050863-26-000155,no,Claude Code
+tr346,Does the GAAP gross margin in AMD's reconciliation table match the income statement?,contradiction,AMD,36100,0000002488-26-000014,no,Claude Code
+tr347,Is the investment income in Microsoft's 10-K note the same as in the annual report PDF?,contradiction,MSFT,37948,0001193125-26-436149,no,Claude Code
+tr348,Is the dividend Apple announced in its press release the same as the one in the 10-Q?,contradiction,AAPL,30739,0000320193-26-000013,no,Claude Code
+tr349,Apple says Services hit an all-time high; do the quarterly numbers back that up?,contradiction,AAPL,30849,0000320193-25-000073,yes,Claude Code
+tr350,Apple warns of downward pressure on gross margins; did the June 2026 quarter's margin actually fall?,contradiction,AAPL,30665,0000320193-26-000020,yes,Claude Code
+tr351,NVIDIA moved a customer from ACIE to Hyperscale; did that change earlier reported numbers?,contradiction,NVDA,32723,0001045810-26-000101,yes,Claude Code
+tr352,Intel expected supply constraints to persist; did the next quarter's results bear that out?,contradiction,INTC,34133,0000050863-26-000191,yes,Claude Code
+tr353,Did AMD's $14 billion repurchase authority stay the same in its later 10-Qs?,contradiction,AMD,34937,0000002488-26-000018,yes,Claude Code
+tr354,Microsoft says it beat expectations on revenue and operating income; do its numbers support that claim?,contradiction,MSFT,32044,0001193125-26-323632,yes,Claude Code
+tr355,What will NVIDIA's data center revenue be in fiscal 2029?,unanswerable,NVDA,32241,0001045810-26-000021,no,Claude Code
+tr356,Intel gross margin in 2028?,unanswerable,INTC,36998,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr357,How much will Microsoft spend on capital expenditures in fiscal 2031?,unanswerable,MSFT,32061,0001193125-26-323632,no,Claude Code
+tr358,What will AMD earn per share in the first quarter of 2027?,unanswerable,AMD,,,no,Claude Code
+tr359,What did Apple report for the March 2027 quarter?,unanswerable,AAPL,,,no,Claude Code
+tr360,Microsoft's operating income for fiscal 2028,unanswerable,MSFT,,,no,Claude Code
+tr361,How much will NVIDIA pay in dividends in 2029?,unanswerable,NVDA,,,no,Claude Code
+tr362,"When will Intel's 14A process reach high-volume manufacturing, and at what yield?",unanswerable,INTC,,,no,Claude Code
+tr363,What will AMD's data center GPU market share be in 2028?,unanswerable,AMD,,,no,Claude Code
+tr364,How many iPhone 18 units will Apple sell next year?,unanswerable,AAPL,,,no,Claude Code
+tr365,What was Qualcomm's revenue last quarter?,unanswerable,,,,no,Claude Code
+tr366,How many networking chips did Broadcom ship in 2026?,unanswerable,,,,no,Claude Code
+tr367,What was Alphabet's cloud operating margin in 2026?,unanswerable,,,,no,Claude Code
+tr368,What capex guidance did Meta give for 2027?,unanswerable,,,,no,Claude Code
+tr369,"Micron HBM revenue, latest quarter",unanswerable,,,,no,Claude Code
+tr370,How many NVIDIA GPUs did Tesla buy in fiscal 2026?,unanswerable,NVDA,,,no,Claude Code
+tr371,What backlog did Oracle report for its cloud business?,unanswerable,,,,no,Claude Code
+tr372,How much royalty does Apple pay Arm per chip?,unanswerable,AAPL,,,no,Claude Code
+tr373,IBM research spending in 2026?,unanswerable,,,,no,Claude Code
+tr374,Dell's server revenue in its latest quarter?,unanswerable,,,,no,Claude Code
+tr375,How many iPhones did Apple sell in fiscal 2026?,unanswerable,AAPL,,,no,Claude Code
+tr376,"Which company is NVIDIA's single largest customer, by name?",unanswerable,NVDA,,,no,Claude Code
+tr377,How many Xbox consoles did Microsoft sell in 2026?,unanswerable,MSFT,,,no,Claude Code
+tr378,What is Intel's exact yield on the 18A process?,unanswerable,INTC,,,no,Claude Code
+tr379,What's the average selling price of AMD's newest Instinct GPU?,unanswerable,AMD,,,no,Claude Code
+tr380,Exactly how much does Google pay Apple each year for search placement?,unanswerable,AAPL,,,no,Claude Code
+tr381,What gross margin does NVIDIA earn on a single Blackwell rack?,unanswerable,NVDA,,,no,Claude Code
+tr382,What price does Intel Foundry charge per wafer?,unanswerable,INTC,,,no,Claude Code
+tr383,What hourly wage does Apple pay its retail employees?,unanswerable,AAPL,,,no,Claude Code
+tr384,How many hours a week do Microsoft engineers spend using Copilot?,unanswerable,MSFT,,,no,Claude Code
+tr385,How many engineers work on AMD's ROCm software?,unanswerable,AMD,,,no,Claude Code
+tr386,What is Intel's internal target for its 2027 stock price?,unanswerable,INTC,,,no,Claude Code
+tr387,Why did AMD stop selling EPYC server processors in 2026?,unanswerable,AMD,,,no,Claude Code
+tr388,What did NVIDIA's 10-K say about completing its takeover of Arm?,unanswerable,NVDA,,,no,Claude Code
+tr389,When did Microsoft spin off Xbox as a separate listed company?,unanswerable,MSFT,,,no,Claude Code
+tr390,Why did Intel raise its dividend in 2026?,unanswerable,INTC,,,no,Claude Code
+tr391,How did Apple's car segment perform in fiscal 2026?,unanswerable,AAPL,,,no,Claude Code
+tr392,What revenue did NVIDIA's crypto mining segment report in fiscal 2027?,unanswerable,NVDA,,,no,Claude Code
+tr393,AMD smartphone chip segment revenue 2025?,unanswerable,AMD,,,no,Claude Code
+tr394,What were Windows Phone sales in fiscal 2026?,unanswerable,MSFT,,,no,Claude Code
+tr395,What price did Apple pay for Intel's foundry business in 2026?,unanswerable,AAPL,,,no,Claude Code
+tr396,Who replaced Intel's CEO after the 2026 merger with AMD?,unanswerable,INTC,,,no,Claude Code
+tr397,What did NVIDIA's 10-K for fiscal 2028 say about China?,unanswerable,NVDA,,,no,Claude Code
+tr398,"Summarize Microsoft's 10-Q for the quarter ending March 31, 2027.",unanswerable,MSFT,,,no,Claude Code
+tr399,What will Apple's Services revenue be in fiscal 2029?,unanswerable,AAPL,,,no,Claude Code
+tr400,"Which will have higher revenue in 2029, AMD or Intel?",unanswerable,AMD;INTC,,,no,Claude Code
+tr401,Nintendo's console revenue this year?,unanswerable,,,,no,Claude Code
+tr402,How much does Jensen Huang personally own in other chip companies?,unanswerable,NVDA,,,no,Claude Code
+tr403,What is the personal net worth of Microsoft's CEO?,unanswerable,MSFT,,,no,Claude Code
+tr404,What color will the next iPhone be?,unanswerable,AAPL,,,no,Claude Code
+tr405,intel results for q2 2027,unanswerable,INTC,,,no,Claude Code
+tr406,Did AMD beat its own guidance in Q4 2026?,unanswerable,AMD,,,no,Claude Code
+tr407,How much did Microsoft pay to acquire Nintendo?,unanswerable,MSFT,,,no,Claude Code
+tr408,Why did NVIDIA close its Santa Clara headquarters?,unanswerable,NVDA,,,no,Claude Code
+tr409,Did Apple's fiscal 2027 10-K confirm the services growth reported in its press releases?,unanswerable,AAPL,,,yes,Claude Code
+tr410,Which of the five companies list Broadcom as their main supplier in their 2028 filings?,unanswerable,AAPL;AMD;INTC;MSFT;NVDA,,,yes,Claude Code
+tr411,Compare NVIDIA's Q4 fiscal 2027 revenue with Q3.,unanswerable,NVDA,,,yes,Claude Code
+tr412,"What does Intel's 10-K say under ""Item 1D""?",unanswerable,INTC,,,yes,Claude Code
+tr413,How did Microsoft describe its acquisition of Nintendo in the 10-K?,unanswerable,MSFT,,,yes,Claude Code
+tr414,What was AMD's revenue in the fourth quarter of 2026?,unanswerable,AMD,,,yes,Claude Code
+tr415,"Plainly put, why does Microsoft carry tax reserves at all?",semantic,MSFT,37808,0001193125-26-427876,no,Claude Code
+tr416,What is NVIDIA's story about how the GPU went from games to AI?,semantic,NVDA,32106,0001045810-26-000021,no,Claude Code
+tr417,Is Intel nervous about tariffs?,semantic,INTC,37148,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr418,How does AMD view the growing patchwork of AI regulation?,semantic,AMD,35113,0000002488-25-000012,no,Claude Code
+tr419,Intel's commercial paper borrowing capacity at year-end 2025?,temporal,INTC,33584,0000050863-26-000011,no,Claude Code
+tr420,Do the short-term investment totals in Intel's investments note match the balance sheet?,contradiction,INTC,37289,C:\Courses\Projects\NLP\fin-investigator\data\raw\pdf\INTC_FY2025_annual_report.pdf,no,Claude Code
+tr421,Quote the passage on commercial paper from the liquidity discussion in Intel's 10-K.,exact,INTC,33584,0000050863-26-000011,no,Claude Code
+tr422,Is NVIDIA afraid of being stuck with unsold chips?,semantic,NVDA,33140,0001045810-25-000230,no,Claude Code
+tr423,Apple term debt repayments for the first half of fiscal 2026?,temporal,AAPL,30884,0000320193-26-000018,no,Claude Code
+tr424,"Deferred income taxes at Microsoft, three months ended December 31, 2025?",temporal,MSFT,32094,0001193125-26-027198,no,Claude Code
+tr425,What did NVIDIA receive from selling equity securities in the second quarter of fiscal 2027?,temporal,NVDA,33210,0001045810-26-000073,no,Claude Code
+tr426,"AMD adjusted EBITDA, Q2 2026",temporal,AMD,36063,0000002488-26-000121,no,Claude Code
+tr427,"Among Apple, AMD, Intel, Microsoft and NVIDIA, who has a packaging joint venture?",relational,AAPL;AMD;INTC;MSFT;NVDA,35214,0000002488-25-000012,no,Claude Code
+tr428,Apple R&D intensity: compare the full-year percentage in the 10-K with Q1 2026's.,multi_hop,AAPL,30800,0000320193-26-000006,no,Claude Code
+tr429,"Is Apple buying back stock faster in fiscal 2026 than it did across fiscal 2025, looking at the 10-K and the latest 10-Q?",multi_hop,AAPL,30634,0000320193-26-000020,no,Claude Code
+tr430,Has Apple's services growth accelerated between the 2025 10-K and the December 2025 quarter?,multi_hop,AAPL,30849,0000320193-25-000073,no,Claude Code
+tr431,Microsoft interest expense: did it keep climbing from the 2026 10-K into the September 2026 quarter?,multi_hop,MSFT,37948,0001193125-26-436149,no,Claude Code
+tr432,Put NVIDIA's ProViz growth for fiscal 2026 next to its growth in the latest 10-Q: speeding up or slowing down?,multi_hop,NVDA,32241,0001045810-26-000021,no,Claude Code
+tr433,Check NVIDIA's automotive business across the Q4 FY26 release and the Q2 FY27 10-Q. Is it accelerating?,multi_hop,NVDA,33239,0001045810-26-000019,no,Claude Code
+tr434,AMD share repurchases: the 2025 10-K total against year-to-date 2026 in the September 10-Q,multi_hop,AMD,34937,0000002488-26-000018,no,Claude Code
+tr435,"Using the 10-K and the latest release, has AMD's quarterly gross profit risen since 2025?",multi_hop,AMD,36018,0000002488-26-000188,no,Claude Code
+tr436,Compare AMD's full-year 2025 effective tax rate with the year-to-date 2026 rate in the Q3 10-Q.,multi_hop,AMD,35341,0000002488-26-000191,no,Claude Code
+tr437,NVIDIA balance sheet in the Q2 press release vs the 10-Q: any differences in marketable debt securities?,contradiction,NVDA,33208,0001045810-26-000073,no,Claude Code
+tr438,Does NVIDIA's non-GAAP tax adjustment in the release tie to the tax note in the 10-Q?,contradiction,NVDA,33213,0001045810-26-000073,no,Claude Code
+tr439,"AMD Embedded operating income: release vs 10-Q, consistent?",contradiction,AMD,35353,0000002488-26-000191,no,Claude Code
+tr440,Do Intel's DCAI and AMD's Data Center segment cover the same kinds of products?,contradiction,INTC;AMD,36096,0000002488-26-000014,no,Claude Code
+tr441,Is Intel's share count in the release balance sheet consistent with the 10-Q cover page?,contradiction,INTC,34640,0000050863-26-000077,no,Claude Code
+tr442,How many wafer starts will Intel Foundry run in 2029?,unanswerable,INTC,,,no,Claude Code
+tr443,How many Vision Pro headsets did Apple ship last year?,unanswerable,AAPL,,,no,Claude Code
+tr444,What did Microsoft earn between January and March 2027?,unanswerable,MSFT,,,no,Claude Code
+tr445,What services margin does Apple project for 2029?,unanswerable,AAPL,,,no,Claude Code
+tr446,Who will be NVIDIA's largest customer in fiscal 2029?,unanswerable,NVDA,,,yes,Claude Code
+tr447,Did NVIDIA's Q4 FY2027 results confirm the Q3 trend?,unanswerable,NVDA,,,yes,Claude Code
+tr448,"Intel 10-K, Item 17: what's in it?",unanswerable,INTC,,,yes,Claude Code
+tr449,Did AMD's first-quarter 2027 results continue the ramp in its Instinct business?,unanswerable,AMD,,,yes,Claude Code
