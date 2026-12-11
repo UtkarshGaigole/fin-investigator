@@ -43,6 +43,9 @@ Only the chunk size changed? `python scripts/rechunk.py` re-chunks from the stor
 Keyword retrieval (BM25, written from scratch): `python scripts/eval_retrieval.py` prints Recall@10 and MRR on
 `eval/queries.csv`, overall and per question type. The index is saved in `data/processed/bm25_index.json`;
 new chunks are added to it, and it is rebuilt only when chunks were deleted (re-ingest, re-chunk).
+Dense retrieval (`BAAI/bge-small-en-v1.5`, exact search) is evaluated in the same run; its embeddings are saved
+in `data/processed/dense_index.npz` and only new chunks are embedded. Install the CUDA build of torch first (see
+`requirements.txt`). `--rebuild` times both indexes built from scratch.
 
 ## Project layout
 ```

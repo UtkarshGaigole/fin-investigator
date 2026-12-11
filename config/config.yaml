@@ -33,6 +33,7 @@ paths:
   manifest: data/raw/manifest.jsonl
   database: data/processed/investigator.db
   bm25_index: data/processed/bm25_index.json
+  dense_index: data/processed/dense_index.npz   # chunk ids + embeddings; rebuilt if the model changes
 
 chunking:
   chunk_words: 250        # varied in the chunk-size experiment (req. G)
@@ -43,6 +44,11 @@ retrieval:
     k1: 1.5     # term-frequency saturation
     b: 0.75     # length normalisation (0 = none, 1 = full)
     remove_query_stopwords: false   # drop English stop words from queries (index unchanged)
+  dense:
+    model: BAAI/bge-small-en-v1.5
+    # bge needs this instruction on questions only (chunks get none); forgetting it lowers quality.
+    query_prefix: "Represent this sentence for searching relevant passages: "
+    batch_size: 64
 
 logging:
   level: INFO

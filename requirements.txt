@@ -5,6 +5,10 @@ lxml>=5.0
 pdfplumber>=0.11
 PyYAML>=6.0
 pytest>=8.0
-# Later days add: numpy, scikit-learn, sentence-transformers, torch (CUDA 12.8 build for RTX 50xx),
-# transformers, datasets, streamlit. Each addition is recorded in docs/adr with its reason.
+# Retrieval. torch must be the CUDA 12.8 build for RTX 50xx GPUs, installed first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.7
+sentence-transformers>=5.0
+numpy>=1.26
+# Later days add: scikit-learn, datasets, streamlit. Each addition is recorded in docs/adr with its reason.
 rank_bm25>=0.2      # tests only: reference to check our own BM25 against
