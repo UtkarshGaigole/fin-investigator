@@ -20,3 +20,11 @@ def rrf(ranked_lists: Sequence[Sequence[int]], k: int = 60,
         for rank, doc_id in enumerate(ranked, start=1):
             scores[doc_id] += w / (k + rank)
     return sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+def fused_search(indexes: dict, query: str, k: int, candidates: int, rrf_k: int = 60,
+                 weights: dict[str, float] | None = None, allowed: set[int] | None = None) -> list[tuple[int, float]]:
+    """Top `candidates` from each index (name -> object with .search), fused with (weighted) RRF, top k."""
+    names = [n for n in indexes if not weights or weights.get(n, 0) > 0]
+    lists = [[cid for cid, _ in indexes[n].search(query, candidates, allowed)] for n in names]
+    return rrf(lists, rrf_k, [weights[n] for n in names] if weights else None)[:k]

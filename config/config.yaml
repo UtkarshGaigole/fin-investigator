@@ -43,7 +43,7 @@ retrieval:
   bm25:
     k1: 1.5     # term-frequency saturation
     b: 0.75     # length normalisation (0 = none, 1 = full)
-    remove_query_stopwords: false   # drop English stop words from queries (index unchanged)
+    remove_query_stopwords: true   # drop English stop words from queries (index unchanged)
   dense:
     model: BAAI/bge-small-en-v1.5
     # bge needs this instruction on questions only (chunks get none); forgetting it lowers quality.

@@ -1,0 +1,3 @@
+* text=auto
+# PDFs can be plain ASCII and look like text; converting their line endings would break the byte offsets inside.
+*.pdf binary

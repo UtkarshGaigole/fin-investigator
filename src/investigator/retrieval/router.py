@@ -17,7 +17,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from .fusion import rrf
+from .fusion import fused_search
 
 QUOTED = re.compile(r"(?<![a-z])'[^']{3,}'(?![a-z])|\"[^\"]{3,}\"", re.I)  # the ' in NVIDIA's is no quote
 ITEM_NOTE = re.compile(r"\b(?:item|note)\s+\d+[a-z]?\b", re.I)
@@ -109,6 +109,4 @@ class Router:
 def routed_search(router: Router, indexes: dict, query: str, k: int, candidates: int, rrf_k: int):
     """Route the question, search each weighted method inside the filters, fuse with weighted RRF."""
     r = router.route(query)
-    methods = [m for m, w in r.weights.items() if w > 0]
-    lists = [[cid for cid, _ in indexes[m].search(query, candidates, r.allowed)] for m in methods]
-    return rrf(lists, rrf_k, [r.weights[m] for m in methods])[:k], r
+    return fused_search({m: indexes[m] for m in r.weights}, query, k, candidates, rrf_k, r.weights, r.allowed), r

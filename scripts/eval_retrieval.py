@@ -11,6 +11,9 @@ Then dense retrieval (retrieval.dense in the config), RRF of both, and the rule-
 Prints build and question-answering times.
 
 Every method gets two tables: strict (gold = the listed filing) and lenient (any document of the same company).
+Hand judgments (eval/pooled_judgments.csv) refine both: every evidence piece is required, and any one of its
+alternatives is enough; a chunk judged yes is an alternative for the piece of the same company, a chunk judged
+no never counts.
 
 Usage:  python scripts/eval_retrieval.py [k] [--rebuild] [--cpu]
   k          results per question (default 10)
@@ -32,7 +35,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from investigator.config import load_config  # noqa: E402
 from investigator.retrieval import bm25, dense  # noqa: E402
-from investigator.retrieval.fusion import rrf  # noqa: E402
+from investigator.retrieval.fusion import fused_search  # noqa: E402
 from investigator.retrieval.router import Router, routed_search  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
@@ -67,17 +70,57 @@ GOLD_SQL = {
 }
 
 
-def gold_chunks(store: MetadataStore, gold_evidence: str, scoring: str = "strict") -> list[set[int]]:
-    """One set of correct chunk_ids per evidence piece (empty if no stored chunk contains the quote)."""
+def evidence_pieces(gold_evidence: str) -> list[tuple[str, str]]:
+    """(accession, quote) per evidence piece."""
     pieces = []
     for piece in EVIDENCE_SPLIT.split(gold_evidence.strip()):
         parts = piece.split("|")
-        if len(parts) < 3:
-            continue
-        accession, quote = parts[0].strip(), "|".join(parts[2:])
-        pieces.append({cid for cid, text in store.conn.execute(GOLD_SQL[scoring], (accession,))
-                       if contains(norm(text), quote)})
+        if len(parts) >= 3:
+            pieces.append((parts[0].strip(), "|".join(parts[2:])))
     return pieces
+
+
+def gold_chunks(store: MetadataStore, gold_evidence: str, scoring: str = "strict") -> list[set[int]]:
+    """One set of correct chunk_ids per evidence piece (empty if no stored chunk contains the quote)."""
+    return [{cid for cid, text in store.conn.execute(GOLD_SQL[scoring], (accession,)) if contains(norm(text), quote)}
+            for accession, quote in evidence_pieces(gold_evidence)]
+
+
+def apply_judgments(store: MetadataStore, rows: list[dict], path: Path) -> int:
+    """Fold the hand judgments (eval/pooled_judgments.csv) into every piece's set of alternatives.
+
+    Each evidence piece stays required; any one of its alternatives in the top k finds it. A chunk judged
+    'yes' becomes an alternative of the piece from the same company; a chunk judged 'no' is removed even if it
+    contains the quote (e.g. the same text in a 10-Q when the question asks for the latest 10-K).
+    Returns how many judgments were used.
+    """
+    if not path.exists():
+        return 0
+    judged: dict[str, dict[int, bool]] = defaultdict(dict)
+    with open(path, encoding="utf-8", newline="") as fh:
+        for j in csv.DictReader(fh):
+            judged[j["query_id"]][int(j["chunk_id"])] = j["relevant"].strip().lower() == "yes"
+    ids = [c for js in judged.values() for c in js]
+    ticker_of = dict(store.conn.execute(
+        f"SELECT c.chunk_id, d.ticker FROM chunks c JOIN documents d USING (doc_id) "
+        f"WHERE c.chunk_id IN ({','.join('?' * len(ids))})", ids)) if ids else {}
+    for row in rows:
+        js = judged.get(row["id"], {})
+        if not js:
+            continue
+        tickers = [store.conn.execute("SELECT ticker FROM documents WHERE accession = ?", (acc,)).fetchone()
+                   for acc, _ in evidence_pieces(row["gold_evidence"])]
+        tickers = [t[0] if t else None for t in tickers]
+        for c, relevant in js.items():
+            if c not in ticker_of:
+                print(f"WARNING {row['id']}: judged chunk {c} is not in the store (re-chunked?); ignored")
+            elif relevant and ticker_of[c] not in tickers:
+                print(f"WARNING {row['id']}: chunk {c} judged yes, but no evidence piece is from {ticker_of[c]}; ignored")
+        for scoring in GOLD_SQL:
+            for piece, ticker in zip(row[scoring], tickers):
+                piece -= {c for c, rel in js.items() if not rel}
+                piece |= {c for c, rel in js.items() if rel and ticker_of.get(c) == ticker}
+    return sum(len(js) for js in judged.values())
 
 
 def load_questions(store: MetadataStore) -> list[dict]:
@@ -87,6 +130,9 @@ def load_questions(store: MetadataStore) -> list[dict]:
     for row in rows:
         for scoring in GOLD_SQL:
             row[scoring] = gold_chunks(store, row["gold_evidence"], scoring)
+    used = apply_judgments(store, rows, ROOT / "eval" / "pooled_judgments.csv")
+    if used:
+        print(f"Hand judgments used: {used} (eval/pooled_judgments.csv)")
     return rows
 
 
@@ -181,15 +227,11 @@ def main() -> None:
     fu, rc = cfg["retrieval"]["fusion"], cfg["retrieval"]["router"]
     n_cand, rrf_k = fu["candidates"], fu["rrf_k"]
 
-    def rrf_search(query: str, k: int, allowed=None):
-        lists = [[cid for cid, _ in ix.search(query, n_cand)] for ix in (index, dindex)]
-        return rrf(lists, rrf_k)[:k]
-
     print(f"\n=== RRF (BM25 + dense), k={rrf_k}, top {n_cand} from each ===\n")
-    report(SimpleNamespace(search=rrf_search), questions, k)
+    indexes = {"bm25": index, "dense": dindex}
+    report(SimpleNamespace(search=lambda q, k: fused_search(indexes, q, k, n_cand, rrf_k)), questions, k)
 
     router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"])
-    indexes = {"bm25": index, "dense": dindex}
     print(f"\n=== Router (rules -> weighted RRF + company/date filters) ===\n")
     for row in questions:
         print(f"{row['id']:6} {router.route(row['query']).describe()}")
