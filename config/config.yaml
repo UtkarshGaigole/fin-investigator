@@ -10,13 +10,13 @@ sec:
   max_retries: 4
 
 corpus:
-  # CIKs are SEC's permanent company identifiers.
+  # CIKs are SEC's permanent company identifiers. aliases: names the query router looks for (plus the ticker).
   companies:
-    - {ticker: AAPL, name: Apple Inc., cik: 320193}
-    - {ticker: MSFT, name: Microsoft Corporation, cik: 789019}
-    - {ticker: NVDA, name: NVIDIA Corporation, cik: 1045810}
-    - {ticker: INTC, name: Intel Corporation, cik: 50863}
-    - {ticker: AMD, name: Advanced Micro Devices Inc., cik: 2488}
+    - {ticker: AAPL, name: Apple Inc., cik: 320193, aliases: [apple]}
+    - {ticker: MSFT, name: Microsoft Corporation, cik: 789019, aliases: [microsoft]}
+    - {ticker: NVDA, name: NVIDIA Corporation, cik: 1045810, aliases: [nvidia]}
+    - {ticker: INTC, name: Intel Corporation, cik: 50863, aliases: [intel]}
+    - {ticker: AMD, name: Advanced Micro Devices Inc., cik: 2488, aliases: [advanced micro devices]}
   # How many of the most recent filings to fetch per company and form type.
   filings_per_form:
     "10-K": 2
@@ -49,6 +49,14 @@ retrieval:
     # bge needs this instruction on questions only (chunks get none); forgetting it lowers quality.
     query_prefix: "Represent this sentence for searching relevant passages: "
     batch_size: 64
+  fusion:
+    rrf_k: 60           # RRF constant: larger = ranks further down still count
+    candidates: 100     # top-N taken from each method before fusing
+  router:
+    # Weights for weighted RRF. A question with exact terms (quotes, Item/Note numbers, form names,
+    # figures, acronyms) leans on BM25; any other question leans on dense retrieval.
+    exact_weights: {bm25: 2.0, dense: 1.0}
+    default_weights: {bm25: 0.5, dense: 1.0}
 
 logging:
   level: INFO

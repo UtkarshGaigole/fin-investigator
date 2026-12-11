@@ -7,7 +7,8 @@ A chunk is correct for a question if it belongs to a gold document (accession in
 and contains a gold quote (case and whitespace ignored). Questions with no correct chunk in the
 store (unanswerable ones, or a quote split across two chunks) are listed and left out of the scores.
 
-Then dense retrieval (retrieval.dense in the config). Prints build and question-answering times.
+Then dense retrieval (retrieval.dense in the config), RRF of both, and the rule-based router.
+Prints build and question-answering times.
 
 Every method gets two tables: strict (gold = the listed filing) and lenient (any document of the same company).
 
@@ -23,6 +24,7 @@ import re
 import sys
 import time
 from collections import defaultdict
+from types import SimpleNamespace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +32,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from investigator.config import load_config  # noqa: E402
 from investigator.retrieval import bm25, dense  # noqa: E402
+from investigator.retrieval.fusion import rrf  # noqa: E402
+from investigator.retrieval.router import Router, routed_search  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
 # Pieces of evidence are ';'-separated, but a quote may contain ';', so split only before an accession.
@@ -171,6 +175,26 @@ def main() -> None:
     print(f"Chunks over the {dindex.model.max_seq_length}-token limit (end cut off): "
           f"{truncated} of {len(texts)} ({100 * truncated / len(texts):.1f}%)\n")
     report(dindex, questions, k)
+
+    # Hybrid methods reuse both indexes; BM25 goes back to the config's stop-word setting.
+    index.remove_query_stopwords = bm["remove_query_stopwords"]
+    fu, rc = cfg["retrieval"]["fusion"], cfg["retrieval"]["router"]
+    n_cand, rrf_k = fu["candidates"], fu["rrf_k"]
+
+    def rrf_search(query: str, k: int, allowed=None):
+        lists = [[cid for cid, _ in ix.search(query, n_cand)] for ix in (index, dindex)]
+        return rrf(lists, rrf_k)[:k]
+
+    print(f"\n=== RRF (BM25 + dense), k={rrf_k}, top {n_cand} from each ===\n")
+    report(SimpleNamespace(search=rrf_search), questions, k)
+
+    router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"])
+    indexes = {"bm25": index, "dense": dindex}
+    print(f"\n=== Router (rules -> weighted RRF + company/date filters) ===\n")
+    for row in questions:
+        print(f"{row['id']:6} {router.route(row['query']).describe()}")
+    print()
+    report(SimpleNamespace(search=lambda q, k: routed_search(router, indexes, q, k, n_cand, rrf_k)[0]), questions, k)
     store.close()
 
 

@@ -82,9 +82,12 @@ class BM25Index:
                 out[cid] += idf * tf * (self.k1 + 1) / (tf + norm)
         return out
 
-    def search(self, query: str, k: int = 10) -> list[tuple[int, float]]:
-        """Top-k (chunk_id, score), best first; ties broken by the lower chunk_id."""
-        return sorted(self.scores(query).items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+    def search(self, query: str, k: int = 10, allowed: set[int] | None = None) -> list[tuple[int, float]]:
+        """Top-k (chunk_id, score), best first; ties broken by the lower chunk_id. allowed = filter (router)."""
+        scores = self.scores(query).items()
+        if allowed is not None:
+            scores = [(c, s) for c, s in scores if c in allowed]
+        return sorted(scores, key=lambda kv: (-kv[1], kv[0]))[:k]
 
     # ---------- persistence ----------
     def save(self, path: Path | str) -> None:

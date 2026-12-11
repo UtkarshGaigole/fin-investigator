@@ -46,6 +46,8 @@ new chunks are added to it, and it is rebuilt only when chunks were deleted (re-
 Dense retrieval (`BAAI/bge-small-en-v1.5`, exact search) is evaluated in the same run; its embeddings are saved
 in `data/processed/dense_index.npz` and only new chunks are embedded. Install the CUDA build of torch first (see
 `requirements.txt`). `--rebuild` times both indexes built from scratch.
+The same run also scores RRF (BM25 + dense, `retrieval/fusion.py`) and the rule-based router
+(`retrieval/router.py`: method weights plus company and date filters from the question); settings in `retrieval:`.
 
 ## Project layout
 ```

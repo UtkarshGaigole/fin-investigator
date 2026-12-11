@@ -50,14 +50,16 @@ class DenseIndex:
         va, vb = self._encode([a, b])
         return float(va @ vb)
 
-    def search(self, query: str, k: int = 10) -> list[tuple[int, float]]:
-        """Exact top-k (chunk_id, cosine), best first. shortcut: scans every vector, switch to FAISS past ~1M chunks."""
-        if not len(self):
+    def search(self, query: str, k: int = 10, allowed: set[int] | None = None) -> list[tuple[int, float]]:
+        """Exact top-k (chunk_id, cosine), best first; allowed = filter (router).
+        shortcut: scans every vector, switch to FAISS past ~1M chunks."""
+        rows = np.arange(len(self)) if allowed is None else np.flatnonzero(np.isin(self.ids, list(allowed)))
+        if not len(rows):
             return []
-        scores = self.vecs @ self.encode_query(query)
+        scores = self.vecs[rows] @ self.encode_query(query)
         top = np.argpartition(-scores, min(k, len(scores)) - 1)[:k]
-        top = top[np.lexsort((self.ids[top], -scores[top]))]  # best first; ties by lower chunk_id
-        return [(int(self.ids[i]), float(scores[i])) for i in top]
+        top = top[np.lexsort((self.ids[rows][top], -scores[top]))]  # best first; ties by lower chunk_id
+        return [(int(self.ids[rows[i]]), float(scores[i])) for i in top]
 
     # ---------- persistence ----------
     def save(self, path: Path | str) -> None:
