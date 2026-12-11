@@ -1,6 +1,7 @@
 """Evaluate BM25 retrieval on eval/queries.csv, overall and per question type:
 Recall@10 and MRR (first correct chunk), evidence recall@10 (share of a question's evidence pieces
 found in the top 10, averaged) and Complete@10 (share of questions with every piece found).
+Runs twice: query stop words kept, then removed (config option retrieval.bm25.remove_query_stopwords).
 
 A chunk is correct for a question if it belongs to a gold document (accession in gold_evidence)
 and contains a gold quote (case and whitespace ignored). Questions with no correct chunk in the
@@ -59,17 +60,10 @@ def gold_chunks(store: MetadataStore, gold_evidence: str) -> list[set[int]]:
     return pieces
 
 
-def main() -> None:
-    k = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-    sys.stdout.reconfigure(encoding="utf-8")
-    cfg = load_config()
-    store = MetadataStore(cfg["paths"]["database"])
-    bm = cfg["retrieval"]["bm25"]
-    index = load_or_build(store, cfg["paths"]["bm25_index"], bm["k1"], bm["b"])
-
+def report(store: MetadataStore, index, k: int) -> None:
+    """Per-question ranks, then the per-type table, for the index's current settings."""
     by_type: dict[str, list[tuple[float, ...]]] = defaultdict(list)  # (hit, reciprocal rank, evidence recall, complete)
     skipped = []
-    print(f"BM25 k1={bm['k1']} b={bm['b']}, {len(index)} chunks\n")
     print(f"{'id':6} {'type':14} {'gold':>4} {'rank':>5} {'evidence':>8}")
     with open(ROOT / "eval" / "queries.csv", encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
@@ -97,6 +91,21 @@ def main() -> None:
             print(f"{name:14} {len(rows):3} {means[0]:10.3f} {means[1]:6.3f} {means[2]:12.3f} {means[3]:12.3f}")
     if skipped:
         print(f"\nNo correct chunk found (left out): {', '.join(skipped)}")
+
+
+def main() -> None:
+    k = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    sys.stdout.reconfigure(encoding="utf-8")
+    cfg = load_config()
+    store = MetadataStore(cfg["paths"]["database"])
+    bm = cfg["retrieval"]["bm25"]
+    index = load_or_build(store, cfg["paths"]["bm25_index"], bm["k1"], bm["b"])
+    # Both settings, whatever the config says: this is the stop-word experiment.
+    for remove in (False, True):
+        index.remove_query_stopwords = remove
+        print(f"\n=== BM25 k1={bm['k1']} b={bm['b']}, remove_query_stopwords={str(remove).lower()}, "
+              f"{len(index)} chunks ===\n")
+        report(store, index, k)
     store.close()
 
 

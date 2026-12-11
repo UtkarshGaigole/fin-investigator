@@ -16,14 +16,30 @@ from pathlib import Path
 TOKEN_RE = re.compile(r"\d+-[a-z](?![a-z0-9])|\d+(?:[.,]\d+)+|[a-z0-9]+")
 
 
+# NLTK's English stop-word list (179 words), copied so no dependency is needed. Used on queries only.
+STOPWORDS = frozenset("""
+i me my myself we our ours ourselves you you're you've you'll you'd your yours yourself yourselves
+he him his himself she she's her hers herself it it's its itself they them their theirs themselves
+what which who whom this that that'll these those am is are was were be been being have has had having
+do does did doing a an the and but if or because as until while of at by for with about against between
+into through during before after above below to from up down in out on off over under again further then
+once here there when where why how all any both each few more most other some such no nor not only own
+same so than too very s t can will just don don't should should've now d ll m o re ve y ain aren aren't
+couldn couldn't didn didn't doesn doesn't hadn hadn't hasn hasn't haven haven't isn isn't ma mightn
+mightn't mustn mustn't needn needn't shan shan't shouldn shouldn't wasn wasn't weren weren't won won't
+wouldn wouldn't
+""".split())
+
+
 def tokenize(text: str) -> list[str]:
     """Lower-case; keep '92,279' and '10-K' as one token; keep stop words (IDF already weighs them ~0)."""
     return TOKEN_RE.findall(text.lower())
 
 
 class BM25Index:
-    def __init__(self, k1: float = 1.5, b: float = 0.75):
+    def __init__(self, k1: float = 1.5, b: float = 0.75, remove_query_stopwords: bool = False):
         self.k1, self.b = k1, b
+        self.remove_query_stopwords = remove_query_stopwords  # the index always keeps them; only queries change
         self.doc_terms: dict[int, Counter] = {}             # chunk_id -> term counts (what we save)
         self.postings: dict[str, dict[int, int]] = defaultdict(dict)  # term -> {chunk_id: tf}
         self.doc_len: dict[int, int] = {}
@@ -56,7 +72,10 @@ class BM25Index:
             return {}
         avgdl = self.total_len / len(self)
         out: dict[int, float] = defaultdict(float)
-        for term in tokenize(query):  # a repeated query word counts again, as in rank_bm25
+        terms = tokenize(query)
+        if self.remove_query_stopwords:
+            terms = [t for t in terms if t not in STOPWORDS]
+        for term in terms:  # a repeated query word counts again, as in rank_bm25
             idf = self.idf(term)
             for cid, tf in self.postings.get(term, {}).items():
                 norm = self.k1 * (1 - self.b + self.b * self.doc_len[cid] / avgdl)
@@ -91,7 +110,7 @@ class BM25Index:
         return index
 
 
-def load_or_build(store, path: Path | str, k1: float, b: float) -> BM25Index:
+def load_or_build(store, path: Path | str, k1: float, b: float, remove_query_stopwords: bool = False) -> BM25Index:
     """Load the saved index and add only the chunks that are new in the store.
 
     Chunks that left the store (re-ingest, re-chunk) cannot be taken out of IDF cheaply,
@@ -107,4 +126,5 @@ def load_or_build(store, path: Path | str, k1: float, b: float) -> BM25Index:
             if chunk_id in new:
                 index.add(chunk_id, text)
         index.save(path)
+    index.remove_query_stopwords = remove_query_stopwords
     return index

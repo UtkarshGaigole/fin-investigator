@@ -99,3 +99,11 @@ def test_three_chunk_hand_example():
     assert scores[1] == pytest.approx(1.6293, abs=1e-3)
     assert 2 not in scores  # C shares no word with the query: score 0
     assert [cid for cid, _ in index.search("Apple revenue")] == [1, 0]  # B > A (> C)
+
+
+def test_remove_query_stopwords_drops_them_from_the_query_only():
+    index = build(["the the the the", "Apple revenue grew"], remove_query_stopwords=False)
+    assert 0 in index.scores("the Apple")       # kept: 'the' scores chunk 0
+    index.remove_query_stopwords = True
+    assert set(index.scores("the Apple")) == {1}
+    assert index.postings["the"] == {0: 4}      # the index itself still holds the stop word

@@ -42,6 +42,7 @@ retrieval:
   bm25:
     k1: 1.5     # term-frequency saturation
     b: 0.75     # length normalisation (0 = none, 1 = full)
+    remove_query_stopwords: false   # drop English stop words from queries (index unchanged)
 
 logging:
   level: INFO
