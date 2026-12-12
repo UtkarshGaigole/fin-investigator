@@ -195,7 +195,8 @@ def call_ollama(messages: list[dict], g: dict) -> tuple[str, dict]:
     """(message content, token counts: prompt_eval_count, eval_count, eval_duration in ns)."""
     r = requests.post(f"{g['ollama_url'].rstrip('/')}/api/chat", timeout=g["timeout_s"], json={
         "model": g["model"], "messages": messages, "think": g["think"], "stream": False, "format": SCHEMA,
-        "options": {"temperature": g["temperature"], "num_ctx": g["num_ctx"], "seed": g["seed"]}})
+        "options": {"temperature": g["temperature"], "num_ctx": g["num_ctx"], "seed": g["seed"]},
+        "keep_alive": g["keep_alive"]})
     r.raise_for_status()
     body = r.json()
     return body["message"]["content"], {k: body.get(k) for k in ("prompt_eval_count", "eval_count", "eval_duration")}

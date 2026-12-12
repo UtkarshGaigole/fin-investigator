@@ -140,6 +140,7 @@ generation:
   temperature: 0
   seed: 42              # fixed sampling seed: temperature 0 alone gave different outputs between runs
   num_ctx: 8192         # Ollama's default context is smaller and silently truncates the prompt
+  keep_alive: 60m       # how long Ollama keeps the model loaded after a call (warm-up and answers send the same)
   top_k_evidence: 8     # chunks from the router; facts-lookup hits are added on top
   timeout_s: 120
 

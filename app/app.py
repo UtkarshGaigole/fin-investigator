@@ -107,7 +107,9 @@ with st.sidebar:
         try:
             requests.post(f"{OLLAMA}/api/generate", timeout=G["timeout_s"], json={
                 "model": G["model"], "prompt": "Hi", "stream": False, "think": G["think"],
-                "options": {"num_predict": 1}, "keep_alive": "30m"}).raise_for_status()
+                # Same options as the answer call: a different num_ctx would make the first Ask reload the model.
+                "options": {"num_predict": 1, "temperature": G["temperature"], "num_ctx": G["num_ctx"],
+                            "seed": G["seed"]}, "keep_alive": G["keep_alive"]}).raise_for_status()
             st.success(f"Model loaded in {time.perf_counter() - t0:.1f} s")
         except requests.RequestException as e:
             st.error(f"Warm-up failed: {type(e).__name__}")

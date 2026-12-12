@@ -12,7 +12,7 @@ from investigator.ingestion.models import Chunk, Document  # noqa: E402
 from investigator.retrieval.facts_lookup import FactHit, alias_table  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
-CFG = {"generation": {"ollama_url": "http://x", "model": "m", "think": False, "temperature": 0, "seed": 42, "num_ctx": 8192,
+CFG = {"generation": {"ollama_url": "http://x", "model": "m", "think": False, "temperature": 0, "seed": 42, "num_ctx": 8192, "keep_alive": "60m",
                       "top_k_evidence": 8, "timeout_s": 5}}
 
 
@@ -77,7 +77,8 @@ def test_json_failure_retries_once_then_error(monkeypatch):
     replies = ["not json", json.dumps(good)]
     out, _, _ = A.generate("q", [ev("E1")], CFG)
     assert out == good and len(calls) == 2
-    assert calls[0]["format"] == A.SCHEMA and calls[0]["think"] is False and calls[0]["options"]["num_ctx"] == 8192
+    assert calls[0]["format"] == A.SCHEMA and calls[0]["think"] is False and calls[0]["options"]["num_ctx"] == 8192 \
+        and calls[0]["keep_alive"] == "60m"
     calls.clear()
     replies = ["{broken", json.dumps({"answer": 1})]
     out, _, _ = A.generate("q", [ev("E1")], CFG)
