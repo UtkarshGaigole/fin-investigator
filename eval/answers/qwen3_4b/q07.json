@@ -1,0 +1,241 @@
+{
+  "query_id": "q07",
+  "question": "What does NVIDIA say about U.S. government limits on where it is allowed to sell its AI chips?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32204,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000021",
+      "text": "further subject a wider range of our products to export restrictions and licensing requirements, negatively impacting our business and financial results. In the event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing requirements.\nFor example, the USG already imposed license conditions that limit the ability of foreign firms to create and offer as a service large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and potential liability, negatively impact demand for our products, and could have a material impact on our business, operating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in the future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features in our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging customers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not include such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in popularity with developers worldwide."
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 36831,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 1A. Risk Factors",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "a\nservice large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain\ncountries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could\ndisable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such\ngovernment mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and\npotential liability, negatively impact demand for our products, and could have a material impact on our business,\noperating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in\nthe future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features\nin our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging\ncustomers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not\ninclude such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in popularity with developers worldwide. Any regulatory control or\nother restriction that limits our ability to provide products and services that support third-party applications and models,\nincluding applications built on foundation models originating in China such as DeepSeek, Qwen, or KIMMI, could have a\nmaterial impact on our business, operating results, and financial condition.\nThe USG already imposed export controls restricting certain gaming GPUs, and if the USG expands such controls to\nrestrict additional gaming products, it"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33040,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-04-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000052",
+      "text": "at any time and further subject a wider range of our products to export restrictions and licensing requirements, negatively impacting our business and financial results. In the event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing requirements.\nFor example, the USG already imposed license conditions that limit the ability of foreign firms to create and offer as a service large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and potential liability, negatively impact demand for our products, and could have a material impact on our business, operating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in the future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features in our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging customers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not include such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33164,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2025-10-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-25-000230",
+      "text": "large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and potential liability, negatively impact demand for our products, and could have a material impact on our business, operating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in the future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features in our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging customers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not include such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in popularity with developers worldwide. Any regulatory control or other restriction that limits our ability to provide products and services that support third-party applications and models, including applications built on foundation models originating in China such as DeepSeek, Qwen, or KIMMI, could have a material impact on our business, operating results, and financial condition.\nThe USG already imposed export controls restricting certain gaming GPUs, and if the USG expands such controls to restrict additional gaming products, it may disrupt"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 32206,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000021",
+      "text": "are warehoused in and distributed from Hong Kong.\nExport controls restricting our ability to sell data center GPUs may also negatively impact demand for our networking products used in servers containing our GPUs. The USG may also impose export controls on our networking products, such as high-speed network interconnects, to limit the ability of downstream parties to create large clusters for frontier model training.\nExport controls have and are likely in the future to have a disproportionate impact on NVIDIA and may disadvantage us against certain of our competitors that sell chips that are outside the scope of such control. Export controls have already and may in the future encourage customers outside China and other impacted regions to “design-out” certain U.S. semiconductors from their products to reduce the compliance burden and risk, and to ensure that they are able to serve markets worldwide. Export controls have already encouraged and may in the future encourage overseas governments to request that our customers purchase from our competitors rather than NVIDIA or other U.S. firms, harming our business, market position, and financial results.\nAs a result, export controls have in the past and may in the future negatively impact demand for our products and services not only in China, but also in other markets, such as Europe, Latin America, and Southeast Asia. Export controls increase the risk of investing in U.S. advanced semiconductor products, because by the time a new product is ready for market, it may be subject to new unilateral export"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32474,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-25-000023",
+      "text": "of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. The USG has already imposed export controls restricting certain gaming GPUs, and if the USG expands such controls to restrict additional gaming products, it may disrupt a significant portion of our supply and distribution chain and negatively impact sales of such products to markets outside China, including the U.S. and Europe. In addition, as the performance of the gaming GPUs increases over time, export controls may have a greater impact on our ability to compete in markets subject to those controls. Export controls may disrupt our supply and distribution chain for a substantial portion of our products, which are warehoused in and distributed from Hong Kong. Export controls restricting our ability to sell data center GPUs may also negatively impact demand for our networking products used in servers containing our GPUs. The USG may also impose export controls on our networking products, such as high-speed network interconnects, to limit the ability of downstream parties to create large clusters for frontier model training. Any new control that impacts a wider range of our products would likely have a disproportionate impact on NVIDIA and may disadvantage us against certain of our competitors that sell chips that are outside the scope of such control. Excessive or shifting export controls have already and may in"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 32919,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-07-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000075",
+      "text": "with AI, including GPUs and related products, are increasingly the focus of export control restrictions proposed by stakeholders in the U.S. and its allies. The United States has imposed unilateral worldwide controls restricting GPUs and associated products, and it is likely that additional unilateral or multilateral controls will be adopted. Such controls have been and may again be very broad in scope and application, prohibit us from exporting our products to any or all customers in one or more markets, and could negatively impact our manufacturing, testing and warehousing locations and options, or could impose other conditions that limit our ability to serve demand abroad and could negatively and materially impact our business, revenue and financial results. Export controls and other restrictions targeting GPUs and semiconductors associated with AI, which have been imposed and are likely to be more restrictive, would further limit our ability to export our technology, products, or services, creating a competitive disadvantage for us and negatively impacting our business and financial results. Export controls targeting GPUs and semiconductors associated with AI have subjected and may in the future subject downstream users of our products to restrictions on the use, resale, repair, or transfer of our products, negatively impacting our business and financial results. Controls could negatively impact our cost and/or ability to provide services such as NVIDIA AI cloud services and could impact the cost and/or ability for our CSPs and customers to provide services to their end customers, even outside China.\nExport controls have and"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 32929,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-07-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000075",
+      "text": "products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and potential liability, negatively impact demand for our products, and could have a material impact on our business, operating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in the future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features in our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging customers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not include such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in popularity with developers worldwide. The demand for open-source foundation models and applications promotes use of our products worldwide. Any regulatory control or other restriction that limits our ability to provide products and services that support third-party applications and models, including applications built on foundation models originating in China such as DeepSeek, Qwen, or Kimi, could have a material impact on our business, operating results, and financial condition.\nThe USG already imposed export controls restricting certain gaming GPUs, and if the USG expands such controls to restrict additional gaming products, it"
+    }
+  ],
+  "answer": "U.S. government export controls have already been imposed on certain gaming GPUs. U.S. government export controls may expand to restrict additional gaming products. 3 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "NVIDIA states that U.S. government export controls have already been imposed on certain gaming GPUs and may expand to restrict additional gaming products, which could disrupt supply chains and negatively impact sales outside China, including the U.S. and Europe. The company also mentions that export controls on data center GPUs could negatively impact demand for networking products used in servers containing their GPUs, and that these controls may encourage customers to design out U.S. semiconductors or switch to competitors to reduce compliance risks. NVIDIA has provided public responses to concerns about built-in vulnerabilities in their H20 products following U.S. legislative proposals.",
+  "facts": [
+    {
+      "text": "U.S. government export controls have already been imposed on certain gaming GPUs",
+      "type": "fact",
+      "evidence": [
+        "E6"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 0.98"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.978,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "U.S. government export controls may expand to restrict additional gaming products",
+      "type": "fact",
+      "evidence": [
+        "E6"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 0.98"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.976,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3036,
+    "output": 372,
+    "output_per_s": 84.2
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "3 claim(s) not supported"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "Export controls on data center GPUs could negatively impact demand for networking products used in servers containing NVIDIA GPUs",
+      "type": "fact",
+      "evidence": [
+        "E5"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.01 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.005,
+      "contradiction": 0.008,
+      "contradiction_scored": [
+        "Export controls have and are likely in the future to have a disproportionate impact on NVIDIA and may disadvantage us against certain of our competitors that sell chips that are outside the scope of such control.",
+        "Export controls have already encouraged and may in the future encourage overseas governments to request that our customers purchase from our competitors rather than NVIDIA or other U.S."
+      ]
+    },
+    {
+      "text": "These export controls could disrupt supply chains and negatively impact sales outside China, including the U.S. and Europe",
+      "type": "inference",
+      "evidence": [
+        "E6"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.001,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Export controls may encourage customers to design out U.S. semiconductors or switch to competitors to reduce compliance risks",
+      "type": "inference",
+      "evidence": [
+        "E5"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.001,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.023,
+    "generation_s": 7.591,
+    "verifier_s": 0.112,
+    "retry_s": 0.0,
+    "contradiction_s": 0.013,
+    "total_s": 7.739
+  }
+}

@@ -52,6 +52,24 @@ class BM25Index:
         """Add one chunk; everything else stays as it is (incremental, requirement A7)."""
         self._add_counts(chunk_id, Counter(tokenize(text)))
 
+    def add_chunks(self, chunks) -> None:
+        """Add (chunk_id, text) pairs. N, the document frequencies and the average length follow at once,
+        because idf() and scores() compute them from postings / doc_len / total_len: no rebuild needed."""
+        for chunk_id, text in chunks:
+            self.add(chunk_id, text)
+
+    def remove_chunks(self, chunk_ids) -> None:
+        """Take chunks out again (demo uploads): the exact inverse of add_chunks."""
+        for chunk_id in chunk_ids:
+            counts = self.doc_terms.pop(chunk_id, None)
+            if counts is None:
+                continue
+            for term in counts:
+                del self.postings[term][chunk_id]
+                if not self.postings[term]:
+                    del self.postings[term]
+            self.total_len -= self.doc_len.pop(chunk_id)
+
     def _add_counts(self, chunk_id: int, counts: Counter) -> None:
         if chunk_id in self.doc_len:
             raise ValueError(f"chunk {chunk_id} is already indexed")

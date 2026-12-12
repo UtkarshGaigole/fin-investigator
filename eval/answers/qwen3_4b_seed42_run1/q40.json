@@ -1,0 +1,277 @@
+{
+  "query_id": "q40",
+  "question": "Did Microsoft spend less on buybacks in the September 2026 quarter than in an average quarter of fiscal 2026?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 31405,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "Item 1",
+      "source": "0001193125-26-436133",
+      "text": "September 30, | 2026 | 2025\nOperations\nNet income | $36,629 | $27,747\nAdjustments to reconcile net income to net cash from operations:\nDepreciation, amortization, and other | 11,744 | 8,147\nStock-based compensation expense | 3,134 | 2,983\nNet recognized losses (gains) on investments and derivatives | ( 231) | 3,907\nDeferred income taxes | 4,609 | 2,491\nChanges in operating assets and liabilities:\nAccounts receivable | 17,104 | 16,490\nInventories | ( 436) | ( 192)\nOther current assets | ( 1,903) | ( 1,162)\nOther long-term assets | ( 6,389) | ( 394)\nAccounts payable | 525 | ( 614)\nUnearned revenue | ( 5,942) | ( 5,418)\nIncome taxes | ( 556) | ( 2,944)\nOther current liabilities | ( 4,528) | ( 5,507)\nOther long-term liabilities | 4,240 | ( 477)\nNet cash from operations | 58,000 | 45,057\nFinancing\nRepayments of debt | ( 4,850) | 0\nCommon stock issued | 598 | 689\nCommon stock repurchased | ( 4,379) | ( 5,650)\nCommon stock cash dividends paid | ( 6,757) | ( 6,169)\nOther, net | ( 1,252) | ( 669)\nNet cash used in financing | ( 16,640) | ( 11,799)\nInvesting\nAdditions to property and equipment | ( 39,367) | ( 19,394)\nAcquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets | ( 397) | ( 578)\nPurchases of investments | ( 5,394) | ( 17,671)\nMaturities of investments | 5,672 | 6,031\nSales of"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 31049,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 8",
+      "source": "0001193125-26-323660",
+      "text": "5,348\nIncome taxes | ( 1,875) | ( 38) | 1,687\nOther current liabilities | 6,847 | 5,922 | 4,867\nOther long-term liabilities | ( 4,707) | ( 975) | 749\nNet cash from operations | 182,935 | 136,162 | 118,548\nFinancing\nProceeds from issuance (repayments) of debt, maturities of 90 days or less, net | 0 | ( 5,746) | 5,250\nProceeds from issuance of debt | 0 | 0 | 24,395\nRepayments of debt | ( 3,000) | ( 3,216) | ( 29,070)\nCommon stock issued | 2,009 | 2,056 | 2,002\nCommon stock repurchased | ( 22,271) | ( 18,420) | ( 17,254)\nCommon stock cash dividends paid | ( 26,445) | ( 24,082) | ( 21,771)\nOther, net | ( 2,839) | ( 2,291) | ( 1,309)\nNet cash used in financing | ( 52,546) | ( 51,699) | ( 37,757)\nInvesting\nAdditions to property and equipment | ( 115,948) | ( 64,551) | ( 44,477)\nAcquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets | ( 1,743) | ( 5,978) | ( 69,132)\nPurchases of investments | ( 58,351) | ( 29,775) | ( 17,732)\nMaturities of investments | 34,605 | 16,079 | 24,775\nSales of investments | 21,798 | 9,309 | 10,894\nOther, net | ( 19,861) | 2,317 | ( 1,298)\nNet cash used in investing | ( 139,500) | ( 72,599) | ( 96,970)\nEffect of foreign exchange rates on cash and cash equivalents |"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 37724,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 9",
+      "source": "0001193125-26-427876",
+      "text": "share repurchase program approved on September 16, 2024. Shares repurchased during the fourth quarter of fiscal\nyear 2025 were under the share repurchase programs approved on September 14, 2021 and September 16, 2024. All\nother shares repurchased were under the share repurchase program approved on September 14, 2021. The above\ntable excludes shares repurchased to settle employee tax withholding related to the vesting of stock awards of\n$5.6 billion, $5.4 billion, and $5.3 billion for fiscal years 2026, 2025, and 2024, respectively.\nDividends\nOur Board of Directors declared the following dividends:\nDividend\nDeclaration Date Record Date Payment Date Per Share Amount\nFiscal Year 2026 (In millions)\nSeptember 15, 2025 November 20, 2025 December 11, 2025 $ 0.91 $ 6,762\nDecember 2, 2025 February 19, 2026 March 12, 2026 0.91 6,756\nMarch 10, 2026 May 21, 2026 June 11, 2026 0.91 6,758\nJune 10, 2026 August 20, 2026 September 10, 2026 0.91 6,759\nTotal $ 3.64 $ 27,035\nFiscal Year 2025\nSeptember 16, 2024 November 21, 2024 December 12, 2024 $ 0.83 $ 6,170\nDecember 3, 2024 February 20, 2025 March 13, 2025 0.83 6,169\nMarch 11, 2025 May 15, 2025 June 12, 2025 0.83 6,169\nJune 10, 2025 August 21, 2025 September 11, 2025 0.83 6,168\nTotal $ 3.32 $ 24,676\nThe dividend declared on June 10, 2026 was included in other current liabilities as of June 30, 2026.\nSTOCK PERFORMANCE\nCOMPARISON OF 5 YEAR CUMULATIVE TOTAL RETURN*\nAmong Microsoft Corporation, the S&P 500 Index\nand the NASDAQ Computer Index"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 32083,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-01-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-027198",
+      "text": "year 2026, an increase of 32% compared to the second quarter of fiscal year 2025.\nBusiness Outlook\nMicrosoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings conference call and webcast.\nQuarterly Highlights, Product Releases, and Customer Stories\nEvery quarter Microsoft delivers hundreds of products, services, and enhancements. These releases are driven by years of significant research and development investments, to empower customers with greater productivity, security, and differentiated value.\nThis momentum is reflected in stories that showcase how our technology is shaping industries and driving customer success. We share innovation updates on our product blogs across Azure, Microsoft 365, and more on our Official Microsoft blog.\nWebcast Details\nSatya Nadella, chairman and chief executive officer, Amy Hood, executive vice president and chief financial officer, Alice Jolla, chief accounting officer, Keith Dolliver, corporate secretary and deputy general counsel, and Jonathan Neilson, vice president of investor relations, will host a conference call and webcast at 2:30 p.m. Pacific time (5:30 p.m. Eastern time) today to discuss details of the company’s performance for the quarter and certain forward-looking information. The session may be accessed at http://www.microsoft.com/en-us/investor. Participants can also dial into the conference call at (877) 407-0666 or +1 (201) 689-8023 for international, no password required. The webcast will be available for replay through the close of business on January 28, 2027.\nNon-GAAP Definition\nImpact from investments in OpenAI. In the second quarter of fiscal year 2026, net income and diluted earnings per share were impacted by"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 31401,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "section not recorded",
+      "source": "0001193125-26-436133",
+      "text": "stock, as of the latest practicable date.\nClass | Outstanding as of October 22, 2026\nCommon Stock, $ 0.00000625 par value per share | 7,426,194,552 shares\nMICROSOFT CORPORATION\nFORM 10-Q\nFor the Quarter Ended September 30, 2026\nINDEX\nPage\nPART I. | FINANCIAL INFORMATION\nItem 1. | Financial Statements\na) | Income Statements for the Three Months Ended September 30, 2026 and 2025 | 3\nb) | Comprehensive Income Statements for the Three Months Ended September 30, 2026 and 2025 | 4\nc) | Balance Sheets as of September 30, 2026 and June 30, 2026 | 5\nd) | Cash Flows Statements for the Three Months Ended September 30, 2026 and 2025 | 6\ne) | Stockholders’ Equity Statements for the Three Months Ended September 30, 2026 and 2025 | 7\nf) | Notes to Financial Statements | 8\ng) | Report of Independent Registered Public Accounting Firm | 27\nItem 2. | Management’s Discussion and Analysis of Financial Condition and Results of Operations | 28\nItem 3. | Quantitative and Qualitative Disclosures About Market Risk | 42\nItem 4. | Controls and Procedures | 42\nPART II. | OTHER INFORMATION\nItem 1. | Legal Proceedings | 43\nItem 1A. | Risk Factors | 43\nItem 2. | Unregistered Sales of Equity Securities and Use of Proceeds | 58\nItem 5. | Other Information | 59\nItem 6. | Exhibits | 60\nSIGNATURE | 61\n2\nPART I\nItem 1\nPART I. FINANCIAL INFORMATION\nITEM 1. FINANCIAL STATEMENTS\nINCOME STATEMENTS"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32046,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-07-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-323632",
+      "text": "and increased 32% (up 31% in constant currency), with the following business highlights:\n• Azure and other cloud services revenue increased 43%\nRevenue in More Personal Computing was $12.9 billion and decreased 4% (down 5% in constant currency), with the following business highlights:\n• Windows OEM and Devices revenue decreased 7%\n• XBOX content and services revenue decreased 10%\n• Search advertising revenue excluding traffic acquisition costs increased 10% (up 9% in constant currency)\nMicrosoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the fourth quarter of fiscal year 2026.\nFiscal Year 2026 Results\nMicrosoft Corp. today announced the following results for the fiscal year ended June 30, 2026, as compared to the corresponding period of last fiscal year:\n• Revenue was $331.8 billion and increased 18% (up 16% in constant currency)\n• Operating income was $155.2 billion and increased 21% (up 19% in constant currency)\n• Net income was $133.7 billion and increased 31% on a GAAP basis, and increased 22% (up 20% in constant currency) on a non-GAAP basis\n• Diluted earnings per share was $17.95 and increased 32% on a GAAP basis, and increased 22% (up 21% in constant currency) on a non-GAAP basis\n• Non-GAAP results exclude the impact from investments in OpenAI, explained in the Non-GAAP Definition section below\nThe following table adjusts for the impact from investments in OpenAI and reconciles our financial results reported in accordance with GAAP to non-GAAP financial results. Additional information regarding our non-GAAP"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 31004,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "PART II",
+      "source": "0001193125-26-323660",
+      "text": "occur through open market purchases or pursuant to a Rule 10b5-1 trading plan. The above table excludes shares repurchased to settle employee tax withholding related to the vesting of stock awards.\nOur Board of Directors declared the following dividends during the fourth quarter of fiscal year 2026:\nDeclaration Date | Record Date | Payment Date | Dividend Per Share | Amount\n(In millions)\nJune 10, 2026 | August 20, 2026 | September 10, 2026 | $0.91 | $6,759\nWe returned $10.2 billion to shareholders in the form of share repurchases and dividends in the fourth quarter of fiscal year 2026. Refer to Note 15 – Stockholders’ Equity of the Notes to Financial Statements (Part II, Item 8 of this Form 10-K) for further discussion regarding share repurchases and dividends.\n32\nPART II\nItem 6\nITEM 6. [RESERVED]\n33\nPART II\nItem 7\nITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the reader understand the results of operations and financial condition of Microsoft Corporation. MD&A is provided as a supplement to, and should be read in conjunction with, our consolidated financial statements and the accompanying Notes to Financial Statements (Part II, Item 8 of this Form 10-K). This section generally discusses the results of our operations for the year ended June 30, 2026 compared to the year ended June 30, 2025. For a discussion of the year ended"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 31552,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "ITEM 2. UNREGISTERED SALES OF EQUITY SECURITIES AND USE OF PROCEEDS",
+      "source": "0001193125-26-436133",
+      "text": "(In millions)\nSeptember 15, 2026 | November 19, 2026 | December 10, 2026 | $0.98 | $7,279\nWe returned $10.2 billion to shareholders in the form of share repurchases and dividends in the first quarter of fiscal year 2027. Refer to Note 14 – Stockholders’ Equity of the Notes to Financial Statements (Part I, Item 1 of this Form 10-Q) for further discussion regarding share repurchases and dividends.\n58\nPART II\nItem 5\nITEM 5. OTHER INFORMATION\nInsider Trading Arrangements\nNone of our officers or directors, as defined in Rule 16a-1(f) of the Securities Exchange Act of 1934, adopted, modified, or terminated a “Rule 10b5-1 trading arrangement” or a “non-Rule 10b5-1 trading arrangement,” as defined in Item 408 of Regulation S-K, during the three months ended September 30, 2026.\n59\nPART II\nItem 6\nITEM 6. EXHIBITS\nIncorporated by Reference\nExhibit Number | Exhibit Description | Filed Herewith | Form | Period Ending | Exhibit | Filing Date\n10.1* | Form of Performance Stock Award Agreement Under the Microsoft Corporation 2026 Stock Plan | X\n15.1 | Letter regarding unaudited interim financial information | X\n31.1 | Certification of Chief Executive Officer Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | X\n31.2 | Certification of Chief Financial Officer Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | X\n32.1** | Certification of Chief Executive Officer Pursuant to Section 906 of the Sarbanes-Oxley Act of 2002 | X\n32.2** | Certification of Chief Financial Officer Pursuant"
+    },
+    {
+      "eid": "E9",
+      "kind": "fact",
+      "chunk_id": null,
+      "fact_id": 52052,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "XBRL",
+      "source": "0001193125-26-436133",
+      "text": "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2026-07-01 to 2026-09-30: 4,379 million USD (XBRL, 10-Q 0001193125-26-436133)"
+    },
+    {
+      "eid": "E10",
+      "kind": "fact",
+      "chunk_id": null,
+      "fact_id": 52051,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "XBRL",
+      "source": "0001193125-26-323660",
+      "text": "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2025-07-01 to 2026-06-30: 22,271 million USD (XBRL, 10-K 0001193125-26-323660)"
+    }
+  ],
+  "answer": "Microsoft spent $4,379 million on buybacks in the September 2026 quarter. Microsoft spent $22,271 million on buybacks in the fiscal year 2026 average quarter. The September 2026 quarter buyback spending ($4,379 million) is less than the fiscal year 2026 average quarter buyback spending ($22,271 million).",
+  "draft_answer": "Microsoft spent $4,379 million on buybacks in the September 2026 quarter (Q3 2026), which is less than the $22,271 million spent in the fiscal year 2026 average quarter (Q4 2025 to Q3 2026).",
+  "facts": [
+    {
+      "text": "Microsoft spent $4,379 million on buybacks in the September 2026 quarter",
+      "type": "fact",
+      "evidence": [
+        "E9"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2026-09-30, XBRL, 0001193125-26-436133"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.997,
+      "contradiction": 0.0,
+      "contradiction_scored": [
+        "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2026-07-01 to 2026-09-30: 4,379 million USD (XBRL, 10-Q 0001193125-26-436133)"
+      ]
+    },
+    {
+      "text": "Microsoft spent $22,271 million on buybacks in the fiscal year 2026 average quarter",
+      "type": "fact",
+      "evidence": [
+        "E10"
+      ],
+      "sources": [
+        "MSFT 10-K, period 2026-06-30, XBRL, 0001193125-26-323660"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.98,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2025-07-01 to 2026-06-30: 22,271 million USD (XBRL, 10-K 0001193125-26-323660)"
+      ]
+    }
+  ],
+  "inferences": [
+    {
+      "text": "The September 2026 quarter buyback spending ($4,379 million) is less than the fiscal year 2026 average quarter buyback spending ($22,271 million)",
+      "type": "inference",
+      "evidence": [
+        "E9",
+        "E10"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2026-09-30, XBRL, 0001193125-26-436133",
+        "MSFT 10-K, period 2026-06-30, XBRL, 0001193125-26-323660"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.003,
+      "contradiction": 0.008,
+      "contradiction_scored": [
+        "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2026-07-01 to 2026-09-30: 4,379 million USD (XBRL, 10-Q 0001193125-26-436133)",
+        "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2025-07-01 to 2026-06-30: 22,271 million USD (XBRL, 10-K 0001193125-26-323660)"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "buybacks",
+      "label": "period",
+      "a": {
+        "eid": "E7",
+        "text": "We returned $10.2 billion to shareholders in the form of share repurchases and dividends in the fourth quarter of fiscal year 2026.",
+        "source": "MSFT 10-K, period 2026-06-30, PART II, 0001193125-26-323660"
+      },
+      "b": {
+        "eid": "E9",
+        "text": "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2026-07-01 to 2026-09-30: 4,379 million USD (XBRL, 10-Q 0001193125-26-436133)",
+        "source": "MSFT 10-Q, period 2026-09-30, XBRL, 0001193125-26-436133"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "buybacks",
+      "label": "period",
+      "a": {
+        "eid": "E8",
+        "text": "We returned $10.2 billion to shareholders in the form of share repurchases and dividends in the first quarter of fiscal year 2027.",
+        "source": "MSFT 10-Q, period 2026-09-30, ITEM 2. UNREGISTERED SALES OF EQUITY SECURITIES AND USE OF PROCEEDS, 0001193125-26-436133"
+      },
+      "b": {
+        "eid": "E10",
+        "text": "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2025-07-01 to 2026-06-30: 22,271 million USD (XBRL, 10-K 0001193125-26-323660)",
+        "source": "MSFT 10-K, period 2026-06-30, XBRL, 0001193125-26-323660"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "buybacks",
+      "label": "period",
+      "a": {
+        "eid": "E9",
+        "text": "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2026-07-01 to 2026-09-30: 4,379 million USD (XBRL, 10-Q 0001193125-26-436133)",
+        "source": "MSFT 10-Q, period 2026-09-30, XBRL, 0001193125-26-436133"
+      },
+      "b": {
+        "eid": "E10",
+        "text": "Microsoft Corporation buybacks (PaymentsForRepurchaseOfCommonStock), 2025-07-01 to 2026-06-30: 22,271 million USD (XBRL, 10-K 0001193125-26-323660)",
+        "source": "MSFT 10-K, period 2026-06-30, XBRL, 0001193125-26-323660"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4731,
+    "output": 274,
+    "output_per_s": 78.2
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 2.232,
+    "generation_s": 7.325,
+    "verifier_s": 0.056,
+    "retry_s": 0.0,
+    "contradiction_s": 0.036,
+    "total_s": 9.649
+  }
+}

@@ -43,3 +43,17 @@ Quotes in pooled_judgments.csv are locators for the judged chunk; 89 short quote
 3. For numbers: cross-check against the XBRL `facts` table (or EDGAR's financial data) and note the concept.
 4. Second check on a different day (or by a classmate for ≥10 queries), recorded in `verified_by`.
 5. Never edit a gold answer to match system output; if the gold answer was wrong, log the correction in `notes`.
+
+## Generated answers: which run is official
+| folder | what | used for |
+|---|---|---|
+| `answers/qwen3_4b/` | first run, no fixed seed; **frozen, kept unchanged** | source of the 30 hand-labelled verifier claims (`verifier_review.md`, `verifier_claims.csv`) and of the verifier evaluation (`scripts/eval_verifier.py methods`, `errors`) |
+| `answers/qwen3_4b_seed42_run1/` | `generation.seed: 42` | **official answer-level results**: abstention (Phase D), retry ablation, answer quality |
+| `answers/qwen3_4b_seed42_run2/` | same setting, repeated | reproducibility check: identical to run1 on 50/50 questions |
+| `answers/qwen3_4b_seed42_noretry/` | seed 42, `--no-retry` | retry ablation (against run1) |
+| `answers/qwen3_4b_noretry/` | no seed, `--no-retry` | superseded: its comparison with the frozen run mixed the retry effect with run-to-run noise |
+
+Switch (12 Dec): at temperature 0 without a seed, Ollama's output varied between runs (11 of 37 questions that
+never retried had the same evidence but different answers), so the frozen run cannot be reproduced. The seed was
+fixed (generator and verifier logic unchanged) and seeded run1 became the official source for answer-level
+results. The frozen run is kept: the verifier labels refer to its claims and evidence ids.

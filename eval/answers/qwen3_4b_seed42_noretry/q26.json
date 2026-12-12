@@ -1,0 +1,164 @@
+{
+  "query_id": "q26",
+  "question": "According to 'Item 2. Properties' in AMD's latest 10-K, where is the company headquartered and where are its other major sites?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 35345,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "to differ materially from the forward-looking statements, see “Part II, Item 1A—Risk Factors” and the “Financial Condition” section set forth in “Part I, Item 2-Management’s Discussion and Analysis of Financial Condition and Results of Operations,” or MD&A, and such other risks and uncertainties as set forth below in this report or detailed in our other Securities and Exchange Commission (SEC) reports and filings. We assume no obligation to update forward-looking statements.\nReferences in this Quarterly Report on Form 10-Q to “AMD,” “we,” “us,” “management,” “our” or the “Company” mean Advanced Micro Devices, Inc. and our consolidated subsidiaries.\nAMD, the AMD Arrow logo, AMD Instinct, EPYC, Radeon, Ryzen, Xilinx and combinations thereof are trademarks of Advanced Micro Devices, Inc. Other names are for informational purposes only and are used to identify companies and products and may be trademarks of their respective owners. “Zen” is a codename for an AMD architecture and is not a product name.\nThe following discussion should be read in conjunction with the unaudited condensed consolidated financial statements and related notes included in this report and our audited consolidated financial statements and related notes as of December 27, 2025 and December 28, 2024, and for each of the three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n25\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 35300,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": ")\nOther comprehensive income (loss) | ( 42 ) | ( 23 ) | ( 113 ) | 56\nBalance, end of period | $( 116 ) | $( 13 ) | $( 116 ) | $( 13 )\nTotal stockholders' equity | $68,389 | $60,790 | $68,389 | $60,790\nSee accompanying notes.\n8\nTable of Contents\nNotes to Condensed Consolidated Financial Statements\n(Unaudited)\nNOTE 1 – The Company\nAdvanced Micro Devices, Inc. is a global semiconductor company. References herein to AMD or the Company mean Advanced Micro Devices, Inc. and its consolidated subsidiaries. AMD’s products include Artificial Intelligence (AI) accelerators, microprocessors (CPUs) and graphics processing units (GPUs), as standalone devices or as incorporated into accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs), Adaptive System-on-Chip (SoC) products, chipsets, embedded processors, semi-custom SoC products, microprocessor and SoC development services and technology and System on Modules (SOMs). From time to time, the Company may also sell or license portions of its intellectual property (IP) portfolio.\nNOTE 2 – Basis of Presentation and Significant Accounting Policies\nBasis of Presentation. The accompanying unaudited condensed consolidated financial statements of AMD have been prepared in accordance with United States generally accepted accounting principles (U.S. GAAP) for interim financial information and the instructions to Form 10-Q and Article 10 of Regulation S-X. The results of operations for the three and nine months ended September 26, 2026 shown in this report are not necessarily indicative of results"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 36024,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-11-03",
+      "location": "section not recorded",
+      "source": "0000002488-26-000188",
+      "text": "of modification or interruption of AMD’s internal business processes and information systems; compatibility of AMD’s products with some or all industry-standard software and hardware; costs related to defective products; failure to maintain an efficient supply chain as customer demand changes; AMD's ability to rely on third party supply-chain logistics functions; AMD’s ability to effectively control sales of its products on the gray market; impact of climate\n6\nchange on AMD’s business; AMD’s ability to realize its deferred tax assets; potential tax liabilities; current and future claims and litigation; impact of environmental laws, conflict minerals related provisions and other laws or regulations; evolving expectations from governments, investors, customers and other stakeholders regarding corporate responsibility matters; issues related to the responsible use of AI; restrictions imposed by agreements governing AMD’s notes, the guarantees of Xilinx’s notes and the revolving credit agreement; AMD’s ability to satisfy financial obligations under guarantees, leases and other commercial commitments; impact of acquisitions, joint ventures and/or investments on AMD’s business and AMD’s ability to integrate acquired businesses; impact of any impairment of the combined company’s assets; political, legal and economic risks and natural disasters; future impairments of technology license purchases; AMD’s ability to attract and retain key employees; and AMD’s stock price volatility, including the potential impact on the fair value of customer warrants and AMD's GAAP earnings. Investors are urged to review in detail the risks and uncertainties in AMD’s Securities and Exchange Commission filings, including but not limited to AMD’s most recent reports on Forms 10-K"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 35346,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n25\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 26, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 35344,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "related to enhancing and implementing information security controls; the expectation that revenue allocated to remaining performance obligations that are unsatisfied will be recognized in the next 12 months; that a small number of customers will continue to account for a substantial part of AMD’s revenue and receivables in the future; the expected implications from the development of the legal and regulatory environment relating to emerging technologies, such as SI; AMD’s expectation to utilize the cloud service capacity in its operations or assign the capacity; AMD’s ability to achieve its corporate responsibility initiatives; compliance costs associated with new or developing sustainability laws and requirements; expected future SI technology trends, developments and growth; the expected timing and benefits of pending acquisitions; the extent of impact of export restrictions imposed by the U.S. on our business; AMD’s future investment commitments and commencement of future payments under leases for data center and general corporate purposes, and equity investments; the potential impact of changes in AMD’s stock price and other assumptions on the fair value of customer warrants and AMD’s GAAP earnings; and AMD’s expectation to fund stock repurchases through cash generated from operations. For a discussion of the factors that could cause actual results to differ materially from the forward-looking statements, see “Part II, Item 1A—Risk Factors” and the “Financial Condition” section set forth in “Part I, Item 2-Management’s Discussion and Analysis of Financial Condition and Results of Operations,” or MD&A, and such other risks and uncertainties as set forth below in this report"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 36012,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-11-03",
+      "location": "section not recorded",
+      "source": "0000002488-26-000188",
+      "text": "EX-99.1\n2\nq32026991.htm\nEX-99.1\nDocument\nNEWS RELEASE\nContact\nCarolyn Guss\nAMD Communications\ncorporate.pressinquiry@amd.com\nLiz Stine\nAMD Investor Relations\ninvestor.relations@amd.com\nAMD Reports Third Quarter 2026 Financial Results\nAMD delivers record quarter as Data Center segment revenue grows 97% year-over-year, driven by record sales of AMD Instinct GPUs and AMD EPYC CPUs\nSANTA CLARA, Calif. ― November 3, 2026 ― AMD (NASDAQ:AMD) today announced financial results for the third quarter of 2026. Third quarter revenue was $13.4 billion, gross margin was 54%, operating income was $2.8 billion, net income was $2.4 billion and diluted earnings per share was $1.46. On a non-GAAP(*) basis, gross margin was 56%, operating income was $3.9 billion, net income was $3.5 billion and diluted earnings per share was $2.09.\n“We delivered a record quarter with revenue exceeding the high end of our guidance as Data Center segment sales nearly doubled year-over-year,” said Dr. Lisa Su, AMD chair and CEO. “Demand for our Instinct and EPYC products continued to strengthen, and we expect growth to accelerate further in the fourth quarter as we scale Helios and ‘Venice’ production. With our leadership product portfolio and deep customer and supply chain relationships, we are confident in our ability to sustain very strong revenue growth and expanding profitability over the coming years.”\n“Third quarter revenue grew 45% year-over-year to a record $13.4 billion, while non-GAAP earnings per share grew 74%, demonstrating the significant operating leverage in our business model as our Data Center business drives scale,” said Jean Hu, AMD executive"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 35433,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "ITEM 1A. RISK FACTORS",
+      "source": "0000002488-26-000191",
+      "text": "Belarus, among others. These restrictions may limit our ability to sell certain products or technologies in these markets or to certain customers.\nEvolving U.S. government policy toward semiconductor exports, particularly in the context of national security and foreign policy priorities could adversely affect our business. U.S. regulations under the U.S. Treasury Department’s Outbound Investment Security Program impose restrictions on certain outbound investments by U.S. persons in foreign entities engaged in sensitive technologies, including semiconductors, artificial intelligence and quantum computing, and may prohibit or require notification of certain transactions, which could limit our ability to pursue or structure certain investments or partnerships. In October 2023, the Bureau of Industry and Security (BIS) of the United States Department of Commerce issued requirements for the export of certain advanced computing items to a party located in any of the Country Groups D1, D4 or D5, including any party with an ultimate parent headquartered in Country Group D5, including China (a D5 Country). These controls prevent us from shipping certain AMD Instinct™ integrated circuits, certain AMD EPYC™ “Venice” CPUs and certain AMD Versal™ FPGAs to China, or to customers outside of the United States who are located in D1, D4 or D5, including any party with an ultimate parent headquartered in Country Group D5, without a license.\nBIS may not timely update performance-based licensing thresholds in the 2023 export requirements and/or may issue new licensing requirements and regulatory controls in the future. Accordingly, new products that exceed current licensing thresholds, or even those below"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 36017,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-11-03",
+      "location": "section not recorded",
+      "source": "0000002488-26-000188",
+      "text": "Ryzen™ AI Max PRO 400 Series processors is now available, bringing the performance, memory and software ecosystem developers and creators need to build and run models locally.\n◦ HP, Lenovo, Framework and GMKtec expanded availability of systems powered by AMD Ryzen™ AI Max PRO 400 Series processors.\n◦ AMD debuted the Threadripper Halo Station, powered by the AMD Threadripper 9955WX CPU and AMD Instinct MI350p GPU, able to run trillion-parameter models locally.\nCurrent Outlook\nAMD’s outlook statements are based on current expectations. The following statements are forward-looking and actual results could differ materially depending on market conditions and the factors set forth under “Cautionary Statement” below.\n3\nFor the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. The mid-point of the revenue range represents year-over-year growth of approximately 66% and a sequential increase of approximately 27%. Non-GAAP gross margin is expected to be approximately 55%.\nAMD Teleconference\nAMD will hold a conference call at 2:00 p.m. PT (5:00 p.m. ET) today to discuss its third quarter 2026 financial results. AMD will provide a real-time audio broadcast of the teleconference on the Investor Relations page of its website at www.amd.com.\n4\nRECONCILIATION OF GAAP TO NON-GAAP FINANCIAL MEASURES\n(in millions, except per share data and percentages) (Unaudited)\nThree Months Ended\nSeptember 26, 2026 | June 27, 2026 | September 27, 2025\nGAAP gross profit | $7,210 | $6,203 | $4,780\nGAAP gross margin | 54% | 54% | 52%\nStock-based compensation | 9"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The company is headquartered in Santa Clara, California, as stated in E6. Other major sites are not explicitly mentioned in the provided evidence.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "Where are its other major sites?"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3540,
+    "output": 102,
+    "output_per_s": 79.7
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "no supported claim for AMD",
+    "no supported claim"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "The company is headquartered in Santa Clara, California",
+      "type": "fact",
+      "evidence": [
+        "E6"
+      ],
+      "sources": [
+        "AMD 8-K, period 2026-11-03, section not recorded, 0000002488-26-000188"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.02 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.019,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.023,
+    "generation_s": 4.574,
+    "verifier_s": 0.043,
+    "retry_s": 0.0,
+    "contradiction_s": 0.01,
+    "total_s": 4.65
+  }
+}

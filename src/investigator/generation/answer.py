@@ -7,6 +7,11 @@ the retrieved evidence. No verifier yet.
    missing, abstain). Code checks afterwards, not the LLM: invalid JSON -> one retry, then an error result
    (abstain), and the same for a failed HTTP call (connection error, timeout, HTTP error); cited E-ids that do not exist are removed and recorded; a claim left without a valid citation is
    kept but flagged (unsupported_citation).
+4. verify (verification/verifier.py, no LLM): each claim is checked against its cited evidence; supported facts
+   and inferences are kept, uncertain claims shown apart, unsupported ones moved to rejected_claims. A coverage
+   gap (a named company without a supported claim, or a comparison without a supported inference) triggers one
+   extra retrieval round (a sub-query per missing company, multistep.decompose), a new generation and a second
+   verification.
 3. conflicts: evidence pairs of the same company that mention the same metric (alias table) go through
    contradiction v1; genuine -> conflicts, any other difference label -> explained_differences. At most 10 pairs.
 """
@@ -78,6 +83,7 @@ class Result:
     config: dict
     evidence: list[dict] = field(default_factory=list)
     answer: str = ""
+    draft_answer: str = ""                         # the model's own summary; answer is rebuilt from verified claims
     facts: list[dict] = field(default_factory=list)
     inferences: list[dict] = field(default_factory=list)
     conflicts: list[dict] = field(default_factory=list)
@@ -87,6 +93,12 @@ class Result:
     dropped_citations: list[dict] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)
     tokens: dict = field(default_factory=dict)  # prompt, output, output_per_s (from Ollama)
+    # verifier (verify=True): facts / inferences above then hold only supported claims
+    decision: str | None = None                 # accept | partial | abstain (None: not verified)
+    decision_reasons: list[str] = field(default_factory=list)
+    uncertain_claims: list[dict] = field(default_factory=list)
+    rejected_claims: list[dict] = field(default_factory=list)
+    retried: bool = False
     latency: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
@@ -183,7 +195,7 @@ def call_ollama(messages: list[dict], g: dict) -> tuple[str, dict]:
     """(message content, token counts: prompt_eval_count, eval_count, eval_duration in ns)."""
     r = requests.post(f"{g['ollama_url'].rstrip('/')}/api/chat", timeout=g["timeout_s"], json={
         "model": g["model"], "messages": messages, "think": g["think"], "stream": False, "format": SCHEMA,
-        "options": {"temperature": g["temperature"], "num_ctx": g["num_ctx"]}})
+        "options": {"temperature": g["temperature"], "num_ctx": g["num_ctx"], "seed": g["seed"]}})
     r.raise_for_status()
     body = r.json()
     return body["message"]["content"], {k: body.get(k) for k in ("prompt_eval_count", "eval_count", "eval_duration")}
@@ -263,7 +275,34 @@ def find_conflicts(evidence: list[Evidence], cfg: dict, nli, recast=None,
 
 
 # ---- all steps ----
-def answer_question(question: str, cfg: dict, store, retriever, nli, recast=None) -> Result:
+def more_evidence(question: str, missing: list[str], evidence: list[Evidence], cfg: dict, store,
+                  retriever) -> list[Evidence]:
+    """Extra evidence for the companies the answer did not cover: a sub-query per missing company
+    (multistep.decompose; the question itself if it does not split), new chunks only, top_k/2 per sub-query so the
+    prompt stays inside num_ctx. Numbered after the existing items."""
+    from ..retrieval.multistep import decompose
+    from ..retrieval.router import find_companies
+    terms = retriever.router.company_terms
+    subs = [q for q in decompose(question, terms) if set(find_companies(q, terms)) & set(missing)] or [question]
+    have = {e.chunk_id for e in evidence if e.chunk_id} | {(e.source, e.text) for e in evidence if e.kind == "fact"}
+    k = max(1, cfg["generation"]["top_k_evidence"] // 2)
+    names = {co["ticker"]: co["name"] for co in cfg["corpus"]["companies"]}
+    new: list[Evidence] = []
+    for q in subs:
+        ids = [c for c in retriever.chunk_ids(q, 4 * k) if c not in have][:k]
+        have |= set(ids)
+        for e in number_evidence(store, ids, retriever.facts(q), names):
+            if e.kind == "chunk" or (e.source, e.text) not in have:
+                have.add((e.source, e.text))
+                new.append(e)
+    for i, e in enumerate(new, len(evidence) + 1):
+        e.eid = f"E{i}"
+    return new
+
+
+def answer_question(question: str, cfg: dict, store, retriever, nli, recast=None, verify: bool = True,
+                    verifier=None) -> Result:
+    """verify=True runs the verifier (built from the retriever's facts lookup and company names if not given)."""
     g = cfg["generation"]
     res = Result(question, g["model"], {k: g[k] for k in ("model", "think", "temperature", "num_ctx",
                                                           "top_k_evidence", "timeout_s")})
@@ -271,15 +310,53 @@ def answer_question(question: str, cfg: dict, store, retriever, nli, recast=None
     evidence = build_evidence(question, cfg, store, retriever)
     t1 = time.perf_counter()
     out, gen_s, stats = generate(question, evidence, cfg)
-    res.facts, res.inferences, res.dropped_citations = check_citations(out, evidence)
-    cited = {x for c in res.facts + res.inferences for x in c["evidence"]}
+    facts, inferences, dropped = check_citations(out, evidence)
+    verifier_s = retry_s = 0.0
+    if verify:
+        if verifier is None:
+            from ..verification.verifier import Verifier
+            verifier = Verifier(cfg, nli, retriever.router.facts, retriever.router.company_terms)
+        tv = time.perf_counter()
+        claims, decision = verify_claims(question, out, facts + inferences, evidence, verifier,
+                                         retry_allowed=cfg["verification"]["max_retries"] > 0)
+        verifier_s += time.perf_counter() - tv
+        if decision.decision == "retrieve_more":
+            tr = time.perf_counter()
+            extra = more_evidence(question, decision.missing_companies, evidence, cfg, store, retriever)
+            evidence = evidence + extra
+            out, _, stats = generate(question, evidence, cfg)
+            facts, inferences, dropped = check_citations(out, evidence)
+            tv = time.perf_counter()
+            retry_s = tv - tr
+            claims, decision = verify_claims(question, out, facts + inferences, evidence, verifier, retry_allowed=False)
+            verifier_s += time.perf_counter() - tv
+            res.retried = True
+            after = ("coverage gap closed" if not (decision.missing_companies or decision.needs_inference)
+                     else "coverage gap remains after the retry")  # decision is the post-retry one
+            res.decision_reasons.append(f"retry: {len(extra)} new evidence item(s) added; {after}"
+                                        if extra else f"retry: no new evidence found; {after}")
+        res.decision = decision.decision
+        res.decision_reasons += decision.reasons
+        facts = [c for c in claims if c["verdict"] == "supported" and c["type"] == "fact"]
+        inferences = [c for c in claims if c["verdict"] == "supported" and c["type"] != "fact"]
+        res.uncertain_claims = [c for c in claims if c["verdict"] == "uncertain"]
+        res.rejected_claims = [c for c in claims if c["verdict"] == "unsupported"]
+    res.facts, res.inferences, res.dropped_citations = facts, inferences, dropped
+    cited = {x for c in res.facts + res.inferences + res.uncertain_claims + res.rejected_claims for x in c["evidence"]}
     t2 = time.perf_counter()
     res.conflicts, res.explained_differences = find_conflicts(evidence, cfg, nli, recast, cited)
     t3 = time.perf_counter()
     res.evidence = [asdict(e) for e in evidence]
-    res.answer, res.missing, res.abstain = out["answer"], out["missing"], out["abstain"]
-    if res.abstain and len(res.answer.strip()) < 20:  # the model often writes just "abstain"
+    res.answer, res.missing, res.abstain = out["answer"], out["missing"], out["abstain"] or res.decision == "abstain"
+    res.draft_answer = out["answer"]
+    if res.abstain and (len(res.answer.strip()) < 20 or res.decision == "abstain"):  # the model often writes "abstain"
         res.answer = ABSTAIN_TEXT
+    elif verify:  # the answer says only what the verifier supports
+        res.answer = " ".join(t if t.endswith((".", "!", "?")) else t + "."
+                              for t in (c["text"].strip() for c in res.facts + res.inferences))
+        removed = len(res.rejected_claims) + len(res.uncertain_claims)
+        if res.decision == "partial" and removed:
+            res.answer += f" {removed} claim(s) were removed because the evidence does not support them."
     if "error" in out:
         res.flags.append(out["error"])
     n_in, n_out, dur = stats.get("prompt_eval_count"), stats.get("eval_count"), stats.get("eval_duration")
@@ -287,11 +364,25 @@ def answer_question(question: str, cfg: dict, store, retriever, nli, recast=None
                   "output_per_s": round(n_out / (dur / 1e9), 1) if n_out and dur else None}
     if n_in and n_in >= 0.95 * g["num_ctx"]:
         res.flags.append(f"prompt may be truncated ({n_in} prompt tokens, num_ctx {g['num_ctx']})")
-    n_bad = sum(c["unsupported_citation"] for c in res.facts + res.inferences)
+    n_bad = sum(c["unsupported_citation"] for c in facts + inferences + res.rejected_claims)
     if n_bad:
         res.flags.append(f"{n_bad} claim(s) without a valid citation")
     if res.dropped_citations:
         res.flags.append(f"{len(res.dropped_citations)} invalid citation(s) removed")
     res.latency = {"retrieval_s": round(t1 - t0, 3), "generation_s": round(gen_s, 3),
+                   "verifier_s": round(verifier_s, 3), "retry_s": round(retry_s, 3),
                    "contradiction_s": round(t3 - t2, 3), "total_s": round(t3 - t0, 3)}
     return res
+
+
+def verify_claims(question: str, out: dict, claims: list[dict], evidence: list[Evidence], verifier,
+                  retry_allowed: bool):
+    """Claims with verdict, reasons and NLI scores added; and the answer-level decision."""
+    by_id = {e.eid: e for e in evidence}
+    checked = []
+    for c in claims:
+        v = verifier.check_claim(c, by_id)
+        checked.append({**c, "verdict": v.verdict, "reasons": v.reasons, "numbers_matched": v.numbers_matched,
+                        "entailment": round(v.entailment, 3), "contradiction": round(v.contradiction, 3),
+                        "contradiction_scored": v.scored})
+    return checked, verifier.decide(question, out["abstain"], checked, by_id, retry_allowed)

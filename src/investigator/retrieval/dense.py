@@ -37,6 +37,16 @@ class DenseIndex:
             self.ids = np.concatenate([self.ids, np.asarray(chunk_ids, dtype=np.int64)])
             self.vecs = np.vstack([self.vecs, self._encode(texts)])
 
+    def add_chunks(self, chunks) -> None:
+        """Add (chunk_id, text) pairs: only these are encoded, then appended (same interface as BM25Index)."""
+        chunks = list(chunks)
+        self.add([c for c, _ in chunks], [t for _, t in chunks])
+
+    def remove_chunks(self, chunk_ids) -> None:
+        """Drop these chunks' vectors (demo uploads); nothing is re-encoded."""
+        keep = ~np.isin(self.ids, list(chunk_ids))
+        self.ids, self.vecs = self.ids[keep], self.vecs[keep]
+
     def count_truncated(self, texts: list[str]) -> int:
         """How many texts exceed the model's token limit (bge: 512); the model ignores the rest of those."""
         lengths = (len(ids) for ids in self.model.tokenizer(texts, add_special_tokens=True, verbose=False)["input_ids"])

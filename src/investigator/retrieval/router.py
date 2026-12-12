@@ -83,6 +83,10 @@ class Router:
         if version == "fixed":
             for ticker, names in (products or {}).items():
                 self.company_terms.setdefault(ticker, []).extend(n.lower() for n in names)
+        self.refresh(store)
+
+    def refresh(self, store) -> None:
+        """Re-read the documents and chunks the filters use (after documents were added or removed)."""
         self.docs = [dict(r) for r in store.conn.execute(
             "SELECT doc_id, ticker, form_type, period_of_report FROM documents WHERE file_format != 'xbrl_json'")]
         self.doc_chunks: dict[int, list[int]] = defaultdict(list)

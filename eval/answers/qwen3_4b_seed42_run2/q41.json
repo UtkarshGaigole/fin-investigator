@@ -1,0 +1,191 @@
+{
+  "query_id": "q41",
+  "question": "iPhone sales: December 2025 quarter vs June 2026 quarter, how big was the drop?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30797,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000006",
+      "text": "during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and Services.\nApple Inc. | Q1 2026 Form 10-Q | 14\nProducts and Services Performance\nThe following table shows net sales by category for the three months ended December 27, 2025 and December 28, 2024 (dollars in millions):\nThree Months Ended\nDecember 27, 2025 | December 28, 2024 | Change\niPhone | $85,269 | $69,138 | 23%\nMac | 8,386 | 8,987 | (7)%\niPad | 8,595 | 8,088 | 6%\nWearables, Home and Accessories | 11,493 | 11,747 | (2)%\nServices | 30,013 | 26,340 | 14%\nTotal net sales | $143,756 | $124,300 | 16%\niPhone\niPhone net sales increased during the first quarter of 2026 compared to the same quarter in 2025 due to higher net sales of Pro models.\nMac\nMac net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of laptops and desktops.\niPad\niPad net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPad and iPad Pro, partially offset by lower net sales of iPad mini®.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of Wearables.\nServices\nServices net sales increased during the first"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 30662,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000020",
+      "text": "and nine-month periods ended June 27, 2026 and June 28, 2025 (dollars in millions):\nThree Months Ended | Nine Months Ended\nJune 27, 2026 | June 28, 2025 | Change | June 27, 2026 | June 28, 2025 | Change\niPhone | $54,252 | $44,582 | 22% | $196,515 | $160,561 | 22%\nMac | 10,352 | 8,046 | 29% | 27,137 | 24,982 | 9%\niPad | 6,191 | 6,581 | (6)% | 21,700 | 21,071 | 3%\nWearables, Home and Accessories | 7,883 | 7,404 | 6% | 27,277 | 26,673 | 2%\nServices | 30,739 | 27,423 | 12% | 91,728 | 80,408 | 14%\nTotal net sales | $109,417 | $94,036 | 16% | $364,357 | $313,695 | 16%\niPhone\niPhone net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales of Pro models.\nMac\nMac net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 due to higher net sales of laptops.\niPad\niPad net sales decreased during the third quarter of 2026 compared to the third quarter of 2025 primarily due to lower net sales of iPad mini® and iPad Air®. Year-over-year iPad net sales increased during the first nine months of 2026 primarily due to higher net sales of iPad, partially offset by lower net sales of iPad mini.\nWearables, Home and Accessories\nWearables, Home and Accessories"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30847,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-06-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-25-000073",
+      "text": "during the third quarter and first nine months of 2025 compared to the same periods in 2024 due primarily to higher net sales of iPhone and Services. The strength in the yen relative to the U.S. dollar had a favorable year-over-year impact on Japan net sales during the third quarter of 2025.\nRest of Asia Pacific\nRest of Asia Pacific net sales increased during the third quarter and first nine months of 2025 compared to the same periods in 2024 due primarily to higher net sales of Services and iPhone.\nApple Inc. | Q3 2025 Form 10-Q | 14\nProducts and Services Performance\nThe following table shows net sales by category for the three- and nine-month periods ended June 28, 2025 and June 29, 2024 (dollars in millions):\nThree Months Ended | Nine Months Ended\nJune 28, 2025 | June 29, 2024 | Change | June 28, 2025 | June 29, 2024 | Change\niPhone | $44,582 | $39,296 | 13% | $160,561 | $154,961 | 4%\nMac | 8,046 | 7,009 | 15% | 24,982 | 22,240 | 12%\niPad | 6,581 | 7,162 | (8)% | 21,071 | 19,744 | 7%\nWearables, Home and Accessories | 7,404 | 8,097 | (9)% | 26,673 | 27,963 | (5)%\nServices | 27,423 | 24,213 | 13% | 80,408 | 71,197 | 13%\nTotal net sales | $94,036 | $85,777 | 10% | $313,695 | $296,105 | 6%\niPhone\niPhone net sales increased during the third quarter and first nine months"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 30777,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "location": "Item 1. Financial Statements",
+      "source": "0000320193-26-000006",
+      "text": "year is the 52- or 53-week period that ends on the last Saturday of September. An additional week is included in the first fiscal quarter every five or six years to realign the Company’s fiscal quarters with calendar quarters. The Company’s fiscal years 2026 and 2025 span 52 weeks each. Unless otherwise stated, references to particular years, quarters, months and periods refer to the Company’s fiscal years ended in September and the associated quarters, months and periods of those fiscal years.\nNote 2 – Revenue\nThe following table shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for the three months ended December 27, 2025 and December 28, 2024 (in millions):\nThree Months Ended\nDecember 27, 2025 | December 28, 2024\niPhone ® | $85,269 | $69,138\nMac ® | 8,386 | 8,987\niPad ® | 8,595 | 8,088\nWearables, Home and Accessories | 11,493 | 11,747\nServices | 30,013 | 26,340\nTotal net sales | $143,756 | $124,300\nPortion of total net sales that was included in deferred revenue as of the beginning of the period | $4,050 | $3,690\nThe Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment in Note 10, “Segment Information” for the three months ended December 27, 2025 and December 28, 2024, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales.\nAs of December 27, 2025 and September 27, 2025, the Company had"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30660,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000020",
+      "text": "Change | June 27, 2026 | June 28, 2025 | Change\nAmericas | $45,781 | $41,198 | 11% | $149,403 | $134,161 | 11%\nEurope | 29,395 | 24,014 | 22% | 95,596 | 82,329 | 16%\nGreater China | 18,816 | 15,369 | 22% | 64,839 | 49,884 | 30%\nJapan | 6,554 | 5,782 | 13% | 24,368 | 22,067 | 10%\nRest of Asia Pacific | 8,871 | 7,673 | 16% | 30,151 | 25,254 | 19%\nTotal net sales | $109,417 | $94,036 | 16% | $364,357 | $313,695 | 16%\nAmericas\nAmericas net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone, Services and Mac.\nEurope\nEurope net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone, Services and Mac. The strength in foreign currencies relative to the U.S. dollar had a net favorable year-over-year impact on Europe net sales during the first nine months of 2026.\nGreater China\nGreater China net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone. The strength in the renminbi relative to the U.S. dollar had a favorable year-over-year impact on Greater China net sales during the third quarter and first nine months of 2026."
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 30796,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000006",
+      "text": "38%\nJapan | 9,413 | 8,987 | 5%\nRest of Asia Pacific | 12,142 | 10,291 | 18%\nTotal net sales | $143,756 | $124,300 | 16%\nAmericas\nAmericas net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and Services.\nEurope\nEurope net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and Services. The strength in foreign currencies relative to the U.S. dollar had a net favorable year-over-year impact on Europe net sales during the first quarter of 2026.\nGreater China\nGreater China net sales increased during the first quarter of 2026 compared to the same quarter in 2025 due to higher net sales of iPhone.\nJapan\nJapan net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and iPad. The weakness in the yen relative to the U.S. dollar had an unfavorable year-over-year impact on Japan net sales during the first quarter of 2026.\nRest of Asia Pacific\nRest of Asia Pacific net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and Services.\nApple Inc. | Q1 2026 Form 10-Q | 14\nProducts and Services Performance\nThe following table shows net sales by category for the three months ended December"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 30730,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000013",
+      "text": "17,814 | 16,285 | 9%\nRest of Asia Pacific | 9,138 | 7,290 | 25% | 21,280 | 17,581 | 21%\nTotal net sales | $111,184 | $95,359 | 17% | $254,940 | $219,659 | 16%\nAmericas\nAmericas net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 due to higher net sales of iPhone and Services. The strength in foreign currencies relative to the U.S. dollar had a favorable year-over-year impact on Americas net sales during the second quarter of 2026.\nEurope\nEurope net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone and Services. The strength in foreign currencies relative to the U.S. dollar had a net favorable year-over-year impact on Europe net sales during the second quarter and first six months of 2026.\nGreater China\nGreater China net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 due to higher net sales of iPhone. The strength in the renminbi relative to the U.S. dollar had a favorable year-over-year impact on Greater China net sales during the second quarter of 2026.\nApple Inc. | Q2 2026 Form 10-Q | 14\nJapan\nJapan net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone."
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 30661,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000020",
+      "text": "first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone. The strength in the renminbi relative to the U.S. dollar had a favorable year-over-year impact on Greater China net sales during the third quarter and first nine months of 2026.\nApple Inc. | Q3 2026 Form 10-Q | 14\nJapan\nJapan net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 due to higher net sales of iPhone. The weakness in the yen relative to the U.S. dollar had an unfavorable year-over-year impact on Japan net sales during the third quarter and first nine months of 2026.\nRest of Asia Pacific\nRest of Asia Pacific net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone, Services and Mac. The strength in foreign currencies relative to the U.S. dollar had a net favorable year-over-year impact on Rest of Asia Pacific net sales during the third quarter of 2026.\nProducts and Services Performance\nThe following table shows net sales by category for the three- and nine-month periods ended June 27, 2026 and June 28, 2025 (dollars in millions):\nThree Months Ended | Nine Months Ended\nJune 27, 2026 | June 28, 2025 | Change | June 27, 2026 | June 28, 2025 | Change\niPhone | $54,252 | $44,582 | 22% | $196,515 |"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 30827,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-06-28",
+      "location": "Item 1. Financial Statements",
+      "source": "0000320193-25-000073",
+      "text": "sales that was previously deferred, for the three- and nine-month periods ended June 28, 2025 and June 29, 2024 (in millions):\nThree Months Ended | Nine Months Ended\nJune 28, 2025 | June 29, 2024 | June 28, 2025 | June 29, 2024\niPhone ® | $44,582 | $39,296 | $160,561 | $154,961\nMac ® | 8,046 | 7,009 | 24,982 | 22,240\niPad ® | 6,581 | 7,162 | 21,071 | 19,744\nWearables, Home and Accessories | 7,404 | 8,097 | 26,673 | 27,963\nServices | 27,423 | 24,213 | 80,408 | 71,197\nTotal net sales | $94,036 | $85,777 | $313,695 | $296,105\nPortion of total net sales that was included in deferred revenue as of the beginning of the period | $4,015 | $3,405 | $6,958 | $6,541\nThe Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment in Note 10, “Segment Information and Geographic Data” for the three- and nine-month periods ended June 28, 2025 and June 29, 2024, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales.\nAs of June 28, 2025 and September 28, 2024, the Company had total deferred revenue of $13.6 billion and $12.8 billion, respectively. As of June 28, 2025, the Company expects 66% of total deferred revenue to be realized in less than a year, 23% within one-to-two years, 9% within two-to-three years and 2% in greater than three years.\nApple Inc. | Q3 2025 Form 10-Q"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 30638,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 1. Financial Statements",
+      "source": "0000320193-26-000020",
+      "text": "net sales, as well as the portion of total net sales that was previously deferred, for the three- and nine-month periods ended June 27, 2026 and June 28, 2025 (in millions):\nThree Months Ended | Nine Months Ended\nJune 27, 2026 | June 28, 2025 | June 27, 2026 | June 28, 2025\niPhone ® | $54,252 | $44,582 | $196,515 | $160,561\nMac ® | 10,352 | 8,046 | 27,137 | 24,982\niPad ® | 6,191 | 6,581 | 21,700 | 21,071\nWearables, Home and Accessories | 7,883 | 7,404 | 27,277 | 26,673\nServices | 30,739 | 27,423 | 91,728 | 80,408\nTotal net sales | $109,417 | $94,036 | $364,357 | $313,695\nPortion of total net sales that was included in deferred revenue as of the beginning of the period | $4,086 | $4,015 | $7,260 | $6,958\nThe Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment in Note 10, “Segment Information” for the three- and nine-month periods ended June 27, 2026 and June 28, 2025, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales.\nAs of June 27, 2026 and September 27, 2025, the Company had total deferred revenue of $14.9 billion and $13.7 billion, respectively. As of June 27, 2026, the Company expects 64% of total deferred revenue to be realized in less than a year, 23% within one-to-two years, 11% within two-to-three years and 2% in greater than three years."
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 30731,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000013",
+      "text": "on Greater China net sales during the second quarter of 2026.\nApple Inc. | Q2 2026 Form 10-Q | 14\nJapan\nJapan net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone. The weakness in the yen relative to the U.S. dollar had an unfavorable year-over-year impact on Japan net sales during the first six months of 2026.\nRest of Asia Pacific\nRest of Asia Pacific net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to higher net sales of iPhone and Services. The strength in foreign currencies relative to the U.S. dollar had a net favorable year-over-year impact on Rest of Asia Pacific net sales during the second quarter of 2026.\nProducts and Services Performance\nThe following table shows net sales by category for the three- and six-month periods ended March 28, 2026 and March 29, 2025 (dollars in millions):\nThree Months Ended | Six Months Ended\nMarch 28, 2026 | March 29, 2025 | Change | March 28, 2026 | March 29, 2025 | Change\niPhone | $56,994 | $46,841 | 22% | $142,263 | $115,979 | 23%\nMac | 8,399 | 7,949 | 6% | 16,785 | 16,936 | (1)%\niPad | 6,914 | 6,402 | 8% | 15,509 | 14,490 | 7%\nWearables, Home and Accessories | 7,901 | 7,522 | 5% | 19,394 |"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 30846,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-06-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-25-000073",
+      "text": "13% | 22,067 | 19,126 | 15%\nRest of Asia Pacific | 7,673 | 6,390 | 20% | 25,254 | 23,275 | 9%\nTotal net sales | $94,036 | $85,777 | 10% | $313,695 | $296,105 | 6%\nAmericas\nAmericas net sales increased during the third quarter and first nine months of 2025 compared to the same periods in 2024 due primarily to higher net sales of iPhone and Services. The weakness in foreign currencies relative to the U.S. dollar had an unfavorable year-over-year impact on Americas net sales during the third quarter and first nine months of 2025.\nEurope\nEurope net sales increased during the third quarter and first nine months of 2025 compared to the same periods in 2024 due primarily to higher net sales of Services and iPhone.\nGreater China\nGreater China net sales increased during the third quarter of 2025 compared to the third quarter of 2024 due primarily to higher net sales of iPhone and Mac. Greater China net sales decreased during the first nine months of 2025 compared to the same period in 2024 due to lower net sales of iPhone, partially offset by higher net sales of Mac.\nJapan\nJapan net sales increased during the third quarter and first nine months of 2025 compared to the same periods in 2024 due primarily to higher net sales of iPhone and Services. The strength in the yen relative to the U.S. dollar had a favorable year-over-year impact on Japan net sales during the third quarter"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The question asks for the drop in iPhone sales from December 2025 quarter to June 2026 quarter. Let's analyze the evidence to find the relevant numbers for these two quarters.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 6465,
+    "output": 67,
+    "output_per_s": 69.8
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "retry: 4 new evidence item(s) added; coverage gap remains after the retry",
+    "no supported comparison",
+    "no supported claim"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.034,
+    "generation_s": 6.692,
+    "verifier_s": 0.194,
+    "retry_s": 3.784,
+    "contradiction_s": 0.008,
+    "total_s": 10.712
+  }
+}

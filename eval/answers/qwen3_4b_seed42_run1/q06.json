@@ -1,0 +1,292 @@
+{
+  "query_id": "q06",
+  "question": "Does Apple rely on just one or a handful of vendors for some of its parts, and why does that matter?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30646,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 1. Financial Statements",
+      "source": "0000320193-26-000020",
+      "text": "the sale of components to these vendors who manufacture subassemblies or assemble final products for the Company. The Company purchases these components directly from suppliers. The Company does not reflect the sale of these components in products net sales. Rather, the Company recognizes any gain on these sales as a reduction of products cost of sales when the related final products are sold by the Company. As of June 27, 2026, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 47% and 22%. As of September 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 46% and 23%.\nNote 5 – Condensed Consolidated Financial Statement Details\nThe following tables show the Company’s condensed consolidated financial statement details as of June 27, 2026 and September 27, 2025 (in millions):\nInventories\nJune 27, 2026 | September 27, 2025\nComponents | $7,645 | $2,124\nFinished goods | 3,447 | 3,594\nTotal inventories | $11,092 | $5,718\nProperty, Plant and Equipment, Net\nJune 27, 2026 | September 27, 2025\nGross property, plant and equipment | $128,175 | $125,848\nAccumulated depreciation | ( 76,744 ) | ( 76,014 )\nTotal property, plant and equipment, net | $51,431 | $49,834\nApple Inc. | Q3 2026 Form 10-Q | 9\nIntangible Assets, Net\nJune 27, 2026 | September 27, 2025\nGross intangible assets | $38,220 | $24,950\nAccumulated amortization | ( 12,803 ) | ("
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 30785,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "location": "Item 1. Financial Statements",
+      "source": "0000320193-26-000006",
+      "text": "as of December 27, 2025 and September 27, 2025, respectively. The Company requires third-party credit support or collateral from certain customers to limit credit risk.\nVendor Non-Trade Receivables\nThe Company has non-trade receivables from certain of its manufacturing vendors resulting from the sale of components to these vendors who manufacture subassemblies or assemble final products for the Company. The Company purchases these components directly from suppliers. The Company does not reflect the sale of these components in products net sales. Rather, the Company recognizes any gain on these sales as a reduction of products cost of sales when the related final products are sold by the Company. As of December 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 47% and 26%. As of September 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 46% and 23%.\nNote 5 – Condensed Consolidated Financial Statement Details\nThe following table shows the Company’s condensed consolidated financial statement details as of December 27, 2025 and September 27, 2025 (in millions):\nProperty, Plant and Equipment, Net\nDecember 27, 2025 | September 27, 2025\nGross property, plant and equipment | $127,320 | $125,848\nAccumulated depreciation | ( 77,161 ) | ( 76,014 )\nTotal property, plant and equipment, net | $50,159 | $49,834\nApple Inc. | Q1 2026 Form 10-Q | 9\nNote 6 – Debt\nCommercial Paper\nThe Company issues"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30870,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "8-K",
+      "period": "2026-11-02",
+      "location": "section not recorded",
+      "source": "0000320193-26-000024",
+      "text": "More information on these risks and other potential factors that could affect the Company’s business, reputation, results of operations, financial condition, and stock price is included in the Company’s filings with the SEC, including in the “Risk Factors” and “Management’s Discussion and Analysis of Financial Condition and Results of Operations” sections of the Company’s most recently filed periodic reports on Form 10-K and Form 10-Q and subsequent filings. The Company assumes no obligation to update any forward-looking statements, which speak only as of the date they are made.\nApple revolutionized personal technology with the introduction of the Macintosh in 1984. Today, Apple leads the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\nPress Contact:\nNick Leahy\nApple\nnleahy@apple.com\n(408) 862-5012\nInvestor Relations Contact:\nSuhasini Chandramouli\nApple\nsuhasini@apple.com\n(408) 974-3123\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n© 2026 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 30897,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "8-K",
+      "period": "2026-01-29",
+      "location": "section not recorded",
+      "source": "0000320193-26-000005",
+      "text": "revolutionized personal technology with the introduction of the Macintosh in 1984. Today, Apple leads the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\nPress Contact:\nJosh Rosenstock\nApple\njrosenstock@apple.com\n(408) 862-1142\nInvestor Relations Contact:\nSuhasini Chandramouli\nApple\nsuhasini@apple.com\n(408) 974-3123\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n© 2026 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)\nThree Months Ended\nDecember 27, 2025 | December 28, 2024\nNet sales:\nProducts | $113,743 | $97,960\nServices | 30,013 | 26,340\nTotal net sales (1) | 143,756 | 124,300\nCost of sales:\nProducts | 67,478 | 59,447\nServices | 7,047 | 6,578\nTotal cost of sales | 74,525 | 66,025\nGross margin | 69,231 | 58,275\nOperating expenses:\nResearch and development | 10,887 | 8,268\nSelling, general and administrative | 7,492 | 7,175\nTotal"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30291,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 1. Business",
+      "source": "0000320193-26-000026",
+      "text": "content, such as books, music, video, games and podcasts.\nThe Company also offers digital content through subscription-based services, including Apple Arcade®, a game service; Apple Fitness+®, a personalized fitness service; Apple Music®, which offers users a curated listening experience with on-demand radio stations; Apple News+®, a news and magazine service; and Apple TV®, which offers exclusive original content and live sports.\nPayment Services\nThe Company offers payment services, including Apple Card®, a co-branded credit card, and Apple Pay®, a cashless payment service.\nSegments\nThe Company manages its business primarily on a geographic basis. The Company’s reportable segments consist of the Americas, Europe, Greater China, Japan and Rest of Asia Pacific. Americas includes both North and South America. Europe includes European countries, as well as India, the Middle East and Africa. Greater China includes China mainland, Hong Kong and Taiwan. Rest of Asia Pacific includes Australia, New Zealand and those Asian countries not included in the Company’s other reportable segments. Although the reportable segments provide similar hardware and software products and similar services, each one is managed separately to better align with the location of the Company’s customers and distribution partners and the unique market dynamics of each geographic region.\nMarkets and Distribution\nThe Company’s customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets. The Company sells its products and resells third-party products in most of its major markets directly to customers through its retail and online stores and its direct sales force. The Company"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 30879,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "8-K",
+      "period": "2026-07-30",
+      "location": "section not recorded",
+      "source": "0000320193-26-000018",
+      "text": "the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\nPress Contact:\nJosh Rosenstock\nApple\njrosenstock@apple.com\n(408) 862-1142\nInvestor Relations Contact:\nSuhasini Chandramouli\nApple\nsuhasini@apple.com\n(408) 974-3123\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n© 2026 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)\nThree Months Ended | Nine Months Ended\nJune 27, 2026 | June 28, 2025 | June 27, 2026 | June 28, 2025\nNet sales:\nProducts | $78,678 | $66,613 | $272,629 | $233,287\nServices | 30,739 | 27,423 | 91,728 | 80,408\nTotal net sales (1) | 109,417 | 94,036 | 364,357 | 313,695\nCost of sales:\nProducts | 47,153 | 43,620 | 163,810 | 147,097\nServices | 7,494 | 6,698 | 21,765 | 19,738\nTotal cost of sales | 54,647 | 50,318 | 185,575 | 166,835\nGross margin"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 30888,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "8-K",
+      "period": "2026-04-30",
+      "location": "section not recorded",
+      "source": "0000320193-26-000011",
+      "text": "and Analysis of Financial Condition and Results of Operations” sections of the Company’s most recently filed periodic reports on Form 10-K and Form 10-Q and subsequent filings. The Company assumes no obligation to update any forward-looking statements, which speak only as of the date they are made.\nApple revolutionized personal technology with the introduction of the Macintosh in 1984. Today, Apple leads the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\nPress Contact:\nJosh Rosenstock\nApple\njrosenstock@apple.com\n(408) 862-1142\nInvestor Relations Contact:\nSuhasini Chandramouli\nApple\nsuhasini@apple.com\n(408) 974-3123\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n© 2026 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)\nThree Months Ended | Six Months Ended\nMarch 28, 2026 | March 29, 2025 | March 28, 2026 | March 29, 2025\nNet sales:\nProducts | $80,208"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 30472,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 1. Business",
+      "source": "0000320193-25-000079",
+      "text": "fitness service; Apple Music®, which offers users a curated listening experience with on-demand radio stations; Apple News+®, a news and magazine service; and Apple TV®, which offers exclusive original content and live sports.\nPayment Services\nThe Company offers payment services, including Apple Card®, a co-branded credit card, and Apple Pay®, a cashless payment service.\nSegments\nThe Company manages its business primarily on a geographic basis. The Company’s reportable segments consist of the Americas, Europe, Greater China, Japan and Rest of Asia Pacific. Americas includes both North and South America. Europe includes European countries, as well as India, the Middle East and Africa. Greater China includes China mainland, Hong Kong and Taiwan. Rest of Asia Pacific includes Australia, New Zealand and those Asian countries not included in the Company’s other reportable segments. Although the reportable segments provide similar hardware and software products and similar services, each one is managed separately to better align with the location of the Company’s customers and distribution partners and the unique market dynamics of each geographic region.\nMarkets and Distribution\nThe Company’s customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets. The Company sells its products and resells third-party products in most of its major markets directly to customers through its retail and online stores and its direct sales force. The Company sells its services in the same markets through its various service platforms. The Company also employs a variety of indirect distribution channels, such as third-party cellular network carriers"
+    }
+  ],
+  "answer": "Apple relies on two vendors that individually represent 10% or more of total vendor non-trade receivables. The largest vendor accounted for 47% of total vendor non-trade receivables as of June 27, 2026. The second largest vendor accounted for 22% of total vendor non-trade receivables as of June 27, 2026. The largest vendor accounted for 46% of total vendor non-trade receivables as of September 27, 2025. The second largest vendor accounted for 23% of total vendor non-trade receivables as of September 27, 2025. 1 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "Apple relies on two vendors that individually represent 10% or more of total vendor non-trade receivables, with the largest vendor accounting for 47% and the second largest for 22% (as of June 27, 2026) or 46% and 23% (as of September 27, 2025). This concentration matters because it indicates significant dependency on a small number of suppliers, which could increase supply chain risks and financial exposure if these vendors face disruptions.",
+  "facts": [
+    {
+      "text": "Apple relies on two vendors that individually represent 10% or more of total vendor non-trade receivables",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "sources": [
+        "AAPL 10-Q, period 2026-06-27, Item 1. Financial Statements, 0000320193-26-000020",
+        "AAPL 10-Q, period 2025-12-27, Item 1. Financial Statements, 0000320193-26-000006"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.004,
+      "contradiction": 0.005,
+      "contradiction_scored": [
+        "As of June 27, 2026, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 47% and 22%.",
+        "As of September 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 46% and 23%.",
+        "As of December 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 47% and 26%.",
+        "As of September 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 46% and 23%."
+      ]
+    },
+    {
+      "text": "The largest vendor accounted for 47% of total vendor non-trade receivables as of June 27, 2026",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "AAPL 10-Q, period 2026-06-27, Item 1. Financial Statements, 0000320193-26-000020"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.001,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "As of June 27, 2026, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 47% and 22%."
+      ]
+    },
+    {
+      "text": "The second largest vendor accounted for 22% of total vendor non-trade receivables as of June 27, 2026",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "AAPL 10-Q, period 2026-06-27, Item 1. Financial Statements, 0000320193-26-000020"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.013,
+      "contradiction": 0.002,
+      "contradiction_scored": [
+        "As of June 27, 2026, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 47% and 22%."
+      ]
+    },
+    {
+      "text": "The largest vendor accounted for 46% of total vendor non-trade receivables as of September 27, 2025",
+      "type": "fact",
+      "evidence": [
+        "E2"
+      ],
+      "sources": [
+        "AAPL 10-Q, period 2025-12-27, Item 1. Financial Statements, 0000320193-26-000006"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.001,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "As of September 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 46% and 23%."
+      ]
+    },
+    {
+      "text": "The second largest vendor accounted for 23% of total vendor non-trade receivables as of September 27, 2025",
+      "type": "fact",
+      "evidence": [
+        "E2"
+      ],
+      "sources": [
+        "AAPL 10-Q, period 2025-12-27, Item 1. Financial Statements, 0000320193-26-000006"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.013,
+      "contradiction": 0.002,
+      "contradiction_scored": [
+        "As of September 27, 2025, the Company had two vendors that individually represented 10% or more of total vendor non-trade receivables, which accounted for 46% and 23%."
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "cost of revenue",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Rather, the Company recognizes any gain on these sales as a reduction of products cost of sales when the related final products are sold by the Company.",
+        "source": "AAPL 10-Q, period 2026-06-27, Item 1. Financial Statements, 0000320193-26-000020"
+      },
+      "b": {
+        "eid": "E2",
+        "text": "Rather, the Company recognizes any gain on these sales as a reduction of products cost of sales when the related final products are sold by the Company.",
+        "source": "AAPL 10-Q, period 2025-12-27, Item 1. Financial Statements, 0000320193-26-000006"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [
+    "Why does this concentration matter beyond supply chain risks (e.g., financial exposure, strategic implications)"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4029,
+    "output": 480,
+    "output_per_s": 79.9
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "1 claim(s) not supported"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "This concentration matters because it indicates significant dependency on a small number of suppliers",
+      "type": "inference",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "sources": [
+        "AAPL 10-Q, period 2026-06-27, Item 1. Financial Statements, 0000320193-26-000020",
+        "AAPL 10-Q, period 2025-12-27, Item 1. Financial Statements, 0000320193-26-000006"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.018,
+    "generation_s": 9.35,
+    "verifier_s": 0.235,
+    "retry_s": 0.0,
+    "contradiction_s": 0.011,
+    "total_s": 9.614
+  }
+}

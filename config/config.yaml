@@ -138,9 +138,18 @@ generation:
   model: qwen3:4b
   think: false          # Qwen3's reasoning mode: off for speed and clean JSON
   temperature: 0
+  seed: 42              # fixed sampling seed: temperature 0 alone gave different outputs between runs
   num_ctx: 8192         # Ollama's default context is smaller and silently truncates the prompt
   top_k_evidence: 8     # chunks from the router; facts-lookup hits are added on top
   timeout_s: 120
+
+verification:
+  # Independent verifier (verification/verifier.py, no LLM). Fixed before evaluation; not tuned on test data.
+  entailment: 0.5            # NLI entailment for "supported" when no number decides
+  contradiction: 0.5         # NLI contradiction at or above this -> unsupported
+  number_tolerance: 0.005    # a fact's number vs the cited number (0.5%)
+  inference_tolerance: 0.01  # an inference's number vs a ratio / difference / percent change (1%)
+  max_retries: 1             # extra retrieval rounds on a coverage gap
 
 contradiction:
   # Rules of contradiction/nli.py. v1 = the official result (entity, period, scope, rounding, recast, NLI);

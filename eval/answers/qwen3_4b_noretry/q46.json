@@ -1,0 +1,249 @@
+{
+  "query_id": "q46",
+  "question": "Why does Microsoft's fiscal 2025 'Depreciation, amortization, and other' show a different figure in its newer cash flow statement?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 31371,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 8",
+      "source": "0000950170-25-100235",
+      "text": "6,417\nOther | 72 | 45 | 119\nTotal | $281,724 | $245,122 | $211,915\nOur Microsoft Cloud revenue, which includes Microsoft 365 Commercial cloud, Azure and other cloud services, the commercial portion of LinkedIn, and Dynamics 365, was $168.9 billion, $137.7 billion, and $111.6 billion in fiscal years 2025, 2024, and 2023, respectively. These amounts are included in Microsoft 365 Commercial products and cloud services, Server products and cloud services, LinkedIn, and Dynamics products and cloud services in the table above.\nAssets are not allocated to segments for internal reporting presentations. A portion of amortization and depreciation is included with various other costs in an overhead allocation to each segment. It is impracticable for us to separately identify the amount of amortization and depreciation by segment that is included in the measure of segment profit or loss.\nLong-lived assets, excluding financial instruments and tax assets, classified by the location of the controlling statutory company and with countries over 10% of the total shown separately, were as follows:\n(In millions)\nJune 30, | 2025 | 2024 | 2023\nUnited States | $230,069 | $186,106 | $114,380\nOther countries | 141,833 | 115,263 | 72,859\nTotal | $371,902 | $301,369 | $187,239\n85\nPART II\nItem 8\nREPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM\nTo the Stockholders and the Board of Directors of Microsoft Corporation\nOpinion on the Financial Statements\nWe have audited the accompanying consolidated balance sheets of Microsoft Corporation and subsidiaries (the \"Company\") as of June 30, 2025 and"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 31777,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-12-31",
+      "location": "Item 1",
+      "source": "0001193125-26-027207",
+      "text": "3,548\nDynamics products and cloud services | 2,204 | 1,913 | 4,340 | 3,762\nEnterprise and partner services | 2,038 | 1,892 | 4,060 | 3,820\nOther | 6 | 10 | 9 | 20\nTotal | $81,273 | $69,632 | $158,946 | $135,217\nOur Microsoft Cloud revenue, which includes Microsoft 365 Commercial cloud, Azure and other cloud services, the commercial portion of LinkedIn, and Dynamics 365, was $51.5 billion and $100.6 billion for the three and six months ended December 31, 2025, respectively, and $40.9 billion and $79.8 billion for the three and six months ended December 31, 2024, respectively. These amounts are included in Server products and cloud services, Microsoft 365 Commercial products and cloud services, LinkedIn, and Dynamics products and cloud services in the table above.\nAssets are not allocated to segments for internal reporting presentations. A portion of amortization and depreciation is included with various other costs in an overhead allocation to each segment. It is impracticable for us to separately identify the amount of amortization and depreciation by segment that is included in the measure of segment profit or loss.\n28\nPART I\nItem 1\nREPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM\nTo the Stockholders and the Board of Directors of Microsoft Corporation\nResults of Review of Interim Financial Information\nWe have reviewed the accompanying consolidated balance sheet of Microsoft Corporation and subsidiaries (the \"Company\") as of December 31, 2025, the related consolidated statements of income, comprehensive income, cash flows, and stockholders’ equity for the"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 31730,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-12-31",
+      "location": "Item 1",
+      "source": "0001193125-26-027207",
+      "text": "in this Form 10-Q should be read in conjunction with information included in the Microsoft Corporation fiscal year 2025 Form 10-K filed with the U.S. Securities and Exchange Commission on July 30, 2025.\nWe have recast certain prior period amounts on our consolidated cash flows statements to conform to the current period presentation. The recast of these prior period amounts had no impact on our consolidated balance sheets, consolidated income statements, or net cash from (used in) operations, investing, or financing on our consolidated cash flows statements.\nPrinciples of Consolidation\nThe consolidated financial statements include the accounts of Microsoft Corporation and its subsidiaries. Intercompany transactions and balances have been eliminated.\nEstimates and Assumptions\nPreparing financial statements requires management to make estimates and assumptions that affect the reported amounts of assets, liabilities, revenue, and expenses. Examples of estimates and assumptions include: for revenue recognition, determining the nature and timing of satisfaction of performance obligations, and determining the standalone selling price of performance obligations, variable consideration, and other obligations such as product returns and refunds; loss contingencies; the fair value of and/or potential impairment of goodwill and intangible assets for our reporting units; product life cycles; useful lives of our tangible and intangible assets; allowances for doubtful accounts; stock-based compensation forfeiture rates; when technological feasibility is achieved for our products; the potential outcome of uncertain tax positions that have been recognized in our consolidated financial statements or tax returns; and determining the timing and amount of impairments for investments. Actual results and"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31932,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-09-30",
+      "location": "Item 1",
+      "source": "0001193125-25-256321",
+      "text": "partner services | 2,022 | 1,928\nOther | 3 | 10\nTotal | $77,673 | $65,585\nOur Microsoft Cloud revenue, which includes Microsoft 365 Commercial cloud, Azure and other cloud services, the commercial portion of LinkedIn, and Dynamics 365, was $49.1 billion and $38.9 billion for the three months ended September 30, 2025 and 2024, respectively. These amounts are included in Server products and cloud services, Microsoft 365 Commercial products and cloud services, LinkedIn, and Dynamics products and cloud services in the table above.\nAssets are not allocated to segments for internal reporting presentations. A portion of amortization and depreciation is included with various other costs in an overhead allocation to each segment. It is impracticable for us to separately identify the amount of amortization and depreciation by segment that is included in the measure of segment profit or loss.\nNOTE 17 — SUBSEQUENT EVENT\nOn October 28, 2025, we signed a new definitive agreement with OpenAI that extends our partnership and continues to build on our shared vision to advance artificial intelligence responsibly and make its benefits broadly accessible. Additionally, OpenAI has formed a public benefit corporation (“PBC”) and completed a recapitalization. As a result of the recapitalization, Microsoft holds approximately 27 percent in the PBC on an as-converted diluted basis. Under the new agreement, OpenAI has contracted to purchase an incremental $250 billion of Azure services, and Microsoft will no longer have a right of first refusal to be OpenAI's compute provider.\nWe will continue to account for"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 31887,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-09-30",
+      "location": "Item 1",
+      "source": "0001193125-25-256321",
+      "text": "2025 | 2024\nOperations\nNet income | $27,747 | $24,667\nAdjustments to reconcile net income to net cash from operations:\nDepreciation, amortization, and other | 13,061 | 7,383\nStock-based compensation expense | 2,983 | 2,832\nNet recognized gains on investments and derivatives | ( 1,007) | ( 125)\nDeferred income taxes | 2,491 | ( 1,433)\nChanges in operating assets and liabilities:\nAccounts receivable | 16,490 | 14,037\nInventories | ( 192) | ( 373)\nOther current assets | ( 1,162) | ( 82)\nOther long-term assets | ( 394) | ( 1,761)\nAccounts payable | ( 614) | ( 916)\nUnearned revenue | ( 5,418) | ( 5,553)\nIncome taxes | ( 2,944) | 1,016\nOther current liabilities | ( 5,507) | ( 5,479)\nOther long-term liabilities | ( 477) | ( 33)\nNet cash from operations | 45,057 | 34,180\nFinancing\nRepayments of debt, maturities of 90 days or less | 0 | ( 5,746)\nRepayments of debt | 0 | ( 966)\nCommon stock issued | 689 | 706\nCommon stock repurchased | ( 5,650) | ( 4,107)\nCommon stock cash dividends paid | ( 6,169) | ( 5,574)\nOther, net | ( 669) | ( 889)\nNet cash used in financing | ( 11,799) | ( 16,576)\nInvesting\nAdditions to property and equipment | ( 19,394) | ( 14,923)\nAcquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets | ( 578) | ( 1,849)\nPurchases of investments | ("
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 31937,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-09-30",
+      "location": "ITEM 2. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-25-256321",
+      "text": "Notes to Financial Statements (Part I, Item 1 of this Form 10-Q).\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and tools, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from the first quarter of fiscal year 2026 compared with the first quarter of fiscal year 2025 included:\n• Microsoft Cloud revenue increased 26% to $49.1 billion.\n• Commercial remaining performance obligation increased 51% to $392 billion.\n• Microsoft 365 Commercial cloud revenue increased 17%.\n• Microsoft 365 Consumer cloud revenue increased 26%.\n• LinkedIn revenue increased 10%.\n• Dynamics 365 revenue increased 18%.\n• Azure and other cloud services revenue increased 40%.\n• Windows OEM and Devices revenue increased 6%.\n• Xbox content and services revenue increased 1%.\n• Search and news advertising revenue excluding traffic acquisition costs increased 16%.\n29\nPART I\nItem 2\nIndustry Trends"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 31781,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-12-31",
+      "location": "ITEM 2. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-26-027207",
+      "text": "Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the reader understand the results of operations and financial condition of Microsoft Corporation. MD&A is provided as a supplement to, and should be read in conjunction with, our Annual Report on Form 10-K for the year ended June 30, 2025, and our consolidated financial statements and the accompanying Notes to Financial Statements (Part I, Item 1 of this Form 10-Q).\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and tools, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from the second quarter of fiscal year 2026 compared with the second quarter of fiscal year 2025 included:\n• Microsoft Cloud revenue increased 26% to $51.5 billion.\n• Commercial remaining performance obligation increased 110% to $625 billion.\n• Microsoft 365 Commercial cloud revenue increased 17%.\n• Microsoft"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 31300,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 8",
+      "source": "0000950170-25-100235",
+      "text": "we currently manage our business, most notably bringing the commercial components of Microsoft 365 together in the Productivity and Business Processes segment. Beginning in fiscal year 2025, the information that our chief operating decision maker is regularly provided and reviews for purposes of allocating resources and assessing performance reflects these segment changes. Prior period segment information has been recast to conform to the way we internally manage and monitor our business during fiscal year 2025. These changes primarily impacted Note 8 – Goodwill, Note 12 – Unearned Revenue, and Note 18 – Segment Information and Geographic Data.\nThe recast of prior period information had no impact on our consolidated balance sheets, consolidated income statements, or consolidated cash flows statements.\nEstimates and Assumptions\nPreparing financial statements requires management to make estimates and assumptions that affect the reported amounts of assets, liabilities, revenue, and expenses. Examples of estimates and assumptions include: for revenue recognition, determining the nature and timing of satisfaction of performance obligations, and determining the standalone selling price (\"SSP\") of performance obligations, variable consideration, and other obligations such as product returns and refunds; loss contingencies; the fair value of and/or potential impairment of goodwill and intangible assets for our reporting units; product life cycles; useful lives of our tangible and intangible assets; allowances for doubtful accounts; stock-based compensation forfeiture rates; when technological feasibility is achieved for our products; the potential outcome of uncertain tax positions that have been recognized in our consolidated financial statements or tax returns; and determining the"
+    }
+  ],
+  "answer": "The recast had no impact on the consolidated balance sheets, income statements, or cash flows. 2 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "The difference in 'Depreciation, amortization, and other' figures between Microsoft's fiscal 2025 cash flow statements is due to recasting prior period amounts to conform to the current period presentation, as stated in E3. This recast had no impact on the consolidated balance sheets, income statements, or cash flows, but was necessary to align with the new segment reporting structure implemented in fiscal year 2025, as explained in E8.",
+  "facts": [
+    {
+      "text": "The recast had no impact on the consolidated balance sheets, income statements, or cash flows",
+      "type": "fact",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2025-12-31, Item 1, 0001193125-26-027207"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 0.99"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.985,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "stock-based compensation",
+      "label": "period",
+      "a": {
+        "eid": "E3",
+        "text": "Examples of estimates and assumptions include: for revenue recognition, determining the nature and timing of satisfaction of performance obligations, and determining the standalone selling price of performance obligations, variable consideration, and other obligations such as product returns and refunds; loss contingencies; the fair value of and/or potential impairment of goodwill and intangible a",
+        "source": "MSFT 10-Q, period 2025-12-31, Item 1, 0001193125-26-027207"
+      },
+      "b": {
+        "eid": "E5",
+        "text": "Stock-based compensation expense | 2,983 | 2,832",
+        "source": "MSFT 10-Q, period 2025-09-30, Item 1, 0001193125-25-256321"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "stock-based compensation",
+      "label": "period",
+      "a": {
+        "eid": "E3",
+        "text": "Examples of estimates and assumptions include: for revenue recognition, determining the nature and timing of satisfaction of performance obligations, and determining the standalone selling price of performance obligations, variable consideration, and other obligations such as product returns and refunds; loss contingencies; the fair value of and/or potential impairment of goodwill and intangible a",
+        "source": "MSFT 10-Q, period 2025-12-31, Item 1, 0001193125-26-027207"
+      },
+      "b": {
+        "eid": "E8",
+        "text": "Examples of estimates and assumptions include: for revenue recognition, determining the nature and timing of satisfaction of performance obligations, and determining the standalone selling price (\"SSP\") of performance obligations, variable consideration, and other obligations such as product returns and refunds; loss contingencies; the fair value of and/or potential impairment of goodwill and inta",
+        "source": "MSFT 10-K, period 2025-06-30, Item 8, 0000950170-25-100235"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "stock-based compensation",
+      "label": "period",
+      "a": {
+        "eid": "E5",
+        "text": "Stock-based compensation expense | 2,983 | 2,832",
+        "source": "MSFT 10-Q, period 2025-09-30, Item 1, 0001193125-25-256321"
+      },
+      "b": {
+        "eid": "E8",
+        "text": "Examples of estimates and assumptions include: for revenue recognition, determining the nature and timing of satisfaction of performance obligations, and determining the standalone selling price (\"SSP\") of performance obligations, variable consideration, and other obligations such as product returns and refunds; loss contingencies; the fair value of and/or potential impairment of goodwill and inta",
+        "source": "MSFT 10-K, period 2025-06-30, Item 8, 0000950170-25-100235"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3760,
+    "output": 260,
+    "output_per_s": 80.8
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "2 claim(s) not supported"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "Microsoft recast prior period amounts in its cash flow statements to conform to the current period presentation",
+      "type": "fact",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2025-12-31, Item 1, 0001193125-26-027207"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.01 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.013,
+      "contradiction": 0.004,
+      "contradiction_scored": [
+        "in this Form 10-Q should be read in conjunction with information included in the Microsoft Corporation fiscal year 2025 Form 10-K filed with the U.S.",
+        "The consolidated financial statements include the accounts of Microsoft Corporation and its subsidiaries."
+      ]
+    },
+    {
+      "text": "The recast was necessary to align with the new segment reporting structure implemented in fiscal year 2025",
+      "type": "inference",
+      "evidence": [
+        "E8"
+      ],
+      "sources": [
+        "MSFT 10-K, period 2025-06-30, Item 8, 0000950170-25-100235"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.01 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.011,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.021,
+    "generation_s": 6.471,
+    "verifier_s": 0.085,
+    "retry_s": 0.0,
+    "contradiction_s": 0.008,
+    "total_s": 6.586
+  }
+}

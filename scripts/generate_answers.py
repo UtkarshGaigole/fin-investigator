@@ -4,11 +4,15 @@ One warm-up call first (model load), not counted. Results: eval/answers/<model>/
 name becomes "_"). Prints median and 90th-percentile total latency, abstentions, flagged claims, JSON failures
 and Ollama call failures (connection error, timeout, HTTP error).
 
-Usage:  python scripts/generate_answers.py [--model NAME] [--num-ctx N] [--top-k K]
+--no-retry: no extra retrieval round after a coverage gap (verification.max_retries = 0); results go to
+eval/answers/<model>_noretry/ so the frozen run is kept. --out NAME: write to eval/answers/NAME/ instead.
+
+Usage:  python scripts/generate_answers.py [--model NAME] [--num-ctx N] [--top-k K] [--no-retry] [--out NAME]
 """
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import csv
 import json
 import statistics
@@ -37,6 +41,8 @@ def main() -> None:
     ap.add_argument("--model")
     ap.add_argument("--num-ctx", type=int)
     ap.add_argument("--top-k", type=int)
+    ap.add_argument("--no-retry", action="store_true")
+    ap.add_argument("--out")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = load_config()
@@ -44,7 +50,10 @@ def main() -> None:
     g["model"] = args.model or g["model"]
     g["num_ctx"] = args.num_ctx or g["num_ctx"]
     g["top_k_evidence"] = args.top_k or g["top_k_evidence"]
-    out_dir = ROOT / "eval" / "answers" / g["model"].replace(":", "_").replace("/", "_")
+    if args.no_retry:
+        cfg["verification"]["max_retries"] = 0
+    out_dir = ROOT / "eval" / "answers" / (args.out or g["model"].replace(":", "_").replace("/", "_")
+                                           + ("_noretry" if args.no_retry and not args.out else ""))
     out_dir.mkdir(parents=True, exist_ok=True)
 
     store = MetadataStore(cfg["paths"]["database"])
@@ -55,22 +64,27 @@ def main() -> None:
     t0 = time.perf_counter()
     call_ollama([{"role": "user", "content": 'Reply with {"answer": "ok", "claims": [], "missing": [], "abstain": false}'}], g)
     print(f"warm-up {time.perf_counter() - t0:.1f}s (not counted); model {g['model']}, num_ctx {g['num_ctx']}, "
-          f"top_k {g['top_k_evidence']}")
+          f"top_k {g['top_k_evidence']}, max_retries {cfg['verification']['max_retries']}, seed {g['seed']}")
 
-    totals, abstained, flagged, failures, call_failures = [], 0, 0, 0, 0
+    totals, abstained, flagged, failures, call_failures, retried = [], 0, 0, 0, 0, 0
+    decisions = Counter()
     for i, (qid, question) in enumerate(questions, 1):
         res = answer_question(question, cfg, store, retriever, nli, recast)
         (out_dir / f"{qid}.json").write_text(json.dumps({"query_id": qid, **res.to_dict()}, indent=2, ensure_ascii=False),
                                             encoding="utf-8")
         totals.append(res.latency["total_s"])
         abstained += res.abstain
+        decisions[res.decision] += 1
+        retried += res.retried
         flagged += sum(c["unsupported_citation"] for c in res.facts + res.inferences)
         failures += any(f.startswith("invalid JSON") for f in res.flags)
         call_failures += any(f.startswith("Ollama call failed") for f in res.flags)
-        print(f"[{i}/{len(questions)}] {qid} {res.latency['total_s']:.1f}s abstain={res.abstain} "
+        print(f"[{i}/{len(questions)}] {qid} {res.latency['total_s']:.1f}s decision={res.decision} retried={res.retried} abstain={res.abstain} "
               f"claims={len(res.facts) + len(res.inferences)} flags={len(res.flags)}", flush=True)
     print(f"\n{len(questions)} questions -> {out_dir.relative_to(ROOT)}")
     print(f"latency total: median {statistics.median(totals):.2f}s, p90 {percentile(totals, 90):.2f}s")
+    print("decisions: " + ", ".join(f"{d} {decisions[d]}" for d in ("accept", "partial", "retrieve_more", "abstain"))
+          + f"; questions with a retry round {retried}")
     print(f"abstentions {abstained}, flagged claims (no valid citation) {flagged}, JSON failures {failures}, "
           f"Ollama call failures {call_failures}")
     store.close()

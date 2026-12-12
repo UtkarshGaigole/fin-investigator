@@ -108,9 +108,10 @@ def normalised_hash(text: str) -> str:
 
 
 class MetadataStore:
-    def __init__(self, db_path: Path | str):
+    def __init__(self, db_path: Path | str, check_same_thread: bool = True):
+        """check_same_thread=False lets one connection serve several threads (Streamlit reruns)."""
         Path(db_path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(db_path))
+        self.conn = sqlite3.connect(str(db_path), check_same_thread=check_same_thread)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.conn.executescript(SCHEMA)
@@ -119,6 +120,9 @@ class MetadataStore:
         for col in ("text", "page_offsets_json"):
             if col not in have:
                 self.conn.execute(f"ALTER TABLE documents ADD COLUMN {col} TEXT")
+        if "uploaded" not in have:  # 1 = added in the demo app; removable to restore the evaluation corpus
+            self.conn.execute("ALTER TABLE documents ADD COLUMN uploaded INTEGER NOT NULL DEFAULT 0")
+            self.conn.commit()
 
     def close(self) -> None:
         self.conn.close()

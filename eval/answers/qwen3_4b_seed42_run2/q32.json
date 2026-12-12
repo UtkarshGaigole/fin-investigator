@@ -1,0 +1,413 @@
+{
+  "query_id": "q32",
+  "question": "What does Microsoft say could happen if it builds more cloud and AI capacity than customers end up needing?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32034,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-10-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-436122",
+      "text": "| 0% | 73%\nMicrosoft Cloud revenue | 30% | 1% | 31%\nAzure revenue | 48% | 0% | 48%\nMicrosoft 365 commercial cloud revenue | 17% | 1% | 18%\nMicrosoft 365 consumer cloud revenue | 17% | (1)% | 16%\nIndustry solutions cloud revenue | 10% | 0% | 10%\nSearch and advertising revenue excluding traffic acquisition costs | 12% | 0% | 12%\nXBOX content and services revenue | (2)% | 1% | (1)%\nWindows OEM and devices revenue | (22)% | 0% | (22)%\nAbout Microsoft\nMicrosoft (Nasdaq “MSFT” @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers. The technology company is committed to making AI available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more.\nForward-Looking Statements\nStatements in this release that are “forward-looking statements” are based on current expectations and assumptions that are subject to risks and uncertainties. Actual results could differ materially because of factors such as:\n• intense competition in all of our markets that could adversely affect our results of operations;\n• substantial investments in cloud and AI strategy that depend on customer demand, technological developments, competitive dynamics, and regulatory condition;\n• development, delivery, and maintenance of competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth;\n• significant investments in products and services that may not achieve expected returns;\n•"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 32087,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-01-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-027198",
+      "text": "Microsoft 365 Commercial cloud | 17% | (3)% | 14%\nMicrosoft 365 Consumer cloud | 29% | (2)% | 27%\nLinkedIn | 11% | (1)% | 10%\nDynamics 365 | 19% | (2)% | 17%\nAzure and other cloud services | 39% | (1)% | 38%\nWindows OEM and Devices | 1% | (1)% | 0%\nXbox content and services | (5)% | (1)% | (6)%\nSearch and news advertising excluding traffic acquisition costs | 10% | (1)% | 9%\nAbout Microsoft\nMicrosoft (Nasdaq “MSFT” @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers. The technology company is committed to making AI available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more.\nForward-Looking Statements\nStatements in this release that are “forward-looking statements” are based on current expectations and assumptions that are subject to risks and uncertainties. Actual results could differ materially because of factors such as:\n• intense competition in all of our markets that could adversely affect our results of operations;\n• focus on cloud-based and AI services presenting execution and competitive risks;\n• significant investments in products and services that may not achieve expected returns;\n• acquisitions, joint ventures, and strategic alliances that could have an adverse effect on our business;\n• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;\n•"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 32070,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-04-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-191457",
+      "text": "22% | (5)% | 17%\nAzure and other cloud services revenue | 40% | (1)% | 39%\nWindows OEM and Devices revenue | (2)% | (1)% | (3)%\nXbox content and services revenue | (5)% | (2)% | (7)%\nSearch advertising revenue excluding traffic acquisition costs | 12% | (3)% | 9%\nAbout Microsoft\nMicrosoft (Nasdaq “MSFT” @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers. The technology company is committed to making AI available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more.\nForward-Looking Statements\nStatements in this release that are “forward-looking statements” are based on current expectations and assumptions that are subject to risks and uncertainties. Actual results could differ materially because of factors such as:\n• intense competition in all of our markets that could adversely affect our results of operations;\n• focus on cloud-based and AI services presenting execution and competitive risks;\n• significant investments in products and services that may not achieve expected returns;\n• acquisitions, joint ventures, and strategic alliances that could have an adverse effect on our business;\n• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;\n• disclosure and misuse of personal data that could cause liability and harm to our reputation;\n• the possibility that we may not be able to protect information in"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31500,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "Item 1A",
+      "source": "0001193125-26-436133",
+      "text": "In some cases, these parties are significant customers of Azure and other cloud services. The economic benefits we expect to derive from these relationships, including through commercial arrangements, technology access, and Azure consumption, may not be realized or sustained. As we manage infrastructure capacity constraints and evolving customer demand, we may modify capacity allocations, deployment priorities, pricing, or other commercial arrangements. Strategic partners and other customers may likewise adjust their purchasing decisions, deployment strategies, workloads, or anticipated use of our products and services. As a result, expected consumption or anticipated demand may not materialize, may be delayed or reduced, or may decline over time. Any such developments could adversely affect our business, financial condition, and results of operations.\nOur success depends on our ability to develop, deliver, and maintain competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth. Our ability to succeed depends on our ability to develop and deliver differentiated products and services that meet evolving customer needs, achieve broad adoption, maintain customer trust, and generate sustainable revenue and growth. The markets for cloud-based and AI products and services are highly dynamic, characterized by shifting customer expectations, increasing regulatory and governmental scrutiny, intense competition, and rapid technological change, such as the accelerating importance of agentic computing. Whether we succeed in cloud-based and AI products and services depends on our execution in several areas, including:\n• Continuing to bring to market compelling cloud-based and AI products and services that generate increasing traffic and"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 32053,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-07-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-323632",
+      "text": "(7)%\nXBOX content and services revenue | (10)% | 0% | (10)%\nSearch advertising revenue excluding traffic acquisition costs | 10% | (1)% | 9%\nAbout Microsoft\nMicrosoft (Nasdaq “MSFT” @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers. The technology company is committed to making AI available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more.\nForward-Looking Statements\nStatements in this release that are “forward-looking statements” are based on current expectations and assumptions that are subject to risks and uncertainties. Actual results could differ materially because of factors such as:\n• intense competition in all of our markets that could adversely affect our results of operations;\n• substantial investments in cloud and AI strategy that depend on customer demand, technological developments, competitive dynamics, and regulatory condition;\n• development, delivery, and maintenance of competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth;\n• significant investments in products and services that may not achieve expected returns;\n• acquisitions, joint ventures, and strategic alliances that could have an adverse effect on our business;\n• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;\n• disclosure and misuse of personal data that could cause liability and harm to our reputation;\n• the possibility that we may not be able to"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 37902,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF",
+      "source": "0001193125-26-436149",
+      "text": "planet to achieve more. We create platforms and\napplications, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and\nsupporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our\nmost significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including\ndatacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from fiscal year 2026 compared with fiscal year 2025 included:\n• Microsoft Cloud revenue increased 27% to $214.4 billion.\n• Commercial remaining performance obligation increased 84% to $678 billion.\n• Azure revenue increased 40%.\n• Microsoft 365 commercial cloud revenue increased 18%.\n• Microsoft 365 consumer cloud revenue increased 28%.\n• Industry solutions cloud revenue increased 12%.\n• Search and advertising revenue excluding traffic acquisition costs increased 14%.\n• XBOX content and services revenue decreased 5%.\n• Windows OEM and devices revenue decreased 1%.\nIndustry Trends and Opportunities\nOur industry is dynamic and highly competitive, with frequent changes in both technologies and business models. Each industry shift is an\nopportunity to conceive new products, new technologies, or new ideas that can further transform the industry and our business. At Microsoft,\nwe push the boundaries of what is possible through a broad range of research and development activities that seek to identify and address"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 31498,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "Item 1A",
+      "source": "0001193125-26-436133",
+      "text": "these investments depends on our ability to generate sufficient cash flows and obtain financing on acceptable terms. Adverse changes in interest rates, credit markets, investor sentiment, our credit ratings, or other factors affecting capital availability could increase our cost of capital or limit our ability to execute our infrastructure strategy. The financial success of these investments depends on a number of uncertain factors, including customer demand for cloud-based and AI products and services and continued customer use of Azure to build, train, deploy, and run AI workloads, our ability to price and monetize those services at levels sufficient to recover our costs, competitive dynamics affecting pricing, and the pace of adoption of AI. Customers may reduce, delay, or shift AI workloads to competing platforms, on-premises or local deployments, or other alternatives. If adoption of our AI services develops more slowly than expected, or if customers do not continue to utilize Azure for AI workloads at anticipated levels, we may not realize the expected returns on our investments.\n44\nPART II\nItem 1A\nDemand for cloud-based and AI products and services is evolving and difficult to forecast. Overestimation of demand or misalignment of capacity investments may result in underutilization of infrastructure and may lead to impairment of assets on our balance sheet. Conversely, demand exceeding available capacity limits our ability to meet customer needs in a timely manner.\nThe cost structure for AI products and services is subject to significant uncertainty, including with respect to model training and inference costs, the"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 31256,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000950170-25-100235",
+      "text": "(“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and tools, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from fiscal year 2025 compared with fiscal year 2024 included:\n• Microsoft Cloud revenue increased 23% to $168.9 billion.\n• Microsoft 365 Commercial products and cloud services revenue increased 14% driven by Microsoft 365 Commercial cloud revenue growth of 15%.\n• Microsoft 365 Consumer products and cloud services revenue increased 11% driven by Microsoft 365 Consumer cloud revenue growth of 11%.\n• LinkedIn revenue increased 9%.\n• Dynamics products and cloud services revenue increased 15% driven by Dynamics 365 revenue growth of 19%.\n• Server products and cloud services revenue increased 23% driven by Azure and other cloud services revenue growth of 34%.\n• Windows OEM and Devices revenue increased 3%.\n• Xbox content and services revenue increased 16%.\n• Search and news advertising revenue excluding traffic acquisition costs increased 20%.\nIndustry Trends and"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 31783,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-12-31",
+      "location": "Item 2",
+      "source": "0001193125-26-027207",
+      "text": "originally established in 2019. In October 2025, we signed a new definitive agreement with OpenAI that extends this partnership and continues to build on our shared vision to advance artificial intelligence responsibly and make its benefits broadly accessible. Microsoft is a major investor in OpenAI, and the companies have reciprocal revenue-sharing arrangements. We hold rights to OpenAI’s intellectual property, including models and infrastructure, for integration into our products.\nEconomic Conditions, Challenges, and Risks\nThe markets for software, devices, and cloud-based services are dynamic and highly competitive. Our competitors are developing new software and devices, while also deploying competing cloud-based services for consumers and businesses. The devices and form factors customers prefer evolve rapidly, influencing how users access services in the cloud and, in some cases, the user’s choice of which suite of cloud-based services to use. Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain dynamic. We must continue to evolve and adapt over an extended time in pace with this changing environment.\nThe investments we are making in cloud and AI infrastructure and devices will continue to increase our operating costs and may decrease our operating margins. We continue to identify and evaluate opportunities to expand our datacenter locations and increase our server capacity to meet the evolving needs of our customers, particularly given the growing demand for AI services. Our datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 31007,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-26-323660",
+      "text": "We have a long-term strategic partnership with OpenAI which was originally established in 2019. In October 2025 and April 2026, we extended this partnership and continue to build on our shared vision to advance artificial intelligence responsibly and make its benefits broadly accessible. Microsoft is a major investor in OpenAI and will continue to receive revenue-sharing payments. We hold rights to OpenAI’s intellectual property, including models and infrastructure, for integration into our products.\n34\nPART II\nItem 7\nEconomic Conditions, Challenges, and Risks\nThe markets for software, devices, and cloud-based services are dynamic and highly competitive. Our competitors are developing new software and devices, while also deploying competing cloud-based services for consumers and businesses. The devices and form factors customers prefer evolve rapidly, influencing how users access services in the cloud and, in some cases, the user’s choice of which suite of cloud-based services to use. Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain dynamic. We must continue to evolve and adapt over an extended time in pace with this changing environment.\nThe investments we are making in cloud and AI infrastructure and devices will continue to increase our operating costs and may decrease our operating margins. We continue to identify and evaluate opportunities to expand our datacenter locations and increase our server capacity to meet the evolving needs of our customers, particularly given the growing demand for AI services. Our datacenters depend on the availability of permitted and"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 31791,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-12-31",
+      "location": "Item 2",
+      "source": "0001193125-26-027207",
+      "text": "decreased to 67% driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains in Azure and Microsoft 365 Commercial cloud.\nOperating expenses increased $840 million or 5% driven by research and development investments in compute capacity and AI talent, as well as impairment charges in our Gaming business.\nOperating income increased $6.6 billion or 21% driven by growth in Productivity and Business Processes and Intelligent Cloud.\nRevenue, gross margin, and operating income each included a favorable foreign currency impact of 2%.\nCurrent year net income and diluted EPS were positively impacted by net gains from investments in OpenAI, which resulted in an increase in net income and diluted EPS of $7.6 billion and $1.02, respectively. Prior year net income and diluted EPS were negatively impacted by net losses from investments in OpenAI, which resulted in a decrease in net income and diluted EPS of $939 million and $0.12, respectively.\nSix Months Ended December 31, 2025 Compared with Six Months Ended December 31, 2024\nRevenue increased $23.7 billion or 18% with growth across each of our segments. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue increased driven by Search and news advertising and Windows OEM, offset in part by Gaming and Devices.\nCost of revenue increased $8.1 billion or 19% driven by growth in Microsoft Cloud.\nGross margin increased $15.6 billion or 17% with growth across each of"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 31014,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 7",
+      "source": "0001193125-26-323660",
+      "text": "in accordance with GAAP to non-GAAP financial results.\nFiscal Year 2026 Compared with Fiscal Year 2025\nRevenue increased $50.1 billion or 18% driven by growth in Microsoft Cloud. Intelligent Cloud revenue increased driven by Azure. Productivity and Business Processes revenue increased driven by Microsoft 365 Commercial cloud. More Personal Computing revenue decreased driven by XBOX (formerly Gaming), offset in part by growth in Search advertising.\nCost of revenue increased $18.5 billion or 21% driven by growth in Microsoft Cloud.\nGross margin increased $31.6 billion or 16% with growth across each of our segments.\n• Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.\n• Microsoft Cloud gross margin percentage decreased to 66% driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains in Azure and Microsoft 365 Commercial cloud.\nOperating expenses increased $4.9 billion or 7% driven by continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio, impairment and other related expenses in our XBOX business, investments in commercial sales, and higher Copilot advertising expenses.\nOperating income increased $26.7 billion or 21% driven by growth in Productivity and Business Processes and Intelligent Cloud.\nRevenue and operating income both included a favorable foreign currency impact of 2%.\n37\nPART II\nItem 7\nCurrent year net income and diluted EPS were positively impacted by"
+    },
+    {
+      "eid": "E13",
+      "kind": "chunk",
+      "chunk_id": 32043,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-07-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-323632",
+      "text": "EX-99.1\n2\nmsft-ex99_1.htm\nEX-99.1\nEX-99.1\nExhibit 99.1\nMicrosoft Cloud and AI Strength Fuels Fourth Quarter Results\nREDMOND, Wash. — July 29, 2026 — Microsoft Corp. today announced the following results for the quarter ended June 30, 2026, as compared to the corresponding period of last fiscal year:\n• Revenue was $90.0 billion and increased 18% (up 17% in constant currency)\n• Operating income was $40.6 billion and increased 18%\n• Net income was $35.8 billion and increased 31% on a GAAP basis, and was $35.3 billion and increased 22% on a non-GAAP basis\n• Diluted earnings per share was $4.81 and increased 32% on a GAAP basis, and was $4.74 and increased 23% on a non-GAAP basis\n• Non-GAAP results exclude the impact from investments in OpenAI, explained in the Non-GAAP Definition section below\nSeveral discrete items impacted our financial results in the quarter when compared to our forward-looking guidance provided on April 29, 2026, resulting in a benefit of $0.27 on diluted earnings per share. These include a $3.2 billion gain from our investment in Anthropic and lower-than-expected expenses related to the Voluntary Retirement Program which were partially offset by severance expense and impairment charges in XBOX. When adjusting for these items, we exceeded expectations across revenue, operating income, and diluted earnings per share.\n“We are advancing the frontier on the cost-to-outcome curve, ensuring every customer can turn tokens into business results,” said Satya Nadella, chairman and chief executive officer of Microsoft. “This year, Azure revenue surpassed $100 billion"
+    },
+    {
+      "eid": "E14",
+      "kind": "chunk",
+      "chunk_id": 31253,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "PART II",
+      "source": "0000950170-25-100235",
+      "text": "PART II\nITEM 5. MARKET FOR REGISTRANT’S COMMON EQUITY, RELATED STOCKHOLDER MATTERS, AND ISSUER PURCHASES OF EQUITY SECURITIES\nMARKET AND STOCKHOLDERS\nOur common stock is traded on the NASDAQ Stock Market under the symbol MSFT. On July 24, 2025, there were 77,014 registered holders of record of our common stock.\nSHARE REPURCHASES AND DIVIDENDS\nFollowing are our monthly share repurchases for the fourth quarter of fiscal year 2025:\nPeriod | Total Number of Shares Purchased | Average Price Paid Per Share | Total Number of Shares Purchased as Part of Publicly Announced Plans or Programs | Approximate Dollar Value of Shares That May Yet Be Purchased Under the Plans or Programs\n(In millions)\nApril 1, 2025 – April 30, 2025 | 3,180,776 | $376.90 | 3,180,776 | $59,350\nMay 1, 2025 – May 31, 2025 | 2,360,700 | 448.01 | 2,360,700 | 58,293\nJune 1, 2025 – June 30, 2025 | 1,979,017 | 476.78 | 1,979,017 | 57,349\n7,520,493 | 7,520,493\nAll share repurchases were made using cash resources. Our share repurchases may occur through open market purchases or pursuant to a Rule 10b5-1 trading plan. The above table excludes shares repurchased to settle employee tax withholding related to the vesting of stock awards.\nOn September 16, 2024, our Board of Directors approved a share repurchase program authorizing up to $60.0 billion in share repurchases. This share repurchase program commenced in April 2025, following completion of the program approved on September 14, 2021, has no expiration date, and may be"
+    },
+    {
+      "eid": "E15",
+      "kind": "chunk",
+      "chunk_id": 37749,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 20",
+      "source": "0001193125-26-427876",
+      "text": "agreement with a third-party relating to the development of our products.\nDISTRIBUTION, SALES, AND MARKETING\nDistribution occurs through a combination of direct and indirect channels. Direct sales activities serve customers\nranging from large multinational enterprises and public sector organizations to small and medium-sized businesses.\nIndirect sales activities serve customers through a broad network of partners that support the sale, deployment, and\nmanagement of Microsoft products and services worldwide.\nThe indirect channel extends the reach of commercial offerings and supports customers across industries,\ngeographies, and organization sizes. Sales and distribution models continue to evolve to support cloud-based,\nsubscription-based, and consumption-based offerings while maintaining multiple options through which customers\nmay acquire and manage our products and services.\nOEMs license and preinstall certain Microsoft software on devices that are sold to end customers. In addition, certain\nproducts and services are available through online purchasing channels and digital marketplaces.\nLICENSING OPTIONS\nWe offer a range of volume purchasing programs that enable organizations of varying sizes to acquire software,\ncloud services, and related support benefits through direct and partner-assisted purchasing arrangements. These\nprograms provide customers with flexible purchasing, deployment, and management options and are tailored to\nlarge enterprises, mid-sized organizations, small businesses, educational institutions, and government entities.\nGOVERNMENT REGULATION\nWe are subject to a wide range of laws, regulations, and legal requirements in the U.S. and globally, including those\nthat may apply to our products, services, and infrastructure, and those that impose requirements related to user\nprivacy, telecommunications, data storage and protection, advertising, and online"
+    },
+    {
+      "eid": "E16",
+      "kind": "chunk",
+      "chunk_id": 30931,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 1",
+      "source": "0001193125-26-323660",
+      "text": "to evolve to support cloud-based, subscription-based, and consumption-based offerings while maintaining multiple options through which customers may acquire and manage our products and services.\nOEMs license and preinstall certain Microsoft software on devices that are sold to end customers. In addition, certain products and services are available through online purchasing channels and digital marketplaces.\nLICENSING OPTIONS\nWe offer a range of volume purchasing programs that enable organizations of varying sizes to acquire software, cloud services, and related support benefits through direct and partner-assisted purchasing arrangements. These programs provide customers with flexible purchasing, deployment, and management options and are tailored to large enterprises, mid-sized organizations, small businesses, educational institutions, and government entities.\nGOVERNMENT REGULATION\nWe are subject to a wide range of laws, regulations, and legal requirements in the U.S. and globally, including those that may apply to our products, services, and infrastructure, and those that impose requirements related to user privacy, telecommunications, data storage and protection, advertising, and online content. These requirements are continually evolving, and they can be unclear and vary significantly across jurisdictions. We have implemented comprehensive compliance programs across our operations to adapt to these changes and to maintain customer and regulator confidence. We monitor regulatory developments around the world and implement policies, controls, and technical safeguards so that our operations, products, and services meet applicable legal standards. Our business teams, with legal support, manage the compliance programs and prepare external regulatory and commercial reporting, and our internal audit teams conduct reviews of the programs and processes."
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "Microsoft states that if it builds more cloud and AI capacity than customers end up needing, it could lead to underutilization of infrastructure and impairment of assets on the balance sheet, as well as reduced revenue, increased costs, liability claims, or harm to reputation and competitive position. This is due to the risk that overestimation of demand or misalignment of capacity investments may result in underutilized infrastructure, which could impair assets and affect business, financial condition, and results of operations. The evidence shows that Microsoft's investments in cloud and AI infrastructure depend on customer demand, and if adoption of AI services develops more slowly than expected, they may not realize expected returns on investments.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Microsoft Cloud revenue | 30% | 1% | 31%",
+        "source": "MSFT 8-K, period 2026-10-28, section not recorded, 0001193125-26-436122"
+      },
+      "b": {
+        "eid": "E2",
+        "text": "• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;",
+        "source": "MSFT 8-K, period 2026-01-28, section not recorded, 0001193125-26-027198"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Microsoft Cloud revenue | 30% | 1% | 31%",
+        "source": "MSFT 8-K, period 2026-10-28, section not recorded, 0001193125-26-436122"
+      },
+      "b": {
+        "eid": "E4",
+        "text": "Our success depends on our ability to develop, deliver, and maintain competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth.",
+        "source": "MSFT 10-Q, period 2026-09-30, Item 1A, 0001193125-26-436133"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E2",
+        "text": "• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;",
+        "source": "MSFT 8-K, period 2026-01-28, section not recorded, 0001193125-26-027198"
+      },
+      "b": {
+        "eid": "E3",
+        "text": "Azure and other cloud services revenue | 40% | (1)% | 39%",
+        "source": "MSFT 8-K, period 2026-04-29, section not recorded, 0001193125-26-191457"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E2",
+        "text": "• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;",
+        "source": "MSFT 8-K, period 2026-01-28, section not recorded, 0001193125-26-027198"
+      },
+      "b": {
+        "eid": "E4",
+        "text": "Our success depends on our ability to develop, deliver, and maintain competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth.",
+        "source": "MSFT 10-Q, period 2026-09-30, Item 1A, 0001193125-26-436133"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E2",
+        "text": "• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;",
+        "source": "MSFT 8-K, period 2026-01-28, section not recorded, 0001193125-26-027198"
+      },
+      "b": {
+        "eid": "E5",
+        "text": "XBOX content and services revenue | (10)% | 0% | (10)%",
+        "source": "MSFT 8-K, period 2026-07-29, section not recorded, 0001193125-26-323632"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E3",
+        "text": "Azure and other cloud services revenue | 40% | (1)% | 39%",
+        "source": "MSFT 8-K, period 2026-04-29, section not recorded, 0001193125-26-191457"
+      },
+      "b": {
+        "eid": "E4",
+        "text": "Our success depends on our ability to develop, deliver, and maintain competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth.",
+        "source": "MSFT 10-Q, period 2026-09-30, Item 1A, 0001193125-26-436133"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E4",
+        "text": "Our success depends on our ability to develop, deliver, and maintain competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth.",
+        "source": "MSFT 10-Q, period 2026-09-30, Item 1A, 0001193125-26-436133"
+      },
+      "b": {
+        "eid": "E5",
+        "text": "XBOX content and services revenue | (10)% | 0% | (10)%",
+        "source": "MSFT 8-K, period 2026-07-29, section not recorded, 0001193125-26-323632"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [
+    "Specific details about the financial impact of overbuilding cloud and AI capacity beyond the mentioned risks"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 6531,
+    "output": 350,
+    "output_per_s": 74.4
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "retry: 8 new evidence item(s) added; coverage gap remains after the retry",
+    "no supported claim for MSFT",
+    "no supported comparison",
+    "no supported claim"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "Microsoft states that overestimation of demand or misalignment of capacity investments could result in underutilization of infrastructure and impairment of assets on the balance sheet.",
+      "type": "inference",
+      "evidence": [
+        "E7"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2026-09-30, Item 1A, 0001193125-26-436133"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.001,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "If adoption of AI services develops more slowly than expected, Microsoft may not realize the expected returns on investments in cloud and AI infrastructure.",
+      "type": "inference",
+      "evidence": [
+        "E7"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2026-09-30, Item 1A, 0001193125-26-436133"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.14 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.143,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [
+    {
+      "text": "Overbuilding cloud and AI capacity could lead to reduced revenue, increased costs, liability claims, or harm to reputation and competitive position.",
+      "type": "inference",
+      "evidence": [
+        "E2",
+        "E4"
+      ],
+      "sources": [
+        "MSFT 8-K, period 2026-01-28, section not recorded, 0001193125-26-027198",
+        "MSFT 10-Q, period 2026-09-30, Item 1A, 0001193125-26-436133"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "NLI contradiction 0.97"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.003,
+      "contradiction": 0.973,
+      "contradiction_scored": [
+        "• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;",
+        "Our success depends on our ability to develop, deliver, and maintain competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth.",
+        "Our ability to succeed depends on our ability to develop and deliver differentiated products and services that meet evolving customer needs, achieve broad adoption, maintain customer trust, and generate sustainable revenue and growth."
+      ]
+    }
+  ],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.025,
+    "generation_s": 6.213,
+    "verifier_s": 0.182,
+    "retry_s": 7.887,
+    "contradiction_s": 0.02,
+    "total_s": 14.327
+  }
+}

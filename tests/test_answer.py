@@ -12,7 +12,7 @@ from investigator.ingestion.models import Chunk, Document  # noqa: E402
 from investigator.retrieval.facts_lookup import FactHit, alias_table  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
-CFG = {"generation": {"ollama_url": "http://x", "model": "m", "think": False, "temperature": 0, "num_ctx": 8192,
+CFG = {"generation": {"ollama_url": "http://x", "model": "m", "think": False, "temperature": 0, "seed": 42, "num_ctx": 8192,
                       "top_k_evidence": 8, "timeout_s": 5}}
 
 
@@ -119,7 +119,7 @@ def test_token_counts_stored_and_truncation_flagged(monkeypatch):
     for prompt_tokens, truncated in ((800, False), (960, True)):
         monkeypatch.setattr(A, "call_ollama", lambda messages, g, n=prompt_tokens: (
             json.dumps(good), {"prompt_eval_count": n, "eval_count": 50, "eval_duration": 2_000_000_000}))
-        res = A.answer_question("q", cfg, None, None, None)
+        res = A.answer_question("q", cfg, None, None, None, verify=False)
         assert res.tokens == {"prompt": prompt_tokens, "output": 50, "output_per_s": 25.0}
         assert any("prompt may be truncated" in f for f in res.flags) == truncated
 
@@ -140,4 +140,4 @@ def test_short_abstain_answer_replaced(monkeypatch):
     for text, expected in (("abstain", A.ABSTAIN_TEXT), ("No forecast for fiscal 2030 is given.", None)):
         out = {"answer": text, "claims": [], "missing": ["x"], "abstain": True}
         monkeypatch.setattr(A, "call_ollama", lambda m, g, o=out: (json.dumps(o), {}))
-        assert A.answer_question("q", CFG, None, None, None).answer == (expected or text)
+        assert A.answer_question("q", CFG, None, None, None, verify=False).answer == (expected or text)

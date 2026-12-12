@@ -1,0 +1,341 @@
+{
+  "query_id": "q49",
+  "question": "What were Apple's AirPods sales on their own in fiscal 2026?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30375,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000026",
+      "text": "Financial Condition and Results of Operations” in Part II, Item 7 of the Company’s Annual Report on Form 10-K for the fiscal year ended September 27, 2025.\nProduct, Service and Software Announcements\nThe Company announces new product, service and software offerings at various times during the year. Significant announcements during fiscal year 2026 included the following:\nFirst Quarter 2026:\n• 14-inch MacBook Pro\n• iPad Pro\n• Apple Vision Pro\nSecond Quarter 2026:\n• iPad Air\n• iPhone 17e\n• MacBook Neo, MacBook Air and MacBook Pro\n• AirPods Max 2\nThird Quarter 2026:\n• iOS 27, macOS 27 Golden Gate, iPadOS 27, watchOS 27, visionOS 27 and tvOS 27\n• Siri AI\nFourth Quarter 2026:\n• Mac mini and Mac Studio\n• iPhone Duo, iPhone 18 Pro Max and iPhone 18 Pro\n• Apple Watch Series 12 and Apple Watch Ultra 4\n• AirPods 5\nMacroeconomic Conditions\nMacroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.\nThe Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage. The Company expects these trends to intensify for memory and storage components. Actions, such as price increases, that have been and may in the future be taken by the Company may not effectively mitigate these negative impacts, and may also reduce"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 37466,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "annual report PDF",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "AAPL_FY2026_10K.pdf",
+      "text": "27, 2025.\nProduct, Service and Software Announcements\nThe Company announces new product, service and software offerings at various times during the year. Significant\nannouncements during fiscal year 2026 included the following:\nFirst Quarter 2026:\n• 14-inch MacBook Pro\n• iPad Pro\n• Apple Vision Pro\nSecond Quarter 2026:\n• iPad Air\n• iPhone 17e\n• MacBook Neo, MacBook Air and MacBook Pro\n• AirPods Max 2\nThird Quarter 2026:\n• iOS 27, macOS 27 Golden Gate, iPadOS 27, watchOS 27, visionOS 27 and tvOS 27\n• Siri AI\nFourth Quarter 2026:\n• Mac mini and Mac Studio\n• iPhone Duo, iPhone 18 Pro Max and iPhone 18 Pro\n• Apple Watch Series 12 and Apple Watch Ultra 4\n• AirPods 5\nMacroeconomic Conditions\nMacroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations,\nhave directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross\nmargin, results of operations and financial condition.\nThe Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key\ncomponents, including advanced semiconductors, memory and storage. The Company expects these trends to intensify for\nmemory and storage components. Actions, such as price increases, that have been and may in the future be taken by the\nCompany may not effectively mitigate these negative impacts, and may also reduce demand for the Company’s products.\nTariffs and Other Measures\nBeginning in the second quarter of 2025, new tariffs were announced on imports to the U.S.,"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30540,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-25-000079",
+      "text": "Software Announcements\nThe Company announces new product, service and software offerings at various times during the year. Significant announcements during fiscal year 2025 included the following:\nFirst Quarter 2025:\n• MacBook Pro\n• Mac mini\n• iMac\n• iPad mini\nSecond Quarter 2025:\n• iPhone 16e\n• iPad Air\n• iPad\n• MacBook Air\n• Mac Studio\nThird Quarter 2025:\n• iOS 26, macOS Tahoe 26, iPadOS 26, watchOS 26, visionOS 26 and tvOS 26\nFourth Quarter 2025:\n• iPhone 17, iPhone Air, iPhone 17 Pro and iPhone 17 Pro Max\n• Apple Watch Series 11, Apple Watch SE 3 and Apple Watch Ultra 3\n• AirPods Pro 3\nFiscal Period\nThe Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September. An additional week is included in the first fiscal quarter every five or six years to realign the Company’s fiscal quarters with calendar quarters, which occurred in the first quarter of 2023. The Company’s fiscal years 2025 and 2024 spanned 52 weeks each, whereas fiscal year 2023 spanned 53 weeks.\nMacroeconomic Conditions\nMacroeconomic conditions, including inflation, interest rates and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s results of operations and financial condition.\nApple Inc. | 2025 Form 10-K | 21\nTariffs and Other Measures\nBeginning in the second quarter of 2025, new U.S. Tariffs were announced, including additional tariffs on imports from China, India, Japan, South Korea, Taiwan, Vietnam and the EU,"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 30380,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000026",
+      "text": "| —% | 35,686 | (4)% | 37,005\nServices (1) | 123,301 | 13% | 109,158 | 14% | 96,169\nTotal net sales | $478,834 | 15% | $416,161 | 6% | $391,035\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\niPhone\niPhone net sales increased during 2026 compared to 2025 due to higher net sales of Pro models.\nMac\nMac net sales increased during 2026 compared to 2025 due to higher net sales of laptops.\niPad\niPad net sales during 2026 compared to 2025 were relatively flat.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales during 2026 compared to 2025 were relatively flat.\nServices\nServices net sales increased during 2026 compared to 2025 primarily due to higher net sales from advertising and cloud services.\nApple Inc. | 2026 Form 10-K | 26\nGross Margin\nProducts and Services gross margin and gross margin percentage for 2026, 2025 and 2024 were as follows (dollars in millions):\n2026 | 2025 | 2024\nGross margin:\nProducts | $139,659 | $112,887 | $109,633\nServices | 93,943 | 82,314 | 71,050\nTotal gross margin | $233,602 | $195,201 | $180,683\nGross margin percentage:\nProducts | 39.3% | 36.8% | 37.2%\nServices | 76.2% | 75.4% | 73.9%\nTotal gross margin percentage | 48.8% | 46.9% | 46.2%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30797,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000006",
+      "text": "during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and Services.\nApple Inc. | Q1 2026 Form 10-Q | 14\nProducts and Services Performance\nThe following table shows net sales by category for the three months ended December 27, 2025 and December 28, 2024 (dollars in millions):\nThree Months Ended\nDecember 27, 2025 | December 28, 2024 | Change\niPhone | $85,269 | $69,138 | 23%\nMac | 8,386 | 8,987 | (7)%\niPad | 8,595 | 8,088 | 6%\nWearables, Home and Accessories | 11,493 | 11,747 | (2)%\nServices | 30,013 | 26,340 | 14%\nTotal net sales | $143,756 | $124,300 | 16%\niPhone\niPhone net sales increased during the first quarter of 2026 compared to the same quarter in 2025 due to higher net sales of Pro models.\nMac\nMac net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of laptops and desktops.\niPad\niPad net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPad and iPad Pro, partially offset by lower net sales of iPad mini®.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of Wearables.\nServices\nServices net sales increased during the first"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 30888,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "8-K",
+      "period": "2026-04-30",
+      "location": "section not recorded",
+      "source": "0000320193-26-000011",
+      "text": "and Analysis of Financial Condition and Results of Operations” sections of the Company’s most recently filed periodic reports on Form 10-K and Form 10-Q and subsequent filings. The Company assumes no obligation to update any forward-looking statements, which speak only as of the date they are made.\nApple revolutionized personal technology with the introduction of the Macintosh in 1984. Today, Apple leads the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\nPress Contact:\nJosh Rosenstock\nApple\njrosenstock@apple.com\n(408) 862-1142\nInvestor Relations Contact:\nSuhasini Chandramouli\nApple\nsuhasini@apple.com\n(408) 974-3123\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n© 2026 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)\nThree Months Ended | Six Months Ended\nMarch 28, 2026 | March 29, 2025 | March 28, 2026 | March 29, 2025\nNet sales:\nProducts | $80,208"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 30437,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-26-000026",
+      "text": ")\nSelling and marketing | ( 9,802 ) | ( 4,341 ) | ( 2,351 ) | ( 854 ) | ( 1,291 ) | — | ( 18,639 )\nGeneral and administrative | — | — | — | — | — | ( 7,458 ) | ( 7,458 )\nOperating income/(loss) | $67,656 | $41,790 | $27,082 | $12,454 | $13,062 | $( 38,828 ) | $123,216\nApple Inc. | 2026 Form 10-K | 52\nThe following tables show net sales for 2026, 2025 and 2024 and long-lived assets as of September 26, 2026 and September 27, 2025 for countries that individually accounted for 10% or more of the respective totals, as well as aggregate amounts for the remaining countries (in millions):\n2026 | 2025 | 2024\nNet sales:\nU.S. | $167,746 | $151,790 | $142,196\nChina (1) | 82,378 | 64,377 | 66,952\nOther countries | 228,710 | 199,994 | 181,887\nTotal net sales | $478,834 | $416,161 | $391,035\n(1)China includes Hong Kong and Taiwan.\n2026 | 2025\nLong-lived assets:\nU.S. | $41,386 | $40,274\nOther countries | 10,698 | 9,560\nTotal long-lived assets | $52,084 | $49,834\nApple Inc. | 2026 Form 10-K | 53\nReport of Independent Registered Public Accounting Firm\nTo the Shareholders and the Board of Directors of Apple Inc.\nOpinion on the Financial Statements\nWe have audited the accompanying consolidated balance sheets of Apple Inc. (the “Company”) as of September 26, 2026 and September 27, 2025, the related consolidated statements of"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 30733,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000013",
+      "text": "during the second quarter of 2026 compared to the second quarter of 2025 primarily due to higher net sales of Accessories and Wearables. Year-over-year Wearables, Home and Accessories net sales during the first six months of 2026 were relatively flat.\nServices\nServices net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to higher net sales from advertising, the App Store® and cloud services.\nApple Inc. | Q2 2026 Form 10-Q | 15\nGross Margin\nProducts and Services gross margin and gross margin percentage for the three- and six-month periods ended March 28, 2026 and March 29, 2025, were as follows (dollars in millions):\nThree Months Ended | Six Months Ended\nMarch 28, 2026 | March 29, 2025 | March 28, 2026 | March 29, 2025\nGross margin:\nProducts | $31,029 | $24,684 | $77,294 | $63,197\nServices | 23,752 | 20,183 | 46,718 | 39,945\nTotal gross margin | $54,781 | $44,867 | $124,012 | $103,142\nGross margin percentage:\nProducts | 38.7% | 35.9% | 39.9% | 37.9%\nServices | 76.7% | 75.7% | 76.6% | 75.4%\nTotal gross margin percentage | 49.3% | 47.1% | 48.6% | 47.0%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to a different mix of products and strength in foreign currencies relative to the U.S. dollar, partially offset"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 30663,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000020",
+      "text": "2025 primarily due to lower net sales of iPad mini® and iPad Air®. Year-over-year iPad net sales increased during the first nine months of 2026 primarily due to higher net sales of iPad, partially offset by lower net sales of iPad mini.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 due to higher net sales of Accessories and Wearables.\nServices\nServices net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales from advertising and cloud services.\nApple Inc. | Q3 2026 Form 10-Q | 15\nGross Margin\nProducts and Services gross margin and gross margin percentage for the three- and nine-month periods ended June 27, 2026 and June 28, 2025, were as follows (dollars in millions):\nThree Months Ended | Nine Months Ended\nJune 27, 2026 | June 28, 2025 | June 27, 2026 | June 28, 2025\nGross margin:\nProducts | $31,525 | $22,993 | $108,819 | $86,190\nServices | 23,245 | 20,725 | 69,963 | 60,670\nTotal gross margin | $54,770 | $43,718 | $178,782 | $146,860\nGross margin percentage:\nProducts | 40.1% | 34.5% | 39.9% | 36.9%\nServices | 75.6% | 75.6% | 76.3% | 75.5%\nTotal gross margin percentage | 50.1% | 46.5% | 49.1% | 46.8%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 30879,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "8-K",
+      "period": "2026-07-30",
+      "location": "section not recorded",
+      "source": "0000320193-26-000018",
+      "text": "the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\nPress Contact:\nJosh Rosenstock\nApple\njrosenstock@apple.com\n(408) 862-1142\nInvestor Relations Contact:\nSuhasini Chandramouli\nApple\nsuhasini@apple.com\n(408) 974-3123\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n© 2026 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)\nThree Months Ended | Nine Months Ended\nJune 27, 2026 | June 28, 2025 | June 27, 2026 | June 28, 2025\nNet sales:\nProducts | $78,678 | $66,613 | $272,629 | $233,287\nServices | 30,739 | 27,423 | 91,728 | 80,408\nTotal net sales (1) | 109,417 | 94,036 | 364,357 | 313,695\nCost of sales:\nProducts | 47,153 | 43,620 | 163,810 | 147,097\nServices | 7,494 | 6,698 | 21,765 | 19,738\nTotal cost of sales | 54,647 | 50,318 | 185,575 | 166,835\nGross margin"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 30897,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "8-K",
+      "period": "2026-01-29",
+      "location": "section not recorded",
+      "source": "0000320193-26-000005",
+      "text": "revolutionized personal technology with the introduction of the Macintosh in 1984. Today, Apple leads the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\nPress Contact:\nJosh Rosenstock\nApple\njrosenstock@apple.com\n(408) 862-1142\nInvestor Relations Contact:\nSuhasini Chandramouli\nApple\nsuhasini@apple.com\n(408) 974-3123\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n© 2026 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)\nThree Months Ended\nDecember 27, 2025 | December 28, 2024\nNet sales:\nProducts | $113,743 | $97,960\nServices | 30,013 | 26,340\nTotal net sales (1) | 143,756 | 124,300\nCost of sales:\nProducts | 67,478 | 59,447\nServices | 7,047 | 6,578\nTotal cost of sales | 74,525 | 66,025\nGross margin | 69,231 | 58,275\nOperating expenses:\nResearch and development | 10,887 | 8,268\nSelling, general and administrative | 7,492 | 7,175\nTotal"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 37520,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "annual report PDF",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "AAPL_FY2026_10K.pdf",
+      "text": "— $ 391,035\nCost of sales (89,587) (55,197) (37,519) (11,744) (16,305) — (210,352)\nResearch and development — — — — — (31,370) (31,370)\nSelling and marketing (9,802) (4,341) (2,351) (854) (1,291) — (18,639)\nGeneral and administrative — — — — — (7,458) (7,458)\nOperating income/(loss) $ 67,656 $ 41,790 $ 27,082 $ 12,454 $ 13,062 $ (38,828) $ 123,216\nThe following tables show net sales for 2026, 2025 and 2024 and long-lived assets as of September 26, 2026 and\nSeptember 27, 2025 for countries that individually accounted for 10% or more of the respective totals, as well as aggregate\namounts for the remaining countries (in millions):\n2026 2025 2024\nNet sales:\nU.S. $ 167,746 $ 151,790 $ 142,196\nChina (1) 82,378 64,377 66,952\nOther countries 228,710 199,994 181,887\nTotal net sales $ 478,834 $ 416,161 $ 391,035\n(1) China includes Hong Kong and Taiwan.\n2026 2025\nLong-lived assets:\nU.S. $ 41,386 $ 40,274\nOther countries 10,698 9,560\nTotal long-lived assets $ 52,084 $ 49,834\nReport of Independent Registered Public Accounting Firm\nTo the Shareholders and the Board of Directors of Apple Inc.\nOpinion on the Financial Statements\nWe have audited the accompanying consolidated balance sheets of Apple Inc. (the “Company”) as of September 26, 2026 and\nSeptember 27, 2025, the related consolidated statements of operations, comprehensive income, shareholders’ equity and cash\nflows for each of the three years in the period ended September 26, 2026, and the related notes (collectively referred to as the\n“financial statements”). In our opinion, the"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "Apple's AirPods sales on their own in fiscal 2026 are not explicitly stated in the evidence. The evidence provides information about product announcements and financial statements but does not specify AirPods sales figures for fiscal 2026.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.",
+        "source": "AAPL 10-K, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000026"
+      },
+      "b": {
+        "eid": "E5",
+        "text": "Total net sales | $143,756 | $124,300 | 16%",
+        "source": "AAPL 10-Q, period 2025-12-27, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000006"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.",
+        "source": "AAPL 10-K, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000026"
+      },
+      "b": {
+        "eid": "E6",
+        "text": "Net sales:",
+        "source": "AAPL 8-K, period 2026-04-30, section not recorded, 0000320193-26-000011"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.",
+        "source": "AAPL 10-K, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000026"
+      },
+      "b": {
+        "eid": "E8",
+        "text": "during the second quarter of 2026 compared to the second quarter of 2025 primarily due to higher net sales of Accessories and Wearables.",
+        "source": "AAPL 10-Q, period 2026-03-28, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000013"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.",
+        "source": "AAPL 10-K, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000026"
+      },
+      "b": {
+        "eid": "E9",
+        "text": "2025 primarily due to lower net sales of iPad mini® and iPad Air®.",
+        "source": "AAPL 10-Q, period 2026-06-27, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000020"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.",
+        "source": "AAPL 10-K, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000026"
+      },
+      "b": {
+        "eid": "E10",
+        "text": "Total net sales (1) | 109,417 | 94,036 | 364,357 | 313,695",
+        "source": "AAPL 8-K, period 2026-07-30, section not recorded, 0000320193-26-000018"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E2",
+        "text": "have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross",
+        "source": "AAPL annual report PDF, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, AAPL_FY2026_10K.pdf"
+      },
+      "b": {
+        "eid": "E5",
+        "text": "Total net sales | $143,756 | $124,300 | 16%",
+        "source": "AAPL 10-Q, period 2025-12-27, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000006"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E2",
+        "text": "have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross",
+        "source": "AAPL annual report PDF, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, AAPL_FY2026_10K.pdf"
+      },
+      "b": {
+        "eid": "E6",
+        "text": "Net sales:",
+        "source": "AAPL 8-K, period 2026-04-30, section not recorded, 0000320193-26-000011"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [
+    "Specific AirPods sales figures for fiscal 2026"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 6667,
+    "output": 188,
+    "output_per_s": 73.3
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "retry: 4 new evidence item(s) added; coverage gap remains after the retry",
+    "no supported claim for AAPL",
+    "no supported claim"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "The evidence does not provide specific AirPods sales figures for fiscal 2026.",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "sources": [
+        "AAPL 10-K, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000026",
+        "AAPL annual report PDF, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, AAPL_FY2026_10K.pdf",
+        "AAPL 10-K, period 2025-09-27, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-25-000079",
+        "AAPL 10-K, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000026",
+        "AAPL 10-Q, period 2025-12-27, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000006",
+        "AAPL 8-K, period 2026-04-30, section not recorded, 0000320193-26-000011",
+        "AAPL 10-K, period 2026-09-26, Item 8. Financial Statements and Supplementary Data, 0000320193-26-000026",
+        "AAPL 10-Q, period 2026-03-28, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000013",
+        "AAPL 10-Q, period 2026-06-27, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000020",
+        "AAPL 8-K, period 2026-07-30, section not recorded, 0000320193-26-000018",
+        "AAPL 8-K, period 2026-01-29, section not recorded, 0000320193-26-000005",
+        "AAPL annual report PDF, period 2026-09-26, Item 8. Financial Statements and Supplementary Data, AAPL_FY2026_10K.pdf"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.002,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.025,
+    "generation_s": 5.452,
+    "verifier_s": 0.134,
+    "retry_s": 5.474,
+    "contradiction_s": 0.045,
+    "total_s": 11.13
+  }
+}
