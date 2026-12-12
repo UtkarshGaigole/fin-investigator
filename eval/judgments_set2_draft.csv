@@ -1,0 +1,113 @@
+query_id,chunk_id,accession_or_file,relevant,quote,reason,judged_by,verified,piece
+q26,36292,0001193125-26-129106,yes,"Our headquarters are located in Santa Clara, California",Same Item 2 text in the annual report PDF (FY2025 10-K),drafted by Claude,yes,1
+q26,36293,0001193125-26-129106,yes,"Our headquarters are located in Santa Clara, California",Same Item 2 text in the annual report PDF (FY2025 10-K),drafted by Claude,no,1
+q29,30682,0000320193-26-000020,yes,"may earn a lower commission on such sales, or may not earn a commission at all",Same risk factor in the June 2026 10-Q / the 10-K PDF copy,drafted by Claude,yes,1
+q29,37418,AAPL_FY2026_10K.pdf,yes,"may earn a lower commission on such sales, or may not earn a commission at all",Same risk factor in the June 2026 10-Q / the 10-K PDF copy,drafted by Claude,yes,1
+q30,33817,0000050863-25-000009,yes,adversely impact employee morale,Same risk factor: FY2024 10-K wording / annual report PDF,drafted by Claude,no,1
+q30,37172,INTC_FY2025_annual_report.pdf,yes,adversely impact employee morale,Same risk factor: FY2024 10-K wording / annual report PDF,drafted by Claude,yes,1
+q31,35429,0000002488-26-000191,yes,Climate change may adversely affect our business,Same climate risk factor in 2026 10-Qs / annual report PDF,drafted by Claude,no,1
+q31,35611,0000002488-26-000123,yes,Climate change may adversely affect our business,Same climate risk factor in 2026 10-Qs / annual report PDF,drafted by Claude,no,1
+q31,35612,0000002488-26-000123,yes,Climate change may adversely affect our business,Same climate risk factor in 2026 10-Qs / annual report PDF,drafted by Claude,yes,1
+q31,35780,0000002488-26-000076,yes,Climate change may adversely affect our business,Same climate risk factor in 2026 10-Qs / annual report PDF,drafted by Claude,no,1
+q31,36241,0001193125-26-129106,yes,Climate change may adversely affect our business,Same climate risk factor in 2026 10-Qs / annual report PDF,drafted by Claude,no,1
+q32,31498,0001193125-26-436133,yes,Overestimation of demand or misalignment of capacity investments,Same risk factor in the September 2026 10-Q,drafted by Claude,yes,1
+q33,37485,AAPL_FY2026_10K.pdf,yes,"Payments for dividends and dividend equivalents (15,721)",FY2026 cash flow statement in the 10-K PDF copy,drafted by Claude,no,1
+q33,37486,AAPL_FY2026_10K.pdf,yes,"Payments for dividends and dividend equivalents (15,721)",FY2026 cash flow statement in the 10-K PDF copy,drafted by Claude,no,1
+q34,34140,0000050863-26-000191,yes,"Research and development 3,490",Q3 2026 R&D in the 10-Q MD&A table / the Q3 2026 earnings release,drafted by Claude,yes,1
+q34,34141,0000050863-26-000191,yes,"Research and development 3,490",Q3 2026 R&D in the 10-Q MD&A table / the Q3 2026 earnings release,drafted by Claude,yes,1
+q34,34581,0000050863-26-000188,yes,"Research and development 3,490",Q3 2026 R&D in the 10-Q MD&A table / the Q3 2026 earnings release,drafted by Claude,no,1
+q35,33188,0001045810-26-000088,yes,"Accounts receivable, net 81,033",Balance sheet in the Q3 FY2027 earnings release,drafted by Claude,no,1
+q35,33189,0001045810-26-000088,yes,"Accounts receivable, net 81,033",Balance sheet in the Q3 FY2027 earnings release,drafted by Claude,no,1
+q36,36035,0000002488-26-000188,yes,Free cash flow (3) $554,Q3 2026 free cash flow in the selected data table of the same release,drafted by Claude,no,1
+q37,33533,0000050863-26-000011,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,yes,1
+q37,33534,0000050863-26-000011,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,33616,0000050863-26-000011,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,33694,0000050863-25-000009,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,yes,1
+q37,33780,0000050863-25-000009,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,33781,0000050863-25-000009,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,33922,0000050863-25-000009,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,yes,1
+q37,33989,0000050863-25-000009,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,34061,0000050863-26-000191,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,34203,0000050863-26-000157,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,34330,0000050863-26-000079,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,yes,1
+q37,34331,0000050863-26-000079,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,34455,0000050863-25-000179,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,37132,INTC_FY2025_annual_report.pdf,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,yes,1
+q37,37135,INTC_FY2025_annual_report.pdf,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,37257,INTC_FY2025_annual_report.pdf,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q37,37332,INTC_FY2025_annual_report.pdf,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,yes,1
+q37,37333,INTC_FY2025_annual_report.pdf,yes,Brookfield,"Brookfield joint investment / Arizona SCIP described in other passages, 10-Qs and the annual report PDF",drafted by Claude,no,1
+q38,32394,0001045810-25-000023,yes,Arista Networks,Same networking competitor list: FY2025 10-K / annual report PDF,drafted by Claude,yes,1
+q38,36754,NVDA_FY2026_annual_report.pdf,yes,Arista Networks,Same networking competitor list: FY2025 10-K / annual report PDF,drafted by Claude,no,1
+q39,35026,0000002488-25-000012,yes,Qualcomm Incorporated and NVIDIA,AMD names Qualcomm as a competitor: FY2024 10-K / annual report PDF,drafted by Claude,no,1
+q39,36175,0001193125-26-129106,yes,Qualcomm Incorporated and NVIDIA,AMD names Qualcomm as a competitor: FY2024 10-K / annual report PDF,drafted by Claude,yes,1
+q39,33279,0000050863-26-000011,yes,Qualcomm,"Intel names Qualcomm as a competitor (Arm-based PC processors; platform products): FY2025 and FY2024 10-K, annual report PDF",drafted by Claude,yes,2
+q39,33714,0000050863-25-000009,yes,Qualcomm,"Intel names Qualcomm as a competitor (Arm-based PC processors; platform products): FY2025 and FY2024 10-K, annual report PDF",drafted by Claude,no,2
+q39,33763,0000050863-25-000009,yes,Qualcomm,"Intel names Qualcomm as a competitor (Arm-based PC processors; platform products): FY2025 and FY2024 10-K, annual report PDF",drafted by Claude,yes,2
+q39,37009,INTC_FY2025_annual_report.pdf,yes,Qualcomm,"Intel names Qualcomm as a competitor (Arm-based PC processors; platform products): FY2025 and FY2024 10-K, annual report PDF",drafted by Claude,no,2
+q39,37116,INTC_FY2025_annual_report.pdf,yes,Qualcomm,"Intel names Qualcomm as a competitor (Arm-based PC processors; platform products): FY2025 and FY2024 10-K, annual report PDF",drafted by Claude,no,2
+q39,37117,INTC_FY2025_annual_report.pdf,yes,Qualcomm,"Intel names Qualcomm as a competitor (Arm-based PC processors; platform products): FY2025 and FY2024 10-K, annual report PDF",drafted by Claude,yes,2
+q39,32394,0001045810-25-000023,yes,Qualcomm Incorporated,NVIDIA names Qualcomm as a competitor: FY2025 10-K / annual report PDF,drafted by Claude,no,3
+q39,36753,NVDA_FY2026_annual_report.pdf,yes,Qualcomm Incorporated,NVIDIA names Qualcomm as a competitor: FY2025 10-K / annual report PDF,drafted by Claude,no,3
+q40,32060,0001193125-26-323632,yes,"22,271",FY2026 buybacks in the Q4 FY2026 release / annual report PDF / recast 8-K PDF,drafted by Claude,yes,1
+q40,37794,0001193125-26-427876,yes,"22,271",FY2026 buybacks in the Q4 FY2026 release / annual report PDF / recast 8-K PDF,drafted by Claude,no,1
+q40,37921,0001193125-26-436149,yes,"22,271",FY2026 buybacks in the Q4 FY2026 release / annual report PDF / recast 8-K PDF,drafted by Claude,no,1
+q40,32040,0001193125-26-436122,yes,"4,379",Q1 FY2027 buybacks in the Q1 FY2027 earnings release,drafted by Claude,no,2
+q40,32041,0001193125-26-436122,yes,"4,379",Q1 FY2027 buybacks in the Q1 FY2027 earnings release,drafted by Claude,no,2
+q41,30777,0000320193-26-000006,yes,"$85,269",December 2025 quarter iPhone net sales in the Q1 FY2026 10-Q,drafted by Claude,yes,1
+q41,30797,0000320193-26-000006,yes,"$85,269",December 2025 quarter iPhone net sales in the Q1 FY2026 10-Q,drafted by Claude,no,1
+q41,30638,0000320193-26-000020,yes,"$54,252",June 2026 quarter iPhone net sales in the Q3 FY2026 10-Q,drafted by Claude,yes,2
+q41,30661,0000320193-26-000020,yes,"$54,252",June 2026 quarter iPhone net sales in the Q3 FY2026 10-Q,drafted by Claude,no,2
+q41,30662,0000320193-26-000020,yes,"$54,252",June 2026 quarter iPhone net sales in the Q3 FY2026 10-Q,drafted by Claude,no,2
+q42,32252,0001045810-26-000021,yes,"18,497",FY2026 R&D in the 10-K MD&A / Q4 FY2026 release / annual report PDF,drafted by Claude,yes,1
+q42,33245,0001045810-26-000019,yes,"18,497",FY2026 R&D in the 10-K MD&A / Q4 FY2026 release / annual report PDF,drafted by Claude,no,1
+q42,36878,NVDA_FY2026_annual_report.pdf,yes,"18,497",FY2026 R&D in the 10-K MD&A / Q4 FY2026 release / annual report PDF,drafted by Claude,no,1
+q42,36904,NVDA_FY2026_annual_report.pdf,yes,"18,497",FY2026 R&D in the 10-K MD&A / Q4 FY2026 release / annual report PDF,drafted by Claude,no,1
+q42,32731,0001045810-26-000101,yes,"20,829",Nine-month FY2027 R&D in the 10-Q MD&A / Q3 FY2027 release,drafted by Claude,yes,2
+q42,33188,0001045810-26-000088,yes,"20,829",Nine-month FY2027 R&D in the 10-Q MD&A / Q3 FY2027 release,drafted by Claude,no,2
+q43,33353,0000050863-26-000011,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,yes,1
+q43,33480,0000050863-26-000011,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,yes,1
+q43,33528,0000050863-26-000011,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,yes,1
+q43,33529,0000050863-26-000011,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,33554,0000050863-26-000011,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,34667,0000050863-26-000009,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,34684,0000050863-26-000009,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,34685,0000050863-26-000009,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,yes,1
+q43,37076,INTC_FY2025_annual_report.pdf,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,37077,INTC_FY2025_annual_report.pdf,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,37082,INTC_FY2025_annual_report.pdf,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,37208,INTC_FY2025_annual_report.pdf,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,yes,1
+q43,37209,INTC_FY2025_annual_report.pdf,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,37253,INTC_FY2025_annual_report.pdf,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,37277,INTC_FY2025_annual_report.pdf,yes,"2,191","2025 restructuring and other charges: 10-K note and tables, Q4 2025 release, annual report PDF",drafted by Claude,no,1
+q43,34057,0000050863-26-000191,yes,"4,294",Nine-month 2026 restructuring and other charges in the 10-Q note and MD&A,drafted by Claude,no,2
+q43,34074,0000050863-26-000191,yes,"4,294",Nine-month 2026 restructuring and other charges in the 10-Q note and MD&A,drafted by Claude,yes,2
+q43,34141,0000050863-26-000191,yes,"4,294",Nine-month 2026 restructuring and other charges in the 10-Q note and MD&A,drafted by Claude,no,2
+q43,34149,0000050863-26-000191,yes,"4,294",Nine-month 2026 restructuring and other charges in the 10-Q note and MD&A,drafted by Claude,no,2
+q44,34860,0000002488-26-000018,yes,"3,454","2025 Embedded revenue: 10-K MD&A, Q4 2025 release, annual report PDF, 10-K/A",drafted by Claude,no,1
+q44,36117,0000002488-26-000014,yes,"3,454","2025 Embedded revenue: 10-K MD&A, Q4 2025 release, annual report PDF, 10-K/A",drafted by Claude,yes,1
+q44,36118,0000002488-26-000014,yes,"3,454","2025 Embedded revenue: 10-K MD&A, Q4 2025 release, annual report PDF, 10-K/A",drafted by Claude,no,1
+q44,36313,0001193125-26-129106,yes,"3,454","2025 Embedded revenue: 10-K MD&A, Q4 2025 release, annual report PDF, 10-K/A",drafted by Claude,no,1
+q44,36382,0001193125-26-129106,yes,"3,454","2025 Embedded revenue: 10-K MD&A, Q4 2025 release, annual report PDF, 10-K/A",drafted by Claude,no,1
+q44,38018,0000002488-26-000021,yes,"3,454","2025 Embedded revenue: 10-K MD&A, Q4 2025 release, annual report PDF, 10-K/A",drafted by Claude,yes,1
+q44,36034,0000002488-26-000188,yes,"2,959",Nine-month 2026 Embedded revenue: other 10-Q chunks / Q3 2026 release,drafted by Claude,no,2
+q45,38020,0000002488-26-000021,yes,15% increase in unit shipments of processors,Corrected wording: other 10-K/A chunks and the annual report PDF (printed after the amendment),drafted by Claude,no,2
+q45,36317,0001193125-26-129106,yes,15% increase in unit shipments of processors,Corrected wording: other 10-K/A chunks and the annual report PDF (printed after the amendment),drafted by Claude,yes,2
+q46,32059,0001193125-26-323632,yes,"29,433",Recast FY2025 figure: Q4 FY2026 release / annual report PDF / recast 8-K PDF,drafted by Claude,no,2
+q46,37793,0001193125-26-427876,yes,"29,433",Recast FY2025 figure: Q4 FY2026 release / annual report PDF / recast 8-K PDF,drafted by Claude,yes,2
+q46,37920,0001193125-26-436149,yes,"29,433",Recast FY2025 figure: Q4 FY2026 release / annual report PDF / recast 8-K PDF,drafted by Claude,no,2
+q46,31408,0001193125-26-436133,yes,recast certain prior period amounts on our consolidated cash flows statements,Same recast disclosure in the FY2026 10-Qs / annual report PDF / recast 8-K PDF,drafted by Claude,no,3
+q46,31564,0001193125-26-191507,yes,recast certain prior period amounts on our consolidated cash flows statements,Same recast disclosure in the FY2026 10-Qs / annual report PDF / recast 8-K PDF,drafted by Claude,no,3
+q46,31565,0001193125-26-191507,yes,recast certain prior period amounts on our consolidated cash flows statements,Same recast disclosure in the FY2026 10-Qs / annual report PDF / recast 8-K PDF,drafted by Claude,no,3
+q46,31729,0001193125-26-027207,yes,recast certain prior period amounts on our consolidated cash flows statements,Same recast disclosure in the FY2026 10-Qs / annual report PDF / recast 8-K PDF,drafted by Claude,yes,3
+q46,31730,0001193125-26-027207,yes,recast certain prior period amounts on our consolidated cash flows statements,Same recast disclosure in the FY2026 10-Qs / annual report PDF / recast 8-K PDF,drafted by Claude,no,3
+q46,37796,0001193125-26-427876,yes,recast certain prior period amounts on our consolidated cash flows statements,Same recast disclosure in the FY2026 10-Qs / annual report PDF / recast 8-K PDF,drafted by Claude,no,3
+q46,37924,0001193125-26-436149,yes,recast certain prior period amounts on our consolidated cash flows statements,Same recast disclosure in the FY2026 10-Qs / annual report PDF / recast 8-K PDF,drafted by Claude,yes,3
+q47,34141,0000050863-26-000191,yes,"3,320","Q3 2026 net income attributable to Intel in other 10-Q tables (MD&A, EPS note, equity statement)",drafted by Claude,yes,2
+q47,34142,0000050863-26-000191,yes,"3,320","Q3 2026 net income attributable to Intel in other 10-Q tables (MD&A, EPS note, equity statement)",drafted by Claude,no,2
+q47,34045,0000050863-26-000191,yes,"3,320","Q3 2026 net income attributable to Intel in other 10-Q tables (MD&A, EPS note, equity statement)",drafted by Claude,yes,2
+q49,30470,0000320193-25-000079,yes,"Wearables includes smartwatches, wireless headphones and spatial computers",Same product description: FY2025 10-K / 10-K PDF copy,drafted by Claude,no,1
+q49,37381,AAPL_FY2026_10K.pdf,yes,"Wearables includes smartwatches, wireless headphones and spatial computers",Same product description: FY2025 10-K / 10-K PDF copy,drafted by Claude,no,1
+q50,35300,0000002488-26-000191,yes,FPGAs,AMD still reports FPGAs in its Embedded segment in the September 2026 10-Q,drafted by Claude,yes,1
+q50,35307,0000002488-26-000191,yes,FPGAs,AMD still reports FPGAs in its Embedded segment in the September 2026 10-Q,drafted by Claude,no,1
+q50,35383,0000002488-26-000191,yes,FPGAs,AMD still reports FPGAs in its Embedded segment in the September 2026 10-Q,drafted by Claude,no,1

@@ -190,8 +190,8 @@ def score(pieces: list[set[int]], ranked: list[int]) -> tuple[str, tuple[float, 
 
 
 def report(index, questions: list[dict], k: int) -> None:
-    """Per-question ranks (strict and lenient), then one per-type table for each scoring."""
-    by_type = {scoring: defaultdict(list) for scoring in GOLD_SQL}
+    """Per-question ranks (strict and lenient), then per-type tables for set 1, set 2 and all, for each scoring."""
+    results = {scoring: [] for scoring in GOLD_SQL}  # (question_set, query_type, result) per question with gold
     search_time = 0.0
     print(f"{'id':6} {'type':14} {'strict rank/evidence':>21} {'lenient rank/evidence':>22}")
     for row in questions:
@@ -203,18 +203,27 @@ def report(index, questions: list[dict], k: int) -> None:
             text, result = score(row[scoring], ranked)
             cells.append(text)
             if result:
-                by_type[scoring][row["query_type"]].append(result)
+                results[scoring].append((row["question_set"], row["query_type"], result))
         print(f"{row['id']:6} {row['query_type']:14} {cells[0]:>21} {cells[1]:>22}")
     print("(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)")
 
-    for scoring, groups in by_type.items():
-        print(f"\n[{scoring}] {'type':14} {'n':>3} {f'Recall@{k}':>10} {'MRR':>6} {f'EvRecall@{k}':>12} {f'Complete@{k}':>12}")
-        everything = [r for rows in groups.values() for r in rows]
-        for name, rows in sorted(groups.items()) + [("ALL", everything)]:
-            if rows:
-                means = [sum(col) / len(rows) for col in zip(*rows)]
-                print(f"{'':{len(scoring) + 3}}{name:14} {len(rows):3} {means[0]:10.3f} {means[1]:6.3f} "
-                      f"{means[2]:12.3f} {means[3]:12.3f}")
+    subsets = [(f"set {s}", {s}) for s in sorted({row["question_set"] for row in questions})]
+    subsets.append((f"all {len(questions)}", {row["question_set"] for row in questions}))
+    for scoring, rows_of in results.items():
+        for subset, sets in subsets:
+            groups = defaultdict(list)
+            for qset, qtype, result in rows_of:
+                if qset in sets:
+                    groups[qtype].append(result)
+            label = f"[{scoring}, {subset}]"
+            print(f"\n{label} {'type':14} {'n':>3} {f'Recall@{k}':>10} {'MRR':>6} {f'EvRecall@{k}':>12} "
+                  f"{f'Complete@{k}':>12}")
+            everything = [r for rows in groups.values() for r in rows]
+            for name, rows in sorted(groups.items()) + [("ALL", everything)]:
+                if rows:
+                    means = [sum(col) / len(rows) for col in zip(*rows)]
+                    print(f"{'':{len(label) + 1}}{name:14} {len(rows):3} {means[0]:10.3f} {means[1]:6.3f} "
+                          f"{means[2]:12.3f} {means[3]:12.3f}")
     n = len(questions)
     print(f"\nAnswering {n} questions: {search_time:.2f}s ({1000 * search_time / n:.1f} ms per question)")
 
@@ -273,7 +282,8 @@ def main() -> None:
 
     router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"])
     print(f"\n=== Router (rules -> weighted RRF + company/date filters) ===")
-    print("In-sample: the rules were designed with these questions in view (docs/adr/ADR-009).\n")
+    print("Set 1 is in-sample: the rules were designed with those questions in view. Set 2 was written after "
+          "the rules were frozen (docs/adr/ADR-009).\n")
     for row in questions:
         print(f"{row['id']:6} {router.route(row['query']).describe()}")
     print()

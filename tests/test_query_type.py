@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from investigator.classify.query_type import TYPES, DistilBertClassifier, TfidfLogReg  # noqa: E402
+from investigator.classify.query_type import TYPES, TfidfLogReg, TransformerClassifier, macro_f1  # noqa: E402
 
 TINY = [
     ("What does Item 1A Risk Factors say about suppliers?", "exact"),
@@ -42,7 +42,7 @@ def test_unknown_label_is_rejected():
 
 def test_distilbert_trains_predicts_known_types_and_reloads(tmp_path):
     pytest.importorskip("transformers")
-    clf = DistilBertClassifier(epochs=1, batch_size=4, max_length=16)
+    clf = TransformerClassifier(epochs=1, batch_size=4, max_length=16)
     try:
         clf.fit(TEXTS, LABELS)
     except OSError as e:  # first run with no internet: the model cannot be downloaded
@@ -50,4 +50,18 @@ def test_distilbert_trains_predicts_known_types_and_reloads(tmp_path):
     preds = clf.predict(NEW)  # includes an empty and an over-long question
     assert len(preds) == len(NEW) and set(preds) <= set(TYPES)
     clf.save(tmp_path)
-    assert DistilBertClassifier.load(tmp_path).predict(NEW) == preds
+    assert TransformerClassifier.load(tmp_path).predict(NEW) == preds
+
+
+def test_keeps_best_epoch_and_stops_early():
+    pytest.importorskip("transformers")
+    clf = TransformerClassifier(model_name="BAAI/bge-small-en-v1.5", epochs=8, patience=2, batch_size=4,
+                                max_length=16, lr=1e-3)
+    try:
+        clf.fit(TEXTS, LABELS, TEXTS[::2], LABELS[::2])
+    except OSError as e:
+        pytest.skip(f"bge-small not available offline: {e}")
+    f1s = [h["val_f1"] for h in clf.history]
+    assert clf.best_epoch == f1s.index(max(f1s)) + 1          # first epoch with the top score
+    assert len(f1s) == 8 or len(f1s) - clf.best_epoch == 2   # ran out of epochs, or stopped after 2 without gain
+    assert macro_f1(LABELS[::2], clf.predict(TEXTS[::2])) == pytest.approx(max(f1s))  # best weights restored

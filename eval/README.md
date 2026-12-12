@@ -25,9 +25,16 @@ new questions written after the freeze.
 - `gold_evidence`: `accession|section or page|short quote` per piece of evidence, `;`-separated
 - `verified_by`, `verified_on` (DD-MM-YYYY): who checked the answer against the source, and when
 - `notes`
+- `confound_label`: contradiction questions of set 2 only: whether the two figures really conflict (`genuine`),
+  differ because of a reclassification (`reclassification`), or agree (`none`); empty elsewhere
+- `xbrl_check`: `us-gaap:Concept start..end = value` entries (`;`-separated) that cross-check a number against
+  the XBRL `facts` table, or `n/a: <reason>`; set 2 only
+- `question_set`: `1` = q01–q25 (written first; the router rules saw them, see ADR-009), `2` = q26–q50 (written
+  after the router was frozen). `scripts/eval_retrieval.py` reports set 1, set 2 and all questions separately.
 
-Planned, not in the file yet: `confound_label` (contradiction queries only: genuine | period | entity | scope |
-terminology) and `xbrl_check` (XBRL concept + period used to cross-check a number, if numeric).
+`pooled_judgments.csv` has one row per judged chunk (`query_id, chunk_id, accession_or_file, relevant, quote,
+reason, judged_by, verified, piece`). `piece` (set 2) says which evidence piece a "yes" chunk counts for
+(1 = first piece in `gold_evidence`); empty means the piece of the chunk's company.
 
 ## Verification protocol (independent ground truth)
 1. Write the question **before** looking at system output.
