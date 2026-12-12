@@ -59,17 +59,19 @@ def chunks_of(conn: sqlite3.Connection, source: str) -> list[tuple[int, str, str
         if source in (acc, re.split(r"[\\/]", path)[-1])]
 
 
-def write_review(conn: sqlite3.Connection, rows: list[dict]) -> Path:
+def write_review(conn: sqlite3.Connection, rows: list[dict], set_no: int = 2, judgments: Path = JUDGMENTS) -> Path:
+    """Review sheet eval/review_set<set_no>.md. Set 1: write_review(conn, set-1 rows of queries.csv, 1, pooled_judgments.csv)."""
     urls = {}
     for acc, path, url in conn.execute("SELECT accession, source_path, source_url FROM documents"):
         urls[acc or ""] = urls.get(acc or "") or url
         urls[re.split(r"[\\/]", path)[-1]] = url
     alts: dict[str, list[dict]] = {}
-    if JUDGMENTS.exists():
-        with open(JUDGMENTS, encoding="utf-8", newline="") as fh:
+    if judgments.exists():
+        with open(judgments, encoding="utf-8", newline="") as fh:
             for j in csv.DictReader(fh):
-                alts.setdefault(j["query_id"], []).append(j)
-    out = ["# Evaluation questions, set 2 (draft): review sheet", "",
+                if j["relevant"].strip().lower() == "yes":  # a chunk judged "no" is not an alternative
+                    alts.setdefault(j["query_id"], []).append(j)
+    out = [f"# Evaluation questions, set {set_no}" + (" (draft)" if set_no == 2 else "") + ": review sheet", "",
            "AI-drafted. For each question: open the link, find the quote (Ctrl+F a few words), check the answer.", ""]
     for r in rows:
         out += [f"## {r['id']} ({r['query_type']}, {r['companies']})", "", f"**Question:** {r['query']}", "",
@@ -84,10 +86,10 @@ def write_review(conn: sqlite3.Connection, rows: list[dict]) -> Path:
             out.append("_No evidence (unanswerable)._")
         a = alts.get(r["id"], [])
         if a:
-            out.append(f"\nAlternatives in the judgments draft: {len(a)} chunks "
+            out.append(f"\nAlternatives in {'the judgments draft' if set_no == 2 else judgments.name}: {len(a)} chunks "
                        f"({', '.join(sorted({j['accession_or_file'] for j in a}))})")
         out += ["", "- [ ] checked", ""]
-    path = ROOT / "eval" / "review_set2.md"
+    path = ROOT / "eval" / f"review_set{set_no}.md"
     path.write_text("\n".join(out), encoding="utf-8")
     return path
 

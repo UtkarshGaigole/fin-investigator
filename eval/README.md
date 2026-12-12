@@ -35,6 +35,7 @@ new questions written after the freeze.
 `pooled_judgments.csv` has one row per judged chunk (`query_id, chunk_id, accession_or_file, relevant, quote,
 reason, judged_by, verified, piece`). `piece` (set 2) says which evidence piece a "yes" chunk counts for
 (1 = first piece in `gold_evidence`); empty means the piece of the chunk's company.
+Quotes in pooled_judgments.csv are locators for the judged chunk; 89 short quotes were lengthened to ≥ 8 words from the same chunk after verification (12 Dec).
 
 ## Verification protocol (independent ground truth)
 1. Write the question **before** looking at system output.
