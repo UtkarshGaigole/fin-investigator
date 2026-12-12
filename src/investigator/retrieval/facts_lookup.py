@@ -117,14 +117,25 @@ def text_forms(value: float, unit: str) -> list[str]:
     return [f"({n})", f"-{n}"] if value < 0 else [n]
 
 
+def alias_table(metrics: dict[str, dict]) -> list[tuple[str, str]]:
+    """(alias, metric name), longest alias first, so "gross profit" beats "profit"."""
+    return sorted(((a.lower(), name) for name, m in metrics.items() for a in m["aliases"]), key=lambda x: -len(x[0]))
+
+
+def find_alias(text: str, aliases: list[tuple[str, str]]) -> tuple[str, str] | None:
+    """The longest alias in the text as (alias, metric name), or None."""
+    lower = text.lower()
+    return next(((alias, name) for alias, name in aliases
+                 if re.search(rf"(?<![\w-]){re.escape(alias)}(?![\w-])", lower)), None)
+
+
 class FactsLookup:
     def __init__(self, store, companies: list[dict], metrics: dict[str, dict], company_terms: dict[str, list[str]]):
         self.conn = store.conn
         self.cik = {co["ticker"]: int(co["cik"]) for co in companies}
         self.company_terms = company_terms
         self.metrics = metrics
-        self.aliases = sorted(((a.lower(), name) for name, m in metrics.items() for a in m["aliases"]),
-                              key=lambda x: -len(x[0]))
+        self.aliases = alias_table(metrics)
         concepts = sorted({c for m in metrics.values() for c in m["concepts"]})
         self.facts: dict[tuple[int, str], list[dict]] = defaultdict(list)
         self.durations: dict[int, set[tuple[date, date]]] = defaultdict(set)
@@ -149,8 +160,8 @@ class FactsLookup:
 
     # ---- parsing ----
     def metric(self, query: str) -> str | None:
-        lower = query.lower()
-        return next((name for alias, name in self.aliases if re.search(rf"(?<![\w-]){re.escape(alias)}(?![\w-])", lower)), None)
+        hit = find_alias(query, self.aliases)
+        return hit[1] if hit else None
 
     def periods(self, query: str, ticker: str) -> list[Period]:
         anchor = self.fy_anchor.get(self.cik[ticker])

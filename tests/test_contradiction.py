@@ -12,6 +12,7 @@ from investigator.contradiction.nli import NLI, Statement, rule_label  # noqa: E
 from investigator.contradiction.numbers import RecastCheck, Reported, classify, parse_amounts  # noqa: E402
 from investigator.ingestion.models import Chunk, Document  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
+from investigator.retrieval.facts_lookup import alias_table  # noqa: E402
 
 
 def rep(value, precision=1e6, end="2026-09-30", ticker="MSFT", concept="Revenues", accession="a"):
@@ -90,3 +91,45 @@ def test_review_sheet_round_trip():
     checked, changed, problems = apply(rows, review)
     assert (checked, changed) == (2, 1) and len(problems) == 1
     assert [(r["gold_label"], r["verified"]) for r in rows] == [("period", "yes"), ("scope", "yes"), ("none", "no")]
+
+
+def test_add_new_keeps_existing_sections_verbatim():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from make_contradiction_review import existing_sections
+    sheet = "# head\n\n## c01 — gold label: period   (real)\nnote\n- [x] checked\n\n## c02 — gold label: none   (real)\n- [ ] checked\n"
+    old = existing_sections(sheet)
+    assert list(old) == ["c01", "c02"] and "- [x] checked" in old["c01"] and "c02" not in old["c01"]
+
+
+ALIASES = alias_table({"revenue": {"aliases": ["revenue", "revenues", "net sales", "total net sales", "total revenue"]},
+                       "net income": {"aliases": ["net income"]}})
+
+
+def v2(a, b, context=None):
+    return rule_label(a, b, version="v2", aliases=ALIASES, context=context)
+
+
+def test_terminology_different_basis():
+    gaap = Statement("Net income was $36.6 billion and increased 32% on a GAAP basis", "MSFT", "Q1 FY2027", "x")
+    non = Statement("was $36.4 billion and increased 18% (up 19% in constant currency) on a non-GAAP basis",
+                    "MSFT", "Q1 FY2027", "x")
+    assert v2(gaap, non) == "terminology"
+    assert rule_label(gaap, non) is None  # v1 (default) unchanged: goes to NLI
+
+
+def test_terminology_same_metric_different_name():
+    pr = Statement("The Company posted quarterly revenue of $109.4 billion", "AAPL", "Q3 FY2026", "x")
+    tq = Statement("Total net sales | 109,417 | 94,036", "AAPL", "Q3 FY2026", "y")
+    assert v2(pr, tq) == "terminology"  # even though within rounding
+    assert rule_label(pr, tq) == "rounding"
+    # "Total revenue" vs "Revenue" is the same wording: not terminology, so rounding still applies
+    assert v2(Statement("Revenue was $92.3 billion", "MSFT", "Q1 FY2027", "x"),
+              Statement("Total revenue | 92,279 | 77,673", "MSFT", "Q1 FY2027", "y")) == "rounding"
+
+
+def test_terminology_renamed_in_text_or_source_chunk():
+    a = Statement("Segment A | 5,508 | 5,621", "MSFT", "Q1 FY2026", "x")
+    b = Statement("Segment B | 5,508 | 5,379", "MSFT", "Q1 FY2026", "y")
+    assert v2(a, b) is None
+    assert v2(a, b, context=lambda s: "Segment B (formerly Segment A)" if s is b else "") == "terminology"
+    assert v2(a, Statement("Segment B, previously reported as Segment A, | 5,508", "MSFT", "Q1 FY2026", "y")) == "terminology"

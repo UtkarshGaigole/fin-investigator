@@ -1,12 +1,12 @@
 # Contradiction pairs: review sheet
 
-AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 44 pairs, 36 real, 8 synthetic.
+AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8 synthetic.
 
 **How to check a pair:** open the link, press Ctrl+F and paste the "Search for" words (for a table row: search the row label, the number is in that row), compare the quote, company, period and scope, then decide the label. Tick `- [x] checked` when the pair is right. If the label is wrong, add a line `Correct label: <label>` anywhere in the pair's section, and tick it too. Then run `python scripts/apply_contradiction_review.py`.
 
 **Label order** (the first that applies wins): entity (different company) → period (different period) → scope (consolidated vs a segment or region, or two different parts) → terminology (different metric names) → rounding (same figure, different precision) → recast (later filing restates it) → genuine (a real conflict) → none (no conflict).
 
-**Pairs per label:** entity 5, period 9, scope 8, terminology 1, rounding 8, recast 2, genuine 9, none 2
+**Pairs per label:** entity 5, period 9, scope 8, terminology 3, rounding 8, recast 2, genuine 9, none 2
 
 ## c18 — gold label: entity   (real)
 
@@ -467,6 +467,46 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 44 pairs, 36 real, 8
 **Why this label:** Same company, period and scope, but the statements name different metrics.
 
 - [x] checked
+
+## c45 — gold label: terminology   (real)
+
+**Statement A**
+> Gaming | 5,508 | 5,621
+- Company: Microsoft (MSFT) · Period: Q1 FY2026 · Scope: consolidated
+- Document: Microsoft 10-Q for the quarter ended September 30, 2025 (filed 2025-10-29)
+- Link: [open filing](https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm)  ·  Section: Item 1
+- Search for: "Gaming 5,508"
+
+**Statement B**
+> XBOX | 5,379 | 5,508
+- Company: Microsoft (MSFT) · Period: Q1 FY2026 · Scope: consolidated
+- Document: Microsoft 10-Q for the quarter ended September 30, 2026 (filed 2026-10-28)
+- Link: [open filing](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)  ·  Section: Item 1
+- Search for: "XBOX 5,379"
+
+**Why this label:** Same company, period and scope, but the statements use different names or definitions for the figure (renamed line, net sales vs revenue, GAAP vs non-GAAP, a different metric).
+
+- [ ] checked
+
+## c46 — gold label: terminology   (real)
+
+**Statement A**
+> Net income was $36.6 billion and increased 32% on a GAAP basis
+- Company: Microsoft (MSFT) · Period: Q1 FY2027 · Scope: consolidated
+- Document: Microsoft press release, Q1 FY2027 results (filed 2026-10-28)
+- Link: [open filing](https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm)  ·  Section: not recorded
+- Search for: "Net income was $36.6 billion and increased"
+
+**Statement B**
+> was $36.4 billion and increased 18% (up 19% in constant currency) on a non-GAAP basis
+- Company: Microsoft (MSFT) · Period: Q1 FY2027 · Scope: consolidated
+- Document: Microsoft press release, Q1 FY2027 results (filed 2026-10-28)
+- Link: [open filing](https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm)  ·  Section: not recorded
+- Search for: "was $36.4 billion and increased 18% (up"
+
+**Why this label:** Same company, period and scope, but the statements use different names or definitions for the figure (renamed line, net sales vs revenue, GAAP vs non-GAAP, a different metric).
+
+- [ ] checked
 
 ## c01 — gold label: rounding   (real)
 

@@ -120,6 +120,22 @@ class RecastCheck:
         return self(max((acc_a, acc_b), key=lambda acc: (dates[acc], acc)))
 
 
+class SourceText:
+    """Text of the chunk of a statement's filing that contains its quote ("" if none). One query per statement, cached."""
+
+    def __init__(self, conn):
+        self.conn, self.cache = conn, {}
+
+    def __call__(self, statement) -> str:
+        key = (statement.text, statement.source)
+        if key not in self.cache:
+            quote = " ".join(statement.text.split())
+            self.cache[key] = next((text for (text,) in self.conn.execute(
+                "SELECT c.text FROM chunks c JOIN documents d USING (doc_id) WHERE d.accession = ?", (statement.source,))
+                if quote in " ".join(text.split())), "")
+        return self.cache[key]
+
+
 def collect(lookup, query: str) -> list[Reported]:
     """Every distinct value of the question's metric for its companies and periods, across filings and concepts."""
     tickers, metric, periods = lookup.parse(query)

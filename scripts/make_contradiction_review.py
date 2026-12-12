@@ -4,11 +4,12 @@ One section per pair, ordered by label: both statements with company, period, sc
 (from the documents table), a link (EDGAR source_url; local path and page for PDFs not on EDGAR), the section, words
 to find the statement with Ctrl+F, a one-sentence reason for the label and a checkbox. Synthetic pairs show the real
 sentence and what was changed. Before writing, every quote is looked up in the chunks of its document; quotes not
-found are listed at the top. Refuses to overwrite a sheet with ticked boxes unless --force.
+found are listed at the top. Refuses to overwrite a sheet with ticked boxes unless --force; --add-new keeps every
+existing pair section as it is (ticks, notes) and only adds sections for pairs not yet in the sheet.
 
 After the review: scripts/apply_contradiction_review.py copies the ticks and label corrections into the CSV.
 
-Usage:  python scripts/make_contradiction_review.py [--force]
+Usage:  python scripts/make_contradiction_review.py [--force | --add-new]
 """
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ SHEET = ROOT / "eval" / "review_contradictions.md"
 ORDER = ["entity", "period", "scope", "terminology", "rounding", "recast", "genuine", "none"]
 SHORT = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "INTC": "Intel", "AMD": "AMD"}
 TABLE_ROW = re.compile(r"([A-Za-z][A-Za-z ,&()/'’-]*?)\s*\|\s*\$?\(?\s*(\d[\d,.]*)")
+SECTION = re.compile(r"^## (c\d+) — ", re.M)
 TICKED = re.compile(r"^\s*- \[x\] checked", re.I | re.M)  # a ticked checkbox line (not the guide's example)
 norm = lambda s: " ".join(s.split())
 
@@ -93,7 +95,8 @@ def why(r: dict) -> str:
     if g == "scope":
         return f"Same company and period, but A covers {r['scope_a']} and B covers {r['scope_b']}."
     if g == "terminology":
-        return "Same company, period and scope, but the statements name different metrics."
+        return ("Same company, period and scope, but the statements use different names or definitions for the "
+                "figure (renamed line, net sales vs revenue, GAAP vs non-GAAP, a different metric).")
     if g == "rounding":
         (x, _), (y, _) = parse_amounts(r["text_a"])[0], parse_amounts(r["text_b"])[0]
         return f"The same figure shown at different precision: {x / 1e9:,.3f} vs {y / 1e9:,.3f} billion USD."
@@ -142,10 +145,18 @@ def statement(conn, r: dict, side: str, not_found: list[str]) -> list[str]:
                   f'- Search for: "{search_words(text)}"', ""]
 
 
+def existing_sections(text: str) -> dict[str, str]:
+    """{pair_id: its section, verbatim} of a sheet."""
+    starts = list(SECTION.finditer(text))
+    return {m.group(1): text[m.start():nxt.start() if nxt else len(text)].rstrip("\n") + "\n"
+            for m, nxt in zip(starts, starts[1:] + [None])}
+
+
 def main() -> None:
-    force = "--force" in sys.argv
-    if not force and SHEET.exists() and TICKED.search(SHEET.read_text(encoding="utf-8")):
-        sys.exit(f"{SHEET.name} has ticked boxes; not overwritten (apply them first, or use --force)")
+    force, add_new = "--force" in sys.argv, "--add-new" in sys.argv
+    old = existing_sections(SHEET.read_text(encoding="utf-8")) if add_new and SHEET.exists() else {}
+    if not (force or add_new) and SHEET.exists() and TICKED.search(SHEET.read_text(encoding="utf-8")):
+        sys.exit(f"{SHEET.name} has ticked boxes; not overwritten (use --add-new to add pairs, or --force)")
     cfg = load_config()
     conn = sqlite3.connect(f"file:{ROOT / cfg['paths']['database']}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
@@ -156,6 +167,9 @@ def main() -> None:
     not_found: list[str] = []
     body = []
     for r in rows:
+        if r["pair_id"] in old:
+            body.append(old[r["pair_id"]])
+            continue
         kind = "SYNTHETIC" if r["synthetic"] == "yes" else "real"
         body += [f"## {r['pair_id']} — gold label: {r['gold_label']}   ({kind})", ""]
         body += statement(conn, r, "a", not_found) + statement(conn, r, "b", not_found)
@@ -177,7 +191,8 @@ def main() -> None:
     if not_found:
         head += ["## NOT FOUND, check first", "", *[f"- {x}" for x in not_found], ""]
     SHEET.write_text("\n".join(head + body), encoding="utf-8")
-    print(f"{SHEET.relative_to(ROOT)}: {len(rows)} pairs, {len(not_found)} quotes not found")
+    print(f"{SHEET.relative_to(ROOT)}: {len(rows)} pairs ({len(rows) - len(old)} new sections), "
+          f"{len(not_found)} quotes not found")
 
 
 if __name__ == "__main__":

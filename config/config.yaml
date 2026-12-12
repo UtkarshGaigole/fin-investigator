@@ -126,6 +126,11 @@ retrieval:
       restructuring: {aliases: [restructuring charges, restructuring],
                       concepts: [RestructuringCharges, RestructuringSettlementAndImpairmentProvisions]}
 
+contradiction:
+  # Rules of contradiction/nli.py. v1 = the official result (entity, period, scope, rounding, recast, NLI);
+  # v2 adds the terminology step after scope (different basis, different name for the same metric, renamed).
+  contradiction_version: v1
+
 logging:
   level: INFO
   file: data/processed/investigator.log
