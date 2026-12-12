@@ -132,6 +132,16 @@ extraction:
   enabled: true
   model: en_core_web_sm
 
+generation:
+  # Answer generation (generation/answer.py): a local LLM via Ollama writes a cited JSON answer.
+  ollama_url: http://localhost:11434
+  model: qwen3:4b
+  think: false          # Qwen3's reasoning mode: off for speed and clean JSON
+  temperature: 0
+  num_ctx: 8192         # Ollama's default context is smaller and silently truncates the prompt
+  top_k_evidence: 8     # chunks from the router; facts-lookup hits are added on top
+  timeout_s: 120
+
 contradiction:
   # Rules of contradiction/nli.py. v1 = the official result (entity, period, scope, rounding, recast, NLI);
   # v2 adds the terminology step after scope (different basis, different name for the same metric, renamed).
