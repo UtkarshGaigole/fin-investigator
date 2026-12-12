@@ -34,6 +34,8 @@ paths:
   database: data/processed/investigator.db
   bm25_index: data/processed/bm25_index.json
   dense_index: data/processed/dense_index.npz   # chunk ids + embeddings; rebuilt if the model changes
+  query_types: train/query_types.csv            # training questions of the question-type classifier
+  query_type_model: models/query_type           # fine-tuned encoder from scripts/train_query_classifier.py
 
 chunking:
   chunk_words: 250        # varied in the chunk-size experiment (req. G)
@@ -53,10 +55,66 @@ retrieval:
     rrf_k: 60           # RRF constant: larger = ranks further down still count
     candidates: 100     # top-N taken from each method before fusing
   router:
+    # frozen = the rules as of ADR-009 (reproduces the official result); fixed = post-hoc fixes for 3 bugs found
+    # on question set 2 (latest 10-K picked a 10-Q; "which companies" dropped a named company; product names).
+    router_version: frozen
+    # What sets the BM25/dense weights: rules (exact terms) | tfidf | bge (question-type classifier;
+    # type "exact" -> exact_weights, any other type -> default_weights).
+    classifier: tfidf
+    # fixed version only: product names that point to a company.
+    products:
+      AAPL: [iphone, ipad, mac]
+      MSFT: [xbox, azure, windows]
+      NVDA: [geforce, blackwell]
+      AMD: [ryzen, epyc, instinct]
+      INTC: [xeon, core ultra]
     # Weights for weighted RRF. A question with exact terms (quotes, Item/Note numbers, form names,
     # figures, acronyms) leans on BM25; any other question leans on dense retrieval.
     exact_weights: {bm25: 2.0, dense: 1.0}
     default_weights: {bm25: 0.5, dense: 1.0}
+    # XBRL number lookup joins with this weight when a question names company + metric + period (else 0).
+    facts_weight: 2.0
+  facts:
+    # XBRL number lookup (retrieval/facts_lookup.py): question words -> us-gaap concepts, tried in order
+    # (companies tag the same metric differently, e.g. NVIDIA Revenues, the others RevenueFromContract...).
+    # The longest matching alias wins. Free cash flow is not here: no company tags it (it is non-GAAP).
+    metrics:
+      revenue: {aliases: [revenue, revenues, net revenue, net sales, total net sales, total revenue],
+                concepts: [Revenues, RevenueFromContractWithCustomerExcludingAssessedTax]}
+      cost of revenue: {aliases: [cost of revenue, cost of sales, cost of goods sold],
+                        concepts: [CostOfRevenue, CostOfGoodsAndServicesSold]}
+      gross profit: {aliases: [gross profit], concepts: [GrossProfit]}
+      research and development: {aliases: [research and development, r&d], concepts: [ResearchAndDevelopmentExpense]}
+      sg&a: {aliases: ["selling, general and administrative", sg&a], concepts: [SellingGeneralAndAdministrativeExpense]}
+      operating expenses: {aliases: [operating expenses, total operating expenses, opex], concepts: [OperatingExpenses]}
+      operating income: {aliases: [operating income, operating profit, income from operations],
+                         concepts: [OperatingIncomeLoss]}
+      net income: {aliases: [net income, net earnings, net profit, profit], concepts: [NetIncomeLoss]}
+      income tax: {aliases: [income tax, income taxes, tax expense, provision for income taxes],
+                   concepts: [IncomeTaxExpenseBenefit]}
+      diluted eps: {aliases: [diluted eps, diluted earnings per share, earnings per share, eps],
+                    concepts: [EarningsPerShareDiluted]}
+      basic eps: {aliases: [basic eps, basic earnings per share], concepts: [EarningsPerShareBasic]}
+      cash: {aliases: [cash and cash equivalents, cash balance], concepts: [CashAndCashEquivalentsAtCarryingValue]}
+      total assets: {aliases: [total assets], concepts: [Assets]}
+      total liabilities: {aliases: [total liabilities], concepts: [Liabilities]}
+      equity: {aliases: [stockholders' equity, shareholders' equity, total equity], concepts: [StockholdersEquity]}
+      accounts receivable: {aliases: [accounts receivable, receivables], concepts: [AccountsReceivableNetCurrent]}
+      inventory: {aliases: [inventory, inventories], concepts: [InventoryNet]}
+      long-term debt: {aliases: [long-term debt], concepts: [LongTermDebtNoncurrent, LongTermDebt]}
+      goodwill: {aliases: [goodwill], concepts: [Goodwill]}
+      operating cash flow: {aliases: [operating cash flow, cash from operations, cash flow from operations,
+                                      net cash provided by operating activities],
+                            concepts: [NetCashProvidedByUsedInOperatingActivities]}
+      capital expenditures: {aliases: [capital expenditures, capex, purchases of property and equipment],
+                             concepts: [PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets]}
+      buybacks: {aliases: [buybacks, buyback, share repurchases, stock repurchases, repurchases of common stock],
+                 concepts: [PaymentsForRepurchaseOfCommonStock]}
+      dividends: {aliases: [dividends, dividend], concepts: [PaymentsOfDividends, PaymentsOfDividendsCommonStock]}
+      stock-based compensation: {aliases: [stock-based compensation, share-based compensation],
+                                 concepts: [ShareBasedCompensation, AllocatedShareBasedCompensationExpense]}
+      restructuring: {aliases: [restructuring charges, restructuring],
+                      concepts: [RestructuringCharges, RestructuringSettlementAndImpairmentProvisions]}
 
 logging:
   level: INFO

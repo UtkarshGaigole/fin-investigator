@@ -37,6 +37,8 @@ from investigator.config import load_config  # noqa: E402
 from investigator.retrieval import bm25, dense  # noqa: E402
 from investigator.retrieval.fusion import fused_search  # noqa: E402
 from investigator.retrieval.router import Router, routed_search  # noqa: E402
+from investigator.classify.query_type import load_classifier  # noqa: E402
+from investigator.retrieval.facts_lookup import FactsLookup  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
 # Pieces of evidence are ';'-separated, but a quote may contain ';', so split only before an accession.
@@ -280,14 +282,36 @@ def main() -> None:
     indexes = {"bm25": index, "dense": dindex}
     report(SimpleNamespace(search=lambda q, k: fused_search(indexes, q, k, n_cand, rrf_k)), questions, k)
 
-    router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"])
-    print(f"\n=== Router (rules -> weighted RRF + company/date filters) ===")
-    print("Set 1 is in-sample: the rules were designed with those questions in view. Set 2 was written after "
-          "the rules were frozen (docs/adr/ADR-009).\n")
-    for row in questions:
-        print(f"{row['id']:6} {router.route(row['query']).describe()}")
-    print()
-    report(SimpleNamespace(search=lambda q, k: routed_search(router, indexes, q, k, n_cand, rrf_k)[0]), questions, k)
+    # Three router versions, whatever the config says (router_version / classifier set the default for other uses).
+    for version, clf_name, label in [
+            ("frozen", "rules", "OFFICIAL RESULT. Set 1 is in-sample: the rules were designed with those questions "
+                                "in view; set 2 was written after the rules were frozen (docs/adr/ADR-009)."),
+            ("fixed", "rules", "POST-HOC: 3 rule bugs found on set 2 fixed after seeing set 2; its set 2 scores "
+                               "are not held-out."),
+            ("fixed", "tfidf", "POST-HOC fixes + question-type classifier (TF-IDF, trained on train/query_types.csv) "
+                               "sets the weights."),
+            ("fixed", "tfidf+facts", "ROUTER + FACTS: fixed + tfidf, plus the XBRL number lookup (weight "
+                                     f"{rc['facts_weight']:g}) when a question names company + metric + period.")]:
+        use_facts = clf_name.endswith("+facts")
+        clf_name = clf_name.removesuffix("+facts")
+        classify = load_classifier(clf_name, cfg["paths"]["query_types"], cfg["paths"]["query_type_model"])
+        router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"],
+                        version=version, products=rc.get("products"), classify=classify, classifier_name=clf_name)
+        if use_facts:
+            router.facts = indexes["facts"] = FactsLookup(store, cfg["corpus"]["companies"],
+                                                          cfg["retrieval"]["facts"]["metrics"], router.company_terms)
+            router.facts_weight = rc["facts_weight"]
+        print(f"\n=== Router {version} + {clf_name}{' + facts' if use_facts else ''} "
+              f"(weighted RRF + company/date filters) ===")
+        print(label + "\n")
+        for row in questions:
+            print(f"{row['id']:6} {router.route(row['query']).describe()}")
+            if use_facts:
+                for hit in router.facts.lookup(row["query"]):
+                    print(f"{'':6}   facts: {hit.describe()}")
+        print()
+        report(SimpleNamespace(search=lambda q, k, r=router: routed_search(r, indexes, q, k, n_cand, rrf_k)[0]),
+               questions, k)
     store.close()
 
 

@@ -10,12 +10,24 @@ Rules (each one is printed in Route.reasons, so every decision can be checked):
                   (so the press release for the same quarter stays in).
                   A year: period_of_report in that year; "fiscal 2026" / "FY2026" also allows 2025, since a
                   fiscal year can end early in the calendar year (NVIDIA: January) or in the year before.
+
+Versions (config retrieval.router.version): "frozen" = the rules as of ADR-009, kept unchanged so the official
+result can be reproduced. "fixed" = three post-hoc fixes for bugs found on question set 2:
+- the form a question names wins for "latest" ("latest 10-K" -> newest 10-K), and "quarter" must be a word
+  (it matched "headquartered", q26);
+- a named company stays the filter even with "which companies" ("Which companies does NVIDIA name...", q38);
+- product names map to their company (config retrieval.router.products; "iPhone" -> AAPL, q41).
+Optional facts (FactsLookup): the XBRL number lookup joins as a third method with facts_weight when the
+question names a company, a metric and a period; otherwise it is left out (weight 0).
+Optional classify(question) -> question type replaces the exact-terms rule for the weights: type "exact" gets
+exact_weights, every other type default_weights (the same split the rule makes).
 """
 from __future__ import annotations
 
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
+from typing import Callable
 
 from .fusion import fused_search
 
@@ -26,7 +38,15 @@ FIGURE = re.compile(r"\b\d{1,3}(?:,\d{3})+\b|\b\d+(?:\.\d+)?\s?%")
 ACRONYM = re.compile(r"\b[A-Z]{3,}\b")
 LATEST = re.compile(r"\b(?:most recent|latest|newest)\b", re.I)  # not "current": non-current assets
 ALL_COMPANIES = re.compile(r"\b(?:which (?:of the \w+ )?compan(?:y|ies)|all (?:five )?companies|five companies)\b", re.I)
+ALL_FIVE = re.compile(r"\b(?:all (?:five )?companies|five companies)\b", re.I)  # fixed: "which companies" no longer
+QUARTER = re.compile(r"\bquarter(?:s|ly)?\b", re.I)
 YEAR = re.compile(r"\b(?:(fy|fiscal(?: year)?)\s*)?(20\d\d)\b", re.I)
+
+
+def find_companies(query: str, company_terms: dict[str, list[str]]) -> list[str]:
+    """Tickers whose name, alias or product name appears in the question as a whole word."""
+    lower = query.lower()
+    return [t for t, names in company_terms.items() if any(re.search(rf"\b{re.escape(n)}\b", lower) for n in names)]
 
 
 @dataclass
@@ -47,10 +67,22 @@ class Route:
 
 
 class Router:
-    def __init__(self, store, companies: list[dict], exact_weights: dict, default_weights: dict):
+    def __init__(self, store, companies: list[dict], exact_weights: dict, default_weights: dict,
+                 version: str = "frozen", products: dict[str, list[str]] | None = None,
+                 classify: Callable[[str], str] | None = None, classifier_name: str = "classifier",
+                 facts=None, facts_weight: float = 2.0):
+        if version not in ("frozen", "fixed"):
+            raise ValueError(f"router version must be 'frozen' or 'fixed', not {version!r}")
         self.exact_weights, self.default_weights = exact_weights, default_weights
+        self.version, self.classify, self.classifier_name = version, classify, classifier_name
+        self.facts, self.facts_weight = facts, facts_weight
         self.aliases = {co["ticker"]: [co["ticker"].lower(), *(a.lower() for a in co.get("aliases", []))]
                         for co in companies}
+        # Names that point to a company; only company names (not products) are kept out of the acronym rule.
+        self.company_terms = {t: list(ns) for t, ns in self.aliases.items()}
+        if version == "fixed":
+            for ticker, names in (products or {}).items():
+                self.company_terms.setdefault(ticker, []).extend(n.lower() for n in names)
         self.docs = [dict(r) for r in store.conn.execute(
             "SELECT doc_id, ticker, form_type, period_of_report FROM documents WHERE file_format != 'xbrl_json'")]
         self.doc_chunks: dict[int, list[int]] = defaultdict(list)
@@ -62,20 +94,36 @@ class Router:
         exact = [m.group(0) for rx in (QUOTED, ITEM_NOTE, FORM, FIGURE) for m in rx.finditer(query)]
         names = {n for ns in self.aliases.values() for n in ns}
         exact += [w for w in ACRONYM.findall(query) if w.lower() not in names]  # NVIDIA / AMD name a company
-        if exact:
+        if self.classify:
+            qtype = self.classify(query)
+            r.weights = dict(self.exact_weights if qtype == "exact" else self.default_weights)
+            r.reasons.append(f"type {qtype} ({self.classifier_name})")
+        elif exact:
             r.weights = dict(self.exact_weights)
             r.reasons.append(f"exact terms {exact}")
 
+        if self.facts:
+            tickers, metric, periods = self.facts.parse(query)
+            found = [p.text for ps in periods.values() for p in ps]
+            if tickers and metric and found:
+                r.weights["facts"] = self.facts_weight
+                r.reasons.append(f"facts {metric} {tickers} {sorted(set(found))}")
+
         lower = query.lower()
-        named = [t for t, names in self.aliases.items()
-                 if any(re.search(rf"\b{re.escape(n)}\b", lower) for n in names)]
-        if named and not ALL_COMPANIES.search(query):
+        named = find_companies(query, self.company_terms)
+        no_filter = (ALL_FIVE if self.version == "fixed" else ALL_COMPANIES).search(query)
+        if named and not no_filter:
             r.tickers = named
             r.reasons.append(f"companies {named}")
 
         if LATEST.search(query):
-            forms = (["10-Q"] if "quarter" in lower else
-                     ["10-K"] if re.search(r"\b(?:annual|year|10-k)\b", lower) else ["10-K", "10-Q"])
+            if self.version == "fixed":
+                named_forms = {m.group(0).upper() for m in FORM.finditer(query)}
+                forms = (sorted(named_forms) if named_forms else ["10-Q"] if QUARTER.search(query) else
+                         ["10-K"] if re.search(r"\b(?:annual|year)\b", lower) else ["10-K", "10-Q"])
+            else:
+                forms = (["10-Q"] if "quarter" in lower else
+                         ["10-K"] if re.search(r"\b(?:annual|year|10-k)\b", lower) else ["10-K", "10-Q"])
             r.latest_from = {}
             for ticker in r.tickers or list(self.aliases):
                 periods = [d["period_of_report"] for d in self.docs

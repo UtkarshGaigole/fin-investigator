@@ -152,3 +152,28 @@ class TransformerClassifier:
         clf.max_length = clf.tokenizer.model_max_length
         clf.model = AutoModelForSequenceClassification.from_pretrained(path, use_kernels=False).to(clf.device)
         return clf
+
+
+def load_classifier(name: str, train_csv: Path | str, model_dir: Path | str):
+    """classify(question) -> type for the router; None for "rules" (the router's own exact-terms rule).
+
+    tfidf: trained on all of train/query_types.csv when loaded (0.1 s; no hyperparameters to select).
+    bge:   the fine-tuned encoder saved by scripts/train_query_classifier.py.
+    """
+    if name == "rules":
+        return None
+    if name == "tfidf":
+        import csv
+
+        with open(train_csv, encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        model = TfidfLogReg().fit([r["question"] for r in rows], [r["query_type"] for r in rows])
+    elif name == "bge":
+        if not (Path(model_dir) / "config.json").exists():
+            raise FileNotFoundError(f"no model in {model_dir}: run scripts/train_query_classifier.py first")
+        model = TransformerClassifier.load(model_dir)
+        if model.model.config.model_type != "bert":  # bge-small is a BERT model; DistilBERT would be saved if it won
+            raise ValueError(f"{model_dir} holds a {model.model.config.model_type} model, not bge-small")
+    else:
+        raise ValueError(f"classifier must be rules, tfidf or bge, not {name!r}")
+    return lambda question: model.predict([question])[0]

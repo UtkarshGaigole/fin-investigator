@@ -37,7 +37,7 @@ DOCS = [  # ticker, form, period_of_report
 
 
 @pytest.fixture
-def router(tmp_path):
+def make_router(tmp_path):
     store = MetadataStore(tmp_path / "t.db")
     with store.conn:
         for i, (ticker, form, period) in enumerate(DOCS, start=1):
@@ -45,8 +45,15 @@ def router(tmp_path):
                                "period_of_report) VALUES (?, 'x', 'html', ?, ?, ?)", (f"h{i}", ticker, form, period))
             store.conn.execute("INSERT INTO chunks (doc_id, chunk_index, text, char_start, char_end) "
                                "VALUES (?, 0, 'text', 0, 0)", (i,))  # chunk_id == doc_id here
-    yield Router(store, COMPANIES, {"bm25": 2.0, "dense": 1.0}, {"bm25": 0.5, "dense": 1.0})
+    yield lambda version="frozen", classify=None: Router(
+        store, COMPANIES, {"bm25": 2.0, "dense": 1.0}, {"bm25": 0.5, "dense": 1.0},
+        version=version, products={"AAPL": ["iphone", "mac"], "NVDA": ["geforce"]}, classify=classify)
     store.close()
+
+
+@pytest.fixture
+def router(make_router):
+    return make_router()
 
 
 def test_router_most_recent_quarter_keeps_newest_10q_and_later_press_release(router):
@@ -86,3 +93,57 @@ def test_rrf_ties_break_the_same_way_every_time():
     assert ids.index("Y") < ids.index("d2")               # lower id first ("Y" < "d2"), as in BM25
     assert rrf([DENSE_LIST, BM25_LIST], k=60) == fused    # list order does not matter
     assert all(rrf([BM25_LIST, DENSE_LIST], k=60) == fused for _ in range(5))
+
+
+# Post-hoc fixes (router version "fixed"); each test also shows the frozen version keeps the old behaviour.
+
+def test_fix_latest_10k_filters_by_newest_10k_not_10q(make_router):
+    q = "According to NVIDIA's latest 10-K, where is the company headquartered?"  # "headquartered" held "quarter"
+    assert make_router("frozen").route(q).latest_from == {"NVDA": "2026-10-25"}  # the bug: newest 10-Q
+    r = make_router("fixed").route(q)
+    assert r.latest_from == {"NVDA": "2026-01-25"} and 1 in r.allowed           # the newest 10-K is kept
+    assert make_router("fixed").route("NVIDIA's most recent quarterly revenue?").latest_from == {"NVDA": "2026-10-25"}
+
+
+def test_fix_which_companies_keeps_a_named_company(make_router):
+    q = "Which companies does NVIDIA name as competitors for its networking products?"
+    assert make_router("frozen").route(q).tickers is None
+    fixed = make_router("fixed")
+    assert fixed.route(q).tickers == ["NVDA"]
+    assert fixed.route("Which companies name TSMC as a supplier?").tickers is None         # no name: all companies
+    assert fixed.route("Do all five companies, Apple included, report R&D?").tickers is None
+
+
+def test_fix_product_names_point_to_their_company(make_router):
+    q = "iPhone sales: December 2025 quarter vs June 2026 quarter, how big was the drop?"
+    assert make_router("frozen").route(q).tickers is None
+    fixed = make_router("fixed")
+    assert fixed.route(q).tickers == ["AAPL"]
+    assert fixed.route("GeForce revenue trend?").tickers == ["NVDA"]
+    assert fixed.route("Which machines did they make?").tickers is None  # 'mac' only as a whole word
+
+
+def test_classifier_type_sets_the_weights_instead_of_the_rule(make_router):
+    exact = make_router("fixed", classify=lambda q: "exact").route("How does Apple describe its culture?")
+    assert exact.weights == {"bm25": 2.0, "dense": 1.0} and "type exact (classifier)" in exact.reasons
+    other = make_router("fixed", classify=lambda q: "temporal").route("What does 'Item 7' of Apple's 10-K say?")
+    assert other.weights == {"bm25": 0.5, "dense": 1.0}  # exact terms present, but the classifier decides
+    assert other.tickers == ["AAPL"]                     # filters still come from the rules
+
+
+def test_load_classifier_connects_tfidf_and_rejects_unknown(tmp_path):
+    from investigator.classify.query_type import TYPES, load_classifier
+
+    csv_path = tmp_path / "q.csv"
+    csv_path.write_text("question,query_type\nWhat does Item 7 say?,exact\nWhat does Note 5 say?,exact\n"
+                        "How does Apple describe its culture?,semantic\nHow does Intel explain its plan?,semantic\n",
+                        encoding="utf-8")
+    assert load_classifier("rules", csv_path, tmp_path) is None
+    classify = load_classifier("tfidf", csv_path, tmp_path)
+    assert classify("What does Item 1A say?") in TYPES
+    with pytest.raises(ValueError):
+        load_classifier("gpt", csv_path, tmp_path)
+    with pytest.raises(FileNotFoundError):
+        load_classifier("bge", csv_path, tmp_path / "missing")
+    with pytest.raises(ValueError):
+        Router(None, [], {}, {}, version="newest")
