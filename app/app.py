@@ -266,7 +266,7 @@ with tab_cmp:
 with tab_docs:
     st.subheader("Upload a document")
     tickers = [co["ticker"] for co in cfg["corpus"]["companies"]]
-    with st.form("upload", clear_on_submit=True):
+    with st.form("upload_form", clear_on_submit=True):  # not "upload": that session_state key holds the result
         f = st.file_uploader("HTML, PDF or XBRL company-facts JSON", type=["html", "htm", "pdf", "json"])
         c1, c2, c3 = st.columns(3)
         ticker = c1.selectbox("Company (optional)", ["(none)"] + tickers)
