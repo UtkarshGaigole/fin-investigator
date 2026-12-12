@@ -41,6 +41,15 @@ chunking:
   chunk_words: 250        # varied in the chunk-size experiment (req. G)
   overlap_words: 50
 
+dedup:
+  # Near-duplicates with MinHash + LSH (investigator/dedup/minhash.py, requirement A3).
+  shingle_words: 5
+  num_hashes: 128         # = bands x rows
+  bands: 32
+  rows: 4
+  seed: 42
+  threshold: 0.8          # documents: containment (share of the smaller one in the larger); chunks: Jaccard
+
 retrieval:
   bm25:
     k1: 1.5     # term-frequency saturation

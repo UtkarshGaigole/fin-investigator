@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from investigator.config import load_config  # noqa: E402
+from investigator.dedup.minhash import detect_with_config  # noqa: E402
 from investigator.ingestion.pipeline import rechunk_document  # noqa: E402
 from investigator.logging_setup import setup_logging  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
@@ -37,6 +38,8 @@ def main() -> None:
         except ValueError as exc:  # no stored text: leave this document's chunks as they are
             failed += 1
             log.error("%s: %s", Path(row["source_path"]).name, exc)
+    # New chunks have no signatures yet (re-chunking removed the old ones with their pairs): sign them once.
+    log.info("Chunk near-duplicates added: %s", detect_with_config(store, cfg["dedup"]))
     log.info("Re-chunked %d documents (%d words, %d overlap) in %.1fs, %d skipped. Store stats: %s",
              len(rows) - failed, ch["chunk_words"], ch["overlap_words"], time.perf_counter() - t0, failed,
              store.stats())

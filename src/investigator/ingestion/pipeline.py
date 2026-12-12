@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..store.metadata_store import MetadataStore
+from ..dedup.minhash import detect_with_config
 from .chunker import chunk_document
 from .loaders import detect_format, find_sections, load_html, load_pdf, load_txt, load_xbrl_json
 from .models import Document
@@ -27,7 +28,9 @@ class IngestResult:
 
 
 def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
-                chunk_words: int = 250, overlap_words: int = 50) -> IngestResult:
+                chunk_words: int = 250, overlap_words: int = 50, dedup: dict | None = None) -> IngestResult:
+    """dedup: config.yaml's dedup section; if given, near-duplicates of the new document and its chunks are
+    detected right after it is stored (only the new items are signed: incremental, A7)."""
     path = Path(path)
     fmt = (metadata or {}).get("file_format") or detect_format(path)
     facts = []
@@ -54,6 +57,8 @@ def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
             n_chunks = store.add_chunks(chunks)
         n_facts = store.add_facts(doc_id, facts) if facts else 0
     log.info("Added doc %s (%s): %d chunks, %d facts", doc_id, path.name, n_chunks, n_facts)
+    if dedup and fmt != "xbrl_json":
+        log.info("Near-duplicates added: %s", detect_with_config(store, dedup))
     return IngestResult(str(path), doc_id, "added", n_chunks, n_facts)
 
 

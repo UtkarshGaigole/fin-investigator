@@ -37,7 +37,8 @@ def main() -> None:
         try:
             with store.conn:  # delete + re-add succeed together, or the old document stays
                 store.delete_document(row["doc_id"])
-                res = ingest_file(store, Path(row["source_path"]), meta, ch["chunk_words"], ch["overlap_words"])
+                res = ingest_file(store, Path(row["source_path"]), meta, ch["chunk_words"], ch["overlap_words"],
+                                  cfg["dedup"])
         except Exception:  # keep going; the failed document is left unchanged
             log.exception("Failed to re-ingest %s, old version kept", row["source_path"])
             continue

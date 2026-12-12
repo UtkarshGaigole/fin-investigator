@@ -5,7 +5,7 @@ on metadata (company, form, period) that the temporal and exact-term retrieval w
 
 Exact-duplicate detection (requirement A3, first half): every document gets a hash of its
 *normalised* text. A second file with the same content (even with a different name or
-format wrapper) is rejected. Near-duplicates are handled separately (Friday).
+format wrapper) is rejected. Near-duplicates: investigator/dedup/minhash.py (tables below).
 """
 from __future__ import annotations
 
@@ -59,6 +59,14 @@ CREATE TABLE IF NOT EXISTS facts (
     unit          TEXT, value REAL, period_start TEXT, period_end TEXT,
     fiscal_year   INTEGER, fiscal_period TEXT, form TEXT, accession TEXT, filed TEXT, frame TEXT
 );
+-- Near-duplicates (requirement A3, second half; investigator/dedup/minhash.py). item_id / id_a / id_b are
+-- doc_ids at level 'document' and chunk_ids at level 'chunk'.
+CREATE TABLE IF NOT EXISTS minhash_signatures (
+    level TEXT NOT NULL, item_id INTEGER NOT NULL, signature BLOB, n_shingles INTEGER NOT NULL,
+    PRIMARY KEY (level, item_id));
+CREATE TABLE IF NOT EXISTS near_duplicates (
+    id_a INTEGER NOT NULL, id_b INTEGER NOT NULL, level TEXT NOT NULL, jaccard_estimate REAL NOT NULL,
+    containment_estimate REAL NOT NULL, PRIMARY KEY (level, id_a, id_b));
 CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_id);
 CREATE INDEX IF NOT EXISTS idx_docs_company ON documents(ticker, form_type, period_of_report);
 CREATE INDEX IF NOT EXISTS idx_facts_lookup ON facts(cik, concept, period_end);
@@ -145,12 +153,19 @@ class MetadataStore:
         return row["text"], [tuple(p) for p in json.loads(row["page_offsets_json"] or "[]")]
 
     def delete_chunks(self, doc_id: int) -> None:
+        """Remove a document's chunks with their near-duplicate signatures and pairs."""
+        ids = "(SELECT chunk_id FROM chunks WHERE doc_id = ?)"
+        self.conn.execute(f"DELETE FROM near_duplicates WHERE level = 'chunk' AND (id_a IN {ids} OR id_b IN {ids})",
+                          (doc_id, doc_id))
+        self.conn.execute(f"DELETE FROM minhash_signatures WHERE level = 'chunk' AND item_id IN {ids}", (doc_id,))
         self.conn.execute("DELETE FROM chunks WHERE doc_id = ?", (doc_id,))
 
     def delete_document(self, doc_id: int) -> None:
         """Remove one document with its chunks and facts (used to re-process a single file).
         Does not commit: the caller commits once the replacement is stored."""
-        self.conn.execute("DELETE FROM chunks WHERE doc_id = ?", (doc_id,))
+        self.delete_chunks(doc_id)
+        self.conn.execute("DELETE FROM near_duplicates WHERE level = 'document' AND ? IN (id_a, id_b)", (doc_id,))
+        self.conn.execute("DELETE FROM minhash_signatures WHERE level = 'document' AND item_id = ?", (doc_id,))
         self.conn.execute("DELETE FROM facts WHERE doc_id = ?", (doc_id,))
         self.conn.execute("DELETE FROM documents WHERE doc_id = ?", (doc_id,))
 

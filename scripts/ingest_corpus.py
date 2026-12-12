@@ -61,7 +61,7 @@ def main() -> None:
             skipped += 1
             continue
         try:
-            res = ingest_file(store, path, meta, ch["chunk_words"], ch["overlap_words"])
+            res = ingest_file(store, path, meta, ch["chunk_words"], ch["overlap_words"], cfg["dedup"])
             added += res.status == "added"
             dupes += res.status == "exact_duplicate"
         except Exception:  # keep going; one bad file must not stop the corpus build
