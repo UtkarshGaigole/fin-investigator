@@ -28,9 +28,12 @@ class IngestResult:
 
 
 def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
-                chunk_words: int = 250, overlap_words: int = 50, dedup: dict | None = None) -> IngestResult:
+                chunk_words: int = 250, overlap_words: int = 50, dedup: dict | None = None,
+                doc_classifier=None) -> IngestResult:
     """dedup: config.yaml's dedup section; if given, near-duplicates of the new document and its chunks are
-    detected right after it is stored (only the new items are signed: incremental, A7)."""
+    detected right after it is stored (only the new items are signed: incremental, A7).
+    doc_classifier: a DocTypeClassifier (classify/doc_type.py); if given, its prediction fills doc_class
+    (A2). For a file uploaded without metadata that is the only type the system has."""
     path = Path(path)
     fmt = (metadata or {}).get("file_format") or detect_format(path)
     facts = []
@@ -55,6 +58,9 @@ def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
         if fmt != "xbrl_json":      # XBRL is structured: stored as facts, not text chunks
             chunks = chunk_document(doc, doc_id, chunk_words, overlap_words)
             n_chunks = store.add_chunks(chunks)
+            if doc_classifier and chunks:
+                store.conn.execute("UPDATE documents SET doc_class = ? WHERE doc_id = ?",
+                                   (doc_classifier.predict_document([c.text for c in chunks]), doc_id))
         n_facts = store.add_facts(doc_id, facts) if facts else 0
     log.info("Added doc %s (%s): %d chunks, %d facts", doc_id, path.name, n_chunks, n_facts)
     if dedup and fmt != "xbrl_json":

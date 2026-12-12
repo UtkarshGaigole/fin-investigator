@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from investigator.acquisition.edgar_client import read_manifest  # noqa: E402
+from investigator.classify.doc_type import DocTypeClassifier  # noqa: E402
 from investigator.config import load_config  # noqa: E402
 from investigator.ingestion.pipeline import ingest_file  # noqa: E402
 from investigator.logging_setup import setup_logging  # noqa: E402
@@ -44,6 +45,7 @@ def main() -> None:
     setup_logging(cfg["logging"]["level"], cfg["logging"]["file"])
     store = MetadataStore(cfg["paths"]["database"])
     ch = cfg["chunking"]
+    doc_classifier = DocTypeClassifier.load(cfg["paths"]["doc_type_model"])  # None until trained
 
     jobs = [] if args.skip_manifest else \
         [(ROOT / rec["local_path"], rec) for rec in read_manifest(cfg["paths"]["manifest"])]
@@ -61,7 +63,7 @@ def main() -> None:
             skipped += 1
             continue
         try:
-            res = ingest_file(store, path, meta, ch["chunk_words"], ch["overlap_words"], cfg["dedup"])
+            res = ingest_file(store, path, meta, ch["chunk_words"], ch["overlap_words"], cfg["dedup"], doc_classifier)
             added += res.status == "added"
             dupes += res.status == "exact_duplicate"
         except Exception:  # keep going; one bad file must not stop the corpus build

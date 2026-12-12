@@ -36,6 +36,7 @@ paths:
   dense_index: data/processed/dense_index.npz   # chunk ids + embeddings; rebuilt if the model changes
   query_types: train/query_types.csv            # training questions of the question-type classifier
   query_type_model: models/query_type           # fine-tuned encoder from scripts/train_query_classifier.py
+  doc_type_model: models/doc_type.pkl          # document-type classifier from scripts/train_doc_classifier.py
 
 chunking:
   chunk_words: 250        # varied in the chunk-size experiment (req. G)
