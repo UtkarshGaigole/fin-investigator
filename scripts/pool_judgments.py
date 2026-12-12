@@ -23,7 +23,7 @@ from eval_retrieval import load_questions  # noqa: E402  (same folder: same gold
 from investigator.config import load_config  # noqa: E402
 from investigator.retrieval import bm25, dense  # noqa: E402
 from investigator.retrieval.fusion import fused_search  # noqa: E402
-from investigator.retrieval.router import Router, routed_search  # noqa: E402
+from investigator.retrieval.router import build_router, routed_search  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
 TOP = 5
@@ -36,7 +36,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = load_config()
     store = MetadataStore(cfg["paths"]["database"])
-    bm, dn, fu, rc = (cfg["retrieval"][key] for key in ("bm25", "dense", "fusion", "router"))
+    bm, dn, fu = (cfg["retrieval"][key] for key in ("bm25", "dense", "fusion"))
     questions = [q for q in load_questions(store) if not wanted or q["id"] in wanted]
     if wanted - {q["id"] for q in questions}:
         sys.exit(f"Unknown question ids: {', '.join(sorted(wanted - {q['id'] for q in questions}))}")
@@ -46,7 +46,7 @@ def main() -> None:
         "dense": dense.load_or_build(store, cfg["paths"]["dense_index"], dn["model"], dn["query_prefix"],
                                      dn["batch_size"])[0],
     }
-    router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"])
+    router = build_router(store, cfg, "frozen", "rules")  # the router the pools were made with
     methods = {
         "BM25": lambda q: indexes["bm25"].search(q, TOP),
         "dense": lambda q: indexes["dense"].search(q, TOP),

@@ -31,20 +31,33 @@ MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "
                                       "september", "october", "november", "december"], 1)}
 MONTH = r"(january|february|march|april|may|june|july|august|september|october|november|december)"
 ORDINAL = {"first": 1, "second": 2, "third": 3, "fourth": 4}
-YEAR = r"(?:fy\s*|fiscal\s*(?:year\s*)?)?'?(\d{4}|\d{2})\b"
+YEAR_NUM = r"'?(\d{4}|\d{2})(?![-\w])"  # not followed by "-": the "10" of "10-Q" / "10-K" is no year
+YEAR = rf"(?:fy\s*|fiscal\s*(?:year\s*)?)?{YEAR_NUM}"
 PERIOD_PATTERNS = [  # (kind, regex); earlier patterns win where they overlap
     ("date", re.compile(rf"\b{MONTH}\s+(\d{{1,2}}),\s*(\d{{4}})\b", re.I)),
     ("range", re.compile(rf"\b{MONTH}\s+(?:\d{{4}}\s+)?(?:to|through|-|–)\s+{MONTH}\s+(\d{{4}})\b", re.I)),
     ("month_quarter", re.compile(rf"\b{MONTH}\s+(\d{{4}})\s+quarter\b", re.I)),
     ("quarter", re.compile(rf"\bq([1-4])\s*(?:of\s+)?{YEAR}", re.I)),
     ("quarter", re.compile(rf"\b(first|second|third|fourth)[- ]quarter\s+(?:of\s+)?{YEAR}", re.I)),
-    ("year", re.compile(r"\b(?:fy\s*|fiscal\s*(?:year\s*)?)'?(\d{4}|\d{2})\b", re.I)),
+    ("year", re.compile(rf"\b(?:fy\s*|fiscal\s*(?:year\s*)?){YEAR_NUM}", re.I)),
     ("year", re.compile(r"\b(20\d\d)\b")),
 ]
 LATEST = re.compile(r"\b(?:most recent|latest|newest)\b", re.I)
 SNAP_DAYS = 20      # an estimated period end may be this far from the real one (52/53-week years)
 QUARTER_DAYS = (80, 100)
 YEAR_DAYS = (350, 380)
+
+
+def period_mentions(query: str) -> list[tuple[str, re.Match]]:
+    """(kind, match) of every period named in the question, in text order; where patterns overlap the
+    earlier pattern in PERIOD_PATTERNS wins ("December 2025 quarter" is one period, not also "2025")."""
+    found, taken = [], []
+    for kind, rx in PERIOD_PATTERNS:
+        for m in rx.finditer(query):
+            if not any(s < m.end() and m.start() < e for s, e in taken):
+                taken.append(m.span())
+                found.append((kind, m))
+    return sorted(found, key=lambda x: x[1].start())
 
 
 @dataclass
@@ -141,15 +154,7 @@ class FactsLookup:
 
     def periods(self, query: str, ticker: str) -> list[Period]:
         anchor = self.fy_anchor.get(self.cik[ticker])
-        found, taken = [], []
-        for kind, rx in PERIOD_PATTERNS:
-            for m in rx.finditer(query):
-                if any(s < m.end() and m.start() < e for s, e in taken):
-                    continue
-                p = self._period(kind, m, anchor)
-                if p:
-                    taken.append(m.span())
-                    found.append((m.start(), p))
+        found = [(m.start(), p) for kind, m in period_mentions(query) if (p := self._period(kind, m, anchor))]
         if not found and LATEST.search(query):
             found.append((0, Period("latest", date.max, text="latest")))
         return [p for _, p in sorted(found, key=lambda x: x[0])]

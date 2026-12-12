@@ -9,7 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from investigator.retrieval.fusion import rrf  # noqa: E402
-from investigator.retrieval.router import Router  # noqa: E402
+from investigator.retrieval.router import Router, build_router  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
 
@@ -147,3 +147,25 @@ def test_load_classifier_connects_tfidf_and_rejects_unknown(tmp_path):
         load_classifier("bge", csv_path, tmp_path / "missing")
     with pytest.raises(ValueError):
         Router(None, [], {}, {}, version="newest")
+
+
+
+def test_build_router_follows_the_config_and_arguments_override(tmp_path):
+    store = MetadataStore(tmp_path / "t.db")
+    csv_path = tmp_path / "q.csv"
+    csv_path.write_text("question,query_type\nWhat does Item 7 say?,exact\nHow does Apple describe it?,semantic\n",
+                        encoding="utf-8")
+    cfg = {"corpus": {"companies": [{**c, "cik": i} for i, c in enumerate(COMPANIES, 1)]},
+           "paths": {"query_types": csv_path, "query_type_model": tmp_path / "none"},
+           "retrieval": {"router": {"router_version": "fixed", "classifier": "rules", "exact_weights": {"bm25": 2.0},
+                                    "default_weights": {"bm25": 0.5}, "facts_weight": 2.0,
+                                    "products": {"AAPL": ["iphone"]}},
+                         "facts": {"metrics": {"revenue": {"aliases": ["revenue"], "concepts": ["Revenues"]}}}}}
+    r = build_router(store, cfg)
+    assert (r.version, r.classify, r.facts) == ("fixed", None, None)   # router_version / classifier from config
+    assert r.route("iPhone sales?").tickers == ["AAPL"]                 # fixed: product names
+    cfg["retrieval"]["router"]["classifier"] = "tfidf"
+    assert build_router(store, cfg).classify is not None               # changing the config changes the router
+    r = build_router(store, cfg, "frozen", "rules", facts=True)        # arguments override the config
+    assert (r.version, r.classify) == ("frozen", None) and r.facts is not None
+    store.close()

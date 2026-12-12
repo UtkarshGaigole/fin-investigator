@@ -15,7 +15,8 @@
 With --review, also writes eval/review_set2.md: per question the answer, each evidence quote with the SEC link
 of its filing (documents.source_url), and the alternatives from the judgments draft, for checking by hand.
 
-Usage:  python eval/check_set2.py [--cpu] [--no-leak] [--review]
+Usage:  python eval/check_set2.py [--cpu] [--no-leak] [--review [--force]]
+--review never overwrites a sheet with ticked boxes; --force does.
 """
 from __future__ import annotations
 
@@ -59,8 +60,13 @@ def chunks_of(conn: sqlite3.Connection, source: str) -> list[tuple[int, str, str
         if source in (acc, re.split(r"[\\/]", path)[-1])]
 
 
-def write_review(conn: sqlite3.Connection, rows: list[dict], set_no: int = 2, judgments: Path = JUDGMENTS) -> Path:
-    """Review sheet eval/review_set<set_no>.md. Set 1: write_review(conn, set-1 rows of queries.csv, 1, pooled_judgments.csv)."""
+def write_review(conn: sqlite3.Connection, rows: list[dict], set_no: int = 2, judgments: Path = JUDGMENTS,
+                 force: bool = False) -> Path:
+    """Review sheet eval/review_set<set_no>.md. Set 1: write_review(conn, set-1 rows of queries.csv, 1, pooled_judgments.csv).
+    Refuses to overwrite a sheet with ticked boxes ([x]) unless force: the ticks are the record of the hand check."""
+    path = ROOT / "eval" / f"review_set{set_no}.md"
+    if not force and path.exists() and "[x]" in path.read_text(encoding="utf-8"):
+        raise FileExistsError(f"{path.name} has ticked boxes; it was not overwritten (use --force to overwrite)")
     urls = {}
     for acc, path, url in conn.execute("SELECT accession, source_path, source_url FROM documents"):
         urls[acc or ""] = urls.get(acc or "") or url
@@ -89,7 +95,6 @@ def write_review(conn: sqlite3.Connection, rows: list[dict], set_no: int = 2, ju
             out.append(f"\nAlternatives in {'the judgments draft' if set_no == 2 else judgments.name}: {len(a)} chunks "
                        f"({', '.join(sorted({j['accession_or_file'] for j in a}))})")
         out += ["", "- [ ] checked", ""]
-    path = ROOT / "eval" / f"review_set{set_no}.md"
     path.write_text("\n".join(out), encoding="utf-8")
     return path
 
@@ -191,7 +196,7 @@ def main() -> None:
     for line in leak_lines:
         print(line)
     if "--review" in sys.argv:
-        print(f"Review sheet: {write_review(conn, rows).relative_to(ROOT)}")
+        print(f"Review sheet: {write_review(conn, rows, force='--force' in sys.argv).relative_to(ROOT)}")
     print(f"Problems: {len(problems)}")
     for p in problems:
         print("  " + p)

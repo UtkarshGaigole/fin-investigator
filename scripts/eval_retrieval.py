@@ -36,9 +36,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from investigator.config import load_config  # noqa: E402
 from investigator.retrieval import bm25, dense  # noqa: E402
 from investigator.retrieval.fusion import fused_search  # noqa: E402
-from investigator.retrieval.router import Router, routed_search  # noqa: E402
-from investigator.classify.query_type import load_classifier  # noqa: E402
-from investigator.retrieval.facts_lookup import FactsLookup  # noqa: E402
+from investigator.retrieval.router import build_router, routed_search  # noqa: E402
+from investigator.retrieval.multistep import decompose, multistep_search  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
 # Pieces of evidence are ';'-separated, but a quote may contain ';', so split only before an accession.
@@ -191,8 +190,9 @@ def score(pieces: list[set[int]], ranked: list[int]) -> tuple[str, tuple[float, 
     return text, (1.0 if rank else 0.0, 1 / rank if rank else 0.0, found / len(pieces), float(found == len(pieces)))
 
 
-def report(index, questions: list[dict], k: int) -> None:
-    """Per-question ranks (strict and lenient), then per-type tables for set 1, set 2 and all, for each scoring."""
+def report(index, questions: list[dict], k: int) -> dict:
+    """Per-question ranks (strict and lenient), then per-type tables for set 1, set 2 and all, for each scoring.
+    Returns {scoring: [(question_set, query_type, (hit, reciprocal rank, evidence recall, complete))]}."""
     results = {scoring: [] for scoring in GOLD_SQL}  # (question_set, query_type, result) per question with gold
     search_time = 0.0
     print(f"{'id':6} {'type':14} {'strict rank/evidence':>21} {'lenient rank/evidence':>22}")
@@ -228,6 +228,7 @@ def report(index, questions: list[dict], k: int) -> None:
                           f"{means[2]:12.3f} {means[3]:12.3f}")
     n = len(questions)
     print(f"\nAnswering {n} questions: {search_time:.2f}s ({1000 * search_time / n:.1f} ms per question)")
+    return results
 
 
 def main() -> None:
@@ -282,7 +283,7 @@ def main() -> None:
     indexes = {"bm25": index, "dense": dindex}
     report(SimpleNamespace(search=lambda q, k: fused_search(indexes, q, k, n_cand, rrf_k)), questions, k)
 
-    # Three router versions, whatever the config says (router_version / classifier set the default for other uses).
+    # Four router versions, set here whatever config.yaml's router_version / classifier say (build_router's defaults).
     for version, clf_name, label in [
             ("frozen", "rules", "OFFICIAL RESULT. Set 1 is in-sample: the rules were designed with those questions "
                                 "in view; set 2 was written after the rules were frozen (docs/adr/ADR-009)."),
@@ -294,13 +295,9 @@ def main() -> None:
                                      f"{rc['facts_weight']:g}) when a question names company + metric + period.")]:
         use_facts = clf_name.endswith("+facts")
         clf_name = clf_name.removesuffix("+facts")
-        classify = load_classifier(clf_name, cfg["paths"]["query_types"], cfg["paths"]["query_type_model"])
-        router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"],
-                        version=version, products=rc.get("products"), classify=classify, classifier_name=clf_name)
+        router = build_router(store, cfg, version, clf_name, facts=use_facts)
         if use_facts:
-            router.facts = indexes["facts"] = FactsLookup(store, cfg["corpus"]["companies"],
-                                                          cfg["retrieval"]["facts"]["metrics"], router.company_terms)
-            router.facts_weight = rc["facts_weight"]
+            indexes["facts"] = router.facts
         print(f"\n=== Router {version} + {clf_name}{' + facts' if use_facts else ''} "
               f"(weighted RRF + company/date filters) ===")
         print(label + "\n")
@@ -310,8 +307,30 @@ def main() -> None:
                 for hit in router.facts.lookup(row["query"]):
                     print(f"{'':6}   facts: {hit.describe()}")
         print()
-        report(SimpleNamespace(search=lambda q, k, r=router: routed_search(r, indexes, q, k, n_cand, rrf_k)[0]),
-               questions, k)
+        router_results = report(SimpleNamespace(
+            search=lambda q, k, r=router: routed_search(r, indexes, q, k, n_cand, rrf_k)[0]), questions, k)
+
+    # Multi-step on top of the last router (fixed + tfidf + facts).
+    print("\n=== Router + multi-step (decompose by companies / periods / comparison words; each sub-question "
+          "searched with router fixed + tfidf + facts; results interleaved) ===\n")
+    for row in questions:
+        subs = decompose(row["query"], router.company_terms)
+        print(f"{row['id']:6} {len(subs)} sub-question{'s' if len(subs) > 1 else ''}"
+              + "".join(f"\n{'':9}{i + 1}. {s}" for i, s in enumerate(subs) if len(subs) > 1))
+    print()
+    multi_results = report(SimpleNamespace(
+        search=lambda q, k: multistep_search(router, indexes, q, k, n_cand, rrf_k).results), questions, k)
+
+    print(f"\n=== Ablation: Complete@{k}, router (fixed + tfidf + facts) vs router + multi-step, all questions ===")
+    print(f"{'type':14} {'n':>3} " + " ".join(f"{f'{s} router':>15} {f'{s} multi':>14}" for s in GOLD_SQL))
+    for qtype in ("multi_hop", "relational", "contradiction"):
+        cells, n = [], 0
+        for scoring in GOLD_SQL:
+            for results in (router_results, multi_results):
+                vals = [r[3] for _, t, r in results[scoring] if t == qtype]
+                n = len(vals)
+                cells.append(f"{sum(vals) / n:.3f}" if n else "-")
+        print(f"{qtype:14} {n:>3} {cells[0]:>15} {cells[1]:>14} {cells[2]:>15} {cells[3]:>14}")
     store.close()
 
 

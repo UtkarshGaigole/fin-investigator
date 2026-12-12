@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from investigator.retrieval.facts_lookup import FactsLookup, text_forms  # noqa: E402
+from investigator.retrieval.facts_lookup import FactsLookup, period_mentions, text_forms  # noqa: E402
 from investigator.retrieval.router import Router  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
@@ -104,3 +104,13 @@ def test_text_forms_match_the_filing_layout():
     assert text_forms(115_844e6, "USD") == ["115,844"]
     assert text_forms(-62e6, "USD") == ["(62)", "-62"]
     assert text_forms(1.3, "USD/shares") == ["1.30"]
+
+
+def test_period_patterns_and_form_names_are_not_years():
+    found = lambda q: [(kind, m.group(0)) for kind, m in period_mentions(q)]  # noqa: E731
+    assert found("NVIDIA's Q3 10-Q revenue") == []           # "10" of 10-Q is no two-digit year
+    assert found("Apple Q4 10-K net income, FY 10-K") == []
+    assert found("Revenue in Q3 FY27 and fiscal 2026") == [("quarter", "Q3 FY27"), ("year", "fiscal 2026")]
+    assert found("R&D for January to September 2026 vs the December 2025 quarter") == [
+        ("range", "January to September 2026"), ("month_quarter", "December 2025 quarter")]
+    assert found("Receivables on October 25, 2026") == [("date", "October 25, 2026")]

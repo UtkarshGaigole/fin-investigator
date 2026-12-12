@@ -159,3 +159,22 @@ def routed_search(router: Router, indexes: dict, query: str, k: int, candidates:
     """Route the question, search each weighted method inside the filters, fuse with weighted RRF."""
     r = router.route(query)
     return fused_search({m: indexes[m] for m in r.weights}, query, k, candidates, rrf_k, r.weights, r.allowed), r
+
+
+def build_router(store, cfg: dict, version: str | None = None, classifier: str | None = None,
+                 facts: bool = False) -> Router:
+    """The router as config.yaml sets it (retrieval.router.router_version and .classifier); arguments override.
+    facts=True adds the XBRL number lookup (router.facts) with retrieval.router.facts_weight."""
+    from ..classify.query_type import load_classifier  # here, not at the top: facts_lookup imports this module
+    from .facts_lookup import FactsLookup
+
+    rc = cfg["retrieval"]["router"]
+    version, classifier = version or rc["router_version"], classifier or rc["classifier"]
+    router = Router(store, cfg["corpus"]["companies"], rc["exact_weights"], rc["default_weights"],
+                    version=version, products=rc.get("products"), classifier_name=classifier,
+                    classify=load_classifier(classifier, cfg["paths"]["query_types"], cfg["paths"]["query_type_model"]),
+                    facts_weight=rc["facts_weight"])
+    if facts:
+        router.facts = FactsLookup(store, cfg["corpus"]["companies"], cfg["retrieval"]["facts"]["metrics"],
+                                   router.company_terms)
+    return router
