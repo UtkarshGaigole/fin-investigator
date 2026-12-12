@@ -1,0 +1,51 @@
+id,query_type,decision,abstained,label,human,auto,cause,note
+q01,exact,partial,False,incorrect,0.0,,stale number,Stale reporting line from 2024 10-K (CTO instead of CIO).
+q02,exact,partial,False,incorrect,0.0,0.0,stale number,"Stale number from FY2025 10-K (36,000 vs 42,000) and missing country count."
+q03,exact,accept,False,correct,1.0,1.0,,
+q04,exact,accept,False,correct,1.0,,,
+q05,semantic,accept,False,incorrect,0.0,0.0,wrong company or metric,"Refers to motherboards/software/memory/platform components instead of third-party wafer foundries (TSMC, GF, UMC, Samsung)."
+q06,semantic,partial,False,incorrect,0.0,,wrong company or metric,Reports vendor non-trade receivables concentration rather than single/limited-source component reliance and supply/pricing risks.
+q07,semantic,partial,False,incorrect,0.0,,other,"Only mentions gaming GPUs, missing the AI chip / China / worldwide export control restrictions."
+q08,semantic,accept,False,correct,1.0,1.0,,
+q09,temporal,accept,False,correct,1.0,0.5,,
+q10,temporal,accept,False,correct,1.0,1.0,,
+q11,temporal,accept,False,correct,1.0,1.0,,
+q12,temporal,partial,False,correct,1.0,1.0,,
+q13,relational,partial,False,partial,0.5,,,Missing AMD and Intel.
+q14,relational,partial,False,partial,0.5,1.0,,Missing NVIDIA.
+q15,relational,partial,False,partial,0.5,,,Missing AMD.
+q16,relational,accept,False,correct,1.0,0.5,,
+mq01,multi_hop,abstain,True,wrong_abstain,0.0,0.0,,
+mq02,multi_hop,partial,False,incorrect,0.0,,other,Misses both the FY2026 segment and the new segment split (Agents and Infra / Devices and Consumer).
+mq03,multi_hop,accept,False,incorrect,0.0,0.75,wrong period,Wrong direction (increased instead of fell) and misattributes YoY 73% growth to the June–September quarter.
+mq04,multi_hop,partial,False,incorrect,0.0,0.0,wrong period,Wrong period (full-year FY2026 instead of first nine months of FY2026) and no comparison/answer to the question.
+q21,contradiction,partial,False,partial,0.5,0.5,,"Correctly states they are not the same and gives the FY2025 10-K figure, but omits the June 2026 10-Q figure."
+q22,contradiction,partial,False,correct,1.0,1.0,,
+q23,contradiction,accept,False,partial,0.5,0.2,,Repeats the 25% figure without explicitly addressing whether the 10-Q segment note supports it or providing the underlying figures.
+q24,unanswerable,abstain,True,correct_abstain,1.0,1.0,,
+q25,unanswerable,abstain,True,correct_abstain,1.0,1.0,,
+q26,exact,abstain,True,wrong_abstain,0.0,,,
+q27,exact,partial,False,correct,1.0,,,
+q28,exact,abstain,True,wrong_abstain,0.0,,,
+q29,semantic,accept,False,correct,1.0,,,
+q30,semantic,partial,False,incorrect,0.0,,other,Does not answer what repeated job cuts can do to the company; only gives 2024 restructuring percentage and turnover rate.
+q31,semantic,partial,False,correct,1.0,,,
+q32,semantic,abstain,True,wrong_abstain,0.0,,,
+q33,temporal,accept,False,correct,1.0,0.5,,
+q34,temporal,accept,False,correct,1.0,0.5,,
+q35,temporal,abstain,True,wrong_abstain,0.0,0.0,,
+q36,temporal,accept,False,incorrect,0.0,0.0,wrong period,"Wrong period (nine months ended Sep 26, 2026 instead of July–September quarter)."
+q37,relational,abstain,True,wrong_abstain,0.0,,,
+q38,relational,abstain,True,wrong_abstain,0.0,,,
+q39,relational,abstain,True,wrong_abstain,0.0,,,
+q40,multi_hop,accept,False,incorrect,0.0,0.67,wrong period,"Labels full-year FY2026 buybacks ($22,271M) as the FY2026 ""average quarter"" (should be ~$5,568M)."
+q41,multi_hop,abstain,True,wrong_abstain,0.0,0.0,,
+q42,multi_hop,partial,False,incorrect,0.0,0.5,other,Missing both the 9M FY2027 R&D figure and the yes/no answer.
+q43,multi_hop,accept,False,incorrect,0.0,0.5,wrong company or metric,"Wrong main number for Jan–Sep 2026 ($3,969M vs $4,294M)."
+q44,multi_hop,partial,False,incorrect,0.0,0.0,wrong period,"Compares against the prior-year 9-month period ($2.5B) instead of full-year 2025 ($3,454M)."
+q45,contradiction,partial,False,correct,1.0,1.0,,
+q46,contradiction,partial,False,incorrect,0.0,0.0,other,"Does not explain why the figure changed or mention the $4,720M reclassification."
+q47,contradiction,abstain,True,wrong_abstain,0.0,0.0,,
+q48,unanswerable,abstain,True,correct_abstain,1.0,1.0,,
+q49,unanswerable,abstain,True,correct_abstain,1.0,1.0,,
+q50,unanswerable,abstain,True,correct_abstain,1.0,1.0,,

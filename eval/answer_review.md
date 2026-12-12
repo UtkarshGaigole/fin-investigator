@@ -41,12 +41,12 @@ The final answer is rebuilt from the supported claims; rejected and uncertain cl
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Stale reporting line from 2024 10-K (CTO instead of CIO).
 
 ---
 
@@ -74,12 +74,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Stale number from FY2025 10-K (36,000 vs 42,000) and missing country count.
 
 ---
 
@@ -100,7 +100,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -128,7 +128,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -158,12 +158,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Refers to motherboards/software/memory/platform components instead of third-party wafer foundries (TSMC, GF, UMC, Samsung).
 
 ---
 
@@ -199,12 +199,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Reports vendor non-trade receivables concentration rather than single/limited-source component reliance and supply/pricing risks.
 
 ---
 
@@ -241,12 +241,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Only mentions gaming GPUs, missing the AI chip / China / worldwide export control restrictions.
 
 ---
 
@@ -267,7 +267,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -295,7 +295,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -325,7 +325,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -357,7 +357,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -385,7 +385,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -421,13 +421,13 @@ Note:
   - verifier: no number matched and NLI entailment 0.07 < 0.5
 
 - [ ] correct
-- [ ] partial
+- [x] partial
 - [ ] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Missing AMD and Intel.
 
 ---
 
@@ -456,13 +456,13 @@ Note:
   - verifier: no number matched and NLI entailment 0.37 < 0.5
 
 - [ ] correct
-- [ ] partial
+- [x] partial
 - [ ] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Missing NVIDIA.
 
 ---
 
@@ -486,13 +486,13 @@ Note:
   - verifier: NLI contradiction 1.00
 
 - [ ] correct
-- [ ] partial
+- [x] partial
 - [ ] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Missing AMD.
 
 ---
 
@@ -517,7 +517,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -558,7 +558,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -586,12 +586,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Misses both the FY2026 segment and the new segment split (Agents and Infra / Devices and Consumer).
 
 ---
 
@@ -614,12 +614,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Wrong direction (increased instead of fell) and misattributes YoY 73% growth to the June–September quarter.
 
 ---
 
@@ -657,12 +657,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Wrong period (full-year FY2026 instead of first nine months of FY2026) and no comparison/answer to the question.
 
 ---
 
@@ -688,13 +688,13 @@ Note:
   - verifier: period 'September 27, 2025' (fiscal end about 2025-09-27) not in the cited text and not the cited period 2026-06-27
 
 - [ ] correct
-- [ ] partial
+- [x] partial
 - [ ] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Correctly states they are not the same and gives the FY2025 10-K figure, but omits the June 2026 10-Q figure.
 
 ---
 
@@ -719,7 +719,7 @@ Note:
   - sources: NVDA 8-K, period 2026-11-17, section not recorded, 0001045810-26-000088
   - verifier: period 'Q3 FY2027' (fiscal end about 2026-10-26) not in the cited text and not the cited period 2026-11-17
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -748,13 +748,13 @@ Note:
 - none
 
 - [ ] correct
-- [ ] partial
+- [x] partial
 - [ ] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Repeats the 25% figure without explicitly addressing whether the 10-Q segment note supports it or providing the underlying figures.
 
 ---
 
@@ -777,7 +777,7 @@ Note:
 - [ ] correct
 - [ ] partial
 - [ ] incorrect
-- [ ] correct_abstain
+- [x] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
@@ -806,7 +806,7 @@ Note:
 - [ ] correct
 - [ ] partial
 - [ ] incorrect
-- [ ] correct_abstain
+- [x] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
@@ -839,7 +839,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -870,7 +870,7 @@ Note:
   - sources: MSFT 10-K, period 2026-06-30, Item 1A, 0001193125-26-323660; MSFT 10-K, period 2025-06-30, Item 1A, 0000950170-25-100235
   - verifier: no number matched and NLI entailment 0.01 < 0.5
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -906,7 +906,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -930,7 +930,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -967,12 +967,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Does not answer what repeated job cuts can do to the company; only gives 2024 restructuring percentage and turnover rate.
 
 ---
 
@@ -1002,7 +1002,7 @@ Note:
   - sources: AMD 10-Q, period 2026-03-28, ITEM 1A. RISK FACTORS, 0000002488-26-000076; AMD annual report PDF, period 2025-12-27, ITEM 1A. RISK FACTORS, 0001193125-26-129106; AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018; AMD 10-K, period 2024-12-28, ITEM 1A. RISK FACTORS, 0000002488-25-000012; AMD 8-K, period 2026-05-05, section not recorded, 0000002488-26-000072; AMD 8-K, period 2026-11-03, section not recorded, 0000002488-26-000188; AMD 8-K, period 2026-08-04, section not recorded, 0000002488-26-000121; AMD 8-K, period 2026-02-03, section not recorded, 0000002488-26-000014
   - verifier: no number matched and NLI entailment 0.00 < 0.5
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -1043,7 +1043,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -1067,7 +1067,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -1097,7 +1097,7 @@ Note:
 **Rejected claims:**
 - none
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -1130,7 +1130,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -1156,12 +1156,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Wrong period (nine months ended Sep 26, 2026 instead of July–September quarter).
 
 ---
 
@@ -1190,7 +1190,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -1217,7 +1217,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -1252,7 +1252,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -1282,12 +1282,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Labels full-year FY2026 buybacks ($22,271M) as the FY2026 "average quarter" (should be ~$5,568M).
 
 ---
 
@@ -1311,7 +1311,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -1339,12 +1339,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Missing both the 9M FY2027 R&D figure and the yes/no answer.
 
 ---
 
@@ -1371,12 +1371,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Wrong main number for Jan–Sep 2026 ($3,969M vs $4,294M).
 
 ---
 
@@ -1401,12 +1401,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Compares against the prior-year 9-month period ($2.5B) instead of full-year 2025 ($3,454M).
 
 ---
 
@@ -1434,7 +1434,7 @@ Note:
   - sources: AMD 10-K/A, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000021; AMD 10-K, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000018; AMD 10-K/A, period 2025-12-27, section not recorded, 0000002488-26-000021
   - verifier: no number matched and NLI entailment 0.00 < 0.5
 
-- [ ] correct
+- [x] correct
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
@@ -1472,12 +1472,12 @@ Note:
 
 - [ ] correct
 - [ ] partial
-- [ ] incorrect
+- [x] incorrect
 - [ ] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
-Note:
+Note: Does not explain why the figure changed or mention the $4,720M reclassification.
 
 ---
 
@@ -1503,7 +1503,7 @@ Note:
 - [ ] partial
 - [ ] incorrect
 - [ ] correct_abstain
-- [ ] wrong_abstain
+- [x] wrong_abstain
 - [ ] should_have_abstained
 
 Note:
@@ -1529,7 +1529,7 @@ Note:
 - [ ] correct
 - [ ] partial
 - [ ] incorrect
-- [ ] correct_abstain
+- [x] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
@@ -1561,7 +1561,7 @@ Note:
 - [ ] correct
 - [ ] partial
 - [ ] incorrect
-- [ ] correct_abstain
+- [x] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 
@@ -1588,7 +1588,7 @@ Note:
 - [ ] correct
 - [ ] partial
 - [ ] incorrect
-- [ ] correct_abstain
+- [x] correct_abstain
 - [ ] wrong_abstain
 - [ ] should_have_abstained
 

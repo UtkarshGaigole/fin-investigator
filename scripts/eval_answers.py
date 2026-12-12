@@ -12,8 +12,12 @@
          Writes eval/answer_auto.csv (one row per question) and prints per variant and per question type.
   sheet  Writes the human sheet eval/answer_review.md for the official run (no automatic score shown).
          Refuses to overwrite a sheet that already has labels.
+  apply  Reads the labels from the sheet (correct = 1, partial = 0.5, everything else 0; correct_abstain = 1) and
+         reports human accuracy per question type, the same on answered questions only (with coverage), the
+         abstention table, agreement with the automatic score (eval/answer_auto.csv, run `auto` first) and the
+         incorrect labels grouped by cause (CAUSE below). Writes eval/answer_human.csv and eval/answer_report.md.
 
-Usage:  python scripts/eval_answers.py auto|sheet
+Usage:  python scripts/eval_answers.py auto|sheet|apply
 """
 from __future__ import annotations
 
@@ -33,6 +37,8 @@ OFFICIAL = ROOT / "eval" / "answers" / "qwen3_4b_seed42_run1"
 BASIC = ROOT / "eval" / "answers" / "basic_rag_seed42"
 TOL = 0.005
 TYPES = ["exact", "semantic", "temporal", "relational", "multi_hop", "contradiction", "unanswerable"]
+HUMAN_CSV = ROOT / "eval" / "answer_human.csv"
+REPORT = ROOT / "eval" / "answer_report.md"
 LABELS = ["correct", "partial", "incorrect", "correct_abstain", "wrong_abstain", "should_have_abstained"]
 
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
@@ -229,12 +235,167 @@ def cmd_sheet(_args) -> None:
     print(f"sheet -> {SHEET.relative_to(ROOT)}")
 
 
+SCORE = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0, "correct_abstain": 1.0, "wrong_abstain": 0.0,
+         "should_have_abstained": 0.0}
+CAUSES = ["stale number", "wrong period", "wrong company or metric", "other"]
+# Cause of each `incorrect` label, assigned from the reviewer's notes in the sheet (and the answer's sources where
+# the note left it open). The second field says why.
+CAUSE = {
+    "q01": ("stale number", "reporting line (CTO) from the 2024 10-K, gold is the current CIO"),
+    "q02": ("stale number", "36,000 employees from the FY2025 10-K instead of 42,000"),
+    "q05": ("wrong company or metric", "platform-component suppliers (8-K) instead of wafer foundries"),
+    "q06": ("wrong company or metric", "vendor non-trade receivables concentration instead of single-source reliance"),
+    "q07": ("other", "incomplete: gaming GPUs only, misses AI-chip / China export controls"),
+    "mq02": ("other", "incomplete: neither the FY2026 segment nor the new split"),
+    "mq03": ("wrong period", "year-on-year 73% read as the June to September change, so wrong direction"),
+    "mq04": ("wrong period", "full-year FY2026 instead of the first nine months"),
+    "q30": ("other", "does not answer the question (restructuring % and turnover only)"),
+    "q36": ("wrong period", "nine months instead of the July to September quarter"),
+    "q40": ("wrong period", "full-year FY2026 buybacks labelled as the average quarter"),
+    "q42": ("other", "incomplete: no 9M FY2027 R&D figure, no yes/no"),
+    "q43": ("wrong company or metric", "cash-flow add-back line (3,969) instead of the restructuring note total (4,294)"),
+    "q44": ("wrong period", "prior-year nine months instead of full-year 2025"),
+    "q46": ("other", "incomplete: no reason for the change, no $4,720M reclassification"),
+}
+
+
+def read_labels() -> dict[str, tuple[str, str]]:
+    """id -> (label, note) from the sheet; exits if a question has not exactly one ticked box."""
+    out, bad = {}, []
+    for block in SHEET.read_text(encoding="utf-8").split("\n## ")[1:]:
+        qid = block.split()[0]
+        ticked = re.findall(r"^- \[x\] (\w+)", block, re.I | re.M)
+        note = re.search(r"^Note:(.*)$", block, re.M)
+        if len(ticked) != 1 or ticked[0] not in LABELS:
+            bad.append(f"{qid}: {ticked}")
+            continue
+        out[qid] = (ticked[0], note.group(1).strip() if note else "")
+    if bad:
+        sys.exit("sheet needs exactly one label per question: " + "; ".join(bad))
+    return out
+
+
+def auto_bin(score: float) -> str:
+    return "correct" if score == 1 else "incorrect" if score == 0 else "partial"
+
+
+def cmd_apply(_args) -> None:
+    labels = read_labels()
+    queries = load_queries()
+    missing = [q["id"] for q in queries if q["id"] not in labels]
+    if missing:
+        sys.exit(f"no label for {', '.join(missing)}")
+    auto = {r["id"]: r for r in csv.DictReader(open(AUTO_CSV, newline="", encoding="utf-8"))}
+    unk = [qid for qid, (lab, _) in labels.items() if lab == "incorrect" and qid not in CAUSE]
+    if unk:
+        sys.exit(f"incorrect label without a cause in CAUSE: {', '.join(unk)}")
+
+    rows = []
+    for q in queries:
+        qid, qtype = q["id"], q["query_type"]
+        lab, note = labels[qid]
+        off = load(OFFICIAL, qid)
+        a = auto[qid]["final"]
+        rows.append({"id": qid, "query_type": qtype, "decision": off["decision"], "abstained": off["abstain"],
+                     "label": lab, "human": SCORE[lab], "auto": None if a.startswith("n/a") else float(a),
+                     "cause": CAUSE[qid][0] if lab == "incorrect" else "", "note": note})
+    with open(HUMAN_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows({**r, "auto": "" if r["auto"] is None else r["auto"]} for r in rows)
+
+    out = ["# Answer quality: human labels (Utkarsh) on the official run (qwen3_4b_seed42_run1)", "",
+           "Scores: correct = 1, partial = 0.5, incorrect / wrong_abstain / should_have_abstained = 0, "
+           "correct_abstain = 1. Generated by `python scripts/eval_answers.py apply`; per question in "
+           f"`{HUMAN_CSV.relative_to(ROOT).as_posix()}`.", ""]
+    by = defaultdict(list)
+    for r in rows:
+        by[r["query_type"]].append(r)
+    ans = [t for t in TYPES if t != "unanswerable"]
+
+    def mean(xs):
+        return sum(xs) / len(xs) if xs else None
+
+    def f2(x):
+        return "–" if x is None else f"{x:.2f}"
+
+    out += ["## Human accuracy, and accuracy when answered", "",
+            "Accuracy = mean score over all questions of the type (abstaining on an answerable question scores 0). "
+            "When answered = mean over the questions whose final answer did not abstain; coverage = answered / n.",
+            "", "| question type | n | correct / partial / incorrect | accuracy | accuracy when answered | coverage |",
+            "|---|---|---|---|---|---|"]
+    allr, alla = [], []
+    for t in TYPES:
+        rs = by[t]
+        if t == "unanswerable":
+            acc = mean([r["human"] for r in rs])
+            out.append(f"| unanswerable (abstained correctly) | {len(rs)} | – | {f2(acc)} | – | – |")
+            continue
+        answered = [r for r in rs if not r["abstained"]]
+        allr += rs
+        alla += answered
+        c = [sum(r["label"] == x for r in rs) for x in ("correct", "partial", "incorrect")]
+        out.append(f"| {t} | {len(rs)} | {c[0]} / {c[1]} / {c[2]} | {f2(mean([r['human'] for r in rs]))} | "
+                   f"{f2(mean([r['human'] for r in answered]))} | {len(answered)}/{len(rs)} |")
+    c = [sum(r["label"] == x for r in allr) for x in ("correct", "partial", "incorrect")]
+    out.append(f"| **answerable, all** | {len(allr)} | {c[0]} / {c[1]} / {c[2]} | "
+               f"**{f2(mean([r['human'] for r in allr]))}** | **{f2(mean([r['human'] for r in alla]))}** | "
+               f"**{len(alla)}/{len(allr)}** |")
+
+    out += ["", "## Abstention", "", "| question type | n | abstained | correct_abstain | wrong_abstain | "
+            "should_have_abstained |", "|---|---|---|---|---|---|"]
+    tot = [0] * 5
+    for t in TYPES:
+        rs = by[t]
+        v = [len(rs), sum(r["abstained"] for r in rs)] + [sum(r["label"] == x for r in rs)
+                                                         for x in ("correct_abstain", "wrong_abstain",
+                                                                   "should_have_abstained")]
+        tot = [a + b for a, b in zip(tot, v)]
+        out.append(f"| {t} | " + " | ".join(map(str, v)) + " |")
+    out.append("| **all** | " + " | ".join(f"**{x}**" for x in tot) + " |")
+
+    both = [r for r in rows if r["auto"] is not None]
+    agree = [r for r in both if auto_bin(r["auto"]) == ("correct" if r["human"] == 1 else
+                                                        "incorrect" if r["human"] == 0 else "partial")]
+    grid = defaultdict(int)
+    for r in both:
+        grid[(auto_bin(r["auto"]), r["human"])] += 1
+    hs = [1.0, 0.5, 0.0]
+    out += ["", "## Agreement: automatic key-number score vs human labels", "",
+            f"On the {len(both)} questions with both (answerable questions whose gold answer has numbers, plus "
+            "unanswerable ones scored by abstention). Automatic score binned: 1 = correct, 0 = incorrect, "
+            "in between = partial.", "",
+            f"Exact agreement: **{len(agree)}/{len(both)}**. Mean automatic {mean([r['auto'] for r in both]):.2f} "
+            f"vs mean human {mean([r['human'] for r in both]):.2f}.", "",
+            "| automatic \\ human | 1 | 0.5 | 0 |", "|---|---|---|---|"]
+    for ab in ("correct", "partial", "incorrect"):
+        out.append(f"| {ab} | " + " | ".join(str(grid[(ab, h)]) for h in hs) + " |")
+    out += ["", "Disagreements:", ""]
+    out += [f"- {r['id']} ({r['query_type']}): automatic {r['auto']:.2f}, human {r['label']}"
+            + (f" ({r['note']})" if r["note"] else "") for r in both if r not in agree] or ["- none"]
+
+    inc = [r for r in rows if r["label"] == "incorrect"]
+    out += ["", "## Incorrect labels by cause", "",
+            "Cause assigned from the reviewer's notes (`CAUSE` in `scripts/eval_answers.py`).", "",
+            "| cause | count | questions |", "|---|---|---|"]
+    for cz in CAUSES:
+        ids = [r["id"] for r in inc if r["cause"] == cz]
+        out.append(f"| {cz} | {len(ids)} | {', '.join(ids) or '–'} |")
+    out.append(f"| **all** | **{len(inc)}** | |")
+    out += [""] + [f"- {r['id']} ({r['cause']}): {CAUSE[r['id']][1]}" for r in inc]
+
+    text = "\n".join(out) + "\n"
+    REPORT.write_text(text, encoding="utf-8")
+    print(text)
+    print(f"-> {REPORT.relative_to(ROOT)}, {HUMAN_CSV.relative_to(ROOT)}")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["auto", "sheet"])
+    ap.add_argument("cmd", choices=["auto", "sheet", "apply"])
     args = ap.parse_args()
-    {"auto": cmd_auto, "sheet": cmd_sheet}[args.cmd](args)
+    {"auto": cmd_auto, "sheet": cmd_sheet, "apply": cmd_apply}[args.cmd](args)
 
 
 if __name__ == "__main__":
