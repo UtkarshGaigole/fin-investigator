@@ -67,6 +67,21 @@ CREATE TABLE IF NOT EXISTS minhash_signatures (
 CREATE TABLE IF NOT EXISTS near_duplicates (
     id_a INTEGER NOT NULL, id_b INTEGER NOT NULL, level TEXT NOT NULL, jaccard_estimate REAL NOT NULL,
     containment_estimate REAL NOT NULL, PRIMARY KEY (level, id_a, id_b));
+-- Named entities and pattern relations per chunk (requirements A4, A5; investigator/extraction/).
+-- Offsets are characters within the chunk text.
+CREATE TABLE IF NOT EXISTS entities (
+    entity_id   INTEGER PRIMARY KEY AUTOINCREMENT,
+    chunk_id    INTEGER NOT NULL REFERENCES chunks(chunk_id),
+    doc_id      INTEGER NOT NULL REFERENCES documents(doc_id),
+    text TEXT NOT NULL, label TEXT NOT NULL, start_char INTEGER NOT NULL, end_char INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS relations (
+    relation_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    chunk_id    INTEGER NOT NULL REFERENCES chunks(chunk_id),
+    doc_id      INTEGER NOT NULL REFERENCES documents(doc_id),
+    subject TEXT NOT NULL, relation TEXT NOT NULL, object TEXT NOT NULL, sentence TEXT NOT NULL,
+    subject_from_metadata INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS idx_entities_chunk ON entities(chunk_id);
+CREATE INDEX IF NOT EXISTS idx_relations_chunk ON relations(chunk_id);
 CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_id);
 CREATE INDEX IF NOT EXISTS idx_docs_company ON documents(ticker, form_type, period_of_report);
 CREATE INDEX IF NOT EXISTS idx_facts_lookup ON facts(cik, concept, period_end);
@@ -153,8 +168,10 @@ class MetadataStore:
         return row["text"], [tuple(p) for p in json.loads(row["page_offsets_json"] or "[]")]
 
     def delete_chunks(self, doc_id: int) -> None:
-        """Remove a document's chunks with their near-duplicate signatures and pairs."""
+        """Remove a document's chunks with their near-duplicate signatures and pairs, entities and relations."""
         ids = "(SELECT chunk_id FROM chunks WHERE doc_id = ?)"
+        self.conn.execute("DELETE FROM entities WHERE doc_id = ?", (doc_id,))
+        self.conn.execute("DELETE FROM relations WHERE doc_id = ?", (doc_id,))
         self.conn.execute(f"DELETE FROM near_duplicates WHERE level = 'chunk' AND (id_a IN {ids} OR id_b IN {ids})",
                           (doc_id, doc_id))
         self.conn.execute(f"DELETE FROM minhash_signatures WHERE level = 'chunk' AND item_id IN {ids}", (doc_id,))

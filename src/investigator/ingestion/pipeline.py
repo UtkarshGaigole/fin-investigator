@@ -29,11 +29,13 @@ class IngestResult:
 
 def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
                 chunk_words: int = 250, overlap_words: int = 50, dedup: dict | None = None,
-                doc_classifier=None) -> IngestResult:
+                doc_classifier=None, extractor=None) -> IngestResult:
     """dedup: config.yaml's dedup section; if given, near-duplicates of the new document and its chunks are
     detected right after it is stored (only the new items are signed: incremental, A7).
     doc_classifier: a DocTypeClassifier (classify/doc_type.py); if given, its prediction fills doc_class
-    (A2). For a file uploaded without metadata that is the only type the system has."""
+    (A2). For a file uploaded without metadata that is the only type the system has.
+    extractor: an extraction.relations.Extractor; if given, the new chunks' entities and relations are stored
+    (A4, A5), in the same transaction as the chunks."""
     path = Path(path)
     fmt = (metadata or {}).get("file_format") or detect_format(path)
     facts = []
@@ -61,6 +63,8 @@ def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
             if doc_classifier and chunks:
                 store.conn.execute("UPDATE documents SET doc_class = ? WHERE doc_id = ?",
                                    (doc_classifier.predict_document([c.text for c in chunks]), doc_id))
+            if extractor and chunks:
+                extractor.run_document(store, doc_id)
         n_facts = store.add_facts(doc_id, facts) if facts else 0
     log.info("Added doc %s (%s): %d chunks, %d facts", doc_id, path.name, n_chunks, n_facts)
     if dedup and fmt != "xbrl_json":
@@ -68,12 +72,16 @@ def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
     return IngestResult(str(path), doc_id, "added", n_chunks, n_facts)
 
 
-def rechunk_document(store: MetadataStore, doc_id: int, chunk_words: int, overlap_words: int) -> int:
-    """Replace a document's chunks using its stored text: no file parsing (chunk-size experiment, req. G)."""
+def rechunk_document(store: MetadataStore, doc_id: int, chunk_words: int, overlap_words: int, extractor=None) -> int:
+    """Replace a document's chunks using its stored text: no file parsing (chunk-size experiment, req. G).
+    Removing the old chunks removes their entities and relations; with an extractor they are made again."""
     text, page_offsets = store.stored_text(doc_id)
     if text is None:
         raise ValueError(f"doc {doc_id} has no stored text: re-ingest it once with scripts/reingest_pdfs.py")
     doc = Document(text, "", "", page_offsets=page_offsets, section_offsets=find_sections(text))
     with store.conn:
         store.delete_chunks(doc_id)
-        return store.add_chunks(chunk_document(doc, doc_id, chunk_words, overlap_words))
+        n = store.add_chunks(chunk_document(doc, doc_id, chunk_words, overlap_words))
+        if extractor:
+            extractor.run_document(store, doc_id)
+        return n

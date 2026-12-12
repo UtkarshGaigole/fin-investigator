@@ -126,6 +126,12 @@ retrieval:
       restructuring: {aliases: [restructuring charges, restructuring],
                       concepts: [RestructuringCharges, RestructuringSettlementAndImpairmentProvisions]}
 
+extraction:
+  # Entities and relations (A4, A5): pretrained spaCy NER + sentence patterns (investigator/extraction/).
+  # Run at ingestion for every new document; scripts/extract_entities.py fills an existing corpus.
+  enabled: true
+  model: en_core_web_sm
+
 contradiction:
   # Rules of contradiction/nli.py. v1 = the official result (entity, period, scope, rounding, recast, NLI);
   # v2 adds the terminology step after scope (different basis, different name for the same metric, renamed).

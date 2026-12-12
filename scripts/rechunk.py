@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from investigator.config import load_config  # noqa: E402
 from investigator.dedup.minhash import detect_with_config  # noqa: E402
+from investigator.extraction.relations import build_extractor  # noqa: E402
 from investigator.ingestion.pipeline import rechunk_document  # noqa: E402
 from investigator.logging_setup import setup_logging  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
@@ -29,12 +30,13 @@ def main() -> None:
     setup_logging(cfg["logging"]["level"], cfg["logging"]["file"])
     store = MetadataStore(cfg["paths"]["database"])
     ch = cfg["chunking"]
+    extractor = build_extractor(cfg)
     t0 = time.perf_counter()
     rows = store.conn.execute("SELECT doc_id, source_path FROM documents WHERE file_format != 'xbrl_json'").fetchall()
     failed = 0
     for row in rows:
         try:
-            rechunk_document(store, row["doc_id"], ch["chunk_words"], ch["overlap_words"])
+            rechunk_document(store, row["doc_id"], ch["chunk_words"], ch["overlap_words"], extractor)
         except ValueError as exc:  # no stored text: leave this document's chunks as they are
             failed += 1
             log.error("%s: %s", Path(row["source_path"]).name, exc)

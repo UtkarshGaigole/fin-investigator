@@ -1,0 +1,123 @@
+relation_id,chunk_id,ticker,subject,relation,object,subject_from_metadata,sentence,correct
+14,30867,AAPL,Apple Inc.,reports,diluted eps: 2.10,1,"Diluted earnings per share was $2.10, up 14 percent year over year, and included a favorable impact of $0.05 from tariff refunds.",
+52,31017,MSFT,• Server,reports,revenue: $31.0 billion,0,• Server products and cloud services revenue increased $31.0 billion or 31% driven by Azure and other cloud services.,
+55,31018,MSFT,Microsoft Corporation,reports,cost of revenue: $17.7 billion,1,• Cost of revenue increased $17.7 billion or 44% driven by investments in AI infrastructure to support growing customer demand.,
+62,31023,MSFT,Microsoft Corporation,reports,income tax: $69.2 billion,1,"In fiscal year 2025, our U.S. income before income taxes was $69.2 billion and our foreign income before income taxes was $54.4 billion.",
+66,31024,MSFT,Microsoft Corporation,reports,income tax: $54.4 billion,1,"In fiscal year 2025, our U.S. income before income taxes was $69.2 billion and our foreign income before income taxes was $54.4 billion.",
+179,31635,MSFT,Microsoft,reports,operating expenses: $1.6 billion,0,"Gross margin percentage increased driven by efficiency gains in Microsoft 365 Commercial cloud even with continued investments in AI infrastructure and growing AI product usage.
+• Operating expenses increased $1.6 billion or 8% driven by continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio, as well as higher Copilot advertising expenses.",
+192,31649,MSFT,Microsoft Corporation,reports,buybacks: $1.8 billion,1,"Cash used in financing decreased $88 million to $40.8 billion for the nine months ended March 31, 2026, primarily due to a $6.0 billion decrease in cash used for repayments of debt, offset in part by a $3.8 billion increase in common stock repurchases and a $1.8 billion increase in dividends paid.",
+210,31792,MSFT,Microsoft Corporation,reports,cost of revenue: $8.1 billion,1,Cost of revenue increased $8.1 billion or 19% driven by growth in Microsoft Cloud.,
+229,31797,MSFT,Microsoft Corporation,reports,revenue: $401 million,1,"More Personal Computing
+Revenue decreased $401 million or 3%.",
+286,31950,MSFT,• Search,reports,revenue: $472 million,0,• Search and news advertising revenue increased $472 million or 15%.,
+408,33046,NVDA,NVIDIA Corporation,reports,dividends: $243 million,1,We paid cash dividends to our shareholders of $243 million during the first quarter of fiscal year 2027.,
+448,33215,NVDA,NVDA,reports,revenue: $81.6 billion,0,"EX-99.1
+2
+q1fy27pr.htm
+EX-99.1
+Document
+NVIDIA Announces Financial Results for First Quarter Fiscal 2027
+• Record revenue of $81.6 billion, up 85% from a year ago
+• Record Data Center revenue of $75.2 billion, up 92% from a year ago
+• NVIDIA announces $80.0 billion additional share repurchase authorization and increases its quarterly cash dividend from $0.01 per share to $0.25 per share
+SANTA CLARA, Calif.—May 20, 2026―NVIDIA (NASDAQ: NVDA) today reported record revenue for the first quarter ended April 26, 2026, of $81.6 billion, up 20% from the previous quarter and up 85% from a year ago.",
+452,33219,NVDA,NVIDIA Corporation,partners_with,Google Gemini,1,"• Expanded collaboration with Google Cloud to advance agentic and physical AI, including new NVIDIA Vera Rubin-powered A5X instances and a preview of Google Gemini models on Google Distributed Cloud running on NVIDIA Blackwell and Blackwell Ultra GPUs.",
+458,33221,NVDA,• Announced,partners_with,T-Mobile,0,"• Announced collaboration with T-Mobile and Nokia to integrate physical AI applications on AI-RAN-ready infrastructure, as well as a commitment with global telecom leaders to build 6G wireless networks on AI-native, open and secure platforms.",
+477,33239,NVDA,NVIDIA Corporation,reports,revenue: $604 million,1,"Automotive and Robotics
+• Fourth-quarter Automotive revenue was $604 million, up 2% from the previous quarter and up 6% from a year ago, driven by continued adoption of NVIDIA’s self-driving platforms.",
+502,33340,INTC,DCAI,reports,revenue: $145 million,0,"▪ DCAI revenue increased $145 million from 2023, primarily driven by an increase in server revenue.",
+564,33735,INTC,node,reports,cost of revenue: $1.3 billion,0,"Operating Segment Cost of Sales and Operating Expenses Summary
+2024 vs. 2023
+Cost of Sales
+Cost of sales was $25.6 billion in 2024, up $4.1 billion from 2023, primarily driven by higher period charges related to non-cash impairments and accelerated depreciation of $3.3 billion for certain manufacturing assets, a substantial majority of which related to our Intel 7 process node; higher intersegment cost of goods sold of $1.3 billion primarily driven by higher sales volume and higher costs from the ramp of advanced technologies; and higher period charges primarily related to factory start-up costs.",
+570,33768,INTC,Intel Corporation,reports,research and development: $16.5 billion,1,"We incurred R&D expenses of $16.5 billion in 2024, $16.0 billion in 2023 and $17.5 billion in 2022.",
+860,35354,AMD,Advanced Micro Devices Inc.,reports,revenue: $10.6 billion,1,"Client and Gaming net revenue of $11.2 billion for the nine months ended September 26, 2026 increased by 5%, compared to net revenue of $10.6 billion for the prior year period.",
+865,35354,AMD,Advanced Micro Devices Inc.,reports,revenue: $0.8 billion,1,"Gaming net revenue of $0.8 billion for the three months ended September 26, 2026 decreased by 40% compared to net revenue of $1.3 billion for the prior year period.",
+920,35540,AMD,Advanced Micro Devices Inc.,reports,revenue: $7.4 billion,1,"Client and Gaming net revenue of $7.4 billion for the six months ended June 27, 2026 increased by 13%, compared to net",
+1035,35895,AMD,Advanced Micro Devices Inc.,reports,operating income: $886 million,1,"Embedded operating income was $886 million for the nine months ended September 27, 2025, compared to operating income of $1.1 billion for the prior year period.",
+1117,36096,AMD,Advanced Micro Devices Inc.,reports,revenue: a record $10.6 billion,1,"Client business revenue was a record $10.6 billion, up 51% year-over-year, driven by continued revenue share gains and a richer product mix.",
+1150,36300,AMD,Advanced Micro Devices Inc.,acquires,ZT Systems,1,"In March 2025, we completed the acquisition of ZT Systems for $3.2 billion in cash and 8.3 million shares of our
+common stock.",
+1207,36443,AMD,Advanced Micro Devices Inc.,reports,restructuring: $186 million,1,"The 2024 Restructuring
+Plan charges to date were $186 million, of which $113 million was related to employee severance and benefits
+and $73 million was related to asset impairment.",
+1210,36454,AMD,Advanced Micro Devices Inc.,reports,income tax: $381 million,1,"The Company recorded an income tax benefit of $103 million and an income tax provision of $381 million in
+2025 and 2024, respectively, representing effective tax rates of (2.5%) and 19%, respectively.",
+1233,36547,NVDA,NVIDIA Corporation,reports,revenue: $190.0 billion,1,"(2) Our original Fiscal 2026 Stretch Compensation Plan revenue goal of $190.0 billion was automatically adjusted to $160.0 billion, and our original Fiscal
+2026 Stretch",
+1310,36934,NVDA,NVIDIA Corporation,reports,net income: 4.93,1,"equity awards 155 249 250
+Diluted weighted average shares 24,514 24,804 24,940
+Net income per share:
+Basic (1) $ 4.93 $ 2.97 $ 1.21
+Diluted (2) $ 4.90 $ 2.94 $ 1.19
+Anti-dilutive equity awards excluded from diluted net income per share 41 51 150
+(1) Net income divided by basic weighted average shares.",
+1331,36957,NVDA,NVIDIA Corporation,reports,"research and development: $ 5,436 $",1,"Capitalized research and development expenditure $ 5,436 $ 6,256
+Net controlled foreign corporation tested income deferred tax assets 5,389 2,820
+Accruals and reserves, not currently deductible for tax purposes 3,644 2,058
+Research and other tax credit carryforwards 718 759
+Operating lease liabilities 554 299
+Net operating loss and capital loss carryforwards 443 456
+Other deferred tax assets 679 566
+Gross deferred tax assets 16,863 13,214
+Less valuation allowance (768) (1,610)",
+1386,37070,INTC,Intel Corporation,reports,operating income: $2.0 billion,1,"•▪ DCAI operating income increased $2.0 billion from 2024, primarily due to $1.5 billion of favorable impacts related to lower
+operating expenses, primarily driven by lower payroll-related expenditures as a result of headcount reductions taken under the
+2025 and 2024 Restructuring Plans and the effects of various other cost-reduction measures.",
+1437,37093,INTC,Intel Corporation,acquires,Mentee Robotics,1,"In January 2026, Mobileye entered into a definitive agreement to acquire Mentee Robotics for an aggregate purchase price of
+approximately $900 million, subject to customary adjustments and closing conditions.",
+1467,37252,INTC,Intel,reports,"revenue: 32,228",0,"Dec 27, 2025
+Intel Products
+Total Intel Intel Corporate Intersegment Total
+CCG DCAI Products Foundry All Other Unalocated Eliminations Consolidated
+Revenue $ 32,228 $ 16,919 $ 49,147 $ 17,826 $ 3,563 $ -— $ (17,683) $ 52,853
+Cost of sales and operating expenses 22,911 13,497 36,408 28,144 3,299 5,518 (18,302) 55,067
+Operating income (loss) $ 9,317 $ 3,422 $ 12,739 $ (10,318) $ 264 $ (5,518) $ 619 $ (2,214)
+Year Ended (In Millions)",
+1509,37289,INTC,Intel Corporation,reports,"income tax: $ 2,202 $",1,"Dec 28, 2024 Dec 30, 2023
+Cash paid during the year for:
+Income taxes, net of refunds $ 2,202 $ 2,621
+Note 9 : Investments
+Short-term Investments
+Short-term investments include marketable debt investments in corporate debt, government debt and financial institution instruments, and
+are recorded within cash and cash equivalents and short-term investments on the Consolidated Balance Sheets.",
+1517,37295,INTC,Intel Corporation,reports,total liabilities: 400,1,"the following:
+(In Millions)
+Assets
+Cash and cash equivalents $ 400
+Inventories 673
+Property, plant and equipment, net 198
+Identified intangible assets, net 394
+Goodwill 781
+Other assets 316
+Total assets $ 2,762
+Liabilities
+Accrued compensation and benefits $ 182
+Other liabilities 218
+Total liabilities $ 400
+Our sale of a 51% controlling stake in Altera, which is partially offset by the cash sold with Altera, separation and employee-related costs
+we agreed to fund to SLP, as well as direct and incremental costs we incurred to sell the business, resulted in a pre-tax gain of $5.6 billion
+recognized within interest and other, net in 2025.",
+1519,37296,INTC,Mobileye,acquires,Mentee Robotics,0,"Mobileye's Pending Acquisition of Mentee Robotics
+On January 5, 2026, Mobileye entered into a definitive agreement to acquire Mentee Robotics, an AIl-first humanoid robotics company, for
+an aggregate purchase price of approximately $900 million, subject to customary adjustments and closing conditions.",
+1555,37475,AAPL,Company,reports,dividends: 0.27,0,"As of September 26, 2026, the Company’s quarterly cash
+dividend was $0.27 per share.",
+1651,37764,MSFT,• Dynamics,reports,revenue: $1.2 billion,0,"• Dynamics products and cloud services revenue increased $1.2 billion or 15% driven by growth in Dynamics
+365.",
+1658,37765,MSFT,• Enterprise,reports,revenue: $500 million,0,"• Enterprise and partner services revenue increased $500 million or 6% driven by growth in Enterprise Support
+Services.",
+1781,37913,MSFT,Microsoft 365,reports,revenue: $15.7 billion,0,• Microsoft 365 cloud revenue increased $15.7 billion or 19% driven by Microsoft 365 commercial cloud.,
+1828,37921,MSFT,Microsoft Corporation,reports,"total liabilities: 758,376",1,"stockholders’ equity 442,387 343,479
+Total liabilities and stockholders’ equity $ 758,376 $ 619,003
+CASH FLOWS STATEMENTS
+(In millions)
+Year Ended June 30, 2026 2025 2024
+Operations
+Net income $ 133,749 $ 101,832 $ 88,136
+Adjustments to reconcile net income to net cash from operations:
+Depreciation, amortization, and other 38,534 29,433 20,958
+Stock-based compensation expense 12,405 11,974 10,734
+Net recognized losses (gains) on investments and derivatives (11,047) 5,329 1,634
+Deferred income taxes 14,189 (7,056) (4,738)",

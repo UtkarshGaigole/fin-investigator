@@ -13,5 +13,9 @@ numpy>=1.26
 # Question-type classifier (scripts/train_query_classifier.py)
 scikit-learn>=1.4
 transformers>=4.40
+# Entities and relations (A4, A5). The model is a separate package:
+#   python -m spacy download en_core_web_sm
+spacy>=3.8
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 # Later days add: datasets, streamlit. Each addition is recorded in docs/adr with its reason.
 rank_bm25>=0.2      # tests only: reference to check our own BM25 against
