@@ -1,0 +1,139 @@
+{
+  "query_id": "q27",
+  "question": "Microsoft 10-K, Item 1B 'Unresolved Staff Comments': anything still open?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 36140,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 12",
+      "source": "0001193125-26-129106",
+      "text": ". . . 16\nITEM 1B. Unresolved Staff Comments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43\nITEM 1C. Cybersecurity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43\nITEM 2. Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45\nITEM 3. Legal Proceedings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 33655,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "Part I",
+      "source": "0000050863-26-000011",
+      "text": "| Unresolved Staff Comments | None\nItem 1C. | Cybersecurity | Page 54\nItem 2. | Properties | Pages 11 , 32\nItem 3. | Legal Proceedings | Pages 102 - 105\nItem 4. | Mine Safety Disclosures | None\nPart II\nItem 5. | Market for Registrant's Common Equity, Related Stockholder Matters, and Issuer Purchases of Equity Securities | Pages 53\nItem 6. | [Reserved]\nItem 7. | Management's Discussion and Analysis of Financial Condition and Results of Operations:\nLiquidity and capital resources | Pages 29 - 32\nResults of operations | Pages 18 - 29\nCritical accounting estimates | Pages 34 - 36 , 65 - 72\nItem 7A. | Quantitative and Qualitative Disclosures About Market Risk | Pages 33\nItem 8. | Financial Statements and Supplementary Data | Pages 56 - 108\nItem 9. | Changes in and Disagreements with Accountants on Accounting and Financial Disclosure | None\nItem 9A. | Controls and Procedures | Page 109\nItem 9B. | Other Information\nDisclosure pursuant to Section 13(r) of the Securities Exchange Act of 1934 | Page 54\nItem 9C. | Disclosure Regarding Foreign Jurisdictions that Prevent Inspections | None\nPart III\nItem 10. | Directors, Executive Officers, and Corporate Governance | Page 52 (a)\nItem 11. | Executive Compensation | (a)\nItem 12. | Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters | (a)\nItem 13. | Certain Relationships and Related Transactions, and Director Independence | (a)\nItem 14. | Principal Accountant Fees"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 32072,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-04-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-191457",
+      "text": "results;\n• claims that Microsoft has infringed the intellectual property rights of others;\n• damage to our reputation or our brands that may harm our business and results of operations;\n• adverse economic or market conditions that could harm our business;\n• catastrophic events or geopolitical conditions, such as the COVID-19 pandemic, that could disrupt our business;\n• exposure to increased economic and operational uncertainties from operating a global business, including the effects of foreign currency exchange; and\n• the dependence of our business on our ability to attract and retain talented employees.\nFor more information about risks and uncertainties associated with Microsoft’s business, please refer to the “Management’s Discussion and Analysis of Financial Condition and Results of Operations” and “Risk Factors” sections of Microsoft’s SEC filings, including, but not limited to, its annual report on Form 10-K and quarterly reports on Form 10-Q, copies of which may be obtained by contacting Microsoft’s Investor Relations department at (800) 285-7772 or at Microsoft’s Investor Relations website at http://www.microsoft.com/en-us/investor.\nAll information in this release is as of March 31, 2026. The company undertakes no duty to update any forward-looking statement to conform the statement to actual results or changes in the company’s expectations.\nFor more information, press only:\nMicrosoft Media Relations, WE Communications for Microsoft, (425) 638-7777, rrt@we-worldwide.com\nFor more information, financial analysts and investors only:\nJonathan Neilson, Vice President, Investor Relations, (425) 706-4400\nNote to editors: For more information, news and perspectives from Microsoft, please visit the Microsoft News Center at"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 32037,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-10-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-436122",
+      "text": "but not limited to, its annual report on Form 10-K and quarterly reports on Form 10-Q, copies of which may be obtained by contacting Microsoft’s Investor Relations department at (800) 285-7772 or at Microsoft’s Investor Relations website at http://www.microsoft.com/en-us/investor.\nAll information in this release is as of September 30, 2026. The company undertakes no duty to update any forward-looking statement to conform the statement to actual results or changes in the company’s expectations.\nFor more information, press only:\nMicrosoft Media Relations, WE Communications for Microsoft, (425) 638-7777, rrt@we-worldwide.com\nFor more information, financial analysts and investors only:\nJonathan Neilson, Vice President, Investor Relations, (425) 706-4400\nNote to editors: For more information, news and perspectives from Microsoft, please visit the Microsoft News Center at http://www.microsoft.com/news. Web links, telephone numbers, and titles were correct at time of publication, but may since have changed. Shareholder and financial information, as well as today’s 2:30 p.m. Pacific time conference call with investors and analysts, is available at http://www.microsoft.com/en-us/investor.\nMICROSOFT CORPORATION\nINCOME STATEMENTS\n(In millions, except per share amounts) (Unaudited)\nThree Months Ended September 30,\n2026 | 2025\nRevenue:\nProduct | $14,631 | $15,922\nService and other | 77,648 | 61,751\nTotal revenue | 92,279 | 77,673\nCost of revenue:\nProduct | 2,471 | 2,922\nService and other | 27,249 | 21,121\nTotal cost of revenue | 29,720 | 24,043\nGross margin | 62,559 | 53,630\nResearch and development | 9,047 | 8,146\nSales and marketing | 5,716 | 5,717\nGeneral and administrative | 1,881 | 1,806"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30996,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 1A",
+      "source": "0001193125-26-323660",
+      "text": "other operational changes necessary to respond to changing conditions and to establish new relationships with worker representatives.\n28\nPART I\nItem 1B, 1C\nITEM 1B. UNRESOLVED STAFF COMMENTS\nWe have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2026 that remain unresolved.\nITEM 1C. CYBERSECURITY\nRISK MANAGEMENT AND STRATEGY\nMicrosoft plays a central role in the world’s digital ecosystem. We have made it a top corporate priority to protect the computing environment used by our customers and employees and to support the resiliency of our cloud infrastructure and services, products, devices, and our internal corporate resources from determined adversaries. In response to the evolving cybersecurity threat landscape, we launched the Secure Future Initiative (“SFI”) in November 2023 and expanded the scope of SFI in May 2024. The SFI focuses our business strategy and efforts on continual improvement in cybersecurity protection.\nWe operate a cybersecurity program and governance framework designed to protect our computing environments against cybersecurity threats, and we have controls, policies, and procedures to identify, manage, and mitigate cybersecurity threats. Annually, we assess our cybersecurity program’s alignment with applicable industry standards. We also undertake integrated planning and preparedness activities to support business continuity and operational resiliency. We assess our program's effectiveness through a range of validation activities, which may include tabletop simulations, production environment tests, penetration and vulnerability tests, red team exercises, and other"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 31455,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "ITEM 2. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-26-436133",
+      "text": "and Qualitative Disclosures About Market Risk” (Part I, Item 3 of this Form 10-Q), and “Risk Factors”. We undertake no obligation to update or revise publicly any forward-looking statements, whether because of new information, future events, or otherwise.\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the reader understand the results of operations and financial condition of Microsoft Corporation. MD&A is provided as a supplement to, and should be read in conjunction with, our Annual Report on Form 10-K for the year ended June 30, 2026, and our consolidated financial statements and the accompanying Notes to Financial Statements (Part I, Item 1 of this Form 10-Q).\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and applications, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from the first quarter"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 32087,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-01-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-027198",
+      "text": "Microsoft 365 Commercial cloud | 17% | (3)% | 14%\nMicrosoft 365 Consumer cloud | 29% | (2)% | 27%\nLinkedIn | 11% | (1)% | 10%\nDynamics 365 | 19% | (2)% | 17%\nAzure and other cloud services | 39% | (1)% | 38%\nWindows OEM and Devices | 1% | (1)% | 0%\nXbox content and services | (5)% | (1)% | (6)%\nSearch and news advertising excluding traffic acquisition costs | 10% | (1)% | 9%\nAbout Microsoft\nMicrosoft (Nasdaq “MSFT” @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers. The technology company is committed to making AI available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more.\nForward-Looking Statements\nStatements in this release that are “forward-looking statements” are based on current expectations and assumptions that are subject to risks and uncertainties. Actual results could differ materially because of factors such as:\n• intense competition in all of our markets that could adversely affect our results of operations;\n• focus on cloud-based and AI services presenting execution and competitive risks;\n• significant investments in products and services that may not achieve expected returns;\n• acquisitions, joint ventures, and strategic alliances that could have an adverse effect on our business;\n• cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position;\n•"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 31936,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-09-30",
+      "location": "ITEM 2. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-25-256321",
+      "text": "and “Risk Factors” (Part II, Item 1A of this Form 10-Q). These forward-looking statements generally are identified by the words “believe,” “project,” “expect,” “anticipate,” “estimate,” “intend,” “strategy,” “future,” “opportunity,” “plan,” “may,” “should,” “will,” “would,” “will be,” “will continue,” “will likely result,” and similar expressions. Forward-looking statements are based on current expectations and assumptions that are subject to risks and uncertainties that may cause actual results to differ materially. We describe risks and uncertainties that could cause actual results and events to differ materially in “Management’s Discussion and Analysis of Financial Condition and Results of Operations,” “Quantitative and Qualitative Disclosures About Market Risk” (Part I, Item 3 of this Form 10-Q), and “Risk Factors”. We undertake no obligation to update or revise publicly any forward-looking statements, whether because of new information, future events, or otherwise.\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the reader understand the results of operations and financial condition of Microsoft Corporation. MD&A is provided as a supplement to, and should be read in conjunction with, our Annual Report on Form 10-K for the year ended June 30, 2025, and our consolidated financial statements and the accompanying Notes to Financial Statements (Part I, Item 1 of this Form 10-Q).\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We"
+    }
+  ],
+  "answer": "Microsoft has no unresolved staff comments as of the end of its fiscal year 2026, per E5 which states: 'We have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2026 that remain unresolved.'",
+  "draft_answer": "Microsoft has no unresolved staff comments as of the end of its fiscal year 2026, per E5 which states: 'We have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2026 that remain unresolved.'",
+  "facts": [
+    {
+      "text": "Microsoft has no unresolved staff comments as of the end of its fiscal year 2026",
+      "type": "fact",
+      "evidence": [
+        "E5"
+      ],
+      "sources": [
+        "MSFT 10-K, period 2026-06-30, Item 1A, 0001193125-26-323660"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3571,
+    "output": 148
+  },
+  "latency": {
+    "retrieval_s": 0.018,
+    "generation_s": 5.393,
+    "total_s": 5.413
+  }
+}

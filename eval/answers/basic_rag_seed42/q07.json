@@ -1,0 +1,328 @@
+{
+  "query_id": "q07",
+  "question": "What does NVIDIA say about U.S. government limits on where it is allowed to sell its AI chips?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32919,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-07-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000075",
+      "text": "with AI, including GPUs and related products, are increasingly the focus of export control restrictions proposed by stakeholders in the U.S. and its allies. The United States has imposed unilateral worldwide controls restricting GPUs and associated products, and it is likely that additional unilateral or multilateral controls will be adopted. Such controls have been and may again be very broad in scope and application, prohibit us from exporting our products to any or all customers in one or more markets, and could negatively impact our manufacturing, testing and warehousing locations and options, or could impose other conditions that limit our ability to serve demand abroad and could negatively and materially impact our business, revenue and financial results. Export controls and other restrictions targeting GPUs and semiconductors associated with AI, which have been imposed and are likely to be more restrictive, would further limit our ability to export our technology, products, or services, creating a competitive disadvantage for us and negatively impacting our business and financial results. Export controls targeting GPUs and semiconductors associated with AI have subjected and may in the future subject downstream users of our products to restrictions on the use, resale, repair, or transfer of our products, negatively impacting our business and financial results. Controls could negatively impact our cost and/or ability to provide services such as NVIDIA AI cloud services and could impact the cost and/or ability for our CSPs and customers to provide services to their end customers, even outside China.\nExport controls have and"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 33155,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2025-10-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-25-000230",
+      "text": "certain products or technology, including but not limited to AI technologies. As geopolitical tensions have increased, semiconductors associated with AI, including GPUs and related products, are increasingly the focus of export control restrictions proposed by stakeholders in the U.S. and its allies. The United States has imposed unilateral worldwide controls restricting GPUs and associated products, and it is likely that additional unilateral or multilateral controls will be adopted. Such controls have been and may again be very broad in scope and application, prohibit us from exporting our products to any or all customers in one or more markets, and could negatively impact our manufacturing, testing and warehousing locations and options, or could impose other conditions that limit our ability to serve demand abroad and could negatively and materially impact our business, revenue and financial results. Export controls and other restrictions targeting GPUs and semiconductors associated with AI, which have been imposed and are likely to be more restrictive, would further limit our ability to export our technology, products, or services, creating a competitive disadvantage for us and negatively impacting our business and financial results. Export controls targeting GPUs and semiconductors associated with AI have subjected and may in the future subject downstream users of our products to restrictions on the use, resale, repair, or transfer of our products, negatively impacting our business and financial results. Controls could negatively impact our cost and/or ability to provide services such as NVIDIA AI cloud services and could impact the cost and/or ability for"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 36821,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 1A. Risk Factors",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "of AI technologies has resulted in regulatory restrictions that\ntarget products and services capable of enabling or facilitating AI and may in the future result in additional restrictions\nimpacting some or all of our product and service offerings.\nConcerns regarding third-party use of AI for purposes contrary to local governmental interests, including concerns\nrelating to the misuse of AI applications, models, and solutions, has resulted in and could in the future result in unilateral\nor multilateral restrictions on products that can be used for training, modifying, tuning, and deploying LLMs and other AI\napplications. Such restrictions have limited and could in the future limit the ability of downstream customers and users\nworldwide to acquire, deploy and use systems that include our products, software, and services, and negatively impact\nour business and financial results.\nSuch restrictions could include additional unilateral or multilateral export controls on certain products or technology,\nincluding but not limited to AI technologies. As geopolitical tensions have increased, semiconductors associated with AI,\nincluding GPUs and related products, are increasingly the focus of export control restrictions proposed by stakeholders in\nthe U.S. and its allies. The United States has imposed unilateral worldwide controls restricting GPUs and associated\nproducts, and it is likely that additional unilateral or multilateral controls will be adopted. Such controls have been and\nmay again be very broad in scope and application, prohibit us from exporting our products to any or all customers in one\nor more markets, and could negatively impact our manufacturing, testing and"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 32195,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000021",
+      "text": "restrictions could include additional unilateral or multilateral export controls on certain products or technology, including but not limited to AI technologies. As geopolitical tensions have increased, semiconductors associated with AI, including GPUs and related products, are increasingly the focus of export control restrictions proposed by stakeholders in the U.S. and its allies. The United States has imposed unilateral worldwide controls restricting GPUs and associated products, and it is likely that additional unilateral or multilateral controls will be adopted. Such controls have been and may again be very broad in scope and application, prohibit us from exporting our products to any or all customers in one or more markets, and could negatively impact our manufacturing, testing and warehousing locations and options, or could impose other conditions that limit our ability to serve demand abroad and could negatively and materially impact our business, revenue and financial results. Export controls and other restrictions targeting GPUs and semiconductors associated with AI, which have been imposed and are likely to be more restrictive, would further limit our ability to export our technology, products, or services, creating a competitive disadvantage for us and negatively impacting our business\n25\nTable of Contents\nand financial results. Export controls targeting GPUs and semiconductors associated with AI have subjected and may in the future subject downstream users of our products to restrictions on the use, resale, repair, or transfer of our products, negatively impacting our business and financial results. Controls could negatively impact our cost and/or ability to provide services"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 32204,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000021",
+      "text": "further subject a wider range of our products to export restrictions and licensing requirements, negatively impacting our business and financial results. In the event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing requirements.\nFor example, the USG already imposed license conditions that limit the ability of foreign firms to create and offer as a service large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and potential liability, negatively impact demand for our products, and could have a material impact on our business, operating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in the future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features in our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging customers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not include such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in popularity with developers worldwide."
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32459,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-25-000023",
+      "text": "further restrictions on our ability to manufacture and supply our products and operate our business. For example, we may face increased compliance costs as a result of changes or increases in antitrust legislation, regulation, administrative rule making, increased focus from regulators on cybersecurity vulnerabilities and risks. Our position in markets relating to AI has led to increased interest in our business from regulators worldwide, including the European Union, the United States, the United Kingdom, South Korea and China. For example, the French Competition Authority collected information from us regarding our business and competition in the graphics card and cloud service provider market as part of an ongoing inquiry into competition in those markets. We have also received, and continue to receive, broad requests for information from competition regulators in the European Union, the United States, the United Kingdom, China, and South Korea regarding our sales of GPUs and other NVIDIA products, our efforts to allocate supply, foundation models and our investments, partnerships and other agreements with companies developing foundation models, the markets in which we compete and our competition, our strategies, roadmaps, and efforts to develop, market, and sell hardware, software, and system solutions, and our agreements with customers, suppliers, and partners. We expect to receive additional requests for information in the future. Such requests may be expensive and burdensome and could negatively impact our business and our relationships with customers, suppliers, and partners.\nGovernments and regulators are also considering, and in certain cases, have imposed restrictions on the hardware,"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 32928,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-07-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000075",
+      "text": "the installation, maintenance, and use of such products, or include financial or economic requirements that we or our customers or end users cannot or choose not to fulfill. The licensing requirements have already and may in the future benefit certain of our competitors, as the licensing process will make our pre-sale and post-sale technical support efforts more cumbersome and less certain and encourage customers in China, the Middle East, and other regions to pursue alternatives to our products, including semiconductor suppliers based in China, Europe, and Israel.\nGiven the increasing strategic importance of AI and rising geopolitical tensions, the USG has changed and may again change the export control rules at any time and further subject a wider range of our products to export restrictions and licensing requirements, negatively impacting our business and financial results. In the event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing requirements.\nFor example, the USG already imposed license conditions that limit the ability of foreign firms to create and offer as a service large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 34798,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 1A. RISK FACTORS",
+      "source": "0000002488-26-000018",
+      "text": "control regulations continue to focus on targeting semiconductors associated with AI, including GPUs and associated products and services, by restricting or prohibiting their unlicensed sale or supply to U.S. embargoed or sanctioned countries, governments, persons and entities. The United States has imposed unilateral controls restricting GPUs and associated products, and is likely to further adopt other unilateral or multilateral controls. The scope and application of such controls have been and may continue to be broad, which may prohibit us from exporting or providing access to our products to customers in one or more markets, including but not limited to China, and could negatively impact our manufacturing, testing and warehousing locations, or could impose other conditions that limit our ability to meet demand abroad. If export controls targeting semiconductors associated with AI including GPUs and associated products and services are further tightened, or the classification of our products under those controls’ changes, our ability to export our technology, products or services could be further restricted. We may also be at a competitive disadvantage if our competitors are not subject to the same or similar restrictions or classifications. Such export controls have, and may in the future, subject downstream recipients of our products to additional restrictions on the use, resale, repair or transfer of our products and may have a material adverse effect on us. New export control restrictions may adversely impact the ability of our research and development teams located outside of the United States from executing our product roadmaps in"
+    }
+  ],
+  "answer": "NVIDIA states that U.S. government has imposed unilateral worldwide controls restricting GPUs and associated products, and it is likely that additional unilateral or multilateral controls will be adopted. These controls have been and may again be very broad in scope and application, prohibiting NVIDIA from exporting products to any or all customers in one or more markets, and could negatively impact manufacturing, testing, and warehousing locations and options, or impose conditions that limit the ability to serve demand abroad. Such export controls targeting GPUs and semiconductors associated with AI have subjected downstream users to restrictions on use, resale, repair, or transfer of products, negatively impacting business and financial results.",
+  "draft_answer": "NVIDIA states that U.S. government has imposed unilateral worldwide controls restricting GPUs and associated products, and it is likely that additional unilateral or multilateral controls will be adopted. These controls have been and may again be very broad in scope and application, prohibiting NVIDIA from exporting products to any or all customers in one or more markets, and could negatively impact manufacturing, testing, and warehousing locations and options, or impose conditions that limit the ability to serve demand abroad. Such export controls targeting GPUs and semiconductors associated with AI have subjected downstream users to restrictions on use, resale, repair, or transfer of products, negatively impacting business and financial results.",
+  "facts": [
+    {
+      "text": "U.S. government has imposed unilateral worldwide controls restricting GPUs and associated products",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023",
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "It is likely that additional unilateral or multilateral controls will be adopted",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023",
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "Such controls have been and may again be very broad in scope and application",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023",
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "These controls prohibit NVIDIA from exporting products to any or all customers in one or more markets",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023",
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "These controls could negatively impact manufacturing, testing, and warehousing locations and options",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023",
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "These controls could impose conditions that limit the ability to serve demand abroad",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023",
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "Export controls targeting GPUs and semiconductors associated with AI have subjected downstream users to restrictions on use, resale, repair, or transfer of products",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023",
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "These export controls negatively impact business and financial results",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA 10-K, period 2025-01-26, Item 1A. Risk Factors, 0001045810-25-000023",
+        "NVDA 10-Q, period 2026-07-26, Item 1A. Risk Factors, 0001045810-26-000075",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 2999,
+    "output": 714
+  },
+  "latency": {
+    "retrieval_s": 0.022,
+    "generation_s": 11.509,
+    "total_s": 11.532
+  }
+}

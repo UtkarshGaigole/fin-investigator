@@ -1,0 +1,172 @@
+{
+  "query_id": "q26",
+  "question": "According to 'Item 2. Properties' in AMD's latest 10-K, where is the company headquartered and where are its other major sites?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 35676,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000076",
+      "text": "and professional GPUs, embedded processors, semi-custom System-on-Chip (SoC) products, microprocessor and SoC development services and technology, data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), System on Modules (SOMs), AI Network Interface Cards (AI NICs) and Adaptive SoC products. From time to time, the Company may also sell or license portions of its intellectual property (IP) portfolio.\nNOTE 2 – Basis of Presentation and Significant Accounting Policies\nBasis of Presentation. The accompanying unaudited condensed consolidated financial statements of AMD have been prepared in accordance with United States generally accepted accounting principles (U.S. GAAP) for interim financial information and the instructions to Form 10-Q and Article 10 of Regulation S-X. The results of operations for the three months ended March 28, 2026 shown in this report are not necessarily indicative of results to be expected for the full year ending December 26, 2026 or any other future period. In the opinion of the Company’s management, the information contained herein reflects all adjustments necessary for a fair presentation of the Company’s results of operations, financial position, cash flows and stockholders’ equity. All such adjustments are of a normal, recurring nature. The unaudited condensed consolidated financial statements should be read in conjunction with the audited consolidated financial statements in the Company’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\nThe Company uses a 52- or 53-week fiscal year ending on the last Saturday in December. The three months ended March 28, 2026 and March 29, 2025 each consisted"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 35300,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": ")\nOther comprehensive income (loss) | ( 42 ) | ( 23 ) | ( 113 ) | 56\nBalance, end of period | $( 116 ) | $( 13 ) | $( 116 ) | $( 13 )\nTotal stockholders' equity | $68,389 | $60,790 | $68,389 | $60,790\nSee accompanying notes.\n8\nTable of Contents\nNotes to Condensed Consolidated Financial Statements\n(Unaudited)\nNOTE 1 – The Company\nAdvanced Micro Devices, Inc. is a global semiconductor company. References herein to AMD or the Company mean Advanced Micro Devices, Inc. and its consolidated subsidiaries. AMD’s products include Artificial Intelligence (AI) accelerators, microprocessors (CPUs) and graphics processing units (GPUs), as standalone devices or as incorporated into accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs), Adaptive System-on-Chip (SoC) products, chipsets, embedded processors, semi-custom SoC products, microprocessor and SoC development services and technology and System on Modules (SOMs). From time to time, the Company may also sell or license portions of its intellectual property (IP) portfolio.\nNOTE 2 – Basis of Presentation and Significant Accounting Policies\nBasis of Presentation. The accompanying unaudited condensed consolidated financial statements of AMD have been prepared in accordance with United States generally accepted accounting principles (U.S. GAAP) for interim financial information and the instructions to Form 10-Q and Article 10 of Regulation S-X. The results of operations for the three and nine months ended September 26, 2026 shown in this report are not necessarily indicative of results"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 38047,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K/A",
+      "period": "2025-12-27",
+      "location": "ITEM 15. EXHIBITS AND FINANCIAL STATEMENT SCHEDULES",
+      "source": "0000002488-26-000021",
+      "text": "LLC, as sustainability structuring agent, and Wells Fargo Bank, National Association, as administrative agent, filed as Exhibit 10.1 to AMD’s Quarterly Report on Form 10-Q for the fiscal quarter ended September 30, 2023, is hereby incorporated by reference.\n10.59 | Seventh Amendment to Lease between Summit Lantana Owner, LP and Advanced Micro Devices, Inc., dated as of October 27, 2023, filed as Exhibit 10.2 to AMD’s Quarterly Report on Form 10-Q for the fiscal quarter ended September 30, 2023, is hereby incorporated by reference.\n*10.60 | Amendment to Advanced Micro Devices, Inc. Executive Incentive Plan dated as of February 23, 2022, filed as Exhibit 10.76 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 30, 2023, is hereby incorporated by reference.\n*10.61 | Form of Change of Control Agreement, filed as Exhibit 10.77 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 30, 2023, is hereby incorporated by reference,\n**10.62 | Intellectual Property Cross-License Agreement between Advanced Micro Devices, Inc. and Broadcom Corporation, effective as of August 25, 2008, filed as Exhibit 10.78 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 30, 2023, is hereby incorporated by reference .\n**10.63 | IP Core License Agreement between Advanced Micro Devices, Inc. and Broadcom Corporation, effective as of August 25, 2008, filed as Exhibit 10.79 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 30, 2023, is hereby incorporated by reference .\n*10.64 | Offer"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 35498,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000123",
+      "text": ") | 79\nBalance, end of period | $( 74 ) | $10 | $( 74 ) | $10\nTotal stockholders' equity | $67,224 | $59,665 | $67,224 | $59,665\nSee accompanying notes.\n8\nTable of Contents\nNotes to Condensed Consolidated Financial Statements\n(Unaudited)\nNOTE 1 – The Company\nAdvanced Micro Devices, Inc. is a global semiconductor company. References herein to AMD or the Company mean Advanced Micro Devices, Inc. and its consolidated subsidiaries. AMD’s products include Artificial Intelligence (AI) accelerators, microprocessors (CPUs) and graphics processing units (GPUs), as standalone devices or as incorporated into accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs), Adaptive System-on-Chip (SoC) products, chipsets, embedded processors, semi-custom SoC products, microprocessor and SoC development services and technology and System on Modules (SOMs). From time to time, the Company may also sell or license portions of its intellectual property (IP) portfolio.\nNOTE 2 – Basis of Presentation and Significant Accounting Policies\nBasis of Presentation. The accompanying unaudited condensed consolidated financial statements of AMD have been prepared in accordance with United States generally accepted accounting principles (U.S. GAAP) for interim financial information and the instructions to Form 10-Q and Article 10 of Regulation S-X. The results of operations for the three and six months ended June 27, 2026 shown in this report are not necessarily indicative of results to be expected for the full year ending December 26, 2026 or any other future period. In the opinion of"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 38035,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K/A",
+      "period": "2025-12-27",
+      "location": "ITEM 15. EXHIBITS AND FINANCIAL STATEMENT SCHEDULES",
+      "source": "0000002488-26-000021",
+      "text": "on Form 10-Q for the period ended April 2, 2011, is hereby incorporated by reference.\n*10.2 | AMD Executive Severance Plan and Summary Plan Description for Senior Vice Presidents, effective June 1, 2013, filed as Exhibit 10.1 to AMD’s Current Report on Form 8-K dated June 7, 2013, is hereby incorporated by reference.\n*10.3 | AMD Deferred Income Account Plan, as amended and restated, effective January 1, 2008, filed as Exhibit 10.18 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 29, 2007, is hereby incorporated by reference.\n*10.4 | Amendment No. 1 to the AMD Deferred Income Account Plan, as amended and restated, effective July 1, 2012, filed as Exhibit 10.16(a) to AMD’s Annual Report on Form 10-K for the period ended December 29, 2012, is hereby incorporated by reference.\n*10.5 | Form of Indemnity Agreement, between Advanced Micro Devices, Inc. and its officers and directors, filed as Exhibit 10.1 to AMD’s Current Report on Form 8-K dated October 6, 2008, is hereby incorporated by reference.\n*10.6 | Form of Management Continuity Agreement, as amended and restated, filed as Exhibit 10.13(b) to AMD’s Annual Report on Form 10-K for the fiscal year ended December 29, 2007, is hereby incorporated by reference.\n*10.7 | Form of Change in Control Agreement, filed as Exhibit 10.11 to AMD’s Annual Report on Form 10-K for the fiscal year ended December 26, 2009, is hereby incorporated by reference.\n*10.8 | Offer Letter, between Advanced Micro Devices, Inc. and Mark D."
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 35345,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "to differ materially from the forward-looking statements, see “Part II, Item 1A—Risk Factors” and the “Financial Condition” section set forth in “Part I, Item 2-Management’s Discussion and Analysis of Financial Condition and Results of Operations,” or MD&A, and such other risks and uncertainties as set forth below in this report or detailed in our other Securities and Exchange Commission (SEC) reports and filings. We assume no obligation to update forward-looking statements.\nReferences in this Quarterly Report on Form 10-Q to “AMD,” “we,” “us,” “management,” “our” or the “Company” mean Advanced Micro Devices, Inc. and our consolidated subsidiaries.\nAMD, the AMD Arrow logo, AMD Instinct, EPYC, Radeon, Ryzen, Xilinx and combinations thereof are trademarks of Advanced Micro Devices, Inc. Other names are for informational purposes only and are used to identify companies and products and may be trademarks of their respective owners. “Zen” is a codename for an AMD architecture and is not a product name.\nThe following discussion should be read in conjunction with the unaudited condensed consolidated financial statements and related notes included in this report and our audited consolidated financial statements and related notes as of December 27, 2025 and December 28, 2024, and for each of the three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n25\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 33851,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "place to inform senior management and the Board of Directors of material issues.\nRisk Factors and Other Key Information | 48\nTable of Contents\nProperties\nAs of December 28, 2024, our major facilities consisted of:\n(Square Feet in Millions) | United States | Other Countries | Total\nOwned facilities | 35 | 28 | 63\nLeased facilities | 3 | 4 | 7\nTotal facilities | 38 | 32 | 70\nThe facilities described above, including our principal executive offices located in the US, are suitable for our present purposes. The productive capacity in our facilities is being utilized or being prepared for utilization in support of our strategy. For more information on our manufacturing sites, see \"Manufacturing Capital\" within Fundamentals of Our Business.\nWe do not identify or allocate assets by operating segment; however, the majority of our facilities footprint supports manufacturing capabilities used by our Intel Foundry operating segment. For information on property, plant, and equipment, net by country, see \"Note 6: Other Financial Statement Details\" within Notes to Consolidated Financial Statements.\nMarket for Our Common Stock\nThe principal US market on which Intel's common stock (symbol INTC) is traded is the Nasdaq Global Select Market.\nAs of January 24, 2025, there were approximately 92,000 registered holders of record of Intel's common stock. A substantially greater number of holders of Intel common stock are \"street name\" or beneficial holders, whose shares of record are held by banks, brokers, and other financial institutions.\nRisk Factors and Other Key Information"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 37371,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "Item 16. Form 10-K Summary None",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "of Intel senior management, visit the\nBlock, Inc. Executive Bios section of the Intel Newsroom at:\nEric Meurice www.intel.com/newsroom\nFormer President and Chief Executive Officer\nASML Holding N.V.\nBarbara G. Novick\nCo-Founder, Former Vice-Chairman and Senior Advisor\nBlackRock, Inc.\nSteve Sanghi\nChief Executive Officer and Chairman\nMicrochip Technology Inc.\nGregory D. Smith\nFormer Chief Financial Officer and\nExecutive Vice President, Enterprise Operations\nThe Boeing Company\nStacy J. Smith\nExecutive Chairman\nKioxia Corporation\nDion J. Weisler\nFormer President and Chief Executive Officer\nHP Inc.\nFrank D. Yeary (Chair)\nPrincipal\nDarwin Capital Advisors, LLC\nInvestor Information\nIntel on NASDAQ\nIntel's common stock trad es on the Nasdaq Global Select Market under the symbol INTC.\nInvestor materials\nIntelr's Investor Relations websrit e contains background on our company and our products, financial information, investor presentations,\nfrequently asked questions, and our online annual report, as well as other useful information such as news releases and information on\ncorporate governance practices and corporate responsibility. For investor information, including additional copies of our annual reports,\n1O0-K-Kss, 1O0-Q-Qss, or other financial ingformatiorny, visit our website at www.intc.com or call Intel at (408) 7765-1480 (US); (44) 17 93 403 000\n(Europe); (852) 2844 4555 (iH-Soong Kong):; (81 ) 33 5223 9100 (Japan).\nDirect stock purchase plan\nIntel's Direct Stock Purchase and Dividend Reinvestment Plan allows stockholders to reinvest dividends and purchase Intel common\nstock on a weekly basis. For more information, contact Intel's ttransfer agent, Computershare Trust Company, N.A., by phone at (800)\n2%98--00146 (US and Canada) or (312)"
+    }
+  ],
+  "answer": "The company is headquartered in the United States (specifically, the US is listed as the location for principal executive offices in the evidence). The other major sites are in other countries, with the total facilities in the US being 38 million square feet and in other countries being 32 million square feet, as per the properties section of the Intel 10-K (E7).",
+  "draft_answer": "The company is headquartered in the United States (specifically, the US is listed as the location for principal executive offices in the evidence). The other major sites are in other countries, with the total facilities in the US being 38 million square feet and in other countries being 32 million square feet, as per the properties section of the Intel 10-K (E7).",
+  "facts": [
+    {
+      "text": "The company is headquartered in the United States",
+      "type": "fact",
+      "evidence": [
+        "E7"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "The other major sites are in other countries",
+      "type": "fact",
+      "evidence": [
+        "E7"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "Total facilities in the US: 38 million square feet",
+      "type": "fact",
+      "evidence": [
+        "E7"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "Total facilities in other countries: 32 million square feet",
+      "type": "fact",
+      "evidence": [
+        "E7"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3841,
+    "output": 251
+  },
+  "latency": {
+    "retrieval_s": 0.021,
+    "generation_s": 6.425,
+    "total_s": 6.448
+  }
+}

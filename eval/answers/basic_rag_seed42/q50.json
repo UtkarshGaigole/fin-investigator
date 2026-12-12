@@ -1,0 +1,142 @@
+{
+  "query_id": "q50",
+  "question": "When did AMD sell its FPGA business?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 34715,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-26-000018",
+      "text": "with the tools and methodology needed to program FPGAs and adaptive SoCs. Our Vitis™ unified software platform enables the development and deployment of embedded software and accelerated applications on our FPGAs and adaptive SoCs. Our Vitis AI unified software platform enables the development and deployment of AI software on our FPGAs and adaptive SoCs.\nSales and Marketing\nWe sell our products via a direct sales force, our OEMs (as described in detail below) and through independent distributors and sales representatives in both domestic and international markets. Our sales arrangements generally operate on the basis of product forecasts provided by the particular customer, but do not typically include any commitment or requirement for minimum product purchases. We use purchase orders and related documents, and contractual agreements as evidence of our sales arrangements. Our agreements typically contain standard terms and conditions covering matters such as payment terms, warranties and indemnities for issues specific to our products.\nWe generally warrant that our products sold to our customers will conform to our approved specifications and be free from defects in material and workmanship under normal use and conditions for one year. We offer up to three-year limited warranties for certain product types and sometimes provide other warranty periods based on negotiated terms with certain customers.\nWe market and sell our latest products under the AMD trademark.\nOur product brand for server microprocessors is AMD EPYC™ processors.\nOur product brands for data center graphics are AMD Instinct™ accelerators and AMD Radeon™ PRO V Series.\nOur"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 35676,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000076",
+      "text": "and professional GPUs, embedded processors, semi-custom System-on-Chip (SoC) products, microprocessor and SoC development services and technology, data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), System on Modules (SOMs), AI Network Interface Cards (AI NICs) and Adaptive SoC products. From time to time, the Company may also sell or license portions of its intellectual property (IP) portfolio.\nNOTE 2 – Basis of Presentation and Significant Accounting Policies\nBasis of Presentation. The accompanying unaudited condensed consolidated financial statements of AMD have been prepared in accordance with United States generally accepted accounting principles (U.S. GAAP) for interim financial information and the instructions to Form 10-Q and Article 10 of Regulation S-X. The results of operations for the three months ended March 28, 2026 shown in this report are not necessarily indicative of results to be expected for the full year ending December 26, 2026 or any other future period. In the opinion of the Company’s management, the information contained herein reflects all adjustments necessary for a fair presentation of the Company’s results of operations, financial position, cash flows and stockholders’ equity. All such adjustments are of a normal, recurring nature. The unaudited condensed consolidated financial statements should be read in conjunction with the audited consolidated financial statements in the Company’s Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\nThe Company uses a 52- or 53-week fiscal year ending on the last Saturday in December. The three months ended March 28, 2026 and March 29, 2025 each consisted"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 37352,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 113",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "other half will be forfeited and cancelled.\nESG Environmental, social, and governance\nEU European Union\nEUV Extreme ultraviolet lithography\nExchange Act Securities Exchange Act of 1934\nFab Semiconductor manufacturing / wafer fabrication facilities\n2024 Form 10-K Annual Report on Form 10-K for the year ended December 28, 2024\nFPGA Field-programmable gate array\nGPU Graphics processing unit\nGlobalFoundries GlobalFoundries Inc.\nGRI Global Reporting Initiative\nHigh-NA EUV High Numerical Aperture Extreme Ultraviolet\nHPC High-performance computing\nIDM Integrated device manufacturer, a semiconductor company that both designs and builds chips\nIntel Intel Corporation\nIMS Nanofabrication GmbH, a business within Intel Foundry that develops and produces electron-beam systems\nIMS\nfor the semiconductor industry\nInternet of Things Internet of Things market in which certain Intel and Mobileye products are sold\nIP Intellectual property\nIPO Initial public offering\nIPU Infrastructure processing unit, a programmable networking device designed to enable cloud and communication\nservice providers to reduce overhead and free up performance for CPUs\nMaaS Mobility as a service\nMD&A Management's Discussion and Analysis\nMentee Robotics Mentee Robotics Ltd.\nMG&A Marketing, general, and administrative\nNAND NAND flash memory\nNEX Networking and Edge operating segment\nnm Nanometer\nNPU Neural processing unit\nNVIDIA NVIDIA Corporation\nODM Original design manufacturer\nOECD Organization for Economic Co-operation and Development\nOEM Original equipment manufacturer\noneAPI Open, cross-architecture programming model that frees developers to use a single code base across multiple\narchitectures\nPC Personal computer\nPowerVia Intel's backside power delivery technology that routes power connections to the back side of the chip through\ndedicated vias,"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 35018,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-25-000012",
+      "text": "Software Development Platform. Our AMD Vivado™ Design Suite provides hardware design teams with the tools and methodology needed to program FPGAs and Adaptive SoCs. Our Vitis™ unified software platform enables the development and deployment of embedded software and accelerated applications, on our FPGAs and Adaptive SoCs. Our Vitis AI unified software platform enables the development and deployment of AI software on our FPGAs and Adaptive SoCs.\nSales and Marketing\nWe sell our products through our direct sales force and through independent distributors and sales representatives in both domestic and international markets. Our sales arrangements generally operate on the basis of product forecasts provided by the particular customer, but do not typically include any commitment or requirement for minimum product purchases. We primarily use product quotes, purchase orders, sales order acknowledgments and contractual agreements as evidence of our sales arrangements. Our agreements typically contain standard terms and conditions covering matters such as payment terms, warranties and indemnities for issues specific to our products.\nWe generally warrant that our products sold to our customers will conform to our approved specifications and be free from defects in material and workmanship under normal use and conditions for one year. We offer up to three-year limited warranties for certain product types, and sometimes provide other warranty periods based on negotiated terms with certain customers.\nWe market and sell our latest products under the AMD trademark.\nOur product brand for server microprocessors is AMD EPYC™ processors.\nOur product brands for data center graphics are AMD Instinct™"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 35847,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-25-000166",
+      "text": "graphics processing units (GPUs) as standalone devices or as incorporated into accelerated processing units (APUs), chipsets, data center and professional GPUs, embedded processors, semi-custom System-on-Chip (SoC) products, microprocessor and SoC development services and technology, data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), System on Modules (SOMs), Smart Network Interface Cards (SmartNICs), and Adaptive SoC products. From time to time, the Company may also sell or license portions of its intellectual property (IP) portfolio.\nOn March 31, 2025, the Company completed the acquisition of ZT Group Int’l, Inc. (ZT Systems). See Note 5 - Acquisitions and Divestitures for additional information.\nNOTE 2 – Basis of Presentation and Significant Accounting Policies\nBasis of Presentation. The accompanying unaudited condensed consolidated financial statements of AMD have been prepared in accordance with United States generally accepted accounting principles (U.S. GAAP) for interim financial information and the instructions to Form 10-Q and Article 10 of Regulation S-X. The results of operations for the three and nine months ended September 27, 2025 shown in this report are not necessarily indicative of results to be expected for the full year ending December 27, 2025 or any other future period. In the opinion of the Company’s management, the information contained herein reflects all adjustments necessary for a fair presentation of the Company’s results of operations, financial position, cash flows and stockholders’ equity. All such adjustments are of a normal, recurring nature. The unaudited condensed consolidated financial statements should be read in conjunction with the audited consolidated financial statements"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 35346,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n25\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 26, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 36154,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0001193125-26-129106",
+      "text": "cloud. In October 2025, we sold the ZT data center infrastructure manufacturing business (ZT Manufacturing\nBusiness) to Sanmina Corporation (Sanmina). We made other strategic acquisitions during the year to advance\nour software capabilities and enable highly optimized solutions across the stack, support co-packaged optics\nsolutions for next-generation AI systems, and bring deep expertise in high-speed inference and reasoning-based\nAI technologies for large-scale deployments.\nWe believe that AI systems will require not only powerful chips, but also full-stack innovation across compute,\nnetworking, systems architecture and software. AMD is uniquely positioned to deliver across this stack,\ncombining industry-leading CPUs, GPUs and adaptive SoCs with networking, software and system integration\nexpertise. We continue to invest in software capabilities and the open ecosystem through the AMD ROCm™\nplatform, delivering new features for high-performance AI training and inference. In 2025, we introduced key\noptimizations and expanded support for frameworks and libraries, improving performance for generative AI\nworkloads and simplifying the developer experience.\nIn October 2025, we entered into a product purchase agreement with OpenAI OpCo, LLC, (OpenAI) to deploy 6\ngigawatts of AMD GPUs, with the deployment of the first gigawatt of capacity powered by our AMD Instinct\nMI450 series products. This multiyear strategic partnership with OpenAI demonstrates our continued execution\nof hardware, software and full-stack solutions roadmaps.\nOur Business\nBeginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one\nreportable segment to align with how we manage our business. All prior period segment data were\nretrospectively"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 34702,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-26-000018",
+      "text": "deep expertise in high-speed inference and reasoning-based AI technologies for large-scale deployments.\n2\nTable of Contents\nWe believe that AI systems will require not only powerful chips, but also full-stack innovation across compute, networking, systems architecture and software. AMD is uniquely positioned to deliver across this stack, combining industry-leading CPUs, GPUs and adaptive SoCs with networking, software and system integration expertise. We continue to invest in software capabilities and the open ecosystem through the AMD ROCm™ platform, delivering new features for high-performance AI training and inference. In 2025, we introduced key optimizations and expanded support for frameworks and libraries, improving performance for generative AI workloads and simplifying the developer experience.\nIn October 2025, we entered into a product purchase agreement with OpenAI OpCo, LLC, (OpenAI) to deploy 6 gigawatts of AMD GPUs, with the deployment of the first gigawatt of capacity powered by our AMD Instinct MI450 series products. This multiyear strategic partnership with OpenAI demonstrates our continued execution of hardware, software and full-stack solutions roadmaps.\nOur Business\nBeginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one reportable segment to align with how we manage our business. All prior period segment data were retrospectively adjusted.\nOur three reportable segments are:\n• the Data Center segment, which primarily includes AI accelerators, CPUs for servers, GPUs, APUs, DPUs, AI NICs, FPGAs and SoC products for data centers;\n• the Client and Gaming segment, which primarily includes CPUs, APUs, chipsets for desktops and notebooks,"
+    }
+  ],
+  "answer": "The evidence does not specify when AMD sold its FPGA business. The evidence mentions that in October 2025, AMD sold the ZT data center infrastructure manufacturing business (ZT Manufacturing Business) to Sanmina Corporation, but this is not the FPGA business. The evidence also mentions that AMD has FPGAs as part of their product portfolio but does not indicate a sale of the FPGA business.",
+  "draft_answer": "The evidence does not specify when AMD sold its FPGA business. The evidence mentions that in October 2025, AMD sold the ZT data center infrastructure manufacturing business (ZT Manufacturing Business) to Sanmina Corporation, but this is not the FPGA business. The evidence also mentions that AMD has FPGAs as part of their product portfolio but does not indicate a sale of the FPGA business.",
+  "facts": [
+    {
+      "text": "In October 2025, AMD sold the ZT data center infrastructure manufacturing business (ZT Manufacturing Business) to Sanmina Corporation",
+      "type": "fact",
+      "evidence": [
+        "E7"
+      ],
+      "sources": [
+        "AMD annual report PDF, period 2025-12-27, ITEM 1. BUSINESS, 0001193125-26-129106"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [
+    "When did AMD sell its FPGA business?",
+    "The evidence does not mention a sale of AMD's FPGA business, only a sale of the ZT data center infrastructure manufacturing business in October 2025."
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3345,
+    "output": 209
+  },
+  "latency": {
+    "retrieval_s": 0.024,
+    "generation_s": 5.802,
+    "total_s": 5.826
+  }
+}

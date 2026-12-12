@@ -1,0 +1,151 @@
+{
+  "query_id": "q44",
+  "question": "Compared with all of 2025, where did AMD's Embedded sales stand after nine months of 2026?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 36099,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-02-03",
+      "location": "section not recorded",
+      "source": "0000002488-26-000014",
+      "text": "Embedded 2005 Series processors delivering enhanced performance, efficiency and high-speed connectivity for networking, storage and industrial applications.\n4\nCurrent Outlook\nAMD’s outlook statements are based on current expectations. The following statements are forward-looking and actual results could differ materially depending on market conditions and the factors set forth under “Cautionary Statement” below.\nFor the first quarter of 2026, AMD expects revenue to be approximately $9.8 billion, plus or minus $300 million, including approximately $100 million of AMD Instinct MI308 sales to China. The mid-point of the revenue range represents year-over-year growth of approximately 32% and a sequential decline of approximately 5%. Non-GAAP gross margin is expected to be approximately 55%.\nAMD Teleconference\nAMD will hold a conference call at 2:00 p.m. PT (5:00 p.m. ET) today to discuss its fourth quarter and full year 2025 financial results. AMD will provide a real-time audio broadcast of the teleconference on the Investor Relations page of its website at www.amd.com.\n5\nRECONCILIATION OF GAAP TO NON-GAAP FINANCIAL MEASURES\n(in millions, except per share data) (Unaudited)\nThree Months Ended | Year Ended\nDecember 27, 2025 | September 27, 2025 | December 28, 2024 | December 27, 2025 | December 28, 2024\nGAAP gross profit | $5,577 | $4,780 | $3,882 | $17,152 | $12,725\nGAAP gross margin | 54% | 52% | 51% | 50% | 49%\nStock-based compensation | 8 | 7 | 6 | 26 | 22\nAmortization of acquisition-related intangibles | 260 | 260 | 252 | 1,031 | 946\nAcquisition-related"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 35534,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000123",
+      "text": "2025 and December 28, 2024, and for each of the three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n22\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and six months ended June 27, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended June 27, 2026 was $11.5 billion, a 50% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by strong demand for our AMD EPYC™"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 35346,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n25\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 26, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 36097,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-02-03",
+      "location": "section not recorded",
+      "source": "0000002488-26-000014",
+      "text": "was $3.9 billion, up 51% year-over-year, driven by improved semi-custom sales and strong demand for AMD Radeon GPUs.\n• Embedded segment revenue in the quarter was $950 million, up 3% year-over-year, as demand strengthened across several end markets.\n◦ For the full year 2025, Embedded segment revenue was $3.5 billion, down 3% year-over-year, reflecting the impact of customer inventory level adjustments earlier in the year.\nRecent PR Highlights\n• At CES 2026, AMD detailed how deep cross-industry collaborations and full-stack AI solutions are driving AI advances, including:\n◦ An early look at the AMD Helios rack-scale platform, the blueprint for yotta-scale AI infrastructure.\n◦ Announcing the AMD Instinct MI440X GPU for enterprise AI.\n◦ New AMD Ryzen AI 400 and PRO 400 Series platforms, Ryzen AI Max+ SKUs and the AMD Ryzen AI Halo developer platform.\n◦ New AMD Ryzen AI Embedded Processor portfolio, designed to power AI-driven applications across automotive, industrial automation and physical AI.\n• Strategic AMD partners announced AI and high-performance computing infrastructure and services powered by AMD EPYC CPUs and AMD Instinct GPUs:\n3\n◦ HPE announced it will be one of the first system providers to adopt the AMD Helios rack-scale platform and deliver the Herder supercomputer powered by next-gen AMD Instinct MI430X GPUs and EPYC “Venice” CPUs.\n◦ AMD, Cisco and HUMAIN announced plans to form a joint venture to deliver 1 GW of AI infrastructure by 2030.\n◦ AMD announced a strategic partnership with Tata Consultancy Services to co-develop and deploy enterprise AI"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 35144,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-25-000012",
+      "text": "Introduction\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “us,” “our” or “AMD”), including a discussion of our results of operations for 2024 compared to 2023, an analysis of changes in our financial condition and a discussion of our off-balance sheet arrangements. Discussions of 2022 items and year-to-year comparisons between 2023 and 2022 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in Part II, Item 7 of our Annual Report on Form 10-K for the fiscal year ended December 30, 2023.\nOverview\nIn 2024, we delivered strong annual revenue growth with net revenue increasing 14% to $25.8 billion, compared to $22.7 billion in 2023. This growth was driven by the performance of our Data Center and Client segments. Data Center net revenue of $12.6 billion increased by 94% compared to $6.5 billion in 2023, driven by higher sales of our AMD Instinct™ GPUs and AMD EPYC™ CPUs. Client segment net revenue of $7.1 billion in 2024 increased by 52% compared to $4.7 billion in 2023, primarily due to higher sales of our AMD Ryzen™ mobile and desktop processors. The increase in annual net revenue was partially offset by a decrease in net revenue in our Gaming and Embedded segments. Gaming net revenue of $2.6 billion decreased by 58% compared to $6.2 billion in 2023. The decrease in net"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 38020,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K/A",
+      "period": "2025-12-27",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-26-000021",
+      "text": "15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon™ gaming GPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in 2024. Net revenue decreased as certain end market demand remained mixed.\nEmbedded operating income was $1.2 billion in 2025, compared to operating income of $1.4 billion in 2024. The decrease in operating income was primarily driven by lower revenue.\nAll Other\nAll Other operating loss of $4.0 billion in 2025 primarily consisted of $2.3 billion of amortization of acquisition-related intangibles and $1.6 billion of stock-based compensation expense. All Other operating loss of $4.2 billion in 2024 primarily consisted of $2.4 billion of amortization of acquisition-related intangibles and $1.4 billion of stock-based compensation expense.\nInternational Sales\nInternational sales as a percentage of net revenue were 67% in 2025 and 66% in 2024. We expect that international sales will continue to be a significant portion of total sales"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 35885,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-25-000166",
+      "text": "30, 2023, and for each of the three years for the period ended December 28, 2024 as filed in our Annual Report on Form 10-K for the fiscal year ended December 28, 2024.\n24\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), Smart Network Interface Cards (SmartNICs) and Adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, GPUs, APUs, FPGAs, System on Modules (SOMs), and Adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 27, 2025 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 27, 2025 was $9.2 billion, a 36% increase compared to the prior year period. The increase in net revenue was driven by an increase in Client and Gaming segment revenue, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 35356,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "year period. Embedded net revenue of $3.0 billion for the nine months ended September 26, 2026 increased by 18%, compared to net revenue of $2.5 billion for the prior year period. Net revenue increased in both periods as demand strengthened across end markets.\nEmbedded operating income was $453 million for the three months ended September 26, 2026, compared to operating income of $283 million for the prior year period. Embedded operating income was $1.2 billion for the nine months ended September 26, 2026, compared to operating income of $886 million for the prior year period. The increase in operating income in both periods was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\nAll Other\nAll Other operating loss of $1.1 billion for the three months ended September 26, 2026 increased by 13% compared to All Other operating loss of $954 million for the prior year period. All Other operating loss of $3.2 billion for the nine months ended September 26, 2026 increased by 9%, compared to All Other operating loss of $2.9 billion for the prior year period. The increase in both periods was primarily due to higher stock-based compensation expense as a result of higher headcount, partially offset by a lower amortization of acquisition-related intangibles.\nInternational Sales\nInternational sales, based on billing location of customers who purchased directly from us, were 57% and 64% of net revenue for the three months ended September 26, 2026 and September 27, 2025, respectively, and 66%"
+    }
+  ],
+  "answer": "AMD's Embedded sales after nine months of 2026 were $3.0 billion, which is 18% higher than the prior year period (which was $2.5 billion).",
+  "draft_answer": "AMD's Embedded sales after nine months of 2026 were $3.0 billion, which is 18% higher than the prior year period (which was $2.5 billion).",
+  "facts": [
+    {
+      "text": "AMD's Embedded sales after nine months of 2026 were $3.0 billion",
+      "type": "fact",
+      "evidence": [
+        "E8"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-09-26, PART I. FINANCIAL INFORMATION, 0000002488-26-000191"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [
+    {
+      "text": "This represents an 18% increase compared to the prior year period ($2.5 billion)",
+      "type": "inference",
+      "evidence": [
+        "E8"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-09-26, PART I. FINANCIAL INFORMATION, 0000002488-26-000191"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3821,
+    "output": 161
+  },
+  "latency": {
+    "retrieval_s": 0.048,
+    "generation_s": 5.374,
+    "total_s": 5.422
+  }
+}

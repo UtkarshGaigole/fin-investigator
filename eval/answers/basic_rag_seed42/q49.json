@@ -1,0 +1,145 @@
+{
+  "query_id": "q49",
+  "question": "What were Apple's AirPods sales on their own in fiscal 2026?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37466,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "annual report PDF",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "AAPL_FY2026_10K.pdf",
+      "text": "27, 2025.\nProduct, Service and Software Announcements\nThe Company announces new product, service and software offerings at various times during the year. Significant\nannouncements during fiscal year 2026 included the following:\nFirst Quarter 2026:\n• 14-inch MacBook Pro\n• iPad Pro\n• Apple Vision Pro\nSecond Quarter 2026:\n• iPad Air\n• iPhone 17e\n• MacBook Neo, MacBook Air and MacBook Pro\n• AirPods Max 2\nThird Quarter 2026:\n• iOS 27, macOS 27 Golden Gate, iPadOS 27, watchOS 27, visionOS 27 and tvOS 27\n• Siri AI\nFourth Quarter 2026:\n• Mac mini and Mac Studio\n• iPhone Duo, iPhone 18 Pro Max and iPhone 18 Pro\n• Apple Watch Series 12 and Apple Watch Ultra 4\n• AirPods 5\nMacroeconomic Conditions\nMacroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations,\nhave directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross\nmargin, results of operations and financial condition.\nThe Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key\ncomponents, including advanced semiconductors, memory and storage. The Company expects these trends to intensify for\nmemory and storage components. Actions, such as price increases, that have been and may in the future be taken by the\nCompany may not effectively mitigate these negative impacts, and may also reduce demand for the Company’s products.\nTariffs and Other Measures\nBeginning in the second quarter of 2025, new tariffs were announced on imports to the U.S.,"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 30375,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000026",
+      "text": "Financial Condition and Results of Operations” in Part II, Item 7 of the Company’s Annual Report on Form 10-K for the fiscal year ended September 27, 2025.\nProduct, Service and Software Announcements\nThe Company announces new product, service and software offerings at various times during the year. Significant announcements during fiscal year 2026 included the following:\nFirst Quarter 2026:\n• 14-inch MacBook Pro\n• iPad Pro\n• Apple Vision Pro\nSecond Quarter 2026:\n• iPad Air\n• iPhone 17e\n• MacBook Neo, MacBook Air and MacBook Pro\n• AirPods Max 2\nThird Quarter 2026:\n• iOS 27, macOS 27 Golden Gate, iPadOS 27, watchOS 27, visionOS 27 and tvOS 27\n• Siri AI\nFourth Quarter 2026:\n• Mac mini and Mac Studio\n• iPhone Duo, iPhone 18 Pro Max and iPhone 18 Pro\n• Apple Watch Series 12 and Apple Watch Ultra 4\n• AirPods 5\nMacroeconomic Conditions\nMacroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.\nThe Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage. The Company expects these trends to intensify for memory and storage components. Actions, such as price increases, that have been and may in the future be taken by the Company may not effectively mitigate these negative impacts, and may also reduce"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30380,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000026",
+      "text": "| —% | 35,686 | (4)% | 37,005\nServices (1) | 123,301 | 13% | 109,158 | 14% | 96,169\nTotal net sales | $478,834 | 15% | $416,161 | 6% | $391,035\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\niPhone\niPhone net sales increased during 2026 compared to 2025 due to higher net sales of Pro models.\nMac\nMac net sales increased during 2026 compared to 2025 due to higher net sales of laptops.\niPad\niPad net sales during 2026 compared to 2025 were relatively flat.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales during 2026 compared to 2025 were relatively flat.\nServices\nServices net sales increased during 2026 compared to 2025 primarily due to higher net sales from advertising and cloud services.\nApple Inc. | 2026 Form 10-K | 26\nGross Margin\nProducts and Services gross margin and gross margin percentage for 2026, 2025 and 2024 were as follows (dollars in millions):\n2026 | 2025 | 2024\nGross margin:\nProducts | $139,659 | $112,887 | $109,633\nServices | 93,943 | 82,314 | 71,050\nTotal gross margin | $233,602 | $195,201 | $180,683\nGross margin percentage:\nProducts | 39.3% | 36.8% | 37.2%\nServices | 76.2% | 75.4% | 73.9%\nTotal gross margin percentage | 48.8% | 46.9% | 46.2%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 30797,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000006",
+      "text": "during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and Services.\nApple Inc. | Q1 2026 Form 10-Q | 14\nProducts and Services Performance\nThe following table shows net sales by category for the three months ended December 27, 2025 and December 28, 2024 (dollars in millions):\nThree Months Ended\nDecember 27, 2025 | December 28, 2024 | Change\niPhone | $85,269 | $69,138 | 23%\nMac | 8,386 | 8,987 | (7)%\niPad | 8,595 | 8,088 | 6%\nWearables, Home and Accessories | 11,493 | 11,747 | (2)%\nServices | 30,013 | 26,340 | 14%\nTotal net sales | $143,756 | $124,300 | 16%\niPhone\niPhone net sales increased during the first quarter of 2026 compared to the same quarter in 2025 due to higher net sales of Pro models.\nMac\nMac net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of laptops and desktops.\niPad\niPad net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPad and iPad Pro, partially offset by lower net sales of iPad mini®.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of Wearables.\nServices\nServices net sales increased during the first"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30540,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-25-000079",
+      "text": "Software Announcements\nThe Company announces new product, service and software offerings at various times during the year. Significant announcements during fiscal year 2025 included the following:\nFirst Quarter 2025:\n• MacBook Pro\n• Mac mini\n• iMac\n• iPad mini\nSecond Quarter 2025:\n• iPhone 16e\n• iPad Air\n• iPad\n• MacBook Air\n• Mac Studio\nThird Quarter 2025:\n• iOS 26, macOS Tahoe 26, iPadOS 26, watchOS 26, visionOS 26 and tvOS 26\nFourth Quarter 2025:\n• iPhone 17, iPhone Air, iPhone 17 Pro and iPhone 17 Pro Max\n• Apple Watch Series 11, Apple Watch SE 3 and Apple Watch Ultra 3\n• AirPods Pro 3\nFiscal Period\nThe Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September. An additional week is included in the first fiscal quarter every five or six years to realign the Company’s fiscal quarters with calendar quarters, which occurred in the first quarter of 2023. The Company’s fiscal years 2025 and 2024 spanned 52 weeks each, whereas fiscal year 2023 spanned 53 weeks.\nMacroeconomic Conditions\nMacroeconomic conditions, including inflation, interest rates and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s results of operations and financial condition.\nApple Inc. | 2025 Form 10-K | 21\nTariffs and Other Measures\nBeginning in the second quarter of 2025, new U.S. Tariffs were announced, including additional tariffs on imports from China, India, Japan, South Korea, Taiwan, Vietnam and the EU,"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 30544,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-25-000079",
+      "text": "and Accessories | 35,686 | (4)% | 37,005 | (7)% | 39,845\nServices (1) | 109,158 | 14% | 96,169 | 13% | 85,200\nTotal net sales | $416,161 | 6% | $391,035 | 2% | $383,285\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\niPhone\niPhone net sales increased during 2025 compared to 2024 due to higher net sales of Pro models.\nMac\nMac net sales increased during 2025 compared to 2024 primarily due to higher net sales of laptops and desktops.\niPad\niPad net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPad Air, iPad mini and iPad, partially offset by lower net sales of iPad Pro.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during 2025 compared to 2024 primarily due to lower net sales of Accessories and Wearables.\nServices\nServices net sales increased during 2025 compared to 2024 primarily due to higher net sales from advertising, the App Store and cloud services.\nApple Inc. | 2025 Form 10-K | 23\nGross Margin\nProducts and Services gross margin and gross margin percentage for 2025, 2024 and 2023 were as follows (dollars in millions):\n2025 | 2024 | 2023\nGross margin:\nProducts | $112,887 | $109,633 | $108,803\nServices | 82,314 | 71,050 | 60,345\nTotal gross margin | $195,201 | $180,683 | $169,148\nGross margin percentage:\nProducts | 36.8% | 37.2% | 36.5%\nServices | 75.4% |"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 30733,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000013",
+      "text": "during the second quarter of 2026 compared to the second quarter of 2025 primarily due to higher net sales of Accessories and Wearables. Year-over-year Wearables, Home and Accessories net sales during the first six months of 2026 were relatively flat.\nServices\nServices net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to higher net sales from advertising, the App Store® and cloud services.\nApple Inc. | Q2 2026 Form 10-Q | 15\nGross Margin\nProducts and Services gross margin and gross margin percentage for the three- and six-month periods ended March 28, 2026 and March 29, 2025, were as follows (dollars in millions):\nThree Months Ended | Six Months Ended\nMarch 28, 2026 | March 29, 2025 | March 28, 2026 | March 29, 2025\nGross margin:\nProducts | $31,029 | $24,684 | $77,294 | $63,197\nServices | 23,752 | 20,183 | 46,718 | 39,945\nTotal gross margin | $54,781 | $44,867 | $124,012 | $103,142\nGross margin percentage:\nProducts | 38.7% | 35.9% | 39.9% | 37.9%\nServices | 76.7% | 75.7% | 76.6% | 75.4%\nTotal gross margin percentage | 49.3% | 47.1% | 48.6% | 47.0%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to a different mix of products and strength in foreign currencies relative to the U.S. dollar, partially offset"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 30662,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000020",
+      "text": "and nine-month periods ended June 27, 2026 and June 28, 2025 (dollars in millions):\nThree Months Ended | Nine Months Ended\nJune 27, 2026 | June 28, 2025 | Change | June 27, 2026 | June 28, 2025 | Change\niPhone | $54,252 | $44,582 | 22% | $196,515 | $160,561 | 22%\nMac | 10,352 | 8,046 | 29% | 27,137 | 24,982 | 9%\niPad | 6,191 | 6,581 | (6)% | 21,700 | 21,071 | 3%\nWearables, Home and Accessories | 7,883 | 7,404 | 6% | 27,277 | 26,673 | 2%\nServices | 30,739 | 27,423 | 12% | 91,728 | 80,408 | 14%\nTotal net sales | $109,417 | $94,036 | 16% | $364,357 | $313,695 | 16%\niPhone\niPhone net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales of Pro models.\nMac\nMac net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 due to higher net sales of laptops.\niPad\niPad net sales decreased during the third quarter of 2026 compared to the third quarter of 2025 primarily due to lower net sales of iPad mini® and iPad Air®. Year-over-year iPad net sales increased during the first nine months of 2026 primarily due to higher net sales of iPad, partially offset by lower net sales of iPad mini.\nWearables, Home and Accessories\nWearables, Home and Accessories"
+    }
+  ],
+  "answer": "Apple's AirPods sales on their own in fiscal 2026 are not explicitly stated in the evidence. The evidence mentions AirPods 5 as a product announcement in Q4 2026 but does not provide specific sales figures for AirPods.",
+  "draft_answer": "Apple's AirPods sales on their own in fiscal 2026 are not explicitly stated in the evidence. The evidence mentions AirPods 5 as a product announcement in Q4 2026 but does not provide specific sales figures for AirPods.",
+  "facts": [
+    {
+      "text": "AirPods 5 were announced in Q4 2026",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "sources": [
+        "AAPL annual report PDF, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, AAPL_FY2026_10K.pdf",
+        "AAPL 10-K, period 2026-09-26, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0000320193-26-000026"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [
+    "Specific sales figures for AirPods in fiscal 2026",
+    "Information on whether AirPods are included in the 'Wearables, Home and Accessories' category with sales data",
+    "Fiscal year 2026 sales breakdown by product category"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4343,
+    "output": 190
+  },
+  "latency": {
+    "retrieval_s": 0.019,
+    "generation_s": 5.833,
+    "total_s": 5.853
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "query_id": "q15",
+  "question": "Which companies say they use Samsung to manufacture their chips?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32392,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1. Business",
+      "source": "0001045810-25-000023",
+      "text": "such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.\nCompetition\nThe market for our products is intensely competitive and is characterized by rapid technological change and evolving industry standards. We believe that the principal competitive factors in this market are performance, breadth of product offerings, access to customers and partners and distribution channels, software support, conformity to industry standard APIs, manufacturing capabilities, processor pricing, and total system costs. We believe that our ability to remain competitive will depend on how well we are able to anticipate the features and functions that customers and partners will demand and whether we are able to deliver consistent volumes of our products at acceptable levels of quality and at competitive prices. We expect competition to increase from both existing competitors and new market entrants with products that may be lower priced than ours or may provide better performance or additional features not provided by our products. In addition, it is possible that new competitors or alliances among competitors could emerge and acquire significant market share.\nA significant source of competition comes from companies that provide or intend to provide GPUs, CPUs, DPUs, embedded"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 32391,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1. Business",
+      "source": "0001045810-25-000023",
+      "text": "for all phases of the manufacturing process, including wafer fabrication, assembly, testing, and packaging. We use the expertise of industry-leading suppliers that are certified by the International Organization for Standardization in such areas as fabrication, assembly, quality control and assurance, reliability, and testing. Additionally, we can avoid many of the significant costs and risks associated with owning and operating manufacturing operations. While we may directly procure certain raw materials used in the production of our products, such as memory, substrates, and a variety of components, our suppliers are responsible for procurement of most raw materials used in the production of our products. As a result, we can focus our resources on product design, quality assurance, marketing, and customer support. In periods\n8\nTable of Contents\nof growth, we may place non-cancellable inventory orders for certain product components in advance of our historical lead times, pay premiums, or provide deposits to secure future supply and capacity and may need to continue to do so.\nWe have expanded our supplier relationships to build redundancy and resilience in our operations to provide long-term manufacturing capacity aligned with growing customer demand. Our supply chain is mainly concentrated in the Asia-Pacific region. We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 32124,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "0001045810-26-000021",
+      "text": "a variety of components, our suppliers are responsible for procurement of most raw materials used in the production of our products. As a result, we can focus our resources on product design, quality assurance, marketing, and customer support. In periods of growth, we may place non-cancellable inventory orders for certain product components in advance of our historical lead times, pay premiums, or provide deposits to secure future supply and capacity and may need to continue to do so.\nWe have expanded our supplier relationships to build redundancy and resilience in our operations to provide long-term manufacturing capacity aligned with growing customer demand. While currently our supply chain is mainly concentrated in Asia, we are expanding into the U.S. and Latin America. We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.\nCompetition\nThe market for our products is intensely competitive and is characterized by rapid technological change and evolving industry standards. We believe that the principal competitive factors in this market are performance, breadth of product offerings, access to customers and partners and distribution channels, software support, conformity to industry standard APIs, manufacturing capabilities, processor pricing, and"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 36751,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "of most raw materials used in the production of our products.\nAs a result, we can focus our resources on product design, quality assurance, marketing, and customer support. In periods\nof growth, we may place non-cancellable inventory orders for certain product components in advance of our historical\nlead times, pay premiums, or provide deposits to secure future supply and capacity and may need to continue to do so.\nWe have expanded our supplier relationships to build redundancy and resilience in our operations to provide long-term\nmanufacturing capacity aligned with growing customer demand. While currently our supply chain is mainly concentrated\nin Asia, we are expanding into the U.S. and Latin America. We utilize foundries, such as Taiwan Semiconductor\nManufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our\nsemiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize\nCoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract\nmanufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly,\ntesting and packaging of our final products.\nCompetition\nThe market for our products is intensely competitive and is characterized by rapid technological change and evolving\nindustry standards. We believe that the principal competitive factors in this market are performance, breadth of product\nofferings, access to customers and partners and distribution channels, software support, conformity to industry\nstandard APIs, manufacturing capabilities, processor pricing, and total system costs. We believe that our ability to remain"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 32394,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1. Business",
+      "source": "0001045810-25-000023",
+      "text": "Microsoft Corporation, or Microsoft;\n• suppliers of Arm-based CPUs and companies that incorporate hardware and software for CPUs as part of their internal solutions or platforms, such as Amazon, Huawei, and Microsoft;\n• suppliers of hardware and software for SoC products that are used in servers or embedded into automobiles, autonomous machines, and gaming devices, such as Ambarella, Inc., AMD, Broadcom, Inc., or Broadcom, Intel, Qualcomm Incorporated, Renesas Electronics Corporation, and Samsung, or companies with internal teams designing SoC products for their own products and services, such as Tesla, Inc.; and\n• networking products consisting of switches, network adapters (including DPUs), and cable solutions (including optical modules) include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc., Hewlett Packard Enterprise Company, Huawei, Intel, Lumentum Holdings Inc., and Marvell Technology, Inc. as well as internal teams of system vendors and large cloud services companies.\nPatents and Proprietary Rights\nWe rely primarily on a combination of patents, trademarks, trade secrets, employee and third-party nondisclosure agreements, and licensing arrangements to protect our IP in the United States and internationally. Our currently issued patents have expiration dates from February 2025 to June 2045. We have numerous patents issued, allowed, and pending in the United States and in foreign jurisdictions. Our patents and pending patent applications primarily relate to our products and the technology used in connection with our products. We also rely on international treaties, organizations, and foreign laws to protect our IP. The laws of certain foreign countries in which our products are"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32127,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "0001045810-26-000021",
+      "text": "internal teams designing SoC products for their own products and services, such as Tesla, Inc.; and\n• networking products consisting of switches, network adapters (including DPUs), and cable solutions (including optical modules) include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc., Hewlett Packard Enterprise Company, Huawei, Intel, Lumentum Holdings Inc., and Marvell Technology, Inc, as well as internal teams of system vendors and large cloud services companies.\nPatents and Proprietary Rights\nWe rely primarily on a combination of patents, trademarks, trade secrets, employee and third-party nondisclosure agreements, and licensing arrangements to protect our IP in the United States and internationally. Our currently issued patents have expiration dates from March 2026 to June 2045. We have numerous patents issued, allowed, and pending in the United States and in foreign jurisdictions. Our patents and pending patent applications primarily relate to our products and the technology used in connection with our products. We also rely on international treaties, organizations, and foreign laws to protect our IP. The laws of certain foreign countries in which our products are or may be manufactured or sold, including various countries in Asia, may not protect our products or IP rights to the same extent as the laws of the United States. This decreased protection makes the possibility of piracy of our technology and products more likely. We continuously assess whether and where to seek formal protection for innovations and technologies based on such factors as:\n• the location in which our products are manufactured;\n• our"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 34380,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "section not recorded",
+      "source": "0000050863-26-000079",
+      "text": "and Analysis\nMentee Robotics | Mentee Robotics Ltd.\nMG&A | Marketing, general, and administrative\nMobileye | Mobileye Global Inc.\nNAND | NAND flash memory\nNIC | Network interface controller\nOFAC | Office of Foreign Assets Control\nFinancial Statements | Notes to Financial Statements | 24\nTable of Contents\nPC | Personal computer\nPositive Technologies | Pozitiv Teknolodzhiz, AO\nR&D | Research and development\nRSU | Restricted stock unit\nSCIP | Semiconductor Co-Investment Program\nSEC | U.S. Securities and Exchange Commission\nSecure Enclave | Secure Enclave program under the CHIPS Act\nSemiconductor Process Technology | Processes and technologies applied in the production of semiconductor logic chips\nSK hynix | SK hynix Inc.\nSLP | Silver Lake Partners\nSoC | System on a chip, which integrates most of the components of a computer or other electronic system into a single silicon chip. We offer a range of SoC products across many market segments for a variety of applications\nU.S. | United States\nU.S. GAAP | U.S. Generally Accepted Accounting Principles\nVIE | Variable interest entity\nFinancial Statements | Notes to Financial Statements | 25\nTable of Contents\nManagement's Discussion and Analysis\nOverview\nThis report should be read in conjunction with our 2025 Form 10-K where we include additional information on our business, operating segments, risk factors, critical accounting estimates, policies, methods and assumptions used in our estimates, among other important information.\nSignificant Events and Trends Impacting Results\nThe following discussion highlights significant events, key developments and trends that we believe meaningfully impacted"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 33638,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "Restricted stock unit\nSASB | Sustainability Accounting Standards Board\nSCIP | Semiconductor Co-Investment Program\nSEC | U.S. Securities and Exchange Commission\nSecure Enclave | Secure Enclave program under the CHIPS Act\nSemiconductor Logic Chip | The \"brain\" of electronic devices, processing information to complete tasks\nSupplemental Details | 107\nSK hynix | SK hynix Inc.\nSLP | Silver Lake Partners\nSMIC | Semiconductor Manufacturing International Corporation\nSemiconductor Process Technology | Processes and technologies applied in the production of semiconductor logic chips\nSoC | System on a chip, which integrates most of the components of a computer or other electronic system into a single silicon chip. We offer a range of SoC products across many market segments for a variety of applications.\nSoftBank Group | SoftBank Group Corp\nSOFR | Secured Overnight Financing Rate, a benchmark interest rate for US-dollar-denominated derivatives and loans, replacing LIBOR\nSystems foundry | A service provider that offers end-to-end semiconductor manufacturing and design solutions\nTAM | Total addressable market\nTax Reform | U.S. Tax Cuts and Jobs Act\nTCFD | Task Force on Climate-Related Financial Disclosures\nTower | Tower Semiconductor Ltd\nTSR | Total stockholder return\nUMC | United Microelectronics Corporation\nU.S. | United States\nU.S. GAAP | U.S. Generally Accepted Accounting Principles\nU.S. Retiree Medical Plan | U.S. Postretirement Medical Benefits Plan\nVIE | Variable interest entity\nxPU | Processors that are designed for one of four major computing architectures: CPU, GPU, AI accelerator, and FPGA\nSupplemental Details | 108\nControls and Procedures\nInherent Limitations"
+    }
+  ],
+  "answer": "The evidence shows that NVDA states they use Samsung Electronics Co., Ltd. (Samsung) to manufacture their semiconductor wafers. This is stated in multiple filings: E1, E2, E3, E4, and E5. The question asks which companies say they use Samsung to manufacture their chips, and the evidence only mentions NVDA as the company that states this.",
+  "draft_answer": "The evidence shows that NVDA states they use Samsung Electronics Co., Ltd. (Samsung) to manufacture their semiconductor wafers. This is stated in multiple filings: E1, E2, E3, E4, and E5. The question asks which companies say they use Samsung to manufacture their chips, and the evidence only mentions NVDA as the company that states this.",
+  "facts": [
+    {
+      "text": "NVDA states they use Samsung Electronics Co., Ltd. (Samsung) to manufacture their semiconductor wafers",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2025-01-26, Item 1. Business, 0001045810-25-000023",
+        "NVDA 10-K, period 2025-01-26, Item 1. Business, 0001045810-25-000023",
+        "NVDA 10-K, period 2026-01-25, Item 1. Business, 0001045810-26-000021",
+        "NVDA annual report PDF, period 2026-01-25, Item 1. Business, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-K, period 2025-01-26, Item 1. Business, 0001045810-25-000023"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [
+    "The evidence does not mention any other companies that state they use Samsung to manufacture their chips."
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3169,
+    "output": 190
+  },
+  "latency": {
+    "retrieval_s": 0.036,
+    "generation_s": 5.32,
+    "total_s": 5.356
+  }
+}

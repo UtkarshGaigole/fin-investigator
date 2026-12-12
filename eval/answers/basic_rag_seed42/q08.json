@@ -1,0 +1,142 @@
+{
+  "query_id": "q08",
+  "question": "Did Intel sell off part of its programmable-chip business in 2025?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 35534,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000123",
+      "text": "2025 and December 28, 2024, and for each of the three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n22\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and six months ended June 27, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended June 27, 2026 was $11.5 billion, a 50% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by strong demand for our AMD EPYC™"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 34659,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-01-22",
+      "location": "section not recorded",
+      "source": "0000050863-26-000009",
+      "text": "2025 1 | vs. Q4 2024 | 2025 1 | vs. 2024\nIntel Products:\nClient Computing Group (CCG) | $8.2 billion | down | 7% | $32.2 billion | down | 3%\nData Center and AI (DCAI) | 4.7 billion | up | 9% | 16.9 billion | up | 5%\nTotal Intel Products revenue | 12.9 billion | down | 1% | 49.1 billion | down | 1%\nIntel Foundry | 4.5 billion | up | 4% | 17.8 billion | up | 3%\nAll other | 0.6 billion | down | 48% | 3.6 billion | down | 1%\nIntersegment eliminations | (4.3) billion | (17.7) billion\nTotal net revenue | $13.7 billion | down | 4% | $52.9 billion | flat\n1 Operating segment revenues include intersegment transactions and are presented as actual and rounded; as a result, totals may not sum.\nIntel/Page 3\nBusiness Highlights\n▪ Intel unveiled the Intel® Core™ Ultra Series 3 processor family, the company's first AI PC platform built on the Intel 18A process technology, designed and manufactured in the United States. Intel Core Ultra Series 3 is expected to power more than 200 designs from leading, global original equipment manufacturers, spanning premium to mainstream laptops, gaming handhelds, robotics, and industrial edge devices. Intel Core Ultra Series 3 is expected to be the most broadly adopted and globally available AI PC platform Intel has ever delivered.\n▪ Intel and Cisco announced a collaboration on an integrated platform for distributed AI workloads. Powered"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 35709,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000076",
+      "text": "as of December 27, 2025 and December 28, 2024, and for each of the three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n23\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three months ended March 28, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended March 28, 2026 was $10.3 billion, a 38% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by strong demand for our"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 34379,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "section not recorded",
+      "source": "0000050863-26-000079",
+      "text": "Commerce\nEC | European Commission\nEPS | Earnings per share\nEscrowed Shares | Shares of Intel common stock held in escrow to be released to the U.S. Department of Commerce (DOC) as we perform and receive cash proceeds in connection with our CHIPS Act Secure Enclave agreement with the U.S. Government. If Escrowed Shares are not released from escrow at the end of the performance period, half of the shares will be released to the DOC with no consideration and the other half will be forfeited and cancelled.\nExchange Act | Securities Exchange Act of 1934\nFab | Semiconductor manufacturing / wafer fabrication facilities\n2025 Form 10-K | Annual Report on Form 10-K for the year ended December 27, 2025\nFPGA | Field-programmable gate array\nFSB | Federal Security Service of the Russian Federation\nHPC | High-performance computing\nIMS | IMS Nanofabrication GmbH, a business within Intel Foundry that develops and produces electron-beam systems for the semiconductor industry\nIntel | Intel Corporation\nIP | Intellectual property\nIPU | Infrastructure processing unit, a programmable networking device designed to enable cloud and communication service providers to reduce overhead and free up performance for CPUs\nIT | Information Technology\nMD&A | Management's Discussion and Analysis\nMentee Robotics | Mentee Robotics Ltd.\nMG&A | Marketing, general, and administrative\nMobileye | Mobileye Global Inc.\nNAND | NAND flash memory\nNIC | Network interface controller\nOFAC | Office of Foreign Assets Control\nFinancial Statements | Notes to Financial Statements | 24\nTable of Contents\nPC |"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 35885,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-25-000166",
+      "text": "30, 2023, and for each of the three years for the period ended December 28, 2024 as filed in our Annual Report on Form 10-K for the fiscal year ended December 28, 2024.\n24\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), Smart Network Interface Cards (SmartNICs) and Adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, GPUs, APUs, FPGAs, System on Modules (SOMs), and Adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 27, 2025 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 27, 2025 was $9.2 billion, a 36% increase compared to the prior year period. The increase in net revenue was driven by an increase in Client and Gaming segment revenue, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 35346,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n25\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 26, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 33278,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "2025, we completed the divestiture of 51% of Altera. As of that date, Altera's results of operations were no longer included in our consolidated or segment results. Altera's financial results were reported within our \"all other\" category for all periods presented through September 11, 2025. There are no changes to our Consolidated Financial Statements or segment results for any prior periods resulting from the Altera transaction, which is further described below.\nIntel Products\nIntel Products consists substantially of the design, development, marketing, sale, support and servicing of CPUs and related products. Intel Products is composed of two operating segments: CCG and DCAI.\nCCG\nOverview\nCCG delivers platforms and processors that power PCs and edge devices, enabling enhanced performance, connectivity and user experiences for consumer and commercial markets, with capabilities that also support retail, industrial robotics and AI ecosystems at the edge. Our direct customers include distributors and OEMs that design and sell PCs and related devices. Our platforms and processors are included in products sold to consumers and to commercial enterprises across industries such as education, healthcare, finance and government. We address demand for desktops, notebooks and emerging AI PCs, while expanding into edge computing markets through partnerships with solution providers and independent software vendors.\nMarket Trends\nThe PC market in 2025 was driven by a hardware refresh cycle, increased demand for and adoption of AI PCs and expanding PC adoption outside the U.S. End-of-support for Windows 10 and aging devices from the COVID era drove PC refresh activity, while"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 37073,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 29",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "from 2024.\n2024 vs. 2023\nRevenue was $17.3 billion in 2024, down $1.2 billion from 2023. Intersegment revenue was $17.2 billion, down $799 million from 2023,\nprimarily due to lower intersegment ASPs, lower back-end services revenue, and higher intersegment credits, partially offset by higher\nintersegment revenue due to higher wafer volume primarily from Intel 3, Intel 4 and Intel 7 products. External revenue was $159 million,\ndown $388 million from 2023, primarily due to lower traditional packaging services.\nSegment Operating Loss Summary\n2025 vs. 2024\nOperating loss was $10.3 billion in 2025, compared to an operating loss of $13.3 billion in 2024, primarily due to a reduction in asset\nimpairments and accelerated depreciation charges. In 2025, we incurred $950 million of asset impairments and accelerated depreciation\ncharges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash\nimpairments and accelerated depreciation charges recognized in 2024 that were primarily related to manufacturing assets for our Intel 7\nprocess node. Additionaly, 2025 benefited from $1.2 billion of lower operating expenses, primarily due to lower payroll-related\nexpenditures as a result of headcount reductions taken under the 2025 and 2024 Restructuring Plans and the effects of various other\ncost-reduction measures. These favorable 2025 impacts were partially offset by $849 million of higher 2025 intersegment inventory\nreserves related to lower of cost or net realizable value charges for products manufactured on the early ramp of our Intel 18A process\nnode.\n2024 vs. 2023\nOperating loss was $13.3"
+    }
+  ],
+  "answer": "The evidence does not address whether Intel sold off part of its programmable-chip business in 2025. The evidence shows Intel's financial results and segment performance for 2025 but does not mention any sale of programmable-chip assets or business units during 2025.",
+  "draft_answer": "The evidence does not address whether Intel sold off part of its programmable-chip business in 2025. The evidence shows Intel's financial results and segment performance for 2025 but does not mention any sale of programmable-chip assets or business units during 2025.",
+  "facts": [],
+  "inferences": [
+    {
+      "text": "Intel did not sell off part of its programmable-chip business in 2025",
+      "type": "inference",
+      "evidence": [
+        "E7"
+      ],
+      "sources": [
+        "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "missing": [
+    "Specific details about Intel's programmable-chip business sales in 2025",
+    "Information on whether Intel sold off any programmable-chip assets or business units during 2025"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3656,
+    "output": 182
+  },
+  "latency": {
+    "retrieval_s": 0.022,
+    "generation_s": 5.799,
+    "total_s": 5.822
+  }
+}

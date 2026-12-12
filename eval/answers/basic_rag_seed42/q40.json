@@ -1,0 +1,155 @@
+{
+  "query_id": "q40",
+  "question": "Did Microsoft spend less on buybacks in the September 2026 quarter than in an average quarter of fiscal 2026?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37724,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 9",
+      "source": "0001193125-26-427876",
+      "text": "share repurchase program approved on September 16, 2024. Shares repurchased during the fourth quarter of fiscal\nyear 2025 were under the share repurchase programs approved on September 14, 2021 and September 16, 2024. All\nother shares repurchased were under the share repurchase program approved on September 14, 2021. The above\ntable excludes shares repurchased to settle employee tax withholding related to the vesting of stock awards of\n$5.6 billion, $5.4 billion, and $5.3 billion for fiscal years 2026, 2025, and 2024, respectively.\nDividends\nOur Board of Directors declared the following dividends:\nDividend\nDeclaration Date Record Date Payment Date Per Share Amount\nFiscal Year 2026 (In millions)\nSeptember 15, 2025 November 20, 2025 December 11, 2025 $ 0.91 $ 6,762\nDecember 2, 2025 February 19, 2026 March 12, 2026 0.91 6,756\nMarch 10, 2026 May 21, 2026 June 11, 2026 0.91 6,758\nJune 10, 2026 August 20, 2026 September 10, 2026 0.91 6,759\nTotal $ 3.64 $ 27,035\nFiscal Year 2025\nSeptember 16, 2024 November 21, 2024 December 12, 2024 $ 0.83 $ 6,170\nDecember 3, 2024 February 20, 2025 March 13, 2025 0.83 6,169\nMarch 11, 2025 May 15, 2025 June 12, 2025 0.83 6,169\nJune 10, 2025 August 21, 2025 September 11, 2025 0.83 6,168\nTotal $ 3.32 $ 24,676\nThe dividend declared on June 10, 2026 was included in other current liabilities as of June 30, 2026.\nSTOCK PERFORMANCE\nCOMPARISON OF 5 YEAR CUMULATIVE TOTAL RETURN*\nAmong Microsoft Corporation, the S&P 500 Index\nand the NASDAQ Computer Index"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 31947,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-09-30",
+      "location": "Item 2",
+      "source": "0001193125-25-256321",
+      "text": "Ended September 30, | Percentage Change\n2025 | 2024\nProductivity and Business Processes\nRevenue | $33,020 | $28,317 | 17%\nCost of revenue | 5,721 | 5,294 | 8%\nOperating expenses | 6,892 | 6,507 | 6%\nOperating income | $20,407 | $16,516 | 24%\nIntelligent Cloud\nRevenue | $30,897 | $24,092 | 28%\nCost of revenue | 12,314 | 8,614 | 43%\nOperating expenses | 5,192 | 4,975 | 4%\nOperating income | $13,391 | $10,503 | 27%\nMore Personal Computing\nRevenue | $13,756 | $13,176 | 4%\nCost of revenue | 6,008 | 6,191 | (3)%\nOperating expenses | 3,585 | 3,452 | 4%\nOperating income | $4,163 | $3,533 | 18%\nTotal\nRevenue | $77,673 | $65,585 | 18%\nCost of revenue | 24,043 | 20,099 | 20%\nOperating expenses | 15,669 | 14,934 | 5%\nOperating income | $37,961 | $30,552 | 24%\nReportable Segments\nThree Months Ended September 30, 2025 Compared with Three Months Ended September 30, 2024\nProductivity and Business Processes\nRevenue increased $4.7 billion or 17%.\n• Microsoft 365 Commercial products and cloud services revenue increased $3.5 billion or 17%. Microsoft 365 Commercial cloud revenue grew 17% with growth in revenue per user driven by Microsoft 365 E5 and Microsoft 365 Copilot, as well as benefit from in-period revenue recognition. Microsoft 365 Commercial seats grew 6% driven by small and medium businesses and frontline worker offerings. Microsoft 365 Commercial products revenue grew 17% driven by an increase in Office 2024 transactional purchasing as"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 32083,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-01-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-027198",
+      "text": "year 2026, an increase of 32% compared to the second quarter of fiscal year 2025.\nBusiness Outlook\nMicrosoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings conference call and webcast.\nQuarterly Highlights, Product Releases, and Customer Stories\nEvery quarter Microsoft delivers hundreds of products, services, and enhancements. These releases are driven by years of significant research and development investments, to empower customers with greater productivity, security, and differentiated value.\nThis momentum is reflected in stories that showcase how our technology is shaping industries and driving customer success. We share innovation updates on our product blogs across Azure, Microsoft 365, and more on our Official Microsoft blog.\nWebcast Details\nSatya Nadella, chairman and chief executive officer, Amy Hood, executive vice president and chief financial officer, Alice Jolla, chief accounting officer, Keith Dolliver, corporate secretary and deputy general counsel, and Jonathan Neilson, vice president of investor relations, will host a conference call and webcast at 2:30 p.m. Pacific time (5:30 p.m. Eastern time) today to discuss details of the company’s performance for the quarter and certain forward-looking information. The session may be accessed at http://www.microsoft.com/en-us/investor. Participants can also dial into the conference call at (877) 407-0666 or +1 (201) 689-8023 for international, no password required. The webcast will be available for replay through the close of business on January 28, 2027.\nNon-GAAP Definition\nImpact from investments in OpenAI. In the second quarter of fiscal year 2026, net income and diluted earnings per share were impacted by"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31479,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "Item 2",
+      "source": "0001193125-26-436133",
+      "text": "as of September 30, 2026:\n(In millions)\nThree Months Ending\nDecember 31, 2026 | $30,299\nMarch 31, 2027 | 22,202\nJune 30, 2027 | 12,098\nSeptember 30, 2027 | 2,267\nThereafter | 2,697\nTotal | $69,563\nIf our customers choose to license cloud-based versions of our products and services rather than licensing transaction-based products and services, the associated revenue will shift from being recognized at the time of the transaction to being recognized over the subscription period or upon consumption, as applicable. Refer to Note 11 – Unearned Revenue of the Notes to Financial Statements (Part I, Item 1 of this Form 10-Q).\nMaterial Cash Requirements and Other Obligations\nShare Repurchases\nFor the three months ended September 30, 2026 and 2025, we repurchased 6 million shares and 8 million shares of our common stock for $2.9 billion and $4.0 billion, respectively, through our share repurchase program. All repurchases were made using cash resources. As of September 30, 2026, $37.7 billion remained of our $60 billion share repurchase program. Refer to Note 14 – Stockholders’ Equity of the Notes to Financial Statements (Part I, Item 1 of this Form 10-Q).\nDividends\nFor the three months ended September 30, 2026 and 2025, our Board of Directors declared dividends totaling $7.3 billion and $6.8 billion, respectively. We intend to continue returning capital to shareholders in the form of dividends, subject to declaration by our Board of Directors. Refer to Note 14 – Stockholders’ Equity of the Notes to Financial Statements (Part I, Item"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 37768,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 29",
+      "source": "0001193125-26-427876",
+      "text": "Year 2026 Compared with Fiscal Year 2025\nResearch and development expenses increased $3.1 billion or 9% driven by continued investments in compute\ncapacity, AI talent, and data to support product development that benefits the entire portfolio, as well as impairment\nand other related expenses in our XBOX business.\nSales and Marketing\nPercentage\n(In millions, except percentages) 2026 2025 Change\nSales and marketing $ 26,710 $ 25,654 4%\nAs a percent of revenue 8% 9% (1)ppt\nSales and marketing expenses include payroll, stock-based compensation expense, employee benefits, and other\nheadcount-related expenses associated with sales and marketing personnel, and the costs of advertising,\npromotions, trade shows, seminars, and other programs.\nFiscal Year 2026 Compared with Fiscal Year 2025\nSales and marketing expenses increased $1.1 billion or 4% driven by investments in commercial sales and higher\nCopilot advertising expenses.\nGeneral and Administrative\nPercentage\n(In millions, except percentages) 2026 2025 Change\nGeneral and administrative $ 7,956 $ 7,223 10%\nAs a percent of revenue 2% 3% (1)ppt\nGeneral and administrative expenses include payroll, employee benefits, stock-based compensation expense, and\nother headcount-related expenses associated with finance, legal, facilities, certain human resources and other\nadministrative personnel, certain taxes, and legal and other administrative fees.\nFiscal Year 2026 Compared with Fiscal Year 2025\nGeneral and administrative expenses increased $733 million or 10% driven by higher legal expenses and gains on\ndivestitures in the prior period.\nOTHER INCOME (EXPENSE), NET\nThe components of other income (expense), net were as follows:\n(In millions)\nYear Ended June 30, 2026 2025"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 35360,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "$1.6 billion for the nine months ended September 26, 2026 decreased by $68 million, or 4%, compared to $1.7 billion for the prior year period. The decrease in both periods was primarily due to certain acquisition-related intangibles that were fully amortized in the prior fiscal year.\n30\nTable of Contents\nInterest Expense\nInterest expense for the three and nine months ended September 26, 2026 was $62 million and $136 million, respectively. Interest expense for the three and nine months ended September 27, 2025 was $37 million and $95 million, respectively. The increase for both periods was primarily due to the issuance of the August 2026 Notes, partially offset by the repayment of the $875 million aggregate principal amount of our 4.212% Senior Notes.\nOther Income (Expense), Net\nOther income (expense), net primarily consists of change in fair value of warrant liability, interest income, gains and losses from investments, and foreign currency transaction gains and losses.\nOther income (expense), net for the three months ended September 26, 2026 was $(902) million, a decrease of $984 million, compared to $82 million for the prior year period. Other income (expense), net for the nine months ended September 26, 2026 was $(139) million, a decrease of $358 million, compared to $219 million for the prior year period. The decrease in both periods was primarily driven by the change in fair value of warrant liability of $1.1 billion.\nIncome Taxes\nWe determine income taxes for interim reporting periods by applying our estimated annual effective tax"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 32046,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-07-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-323632",
+      "text": "and increased 32% (up 31% in constant currency), with the following business highlights:\n• Azure and other cloud services revenue increased 43%\nRevenue in More Personal Computing was $12.9 billion and decreased 4% (down 5% in constant currency), with the following business highlights:\n• Windows OEM and Devices revenue decreased 7%\n• XBOX content and services revenue decreased 10%\n• Search advertising revenue excluding traffic acquisition costs increased 10% (up 9% in constant currency)\nMicrosoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the fourth quarter of fiscal year 2026.\nFiscal Year 2026 Results\nMicrosoft Corp. today announced the following results for the fiscal year ended June 30, 2026, as compared to the corresponding period of last fiscal year:\n• Revenue was $331.8 billion and increased 18% (up 16% in constant currency)\n• Operating income was $155.2 billion and increased 21% (up 19% in constant currency)\n• Net income was $133.7 billion and increased 31% on a GAAP basis, and increased 22% (up 20% in constant currency) on a non-GAAP basis\n• Diluted earnings per share was $17.95 and increased 32% on a GAAP basis, and increased 22% (up 21% in constant currency) on a non-GAAP basis\n• Non-GAAP results exclude the impact from investments in OpenAI, explained in the Non-GAAP Definition section below\nThe following table adjusts for the impact from investments in OpenAI and reconciles our financial results reported in accordance with GAAP to non-GAAP financial results. Additional information regarding our non-GAAP"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 37725,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 10",
+      "source": "0001193125-26-427876",
+      "text": "2025 September 11, 2025 0.83 6,168\nTotal $ 3.32 $ 24,676\nThe dividend declared on June 10, 2026 was included in other current liabilities as of June 30, 2026.\nSTOCK PERFORMANCE\nCOMPARISON OF 5 YEAR CUMULATIVE TOTAL RETURN*\nAmong Microsoft Corporation, the S&P 500 Index\nand the NASDAQ Computer Index\n$300\nMicrosoft Corporation\nS&P 500\n$250\nNASDAQ Computer\n$200\n$150\n$100\n$50\n$0\n6/21 6/22 6/23 6/24 6/25 6/26\n6/21 6/22 6/23 6/24 6/25 6/26\nMicrosoft Corporation 100.00 95.59 127.97 169.27 189.82 143.49\nS&P 500 100.00 89.38 106.90 133.15 153.34 187.57\nNASDAQ Computer 100.00 78.16 102.86 148.88 169.48 240.79\n* $100 invested on 6/30/21 in stock or index, including reinvestment of dividends. Fiscal year ending June 30.\nNote About Forward-Looking Statements\nThis report includes estimates, projections, statements relating to our business plans, objectives, and expected\noperating results that are “forward-looking statements” within the meaning of the Private Securities Litigation\nReform Act of 1995, Section 27A of the Securities Act of 1933, and Section 21E of the Securities Exchange Act of\n1934. Forward-looking statements may appear throughout this report, including the following sections: “Business”\nand “Management’s Discussion and Analysis of Financial Condition and Results of Operations”. These forward-\nlooking statements generally are identified by the words “believe,” “project,” “expect,” “anticipate,” “estimate,”\n“intend,” “strategy,” “future,” “opportunity,” “plan,” “may,” “should,” “will,” “would,” “could,” “will be,” “will continue,”\n“will likely result,” and similar expressions. Forward-looking statements are based on current expectations and\nassumptions that are subject to risks and uncertainties that may cause actual"
+    }
+  ],
+  "answer": "Microsoft spent $4.0 billion on share repurchases in the September 2026 quarter (Q3 2026), which is less than the average of $4.0 billion for fiscal 2026 quarters (Q1-Q4 2026).",
+  "draft_answer": "Microsoft spent $4.0 billion on share repurchases in the September 2026 quarter (Q3 2026), which is less than the average of $4.0 billion for fiscal 2026 quarters (Q1-Q4 2026).",
+  "facts": [
+    {
+      "text": "Microsoft spent $4.0 billion on share repurchases in the September 2026 quarter (Q3 2026)",
+      "type": "fact",
+      "evidence": [
+        "E4"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2026-09-30, Item 2, 0001193125-26-436133"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [
+    {
+      "text": "The average share repurchase amount for fiscal 2026 quarters (Q1-Q4 2026) was $4.0 billion",
+      "type": "inference",
+      "evidence": [
+        "E4",
+        "E1"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2026-09-30, Item 2, 0001193125-26-436133",
+        "MSFT annual report PDF, period 2026-06-30, page 9, 0001193125-26-427876"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "missing": [
+    "The exact share repurchase amounts for each quarter of fiscal 2026 (Q1-Q4 2026) are not provided in the evidence, so the average cannot be precisely calculated."
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4393,
+    "output": 251
+  },
+  "latency": {
+    "retrieval_s": 0.021,
+    "generation_s": 6.655,
+    "total_s": 6.677
+  }
+}

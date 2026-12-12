@@ -1,0 +1,162 @@
+{
+  "query_id": "q10",
+  "question": "What was Microsoft's total revenue in its most recent quarter, and how did it compare with the same quarter a year earlier?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37988,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA",
+      "source": "0001193125-26-436149",
+      "text": "generally based on relative gross margin or relative headcount.\nSegment revenue, cost of revenue, operating expenses, and operating income were as follows during the periods presented:\n(In millions)\nYear Ended June 30, 2026 2025 2024\nAgents and Infra\nRevenue $ 268,127 $ 218,783 $ 186,910\nCost of revenue 81,417 61,292 48,104\nOperating expenses 50,345 46,677 44,344\nOperating income $ 136,365 $ 110,814 $ 94,462\nDevices and Consumer\nRevenue $ 63,712 $ 62,941 $ 58,212\nCost of revenue 24,957 26,539 26,010\nOperating expenses 19,883 18,688 17,231\nOperating income $ 18,872 $ 17,714 $ 14,971\nTotal\nRevenue $ 331,839 $ 281,724 $ 245,122\nCost of revenue 106,374 87,831 74,114\nOperating expenses 70,228 65,365 61,575\nOperating income $ 155,237 $ 128,528 $ 109,433\nNo sales to an individual customer or country other than the United States accounted for more than 10% of revenue for fiscal years 2026,\n2025, or 2024. Revenue, classified by the major geographic areas in which our customers were located, was as follows:\n(In millions)\nYear Ended June 30, 2026 2025 2024\nUnited States (a) $ 170,794 $ 144,546 $ 124,704\nOther countries 161,045 137,178 120,418\nTotal $ 331,839 $ 281,724 $ 245,122\n(a) Includes billings to OEMs and certain multinational organizations because of the nature of these businesses and the impracticability of\ndetermining the geographic source of the revenue.\nRevenue, classified by significant product and service offerings, was as follows:\n(In millions)\nYear Ended June 30, 2026 2025 2024\nAzure $ 101,938 $ 72,610 $ 54,070\nMicrosoft 365 cloud"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 32052,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-07-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-323632",
+      "text": "| $14.13 | 32% | 22% | $0.24 | 30% | 21%\nSegment Revenue Constant Currency Reconciliation\nThree Months Ended June 30,\n2026 | 2025 | Percentage Change Y/Y | Percentage Change Y/Y\n($ in millions) | As Reported (GAAP) | As Reported (GAAP) | GAAP | Constant Currency Impact | Constant Currency\nProductivity and Business Processes | $37,847 | $33,112 | 14% | $244 | 14%\nIntelligent Cloud | $39,306 | $29,878 | 32% | $80 | 31%\nMore Personal Computing | $12,854 | $13,451 | (4)% | $67 | (5)%\nSelected Product and Service Information Constant Currency Reconciliation\nThree Months Ended June 30, 2026\nPercentage Change Y/Y (GAAP) | Constant Currency Impact | Percentage Change Y/Y Constant Currency\nMicrosoft Cloud revenue | 27% | 0% | 27%\nCommercial remaining performance obligation | 84% | 0% | 84%\nMicrosoft 365 Commercial cloud revenue | 14% | 0% | 14%\nMicrosoft 365 Consumer cloud revenue | 24% | (2)% | 22%\nLinkedIn revenue | 12% | (2)% | 10%\nDynamics 365 revenue | 13% | (1)% | 12%\nAzure and other cloud services revenue | 43% | 0% | 43%\nWindows OEM and Devices revenue | (7)% | 0% | (7)%\nXBOX content and services revenue | (10)% | 0% | (10)%\nSearch advertising revenue excluding traffic acquisition costs | 10% | (1)% | 9%\nAbout Microsoft\nMicrosoft (Nasdaq “MSFT” @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers."
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 32082,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-01-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-027198",
+      "text": "and increased 26% (up 24% in constant currency), and commercial remaining performance obligation increased 110% to $625 billion.\nRevenue in Productivity and Business Processes was $34.1 billion and increased 16% (up 14% in constant currency), with the following business highlights:\n• Microsoft 365 Commercial cloud revenue increased 17% (up 14% in constant currency)\n• Microsoft 365 Consumer cloud revenue increased 29% (up 27% in constant currency)\n• LinkedIn revenue increased 11% (up 10% in constant currency)\n• Dynamics 365 revenue increased 19% (up 17% in constant currency)\nRevenue in Intelligent Cloud was $32.9 billion and increased 29% (up 28% in constant currency), with the following business highlights:\n• Azure and other cloud services revenue increased 39% (up 38% in constant currency)\nRevenue in More Personal Computing was $14.3 billion and decreased 3%, with the following business highlights:\n• Windows OEM and Devices revenue increased 1% (relatively unchanged in constant currency)\n• Xbox content and services revenue decreased 5% (down 6% in constant currency)\n• Search and news advertising revenue excluding traffic acquisition costs increased 10% (up 9% in constant currency)\nMicrosoft returned $12.7 billion to shareholders in the form of dividends and share repurchases in the second quarter of fiscal year 2026, an increase of 32% compared to the second quarter of fiscal year 2025.\nBusiness Outlook\nMicrosoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings conference call and webcast.\nQuarterly Highlights, Product Releases, and Customer Stories\nEvery quarter Microsoft delivers hundreds of products,"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31451,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "Item 1",
+      "source": "0001193125-26-436133",
+      "text": "were located, was as follows:\n(In millions)\nThree Months Ended September 30, | 2026 | 2025\nUnited States (a) | $49,459 | $40,077\nOther countries | 42,820 | 37,596\nTotal | $92,279 | $77,673\n(a)Includes billings to OEMs and certain multinational organizations because of the nature of these businesses and the impracticability of determining the geographic source of the revenue.\nRevenue, classified by significant product and service offerings, was as follows:\n(In millions)\nThree Months Ended September 30, | 2026 | 2025\nAzure | $33,165 | $22,384\nMicrosoft 365 cloud | 27,778 | 23,694\nProductivity and server licensing | 8,407 | 8,678\nSearch and advertising | 6,554 | 5,942\nXBOX | 5,379 | 5,508\nIndustry solutions | 5,337 | 4,894\nWindows OEM and devices | 3,551 | 4,551\nFrontier and support services | 2,108 | 2,022\nTotal | $92,279 | $77,673\nOur Microsoft Cloud revenue, which includes Azure, Microsoft 365 commercial cloud, and Industry solutions cloud, was $63.9 billion and $49.1 billion for the three months ended September 30, 2026 and 2025, respectively.\nAssets are not allocated to segments for internal reporting presentations. A portion of amortization and depreciation is included with various other costs in an overhead allocation to each segment. It is impracticable for us to separately identify the amount of amortization and depreciation by segment that is included in the measure of segment profit or loss.\n26\nPART I\nItem 1\nREPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM\nTo the Stockholders and the Board of Directors of"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 37762,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 27",
+      "source": "0001193125-26-427876",
+      "text": "of revenue increased $18.5 billion or 21% driven by growth in Microsoft Cloud.\nGross margin increased $31.6 billion or 16% with growth across each of our segments.\n• Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and\ngrowing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.\n• Microsoft Cloud gross margin percentage decreased to 66% driven by continued investments in AI\ninfrastructure and growing AI product usage, offset in part by efficiency gains in Azure and Microsoft 365\nCommercial cloud.\nOperating expenses increased $4.9 billion or 7% driven by continued investments in research and development\ncompute capacity, AI talent, and data to support product development that benefits the entire portfolio, impairment\nand other related expenses in our XBOX business, investments in commercial sales, and higher Copilot advertising\nexpenses.\nOperating income increased $26.7 billion or 21% driven by growth in Productivity and Business Processes and\nIntelligent Cloud.\nRevenue and operating income both included a favorable foreign currency impact of 2%.\nCurrent year net income and diluted EPS were positively impacted by net gains from investments in OpenAI, which\nresulted in an increase in net income and diluted EPS of $5.0 billion and $0.67, respectively. Prior year net income\nand diluted EPS were negatively impacted by net losses from investments in OpenAI, which resulted in a decrease in\nnet income and diluted EPS of $3.6 billion and $0.49, respectively.\nSEGMENT RESULTS OF OPERATIONS\nPercentage\n(In millions, except percentages) 2026 2025 Change\nProductivity and"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32069,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-04-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-191457",
+      "text": "$31,778 | $31,792 | $25,824 | $26,407 | 23% | 20% | $740 | 20% | 18%\nDiluted Earnings per Share | $4.27 | $4.27 | $3.46 | $3.54 | 23% | 21% | $0.10 | 21% | 18%\nSegment Revenue Constant Currency Reconciliation\nThree Months Ended March 31,\n2026 | 2025 | Percentage Change Y/Y | Percentage Change Y/Y\n($ in millions) | As Reported (GAAP) | As Reported (GAAP) | GAAP | Constant Currency Impact | Constant Currency\nProductivity and Business Processes | $35,013 | $29,944 | 17% | $1,325 | 13%\nIntelligent Cloud | $34,681 | $26,751 | 30% | $506 | 28%\nMore Personal Computing | $13,192 | $13,371 | (1)% | $235 | (3)%\nSelected Product and Service Information Constant Currency Reconciliation\nThree Months Ended March 31, 2026\nPercentage Change Y/Y (GAAP) | Constant Currency Impact | Percentage Change Y/Y Constant Currency\nMicrosoft Cloud revenue | 29% | (4)% | 25%\nCommercial remaining performance obligation | 99% | 0% | 99%\nMicrosoft 365 Commercial cloud revenue | 19% | (4)% | 15%\nMicrosoft 365 Consumer cloud revenue | 33% | (4)% | 29%\nLinkedIn revenue | 12% | (3)% | 9%\nDynamics 365 revenue | 22% | (5)% | 17%\nAzure and other cloud services revenue | 40% | (1)% | 39%\nWindows OEM and Devices revenue | (2)% | (1)% | (3)%\nXbox content and services revenue | (5)% | (2)% | (7)%\nSearch advertising revenue excluding traffic acquisition costs | 12% | (3)%"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 32065,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-04-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-191457",
+      "text": "in Productivity and Business Processes was $35.0 billion and increased 17% (up 13% in constant currency), with the following business highlights:\n• Microsoft 365 Commercial cloud revenue increased 19% (up 15% in constant currency)\n• Microsoft 365 Consumer cloud revenue increased 33% (up 29% in constant currency)\n• LinkedIn revenue increased 12% (up 9% in constant currency)\n• Dynamics 365 revenue increased 22% (up 17% in constant currency)\nRevenue in Intelligent Cloud was $34.7 billion and increased 30% (up 28% in constant currency), with the following business highlights:\n• Azure and other cloud services revenue increased 40% (up 39% in constant currency)\nRevenue in More Personal Computing was $13.2 billion and decreased 1% (down 3% in constant currency), with the following business highlights:\n• Windows OEM and Devices revenue decreased 2% (down 3% in constant currency)\n• Xbox content and services revenue decreased 5% (down 7% in constant currency)\n• Search advertising revenue excluding traffic acquisition costs increased 12% (up 9% in constant currency)\nMicrosoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the third quarter of fiscal year 2026.\nBusiness Outlook\nMicrosoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings conference call and webcast.\nQuarterly Highlights, Product Releases, and Customer Stories\nEvery quarter Microsoft delivers hundreds of products, services, and enhancements. These releases are driven by years of significant research and development investments, to empower customers with greater productivity, security, and differentiated value.\nThis momentum is reflected"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 31636,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-03-31",
+      "location": "Item 2",
+      "source": "0001193125-26-191507",
+      "text": "revenue increased $381 million or 7% driven by growth in Enterprise Support Services.\nOperating income increased $8.6 billion or 26%.\n• Cost of revenue increased $12.7 billion or 45% driven by investments in AI infrastructure to support growing customer demand.\n• Gross margin increased $9.4 billion or 20% driven by growth in Azure. Gross margin percentage decreased driven by the continued investments in AI infrastructure, offset in part by efficiency gains in Azure.\n• Operating expenses increased $856 million or 5% driven by continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio.\nCost of revenue included an unfavorable foreign currency impact of 2%.\nMore Personal Computing\nRevenue was relatively unchanged.\n• Windows and Devices revenue increased slightly. Windows OEM and Devices revenue increased 2% driven by Windows OEM growth of 8% with inventory levels that remained elevated, offset in part by a decline in Devices.\n• Gaming revenue decreased $1.1 billion or 6% driven by declines in Xbox hardware and Xbox content and services. Xbox hardware revenue decreased 31% driven by lower volume of consoles sold. Xbox content and services revenue decreased 3% on a prior year comparable that benefited from strong first-party content performance, offset in part by growth in Xbox Game Pass.\n• Search advertising revenue increased $1.0 billion or 10%. Search advertising revenue excluding traffic acquisition costs increased 13% driven by higher search volume and revenue per search, as well as continued benefit from third-party"
+    }
+  ],
+  "answer": "Microsoft's total revenue for the most recent quarter (Q2 2026) was $331,839 million (as reported in the annual report for the year ended June 30, 2026). This compares to $281,724 million for the same quarter a year earlier (2025), representing a 17.8% increase.",
+  "draft_answer": "Microsoft's total revenue for the most recent quarter (Q2 2026) was $331,839 million (as reported in the annual report for the year ended June 30, 2026). This compares to $281,724 million for the same quarter a year earlier (2025), representing a 17.8% increase.",
+  "facts": [
+    {
+      "text": "Microsoft's total revenue for the most recent quarter (Q2 2026) was $331,839 million",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "MSFT annual report PDF, period 2026-06-30, ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA, 0001193125-26-436149"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "Microsoft's total revenue for the same quarter a year earlier (Q2 2025) was $281,724 million",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "MSFT annual report PDF, period 2026-06-30, ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA, 0001193125-26-436149"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [
+    {
+      "text": "This represents a 17.8% increase",
+      "type": "inference",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "MSFT annual report PDF, period 2026-06-30, ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA, 0001193125-26-436149"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4193,
+    "output": 260
+  },
+  "latency": {
+    "retrieval_s": 0.023,
+    "generation_s": 6.826,
+    "total_s": 6.849
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "query_id": "q39",
+  "question": "Qualcomm: which corpus companies list it as a rival?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37735,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 15",
+      "source": "0001193125-26-427876",
+      "text": "and\nPower Automate.\nCompetition\nCompetitors to Office include software and global application vendors, web-based and mobile application\ncompanies, AI-first application companies, as well as local application developers. We compete by providing secure,\nintegrated industry-specific, and easy-to-use productivity and collaboration tools and services that create\ncomprehensive solutions and work well with technologies our customers already have both on-premises or in the\ncloud.\nWindows faces competition from various software products and from alternative platforms and devices. Microsoft\nDefender for Endpoint competes with endpoint security solution providers.\nOur Enterprise Mobility + Security offerings compete with products from a range of competitors including identity\nvendors, security solution vendors, and numerous other security point solution vendors.\nLinkedIn faces competition from online professional networks; recruiting, talent management, and human resource\nservices companies; job boards; companies that provide learning and development products and services; online and\noffline outlets that generate revenue from advertisers and marketers; and online and offline outlets for companies\nwith lead generation and customer intelligence and insights.\nDynamics competes with cloud-based and on-premises business solution providers.\nIntelligent Cloud\nOur Intelligent Cloud segment consists of our public, private, and hybrid server products and cloud services that\npower modern business and developers. This segment primarily comprises:\n• Server products and cloud services, including Azure and other cloud services, comprising cloud and AI\nconsumption-based services, GitHub cloud services, Health and Life Sciences cloud services (formerly\nNuance Healthcare cloud services), virtual desktop offerings, and other cloud services; and Server products,\ncomprising SQL Server, Windows Server, Visual Studio, System"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 37009,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 12",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "contributed to higher demand. Individual users sought powerful, energy-efficient systems for\nproductivity and entertainment, while enterprises modernized fleets to improve employee productivity and security. Additionaly,\neducational institutions increased PC adoption, particularly in international markets. We believe AIl integration will remain a key\ndifferentiator, and we are aiming to address these trends through our latest and future generations of Intel Core Ultra processors designed\nto enable advanced AIl capabilities and high performance.\nCompetition\nCCG's primary competitor is AMD, which like us designs processors based on the x86 architecture. Client CPUs utilizing the x86\narchitecture remain the foundational computing platform for the majority of PCs, enabling a heterogeneous environment from which a\ndeep and extensive software ecosystem has developed. We also face significant competition from companies that design processors\nbased on the ARM architecture, such as Apple with its M series products, Qualcomm with its Snapdragon products and MediaTek with its\nKompanio products. We operate in a highly competitive market and expect this environment to further intensify in 2026.\nDCAI\nOverview\nDCAI delivers workload-optimized solutions based upon our x86 architecture for data centers, including CPUs, AIl accelerators, NICs,\nIPUs, and custom ASICs, enabling performance and scalability for cloud, enterprise, telecommunication and HPC environments. Our\ndirect customers include global CSP/hyperscalers and OEMs. Our OEM customers, in turn, sell to multinational corporations, small- and\nmedium-sized enterprises, independent hardware and software vendors, systems integrators, communications service providers and\ngovernment entities. Our DCAI offerings are designed to support key workloads such as AI, analytics and networking"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30925,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 1",
+      "source": "0001193125-26-323660",
+      "text": "our technology platform enables accelerated delivery of digital advertising solutions. In addition to first-party tools, we have several partnerships with companies through which we provide and monetize search offerings. Growth depends on our ability to attract new users, understand intent, and match intent with relevant content on advertising offerings.\nCompetition\nWindows faces competition from various software products and from alternative platforms and devices. We believe Windows competes effectively by giving customers choice, value, flexibility, security, an easy-to-use interface, and compatibility with a broad range of hardware and software applications, including those that enable productivity.\nDevices face competition from various computer, tablet, and hardware manufacturers who offer a unique combination of high-quality industrial design and innovative technologies across various price points. Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs.\nXBOX and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings.\nOur Search advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users.\nHUMAN CAPITAL RESOURCES\nAs of June 30, 2026, we employed approximately 223,000"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31177,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 1",
+      "source": "0000950170-25-100235",
+      "text": "Microsoft Copilot is a digital companion designed to inform, entertain, and inspire. Our Microsoft Edge browser and Bing search engine with Copilot are key tools to enable user acquisition and engagement, while our technology platform enables accelerated delivery of digital advertising solutions. In addition to first-party tools, we have several partnerships with companies through which we provide and monetize search offerings. Growth depends on our ability to attract new users, understand intent, and match intent with relevant content on advertising offerings.\nCompetition\nWindows faces competition from various software products and from alternative platforms and devices. We believe Windows competes effectively by giving customers choice, value, flexibility, security, an easy-to-use interface, and compatibility with a broad range of hardware and software applications, including those that enable productivity.\nDevices face competition from various computer, tablet, and hardware manufacturers who offer a unique combination of high-quality industrial design and innovative technologies across various price points. Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs.\nXbox and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. We also compete with other providers of entertainment services such as video streaming platforms. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 37894,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "PART I",
+      "source": "0001193125-26-436149",
+      "text": "offerings compete with AI products from hyperscalers, as well\nas products from other emerging competitors and other open-source offerings, many of which are also current or potential partners. Our\nAzure Security offerings include our cloud security solution and our security information and event management solution, which compete with\nproviders in the cybersecurity and cloud security space. We believe our cloud’s global scale, coupled with our broad portfolio of identity and\nsecurity solutions, allows us to effectively solve complex cybersecurity challenges for our customers and differentiates us from the\ncompetition.\nCompetitors to Office include software and global application vendors, web-based and mobile application companies, AI-first application\ncompanies, as well as local application developers. We compete by providing secure, integrated industry-specific, and easy-to-use\nproductivity and collaboration tools and services that create comprehensive solutions and work well with technologies our customers already\nhave both on-premises or in the cloud.\nWindows faces competition from various software products and from alternative platforms and devices. Microsoft Defender for Endpoint\ncompetes with endpoint security solution providers.\nOur Enterprise Mobility + Security offerings compete with products from a range of competitors including identity vendors, security solution\nvendors, and numerous other security point solution vendors.\nOur server products face competition from a wide variety of server operating systems and applications offered by companies with a range of\nmarket approaches. Vertically integrated computer manufacturers offer their own versions of the Unix operating system preinstalled on server\nhardware and nearly all computer manufacturers offer server hardware for the Linux operating system."
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32393,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1. Business",
+      "source": "0001045810-25-000023",
+      "text": "or may provide better performance or additional features not provided by our products. In addition, it is possible that new competitors or alliances among competitors could emerge and acquire significant market share.\nA significant source of competition comes from companies that provide or intend to provide GPUs, CPUs, DPUs, embedded SoCs, and other accelerated, AI computing processor products, and providers of semiconductor-based high-performance interconnect products based on InfiniBand, Ethernet, Fibre Channel, and proprietary technologies. Some of our competitors may have greater marketing, financial, distribution and manufacturing resources than we do and may be more able to adapt to customers or technological changes. We expect an increasingly competitive environment in the future.\nOur current competitors include:\n• suppliers and licensors of hardware and software for discrete and integrated GPUs, custom chips and other accelerated computing solutions, including solutions offered for AI, such as Advanced Micro Devices, Inc., or AMD, Huawei Technologies Co. Ltd., or Huawei, and Intel Corporation, or Intel;\n• large cloud services companies with internal teams designing hardware and software that incorporate accelerated or AI computing functionality as part of their internal solutions or platforms, such as Alibaba Group, Alphabet Inc., Amazon, Inc., or Amazon, Baidu, Inc., Huawei, and Microsoft Corporation, or Microsoft;\n• suppliers of Arm-based CPUs and companies that incorporate hardware and software for CPUs as part of their internal solutions or platforms, such as Amazon, Huawei, and Microsoft;\n• suppliers of hardware and software for SoC products that are used in servers or embedded into automobiles,"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 37901,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "PART I",
+      "source": "0001193125-26-436149",
+      "text": "our own first-party game franchises as well as other digital content\nofferings.\nWindows faces competition from various software products and from alternative platforms and devices. We believe Windows competes\neffectively by giving customers choice, value, flexibility, security, an easy-to-use interface, and compatibility with a broad range of hardware\nand software applications, including those that enable productivity.\nDevices face competition from various computer, tablet, and hardware manufacturers who offer a unique combination of high-quality\nindustrial design and innovative technologies across various price points. Many of these manufacturers are also current or potential partners\nand customers, including our Windows OEMs.\nITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF\nOPERATIONS\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the\nreader understand the results of operations and financial condition of Microsoft Corporation. MD&A is provided as a supplement to, and\nshould be read in conjunction with, our consolidated financial statements and the accompanying Notes to Financial Statements.\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so\nresponsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and\napplications, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and\nsupporting an array of software"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 32126,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "0001045810-26-000021",
+      "text": "proprietary technologies. Some of our competitors may have greater marketing, financial, distribution and manufacturing resources than we do and may be more able to adapt to customers or technological changes. We expect an increasingly competitive environment in the future.\nOur current competitors include:\n• suppliers and licensors of hardware and software for discrete and integrated GPUs, custom chips and other accelerated computing solutions, including solutions offered for AI, such as Advanced Micro Devices, Inc., or AMD, Huawei Technologies Co. Ltd., or Huawei, and Intel Corporation, or Intel;\n• large cloud services companies with internal teams designing hardware and software that incorporate accelerated or AI computing functionality as part of their internal solutions or platforms, such as Alibaba Group, Alphabet Inc., Amazon, Inc., or Amazon, Baidu, Inc., Huawei, and Microsoft Corporation, or Microsoft;\n• suppliers of Arm-based CPUs and companies that incorporate hardware and software for CPUs as part of their internal solutions or platforms, such as Amazon, Huawei, and Microsoft;\n• suppliers of hardware and software for SoC products that are used in servers or embedded into automobiles, autonomous machines, and gaming devices, such as Ambarella, Inc., AMD, Broadcom, Intel, Qualcomm Incorporated, Renesas Electronics Corporation, and Samsung, or companies with internal teams designing SoC products for their own products and services, such as Tesla, Inc.; and\n• networking products consisting of switches, network adapters (including DPUs), and cable solutions (including optical modules) include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc., Hewlett Packard Enterprise Company, Huawei, Intel, Lumentum Holdings"
+    }
+  ],
+  "answer": "The evidence does not explicitly state which companies list Qualcomm as a rival. The evidence shows Qualcomm is mentioned as a competitor in E2 (Intel annual report) where it is listed among companies that design processors based on the ARM architecture, but the question asks which companies list Qualcomm as a rival. The evidence does not provide a list of companies that identify Qualcomm as a rival.",
+  "draft_answer": "The evidence does not explicitly state which companies list Qualcomm as a rival. The evidence shows Qualcomm is mentioned as a competitor in E2 (Intel annual report) where it is listed among companies that design processors based on the ARM architecture, but the question asks which companies list Qualcomm as a rival. The evidence does not provide a list of companies that identify Qualcomm as a rival.",
+  "facts": [],
+  "inferences": [],
+  "missing": [
+    "Which companies list Qualcomm as a rival"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3104,
+    "output": 112
+  },
+  "latency": {
+    "retrieval_s": 0.021,
+    "generation_s": 4.509,
+    "total_s": 4.53
+  }
+}

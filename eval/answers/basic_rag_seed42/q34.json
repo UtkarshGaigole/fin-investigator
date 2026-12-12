@@ -1,0 +1,127 @@
+{
+  "query_id": "q34",
+  "question": "intel R&D spend Q3 2026",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 34146,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "costs due to an increased mix of premium products sold in Q3 2026. Gross profit also benefited from $328 million of lower period charges as a result of lower costs associated with our Intel 3 and Intel 4 process nodes, partially offset by higher inventory-related charges recognized in Q3 2026 as we aligned client product mix with customer demand.\nYTD 2026 vs. YTD 2025\nOur consolidated gross profit in YTD 2026 increased by $5.5 billion, or 41%, compared to YTD 2025, driven by $2.9 billion of higher product profit in YTD 2026, primarily resulting from higher revenue, partially offset by higher unit costs due to an increased mix of premium products sold in YTD 2026. Gross profit also benefited from $2.6 billion of lower period charges including lower costs associated with our Intel 3, Intel 4 and Intel 7 process nodes, the absence in YTD 2026 of $797 million of non-cash asset impairment and accelerated depreciation charges we recognized in Q2 2025 related to certain manufacturing assets that were determined at such time to have no remaining operational use, and lower inventory-related charges driven by the sell-through of inventory with lower of cost or net realizable value reserves during the early ramp of our Intel 18A process node.\nMD&A | 39\nTable of Contents\nConsolidated R&D and MG&A Expenses\nTotal R&D and MG&A expenses were $4.5 billion for Q3 2026, up 4% from Q3 2025, and $13.5 billion for YTD 2026, down 4% from YTD 2025. These expenses represent 27.4%"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 34570,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-10-29",
+      "location": "section not recorded",
+      "source": "0000050863-26-000188",
+      "text": "EX-99.1\n2\nq326earningsrelease.htm\nEX-99.1\nDocument\nExhibit 99.1\nIntel Corporation\n2200 Mission College Blvd.\nSanta Clara, CA 95054-1549\nNews Release\nIntel Reports Third-Quarter 2026 Financial Results\nNews Summary\n▪ Third-quarter revenue was $16.5 billion, up 21% year-over-year (YoY).\n▪ Third-quarter earnings per share (EPS) attributable to Intel was $0.60; non-GAAP EPS attributable to Intel was $0.52.\n▪ Forecasting fourth-quarter 2026 revenue of $15.0 billion to $16.0 billion; forecasting fourth-quarter EPS attributable to Intel of $0.10 and non-GAAP EPS attributable to Intel of $0.25.\nSANTA CLARA, Calif., October 29, 2026 – Intel Corporation today reported third-quarter 2026 financial results.\n“Our Q3 results demonstrate improving execution, meaningful progress expanding supply and continued advancement of our process technology,” said Lip-Bu Tan, Intel CEO. “Despite near-term headwinds across the PC industry, demand for our CPUs remains robust, reinforcing our confidence in the long-term growth opportunities for our business. Our immediate priority is to unlock additional supply to meet extraordinary demand for our Xeon family, while strengthening our product portfolio and roadmap. We are moving with urgency and focus to capitalize on these opportunities to deliver sustainable growth and long-term shareholder value.”\n“We delivered another solid quarter. Revenue, gross margin and earnings per share exceeded guidance, including our strongest data center revenue growth in 15 years,” said David Zinsner, Intel CFO. “Looking ahead, we see the PC slowdown continuing at least through the first half of next year, but we remain optimistic about the opportunities across our broader portfolio, and we will continue making disciplined investments"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 37073,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 29",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "from 2024.\n2024 vs. 2023\nRevenue was $17.3 billion in 2024, down $1.2 billion from 2023. Intersegment revenue was $17.2 billion, down $799 million from 2023,\nprimarily due to lower intersegment ASPs, lower back-end services revenue, and higher intersegment credits, partially offset by higher\nintersegment revenue due to higher wafer volume primarily from Intel 3, Intel 4 and Intel 7 products. External revenue was $159 million,\ndown $388 million from 2023, primarily due to lower traditional packaging services.\nSegment Operating Loss Summary\n2025 vs. 2024\nOperating loss was $10.3 billion in 2025, compared to an operating loss of $13.3 billion in 2024, primarily due to a reduction in asset\nimpairments and accelerated depreciation charges. In 2025, we incurred $950 million of asset impairments and accelerated depreciation\ncharges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash\nimpairments and accelerated depreciation charges recognized in 2024 that were primarily related to manufacturing assets for our Intel 7\nprocess node. Additionaly, 2025 benefited from $1.2 billion of lower operating expenses, primarily due to lower payroll-related\nexpenditures as a result of headcount reductions taken under the 2025 and 2024 Restructuring Plans and the effects of various other\ncost-reduction measures. These favorable 2025 impacts were partially offset by $849 million of higher 2025 intersegment inventory\nreserves related to lower of cost or net realizable value charges for products manufactured on the early ramp of our Intel 18A process\nnode.\n2024 vs. 2023\nOperating loss was $13.3"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 34147,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "early ramp of our Intel 18A process node.\nMD&A | 39\nTable of Contents\nConsolidated R&D and MG&A Expenses\nTotal R&D and MG&A expenses were $4.5 billion for Q3 2026, up 4% from Q3 2025, and $13.5 billion for YTD 2026, down 4% from YTD 2025. These expenses represent 27.4% and 31.9% of revenue for Q3 2026 and Q3 2025, respectively, and 29.2% and 35.7% of revenue for YTD 2026 and YTD 2025, respectively. In support of our strategy, as described in our 2025 Form 10-K, we continue to make investments to advance our product and process technology roadmaps. As a result of our 2025 and 2024 Restructuring Plans and related cost-reduction measures and the deconsolidation of Altera in Q3 2025, we expect total R&D and MG&A expenses to decrease in 2026 relative to recent historical periods.\nResearch and Development $B | Marketing, General, and Administrative $B\n(Percentages in chart indicate operating expenses as a percentage of total revenue)\nResearch and Development\nQ3 2026 vs. Q3 2025\nR&D expenses were $259 million, or 8%, higher in Q3 2026 as compared to Q3 2025, driven by investments in our process technology and products and higher incentive-based cash compensation in Q3 2026, partially offset by lower expenses in Q3 2026 as a result of the Q3 2025 deconsolidation of Altera.\nYTD 2026 vs. YTD 2025\nR&D expenses were $322 million, or 3%, lower in YTD 2026 as compared to YTD 2025, driven by the effects of various cost-reduction measures and lower expenses"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 34136,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "was $6.7 billion in Q3 2026, up $2.5 billion from Q3 2025. Intersegment revenue was $6.3 billion in Q3 2026, up $2.1 billion from Q3 2025, driven by higher wafer volumes from Intel 18A, Intel 3 and Intel 4 process nodes, which carry higher ASPs relative to predecessor process nodes and higher intersegment back-end services revenue. External revenue was $411 million in Q3 2026, up $379 million from Q3 2025, primarily due to revenue recognized under a non-recurring foundry contract.\nYTD 2026 vs. YTD 2025\nRevenue was $17.9 billion in YTD 2026, up $4.6 billion from YTD 2025. Intersegment revenue was $17.0 billion in YTD 2026, up $3.8 billion from YTD 2025, driven by higher wafer volumes from Intel 18A, Intel 3 and Intel 4 process nodes, which carry higher ASPs relative to predecessor process nodes and higher intersegment back-end services revenue. External revenue was $878 million in YTD 2026, up $793 million from YTD 2025, primarily due to Altera's transition to an external customer following our Q3 2025 deconsolidation of the business.\nSegment Operating Loss Summary\nQ3 2026 vs. Q3 2025\nOperating loss was $1.9 billion in Q3 2026 compared to an operating loss of $2.3 billion in Q3 2025, driven by $793 million of lower period charges in Q3 2026, including lower costs associated with our Intel 3 and Intel 4 process nodes and the sell-through of inventory with lower of cost or net realizable value intersegment reserves during the early ramp of our Intel 18A process node."
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 34122,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "our Intel products roadmap and design wins with potential significant external customers.\nThe design, development and manufacturing of leading-edge nodes is risky and capital-intensive, and it takes years for capital investments to yield a return. We remain committed to maintaining a disciplined approach of investing capital in future node development and new or upgraded manufacturing facilities only where we have a clear line of sight to an acceptable return on that capital.\nMarket Trends\nIn Q3 2026 and YTD 2026, demand for our data center products remained strong amid continued investments in AI infrastructure. We expect strong demand to continue into Q4 2026 and beyond. In the client market, demand for our products declined in Q3 2026 as compared to the first half of 2026 due to industry-wide impacts from higher component prices, particularly memory, constrained IT budgets and tighter inventory management. We expect these trends to worsen in Q4 2026 and persist in 2027.\nIndustry Supply Constraints\nIn Q3 2026 and YTD 2026, our results of operations were impacted by industry-wide supply constraints of substrates, memory and other critical components. Among other things, these constraints impacted our availability of product to meet demand, particularly for our data center CPUs that rely upon substrates for the advanced packaging utilized in their manufacture. Other parts of the market, especially those that are more price-sensitive such as the client markets, have seen demand impacted adversely by high memory prices as a result of memory supply constraints. During Q3 2026, customer demand for"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 34659,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-01-22",
+      "location": "section not recorded",
+      "source": "0000050863-26-000009",
+      "text": "2025 1 | vs. Q4 2024 | 2025 1 | vs. 2024\nIntel Products:\nClient Computing Group (CCG) | $8.2 billion | down | 7% | $32.2 billion | down | 3%\nData Center and AI (DCAI) | 4.7 billion | up | 9% | 16.9 billion | up | 5%\nTotal Intel Products revenue | 12.9 billion | down | 1% | 49.1 billion | down | 1%\nIntel Foundry | 4.5 billion | up | 4% | 17.8 billion | up | 3%\nAll other | 0.6 billion | down | 48% | 3.6 billion | down | 1%\nIntersegment eliminations | (4.3) billion | (17.7) billion\nTotal net revenue | $13.7 billion | down | 4% | $52.9 billion | flat\n1 Operating segment revenues include intersegment transactions and are presented as actual and rounded; as a result, totals may not sum.\nIntel/Page 3\nBusiness Highlights\n▪ Intel unveiled the Intel® Core™ Ultra Series 3 processor family, the company's first AI PC platform built on the Intel 18A process technology, designed and manufactured in the United States. Intel Core Ultra Series 3 is expected to power more than 200 designs from leading, global original equipment manufacturers, spanning premium to mainstream laptops, gaming handhelds, robotics, and industrial edge devices. Intel Core Ultra Series 3 is expected to be the most broadly adopted and globally available AI PC platform Intel has ever delivered.\n▪ Intel and Cisco announced a collaboration on an integrated platform for distributed AI workloads. Powered"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 34571,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-10-29",
+      "location": "section not recorded",
+      "source": "0000050863-26-000188",
+      "text": "including our strongest data center revenue growth in 15 years,” said David Zinsner, Intel CFO. “Looking ahead, we see the PC slowdown continuing at least through the first half of next year, but we remain optimistic about the opportunities across our broader portfolio, and we will continue making disciplined investments in capacity and working capital to increase supply and support future growth.”\nQ3 2026 Financial Results\nGAAP | Non-GAAP\nQ3 2026 | Q3 2025 | vs. Q3 2025 | Q3 2026 | Q3 2025 | vs. Q3 2025\nRevenue ($B) | $16.5 | $13.7 | up 21%\nGross margin | 43.0% | 38.2% | up 4.8 ppts | 44.1% | 40.0% | up 4.1 ppts\nR&D and MG&A ($B) | $4.5 | $4.4 | up 4% | $4.1 | $3.9 | up 3%\nOperating margin | 15.3% | 5.0% | up 10.3 ppts | 19.6% | 11.2% | up 8.4 ppts\nTax rate | 11.6% | 6.6% | up 5 ppts | 11.0% | 12.0% | down 1 ppt\nNet income attributable to Intel ($B) | $3.3 | $4.1 | down 18% | $2.8 | $1.0 | up 169%\nEarnings per share attributable to Intel—diluted | $0.60 | $0.90 | down 33% | $0.52 | $0.23 | up 126%\nFull reconciliations between GAAP and non-GAAP measures are provided below.\nIn the third quarter, the company generated $5.1 billion in cash from operations.\nIntel/Page 2\nBusiness Unit Summary\nBusiness Unit Revenue and Trends (In Billions) | Q3 2026 1 | vs."
+    }
+  ],
+  "answer": "The question asks for Intel's R&D spend in Q3 2026. Looking at the evidence, I need to find the specific R&D spend figure for Q3 2026.",
+  "draft_answer": "The question asks for Intel's R&D spend in Q3 2026. Looking at the evidence, I need to find the specific R&D spend figure for Q3 2026.",
+  "facts": [],
+  "inferences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4001,
+    "output": 68
+  },
+  "latency": {
+    "retrieval_s": 0.03,
+    "generation_s": 4.56,
+    "total_s": 4.59
+  }
+}

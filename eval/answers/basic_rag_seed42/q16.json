@@ -1,0 +1,166 @@
+{
+  "query_id": "q16",
+  "question": "Compare NVIDIA's and AMD's revenue in their most recent quarters.",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 33198,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-08-26",
+      "location": "section not recorded",
+      "source": "0001045810-26-000073",
+      "text": "75.0% | 75.0% | 72.5% | — | 2.5 pts\nOperating expenses | $8,232 | $7,449 | $5,361 | 11% | 54%\nOperating income | $63,956 | $53,783 | $28,541 | 19% | 124%\nNet income | $53,954 | $45,548 | $24,763 | 18% | 118%\nDiluted earnings per share | $2.22 | $1.87 | $1.01 | 19% | 120%\nOutlook\nNVIDIA’s outlook for the third quarter of fiscal 2027 is as follows:\n• Revenue is expected to be $108.0 billion, plus or minus 2%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook.\n• GAAP and non-GAAP gross margins are expected to be 74.0%, plus or minus 50 basis points.\n• GAAP and non-GAAP operating expenses are expected to be approximately $9.2 billion and $9.0 billion, respectively.\nFor the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA’s tax environment.\nHighlights\nData Center\n• Second-quarter revenue was $89.0 billion, up 18% from the previous quarter and up 117% from a year ago.\n• Announced the NVIDIA Vera Rubin platform is ramping into full production with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius.\n• Revealed that NVIDIA Spectrum™-6 switch systems — supporting both pluggable and co-packaged optics as part of the NVIDIA Vera Rubin platform — are arriving across the world’s gigascale AI factories.\n• Unveiled NVIDIA Vera, the first"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 36070,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-05-05",
+      "location": "section not recorded",
+      "source": "0000002488-26-000072",
+      "text": "Financial Results\nQ1'26 | Q1'25 | Y/Y | Q4'25 | Q/Q\nRevenue ($M) | $10,253 | $7,438 | Up 38% | $10,270 | Flat\nGross profit ($M) | $5,685 | $3,992 | Up 42% | $5,855 | Down 3%\nGross margin | 55% | 54% | Up 1 ppt | 57% | Down 2 ppts\nOperating expenses ($M) | $3,145 | $2,213 | Up 42% | $3,001 | Up 5%\nOperating income ($M) | $2,540 | $1,779 | Up 43% | $2,854 | Down 11%\nOperating margin | 25% | 24% | Up 1 ppt | 28% | Down 3 ppts\nNet income ($M) | $2,265 | $1,566 | Up 45% | $2,519 | Down 10%\nDiluted earnings per share | $1.37 | $0.96 | Up 43% | $1.53 | Down 10%\nSegment Summary\n• Data Center segment revenue was $5.8 billion, up 57% year-over-year, driven by strong demand for AMD EPYC™ processors and the continued ramp of AMD Instinct™ GPU shipments.\n• Client and Gaming segment revenue was $3.6 billion, up 23% year-over-year. Client business revenue was $2.9 billion, up 26% year-over-year, primarily driven by strong demand for leadership AMD Ryzen™ processors and continued market share gains. Gaming business revenue was $720 million, up 11% year-over-year, driven by solid demand for AMD Radeon™ GPUs partially offset by lower semi-custom revenue.\n• Embedded segment revenue was $873 million, up 6% year-over-year, as demand strengthened across several end markets.\nRecent PR Highlights\n• AMD expanded its data center offerings and deepened"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33218,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-05-20",
+      "location": "section not recorded",
+      "source": "0001045810-26-000051",
+      "text": "| 14.2 pts\nOperating expenses | $7,449 | $6,666 | $4,993 | 12% | 49%\nOperating income | $53,783 | $44,474 | $21,801 | 21% | 147%\nNet income | $45,548 | $38,969 | $19,094 | 17% | 139%\nDiluted earnings per share | $1.87 | $1.59 | $0.78 | 18% | 140%\nOutlook\nNVIDIA’s outlook for the second quarter of fiscal 2027 is as follows:\n• Revenue is expected to be $91.0 billion, plus or minus 2%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook.\n• GAAP and non-GAAP gross margins are expected to be 74.9% and 75.0%, respectively, plus or minus 50 basis points.\n• GAAP and non-GAAP operating expenses are expected to be approximately $8.5 billion and $8.3 billion, respectively.\nFor the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA’s tax environment.\nHighlights\nData Center\n• First-quarter revenue was a record $75.2 billion, up 21% from the previous quarter and up 92% from a year ago.\n• Announced the NVIDIA Vera Rubin platform, including the NVIDIA Vera CPU, the world’s first processor purpose-built for agentic AI, and NVIDIA BlueField®-4 STX, accelerated storage infrastructure for agentic AI factories.\n• Entered production with NVIDIA Dynamo 1.0, open source software that boosts generative and agentic inference on NVIDIA Blackwell GPUs by up to 7x, with widespread global adoption.\n• Announced NVIDIA NemoClaw™ for the OpenClaw agent"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33196,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-08-26",
+      "location": "section not recorded",
+      "source": "0001045810-26-000073",
+      "text": "EX-99.1\n2\nq2fy27pr.htm\nEX-99.1\nDocument\nNVIDIA Announces Financial Results for Second Quarter Fiscal 2027\n• Revenue of $96.2 billion, up 106% from a year ago\n• Data Center revenue of $89.0 billion, up 117% from a year ago\nSANTA CLARA, Calif.—Aug. 26, 2026―NVIDIA (NASDAQ: NVDA) today reported revenue for the second quarter ended July 26, 2026, of $96.2 billion, up 18% from the previous quarter and up 106% from a year ago. For the quarter, GAAP and non-GAAP gross margins were both 75.0%. GAAP and non-GAAP earnings per diluted share were $2.46 and $2.22, respectively.\n“AI has reached its inflection point. It’s doing useful work. Its tokens are productive and profitable. Now, compute is revenue,” said Jensen Huang, founder and CEO of NVIDIA. “And demand is accelerating. This time last year, one lab alone was driving the buildout; today, we have a golden age of new AI labs and startups, multiple frontier labs scaling in parallel, a thriving open-model ecosystem and physical AI coming online — with strong momentum across the U.S. and around the world. The AI infrastructure buildout is at full steam. Vera Rubin, now in full production, was built to power exactly this moment.”\nDuring the second quarter of fiscal 2027, NVIDIA returned approximately $26.0 billion to shareholders in the form of shares repurchased and cash dividends. As of the end of the second quarter, the company had approximately $99.0 billion remaining under its share repurchase authorization.\nNVIDIA will pay its next quarterly cash dividend of $0.25"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 36014,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-11-03",
+      "location": "section not recorded",
+      "source": "0000002488-26-000188",
+      "text": "$0.75 | Up 95% | $1.38 | Up 6%\nNon-GAAP(*) Quarterly Financial Results\nQ3'26 | Q3'25 | Y/Y | Q2'26 | Q/Q\nRevenue ($M) | $13,377 | $9,246 | Up 45% | $11,536 | Up 16%\nGross profit ($M) | $7,483 | $4,992 | Up 50% | $6,488 | Up 15%\nGross margin | 56% | 54% | Up 2 ppts | 56% | Flat\nOperating expenses ($M) | $3,560 | $2,754 | Up 29% | $3,394 | Up 5%\nOperating income ($M) | $3,923 | $2,238 | Up 75% | $3,094 | Up 27%\nOperating margin | 29% | 24% | Up 5 ppts | 27% | Up 2 ppts\nNet income ($M) | $3,471 | $1,965 | Up 77% | $2,760 | Up 26%\nDiluted earnings per share | $2.09 | $1.20 | Up 74% | $1.66 | Up 26%\nSegment Summary\n• Data Center segment revenue was a record $8.5 billion, up 97% year-over-year, driven by strong demand for AMD EPYC™ processors and the launch of AMD Instinct™ MI450 Series GPUs.\n• Client and Gaming segment revenue was $3.7 billion, down 8% year-over-year. Client business revenue was $2.9 billion, up 7% year-over-year, driven by sales of AMD Ryzen™ mobile processors. Gaming business revenue was $773 million, down 40% year-over-year, due to lower semi-custom and graphics revenue.\n• Embedded segment revenue was $1.1 billion, up 29% year-over-year, led by growth in aerospace and defense, automotive, communications and industrial end markets.\nRecent Highlights\n• AMD solutions and software are"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 33215,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-05-20",
+      "location": "section not recorded",
+      "source": "0001045810-26-000051",
+      "text": "EX-99.1\n2\nq1fy27pr.htm\nEX-99.1\nDocument\nNVIDIA Announces Financial Results for First Quarter Fiscal 2027\n• Record revenue of $81.6 billion, up 85% from a year ago\n• Record Data Center revenue of $75.2 billion, up 92% from a year ago\n• NVIDIA announces $80.0 billion additional share repurchase authorization and increases its quarterly cash dividend from $0.01 per share to $0.25 per share\nSANTA CLARA, Calif.—May 20, 2026―NVIDIA (NASDAQ: NVDA) today reported record revenue for the first quarter ended April 26, 2026, of $81.6 billion, up 20% from the previous quarter and up 85% from a year ago.\nFor the quarter, GAAP and non-GAAP gross margins were 74.9% and 75.0%, respectively.\nFor the quarter, GAAP and non-GAAP earnings per diluted share were $2.39 and $1.87, respectively.\n“The buildout of AI factories — the largest infrastructure expansion in human history — is accelerating at extraordinary speed,” said Jensen Huang, founder and CEO of NVIDIA. “Agentic AI has arrived, doing productive work, generating real value and scaling rapidly across companies and industries. NVIDIA is uniquely positioned at the center of this transformation as the only platform that runs in every cloud, powers every frontier and open source model, and scales everywhere AI is produced — from hyperscale data centers to the edge.”\nDuring the first quarter of fiscal 2027, NVIDIA returned a record level of approximately $20.0 billion to shareholders in the form of shares repurchased and cash dividends. As of the end of the first quarter, the company had $38.5 billion"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 36861,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 5. Market for Registrant's Common Equity, Related Stockholder Matters and Issuer Purchases of",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "1/30/2022 1/29/2023 1/28/2024 1/26/2025 1/25/2026\nNVIDIA Corporation S&P 500 Nasdaq 100\n*$100 invested on 1/31/2021 in stock and in indices, including reinvestment of dividends.\nSource: FactSet financial data and analytics.\n1/31/2021 1/30/2022 1/29/2023 1/28/2024 1/26/2025 1/25/2026\nNVIDIA Corporation $ 100.00 $ 175.98 $ 157.05 $ 470.88 $ 1,100.68 $ 1,448.75\nS&P 500 $ 100.00 $ 121.00 $ 112.98 $ 137.98 $ 174.50 $ 200.33\nNasdaq 100 $ 100.00 $ 112.60 $ 95.60 $ 138.07 $ 173.95 $ 206.01\nItem 6. [Reserved]\n35\nItem 7. Management's Discussion and Analysis of Financial Condition and Results of Operations\nThe following discussion and analysis of our financial condition and results of operations should be read in conjunction\nwith “Item 1A. Risk Factors,” our Consolidated Financial Statements and related Notes thereto, as well as other cautionary\nstatements and risks described elsewhere in this Annual Report on Form 10-K, before deciding to purchase, hold, or sell\nshares of our common stock.\nOverview\nOur Company and Our Businesses\nNVIDIA pioneered accelerated computing to help solve the most challenging computational problems. Since our original\nfocus on PC graphics, we have expanded to several other large and important computationally intensive fields. Fueled by\nthe sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU\narchitecture to create platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twin\napplications. NVIDIA is now a data center scale AI infrastructure company reshaping all industries.\nOur two operating segments are \"Compute &"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 32873,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-07-26",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000075",
+      "text": "| $90,805\nRevenue from sales to customers headquartered outside of the United States accounted for 38% and 30% of total revenue for the second quarter and first half of fiscal year 2027, respectively, and 30% and 35% of total revenue for the second quarter and first half of fiscal year 2026, respectively.\nWe refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, AI model makers, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, AI clouds, AI model makers, enterprises, and public sector entities. Our revenue is concentrated among a limited number of direct and indirect customers and this trend may continue.\nFor the second quarter of fiscal year 2027, one direct customer represented 16% of total revenue, which was primarily attributable to the Compute & Networking segment. For the first half of fiscal year 2027, three direct customers represented 16%, 15%, and 13% of total revenue, all of which was primarily attributable to the Compute & Networking segment.\nFor the second quarter of fiscal year 2026, two direct customers represented 23% and 16% of total revenue, all of which was primarily attributable to the Compute & Networking segment. For the first half of fiscal year 2026, two direct customers represented 20% and 15% of total revenue, all of which was primarily"
+    }
+  ],
+  "answer": "NVIDIA reported $96.2 billion revenue for Q2 fiscal 2027 (ended July 26, 2026), while AMD reported $13,377 million revenue for Q3 fiscal 2026 (ended September 26, 2026). The most recent quarters for both companies are Q2 fiscal 2027 for NVIDIA and Q3 fiscal 2026 for AMD, with NVIDIA's revenue being approximately 7 times higher than AMD's.",
+  "draft_answer": "NVIDIA reported $96.2 billion revenue for Q2 fiscal 2027 (ended July 26, 2026), while AMD reported $13,377 million revenue for Q3 fiscal 2026 (ended September 26, 2026). The most recent quarters for both companies are Q2 fiscal 2027 for NVIDIA and Q3 fiscal 2026 for AMD, with NVIDIA's revenue being approximately 7 times higher than AMD's.",
+  "facts": [
+    {
+      "text": "NVIDIA reported $96.2 billion revenue for Q2 fiscal 2027 (ended July 26, 2026)",
+      "type": "fact",
+      "evidence": [
+        "E4"
+      ],
+      "sources": [
+        "NVDA 8-K, period 2026-08-26, section not recorded, 0001045810-26-000073"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "AMD reported $13,377 million revenue for Q3 fiscal 2026 (ended September 26, 2026)",
+      "type": "fact",
+      "evidence": [
+        "E5"
+      ],
+      "sources": [
+        "AMD 8-K, period 2026-11-03, section not recorded, 0000002488-26-000188"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [
+    {
+      "text": "NVIDIA's Q2 fiscal 2027 revenue ($96.2 billion) is approximately 7 times AMD's Q3 fiscal 2026 revenue ($13,377 million)",
+      "type": "inference",
+      "evidence": [
+        "E4",
+        "E5"
+      ],
+      "sources": [
+        "NVDA 8-K, period 2026-08-26, section not recorded, 0001045810-26-000073",
+        "AMD 8-K, period 2026-11-03, section not recorded, 0000002488-26-000188"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "missing": [
+    "The most recent quarters for both companies are Q2 fiscal 2027 for NVIDIA and Q3 fiscal 2026 for AMD"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4248,
+    "output": 361
+  },
+  "latency": {
+    "retrieval_s": 0.022,
+    "generation_s": 7.897,
+    "total_s": 7.92
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "query_id": "q03",
+  "question": "What percentage of Apple's 2026 total net sales came through 'indirect distribution channels'?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30292,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 1. Business",
+      "source": "0000320193-26-000026",
+      "text": "and Distribution\nThe Company’s customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets. The Company sells its products and resells third-party products in most of its major markets directly to customers through its retail and online stores and its direct sales force. The Company sells its services in the same markets through its various service platforms. The Company also employs a variety of indirect distribution channels, such as third-party cellular network carriers and other resellers, for the sale of its products and certain of its services. During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales.\nCompetition\nThe markets for the Company’s products and services are highly competitive and are characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses. The markets in which the Company competes are further defined by frequent introduction of new products, services and technologies, including artificial intelligence technologies, short product life cycles, evolving industry standards, and rapid adoption of technological advancements. Many of the Company’s competitors seek to compete primarily through aggressive pricing and very low cost structures, and by imitating the Company’s products and infringing on its intellectual property.\nApple Inc. | 2026 Form 10-K | 2\nThe Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies. The Company designs and develops"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 30380,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000026",
+      "text": "| —% | 35,686 | (4)% | 37,005\nServices (1) | 123,301 | 13% | 109,158 | 14% | 96,169\nTotal net sales | $478,834 | 15% | $416,161 | 6% | $391,035\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\niPhone\niPhone net sales increased during 2026 compared to 2025 due to higher net sales of Pro models.\nMac\nMac net sales increased during 2026 compared to 2025 due to higher net sales of laptops.\niPad\niPad net sales during 2026 compared to 2025 were relatively flat.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales during 2026 compared to 2025 were relatively flat.\nServices\nServices net sales increased during 2026 compared to 2025 primarily due to higher net sales from advertising and cloud services.\nApple Inc. | 2026 Form 10-K | 26\nGross Margin\nProducts and Services gross margin and gross margin percentage for 2026, 2025 and 2024 were as follows (dollars in millions):\n2026 | 2025 | 2024\nGross margin:\nProducts | $139,659 | $112,887 | $109,633\nServices | 93,943 | 82,314 | 71,050\nTotal gross margin | $233,602 | $195,201 | $180,683\nGross margin percentage:\nProducts | 39.3% | 36.8% | 37.2%\nServices | 76.2% | 75.4% | 73.9%\nTotal gross margin percentage | 48.8% | 46.9% | 46.2%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30544,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-25-000079",
+      "text": "and Accessories | 35,686 | (4)% | 37,005 | (7)% | 39,845\nServices (1) | 109,158 | 14% | 96,169 | 13% | 85,200\nTotal net sales | $416,161 | 6% | $391,035 | 2% | $383,285\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\niPhone\niPhone net sales increased during 2025 compared to 2024 due to higher net sales of Pro models.\nMac\nMac net sales increased during 2025 compared to 2024 primarily due to higher net sales of laptops and desktops.\niPad\niPad net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPad Air, iPad mini and iPad, partially offset by lower net sales of iPad Pro.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during 2025 compared to 2024 primarily due to lower net sales of Accessories and Wearables.\nServices\nServices net sales increased during 2025 compared to 2024 primarily due to higher net sales from advertising, the App Store and cloud services.\nApple Inc. | 2025 Form 10-K | 23\nGross Margin\nProducts and Services gross margin and gross margin percentage for 2025, 2024 and 2023 were as follows (dollars in millions):\n2025 | 2024 | 2023\nGross margin:\nProducts | $112,887 | $109,633 | $108,803\nServices | 82,314 | 71,050 | 60,345\nTotal gross margin | $195,201 | $180,683 | $169,148\nGross margin percentage:\nProducts | 36.8% | 37.2% | 36.5%\nServices | 75.4% |"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 30733,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000013",
+      "text": "during the second quarter of 2026 compared to the second quarter of 2025 primarily due to higher net sales of Accessories and Wearables. Year-over-year Wearables, Home and Accessories net sales during the first six months of 2026 were relatively flat.\nServices\nServices net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to higher net sales from advertising, the App Store® and cloud services.\nApple Inc. | Q2 2026 Form 10-Q | 15\nGross Margin\nProducts and Services gross margin and gross margin percentage for the three- and six-month periods ended March 28, 2026 and March 29, 2025, were as follows (dollars in millions):\nThree Months Ended | Six Months Ended\nMarch 28, 2026 | March 29, 2025 | March 28, 2026 | March 29, 2025\nGross margin:\nProducts | $31,029 | $24,684 | $77,294 | $63,197\nServices | 23,752 | 20,183 | 46,718 | 39,945\nTotal gross margin | $54,781 | $44,867 | $124,012 | $103,142\nGross margin percentage:\nProducts | 38.7% | 35.9% | 39.9% | 37.9%\nServices | 76.7% | 75.7% | 76.6% | 75.4%\nTotal gross margin percentage | 49.3% | 47.1% | 48.6% | 47.0%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to a different mix of products and strength in foreign currencies relative to the U.S. dollar, partially offset"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30473,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 1. Business",
+      "source": "0000320193-25-000079",
+      "text": "in most of its major markets directly to customers through its retail and online stores and its direct sales force. The Company sells its services in the same markets through its various service platforms. The Company also employs a variety of indirect distribution channels, such as third-party cellular network carriers and other resellers, for the sale of its products and certain of its services. During 2025, the Company’s net sales through its direct and indirect distribution channels accounted for 40% and 60%, respectively, of total net sales.\nCompetition\nThe markets for the Company’s products and services are highly competitive and are characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses. The markets in which the Company competes are further defined by frequent introduction of new products and services, short product life cycles, evolving industry standards, and rapid adoption of technological advancements by competitors. Many of the Company’s competitors seek to compete primarily through aggressive pricing and very low cost structures, and by imitating the Company’s products and infringing on its intellectual property.\nApple Inc. | 2025 Form 10-K | 2\nThe Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies to the marketplace. The Company designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services. Principal competitive factors important to the"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 30404,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-26-000026",
+      "text": "or has the responsibility for ensuring acceptability of the product. For third-party applications sold through the App Store, the Company does not obtain control of the product before transferring it to the customer. Therefore, the Company accounts for all third-party application–related sales on a net basis by recognizing in Services net sales only the commission it retains.\nApple Inc. | 2026 Form 10-K | 38\nThe following table shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for 2026, 2025 and 2024 (in millions):\n2026 | 2025 | 2024\niPhone | $254,098 | $209,586 | $201,183\nMac | 37,929 | 33,708 | 29,984\niPad | 27,929 | 28,023 | 26,694\nWearables, Home and Accessories | 35,577 | 35,686 | 37,005\nServices (1) | 123,301 | 109,158 | 96,169\nTotal net sales | $478,834 | $416,161 | $391,035\nPortion of total net sales that was included in deferred revenue as of the beginning of the period | $8,717 | $8,229 | $7,728\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\nThe Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment (refer to Note 14, “Segment Information and Geographic Data”) for 2026, 2025 and 2024, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales. In addition, in 2026, Services revenue represented a moderately lower proportion of net sales in Greater"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 30797,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000006",
+      "text": "during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and Services.\nApple Inc. | Q1 2026 Form 10-Q | 14\nProducts and Services Performance\nThe following table shows net sales by category for the three months ended December 27, 2025 and December 28, 2024 (dollars in millions):\nThree Months Ended\nDecember 27, 2025 | December 28, 2024 | Change\niPhone | $85,269 | $69,138 | 23%\nMac | 8,386 | 8,987 | (7)%\niPad | 8,595 | 8,088 | 6%\nWearables, Home and Accessories | 11,493 | 11,747 | (2)%\nServices | 30,013 | 26,340 | 14%\nTotal net sales | $143,756 | $124,300 | 16%\niPhone\niPhone net sales increased during the first quarter of 2026 compared to the same quarter in 2025 due to higher net sales of Pro models.\nMac\nMac net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of laptops and desktops.\niPad\niPad net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPad and iPad Pro, partially offset by lower net sales of iPad mini®.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of Wearables.\nServices\nServices net sales increased during the first"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 37492,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "annual report PDF",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "AAPL_FY2026_10K.pdf",
+      "text": "shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for\n2026, 2025 and 2024 (in millions):\n2026 2025 2024\niPhone $ 254,098 $ 209,586 $ 201,183\nMac 37,929 33,708 29,984\niPad 27,929 28,023 26,694\nWearables, Home and Accessories 35,577 35,686 37,005\nServices (1) 123,301 109,158 96,169\nTotal net sales $ 478,834 $ 416,161 $ 391,035\nPortion of total net sales that was included in deferred revenue as of the\nbeginning of the period $ 8,717 $ 8,229 $ 7,728\n(1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\nThe Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment\n(refer to Note 14, “Segment Information and Geographic Data”) for 2026, 2025 and 2024, except in Greater China, where iPhone\nrevenue represented a moderately higher proportion of net sales. In addition, in 2026, Services revenue represented a\nmoderately lower proportion of net sales in Greater China.\nAs of September 26, 2026 and September 27, 2025, the Company had total deferred revenue of $14.8 billion and $13.7 billion,\nrespectively. As of September 26, 2026, the Company expects 65% of total deferred revenue to be realized in less than a year,\n22% within one-to-two years, 11% within two-to-three years and 2% in greater than three years.\nNote 3 – Earnings Per Share\nThe following table shows the computation of basic and diluted earnings per share for 2026, 2025"
+    }
+  ],
+  "answer": "The evidence states that during 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales [E1].",
+  "draft_answer": "The evidence states that during 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales [E1].",
+  "facts": [
+    {
+      "text": "During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "AAPL 10-K, period 2026-09-26, Item 1. Business, 0000320193-26-000026"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4265,
+    "output": 119
+  },
+  "latency": {
+    "retrieval_s": 0.025,
+    "generation_s": 5.077,
+    "total_s": 5.103
+  }
+}

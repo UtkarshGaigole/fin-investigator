@@ -1,0 +1,157 @@
+{
+  "query_id": "q42",
+  "question": "Has NVIDIA's cumulative R&D since late January 2026 already exceeded what it spent on R&D in the year before?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 33216,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-05-20",
+      "location": "section not recorded",
+      "source": "0001045810-26-000051",
+      "text": "is produced — from hyperscale data centers to the edge.”\nDuring the first quarter of fiscal 2027, NVIDIA returned a record level of approximately $20.0 billion to shareholders in the form of shares repurchased and cash dividends. As of the end of the first quarter, the company had $38.5 billion remaining under its share repurchase authorization. On May 18, 2026, the Board of Directors approved an additional $80.0 billion to the Company’s share repurchase authorization, without expiration. NVIDIA is increasing its quarterly cash dividend from $0.01 per share to $0.25 per share of common stock, which will be paid on June 26, 2026, to all shareholders of record on June 4, 2026.\nNVIDIA is transitioning to a new reporting framework that better reflects its current and future growth drivers. NVIDIA will have two market platforms — Data Center and Edge Computing. Within Data Center, NVIDIA will report two sub-markets, Hyperscale and ACIE, which incorporates AI Clouds, Industrial and Enterprise. Hyperscale will include revenue from the public clouds and the world’s largest consumer internet companies, while ACIE addresses NVIDIA’s growth opportunity in diverse AI purpose-built data centers and AI factories across industries and countries. Edge Computing highlights data processing devices for agentic and physical AI including PCs, game consoles, workstations, AI-RAN base stations, robotics and automotive.\nUnder the previous sub-markets, Data Center compute revenue was a record $60.4 billion, up 77% from a year ago and up 18% sequentially. Data Center networking revenue was a record $14.8 billion, up 199% from"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 33232,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-02-25",
+      "location": "section not recorded",
+      "source": "0001045810-26-000019",
+      "text": "EX-99.1\n2\nq4fy26pr.htm\nEX-99.1\nDocument\nNVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026\n• Record quarterly revenue of $68.1 billion, up 20% from Q3 and up 73% from a year ago\n• Record quarterly Data Center revenue of $62.3 billion, up 22% from Q3 and up 75% from a year ago\n• Record full-year revenue of $215.9 billion, up 65%\nSANTA CLARA, Calif.—Feb. 25, 2026―NVIDIA (NASDAQ: NVDA) today reported record revenue for the fourth quarter ended January 25, 2026, of $68.1 billion, up 20% from the previous quarter and up 73% from a year ago. For fiscal 2026, revenue was $215.9 billion, up 65% from a year ago.\nFor the quarter, GAAP and non-GAAP gross margins were 75.0% and 75.2%, respectively. For fiscal 2026, GAAP and non-GAAP gross margins were 71.1% and 71.3%, respectively.\nFor the quarter, GAAP and non-GAAP earnings per diluted share were $1.76 and $1.62, respectively. For fiscal 2026, GAAP and non-GAAP earnings per diluted share were $4.90 and $4.77, respectively.\n“Computing demand is growing exponentially — the agentic AI inflection point has arrived. Grace Blackwell with NVLink is the king of inference today — delivering an order-of-magnitude lower cost per token — and Vera Rubin will extend that leadership even further,” said Jensen Huang, founder and CEO of NVIDIA. “Enterprise adoption of agents is skyrocketing. Our customers are racing to invest in AI compute — the factories powering the AI industrial revolution and their future growth.”\nDuring fiscal 2026, NVIDIA returned $41.1 billion to"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33196,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-08-26",
+      "location": "section not recorded",
+      "source": "0001045810-26-000073",
+      "text": "EX-99.1\n2\nq2fy27pr.htm\nEX-99.1\nDocument\nNVIDIA Announces Financial Results for Second Quarter Fiscal 2027\n• Revenue of $96.2 billion, up 106% from a year ago\n• Data Center revenue of $89.0 billion, up 117% from a year ago\nSANTA CLARA, Calif.—Aug. 26, 2026―NVIDIA (NASDAQ: NVDA) today reported revenue for the second quarter ended July 26, 2026, of $96.2 billion, up 18% from the previous quarter and up 106% from a year ago. For the quarter, GAAP and non-GAAP gross margins were both 75.0%. GAAP and non-GAAP earnings per diluted share were $2.46 and $2.22, respectively.\n“AI has reached its inflection point. It’s doing useful work. Its tokens are productive and profitable. Now, compute is revenue,” said Jensen Huang, founder and CEO of NVIDIA. “And demand is accelerating. This time last year, one lab alone was driving the buildout; today, we have a golden age of new AI labs and startups, multiple frontier labs scaling in parallel, a thriving open-model ecosystem and physical AI coming online — with strong momentum across the U.S. and around the world. The AI infrastructure buildout is at full steam. Vera Rubin, now in full production, was built to power exactly this moment.”\nDuring the second quarter of fiscal 2027, NVIDIA returned approximately $26.0 billion to shareholders in the form of shares repurchased and cash dividends. As of the end of the second quarter, the company had approximately $99.0 billion remaining under its share repurchase authorization.\nNVIDIA will pay its next quarterly cash dividend of $0.25"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33215,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-05-20",
+      "location": "section not recorded",
+      "source": "0001045810-26-000051",
+      "text": "EX-99.1\n2\nq1fy27pr.htm\nEX-99.1\nDocument\nNVIDIA Announces Financial Results for First Quarter Fiscal 2027\n• Record revenue of $81.6 billion, up 85% from a year ago\n• Record Data Center revenue of $75.2 billion, up 92% from a year ago\n• NVIDIA announces $80.0 billion additional share repurchase authorization and increases its quarterly cash dividend from $0.01 per share to $0.25 per share\nSANTA CLARA, Calif.—May 20, 2026―NVIDIA (NASDAQ: NVDA) today reported record revenue for the first quarter ended April 26, 2026, of $81.6 billion, up 20% from the previous quarter and up 85% from a year ago.\nFor the quarter, GAAP and non-GAAP gross margins were 74.9% and 75.0%, respectively.\nFor the quarter, GAAP and non-GAAP earnings per diluted share were $2.39 and $1.87, respectively.\n“The buildout of AI factories — the largest infrastructure expansion in human history — is accelerating at extraordinary speed,” said Jensen Huang, founder and CEO of NVIDIA. “Agentic AI has arrived, doing productive work, generating real value and scaling rapidly across companies and industries. NVIDIA is uniquely positioned at the center of this transformation as the only platform that runs in every cloud, powers every frontier and open source model, and scales everywhere AI is produced — from hyperscale data centers to the edge.”\nDuring the first quarter of fiscal 2027, NVIDIA returned a record level of approximately $20.0 billion to shareholders in the form of shares repurchased and cash dividends. As of the end of the first quarter, the company had $38.5 billion"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 36861,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 5. Market for Registrant's Common Equity, Related Stockholder Matters and Issuer Purchases of",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "1/30/2022 1/29/2023 1/28/2024 1/26/2025 1/25/2026\nNVIDIA Corporation S&P 500 Nasdaq 100\n*$100 invested on 1/31/2021 in stock and in indices, including reinvestment of dividends.\nSource: FactSet financial data and analytics.\n1/31/2021 1/30/2022 1/29/2023 1/28/2024 1/26/2025 1/25/2026\nNVIDIA Corporation $ 100.00 $ 175.98 $ 157.05 $ 470.88 $ 1,100.68 $ 1,448.75\nS&P 500 $ 100.00 $ 121.00 $ 112.98 $ 137.98 $ 174.50 $ 200.33\nNasdaq 100 $ 100.00 $ 112.60 $ 95.60 $ 138.07 $ 173.95 $ 206.01\nItem 6. [Reserved]\n35\nItem 7. Management's Discussion and Analysis of Financial Condition and Results of Operations\nThe following discussion and analysis of our financial condition and results of operations should be read in conjunction\nwith “Item 1A. Risk Factors,” our Consolidated Financial Statements and related Notes thereto, as well as other cautionary\nstatements and risks described elsewhere in this Annual Report on Form 10-K, before deciding to purchase, hold, or sell\nshares of our common stock.\nOverview\nOur Company and Our Businesses\nNVIDIA pioneered accelerated computing to help solve the most challenging computational problems. Since our original\nfocus on PC graphics, we have expanded to several other large and important computationally intensive fields. Fueled by\nthe sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU\narchitecture to create platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twin\napplications. NVIDIA is now a data center scale AI infrastructure company reshaping all industries.\nOur two operating segments are \"Compute &"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 36537,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "page 22",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "plan\n3\nBUSINESS OVERVIEW\nFiscal 2026 marked another year of strong growth for NVIDIA, with revenue surging 65% year on year to $215.9 billion\nreflecting continued momentum across our platform transitions to accelerated computing and AI. Growth was led by\nCompute & Networking, where Data Center compute revenue grew 59% driven by demand for our Blackwell platform, and\nData Center networking revenue increased 142% driven by the ramp of NVLink compute fabric for Blackwell systems, as\nwell as continued growth in Ethernet and InfiniBand. Gross margin was 71.1%, operating income reached $130.4 billion\nand diluted earnings per share increased 67% to $4.90.\nFiscal 2026 Results\nRevenue Gross Margin Operating Income Diluted Earnings Per\nShare\n$215.9 billion 71.1% $130.4 billion $4.90\nup 65% year on year down 3.9 points year on year up 60% year on year up 67% year on year\nFiscal 2026 Reportable Segments\nOur two reportable segments are “Compute & Networking” and “Graphics”:\nCompute & Networking Graphics Total\n$193.5 billion (1) $22.5 billion (1) $215.9 billion\nRevenue\nup 67% year on year up 57% year on year up 65% year on year\n$130.1 billion $9.2 billion $139.3 billion\nOperating\nIncome (2)\nup 57% year on year up 80% year on year up 58% year on year\n(1) This figure has been rounded to the nearest tenth of a billion. Due to rounding, the sum of the figures does not equal the total as presented.\n(2) Segment operating income differs from consolidated operating income as certain expenses are not"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 33080,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2025-10-26",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-25-000230",
+      "text": "follows:\nOct 26, 2025 | Jan 26, 2025\nInventories: | (In millions)\nRaw materials | $4,209 | $3,408\nWork in process | 8,735 | 3,399\nFinished goods | 6,840 | 3,273\nTotal inventories (1) | $19,784 | $10,080\n(1) We recorded inventory provisions of $378 million and $322 million for the third quarter of fiscal years 2026 and 2025, respectively, and $3.6 billion and $876 million for the first nine months of fiscal years 2026 and 2025, respectively, in cost of revenue.\nProperty and Equipment:\nProperty, equipment and intangible assets acquired but not paid for the first nine months of fiscal years 2026 and 2025 were $790 million and not significant, respectively.\nOct 26, 2025 | Jan 26, 2025\nOther Assets (Long Term): | (In millions)\nNon-marketable equity securities | $8,187 | $3,387\nPrepaid supply and capacity agreements (1) | 1,536 | 1,747\nIncome tax receivable | 1,369 | 750\nOther | 632 | 541\nTotal other assets | $11,724 | $6,425\n(1) $2.0 billion and $3.3 billion were included in short-term Prepaid expenses and other current assets as of October 26, 2025 and January 26, 2025, respectively.\n15\nNVIDIA CORPORATION AND SUBSIDIARIES\nNOTES TO CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (Continued)\n(Unaudited)\nOct 26, 2025 | Jan 26, 2025\nAccrued and Other Current Liabilities: | (In millions)\nCustomer program accruals | $4,721 | $4,880\nExcess inventory purchase obligations (1) | 2,770 | 2,095\nProduct warranty | 2,707 | 1,290\nTaxes payable | 2,915 | 881\nDeferred revenue (2) | 1,248 |"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 36538,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "page 23",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "year on year up 58% year on year\n(1) This figure has been rounded to the nearest tenth of a billion. Due to rounding, the sum of the figures does not equal the total as presented.\n(2) Segment operating income differs from consolidated operating income as certain expenses are not allocated to either Compute & Networking or\nGraphics for purposes of making operating decisions or assessing financial performance.\nFiscal 2026 Market Platforms\nOur platforms address four large markets where our expertise is critical:\nProfessional\nData Center Gaming Automotive\nVisualization\n$193.7 billion revenue $16.0 billion revenue $3.2 billion revenue $2.3 billion revenue\nup 68% year on year up 41% year on year up 70% year on year up 39% year on year\n4\nBusiness Highlights\n• Launched and scaled the NVIDIA Blackwell Ultra platform – built on the architectural breakthroughs of Blackwell,\ndelivering 50x higher throughput and 35x lower token cost versus Hopper\n• Extended our inference leadership – sweeping MLPerf and SemiAnalysis InferenceMax benchmarks – by\nleveraging our extreme co-design approach, where GPUs, CPUs, networking, security, software, power delivery,\nand cooling are architected together as a single system, rather than optimized in isolation to maximize\nperformance per watt\n• Introduced the NVIDIA Vera Rubin platform – including new chips and racks – built for agentic AI and co-designed\nto deliver up to 10x lower token cost versus Blackwell\n• Entered into a non-exclusive licensing agreement with Groq and introduced the NVIDIA Groq 3 LPX, an\naccelerator for NVIDIA Vera Rubin,"
+    }
+  ],
+  "answer": "NVIDIA's cumulative R&D since late January 2026 has not been explicitly stated in the evidence. The evidence provides financial results and share repurchase information but does not include specific R&D expenditure figures for the relevant periods.",
+  "draft_answer": "NVIDIA's cumulative R&D since late January 2026 has not been explicitly stated in the evidence. The evidence provides financial results and share repurchase information but does not include specific R&D expenditure figures for the relevant periods.",
+  "facts": [
+    {
+      "text": "The evidence does not provide specific R&D expenditure figures for NVIDIA since late January 2026.",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 8-K, period 2026-05-20, section not recorded, 0001045810-26-000051",
+        "NVDA 8-K, period 2026-02-25, section not recorded, 0001045810-26-000019",
+        "NVDA 8-K, period 2026-08-26, section not recorded, 0001045810-26-000073",
+        "NVDA 8-K, period 2026-05-20, section not recorded, 0001045810-26-000051",
+        "NVDA annual report PDF, period 2026-01-25, Item 5. Market for Registrant's Common Equity, Related Stockholder Matters and Issuer Purchases of, NVDA_FY2026_annual_report.pdf",
+        "NVDA annual report PDF, period 2026-01-25, page 22, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-Q, period 2025-10-26, Item 1. Financial Statements (Unaudited), 0001045810-25-000230",
+        "NVDA annual report PDF, period 2026-01-25, page 23, NVDA_FY2026_annual_report.pdf"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [
+    "Specific R&D expenditure figures for NVIDIA since late January 2026",
+    "R&D expenditure figures for the year before late January 2026 (fiscal 2025 or calendar 2025)",
+    "Comparison of cumulative R&D since late January 2026 to R&D spent in the previous year"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4114,
+    "output": 226
+  },
+  "latency": {
+    "retrieval_s": 0.022,
+    "generation_s": 6.35,
+    "total_s": 6.372
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "query_id": "q45",
+  "question": "Unit shipments or pricing: which drove AMD's 2025 Client processor growth, and do the original 10-K and the 10-K/A disagree?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 38003,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K/A",
+      "period": "2025-12-27",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-26-000021",
+      "text": "this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in Part II, Item 7 of our Annual Report on Form 10-K for the fiscal year ended December 28, 2024.\nBeginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one reportable segment to align with how we manage our business. All prior period segment data were retrospectively adjusted.\nOverview\nIn 2025, we delivered strong annual revenue growth with net revenue increasing 34% to $34.6 billion, compared to $25.8 billion in 2024. This growth was driven by the performance of our Data Center and Client and Gaming segments. Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC™ processors and AMD Instinct™ MI350 Series GPUs. Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom game consoles SoCs and Radeon™ gaming GPUs. The increase in annual net revenue was partially offset by a decrease in net revenue in our Embedded segment. Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024, as certain end market demand remained mixed.\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix partially offset by approximately"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 34845,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-26-000018",
+      "text": "and 2023 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in Part II, Item 7 of our Annual Report on Form 10-K for the fiscal year ended December 28, 2024.\nBeginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one reportable segment to align with how we manage our business. All prior period segment data were retrospectively adjusted.\nOverview\nIn 2025, we delivered strong annual revenue growth with net revenue increasing 34% to $34.6 billion, compared to $25.8 billion in 2024. This growth was driven by the performance of our Data Center and Client and Gaming segments. Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC™ processors and AMD Instinct™ MI350 Series GPUs. Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom game consoles SoCs and Radeon™ gaming GPUs. The increase in annual net revenue was partially offset by a decrease in net revenue in our Embedded segment. Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024, as certain end market demand remained mixed.\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 35144,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-25-000012",
+      "text": "Introduction\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “us,” “our” or “AMD”), including a discussion of our results of operations for 2024 compared to 2023, an analysis of changes in our financial condition and a discussion of our off-balance sheet arrangements. Discussions of 2022 items and year-to-year comparisons between 2023 and 2022 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in Part II, Item 7 of our Annual Report on Form 10-K for the fiscal year ended December 30, 2023.\nOverview\nIn 2024, we delivered strong annual revenue growth with net revenue increasing 14% to $25.8 billion, compared to $22.7 billion in 2023. This growth was driven by the performance of our Data Center and Client segments. Data Center net revenue of $12.6 billion increased by 94% compared to $6.5 billion in 2023, driven by higher sales of our AMD Instinct™ GPUs and AMD EPYC™ CPUs. Client segment net revenue of $7.1 billion in 2024 increased by 52% compared to $4.7 billion in 2023, primarily due to higher sales of our AMD Ryzen™ mobile and desktop processors. The increase in annual net revenue was partially offset by a decrease in net revenue in our Gaming and Embedded segments. Gaming net revenue of $2.6 billion decreased by 58% compared to $6.2 billion in 2023. The decrease in net"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33840,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "many customers. Customers may place orders directly with us or through distributors. We have several distribution warehouses that are located in proximity to key customers.\nRisk Factors and Other Key Information | 45\nTable of Contents\nSeasonal Trends\nHistorically, our net revenue has typically been higher in the second half of the year than in the first half of the year, accelerating in the third quarter and peaking in the fourth quarter. In 2024 and 2023, our net revenue seasonality was directionally consistent with this historical trend. In 2022, we had a flatter trend than we historically observe as we experienced the uncertainty and impacts, including demand volatility and supply chain disruption, of macroeconomic conditions, the potential for a recession, and the risk for continued COVID-19-related disruptions or shutdowns.\nMarketing\nOur global marketing objectives are to build a strong, well-known, differentiated, and meaningful Intel corporate brand that drives preference with businesses and consumers, and to offer a limited number of meaningful and valuable brands in our portfolio to aid businesses and consumers in making informed choices about technology purchases. The Intel Core processor family and Intel Xeon trademarks make up our key CPU brands. This year we introduced our new Intel Core Ultra processors, powering the latest AI PCs, and our Intel Xeon 6 processors, built with AI acceleration in every core. Our foundry services business aims to offer leading-edge packaging and process technology, geographically balanced manufacturing capacity, and a world-class IP portfolio.\nIn addition to bringing new products to"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 34659,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-01-22",
+      "location": "section not recorded",
+      "source": "0000050863-26-000009",
+      "text": "2025 1 | vs. Q4 2024 | 2025 1 | vs. 2024\nIntel Products:\nClient Computing Group (CCG) | $8.2 billion | down | 7% | $32.2 billion | down | 3%\nData Center and AI (DCAI) | 4.7 billion | up | 9% | 16.9 billion | up | 5%\nTotal Intel Products revenue | 12.9 billion | down | 1% | 49.1 billion | down | 1%\nIntel Foundry | 4.5 billion | up | 4% | 17.8 billion | up | 3%\nAll other | 0.6 billion | down | 48% | 3.6 billion | down | 1%\nIntersegment eliminations | (4.3) billion | (17.7) billion\nTotal net revenue | $13.7 billion | down | 4% | $52.9 billion | flat\n1 Operating segment revenues include intersegment transactions and are presented as actual and rounded; as a result, totals may not sum.\nIntel/Page 3\nBusiness Highlights\n▪ Intel unveiled the Intel® Core™ Ultra Series 3 processor family, the company's first AI PC platform built on the Intel 18A process technology, designed and manufactured in the United States. Intel Core Ultra Series 3 is expected to power more than 200 designs from leading, global original equipment manufacturers, spanning premium to mainstream laptops, gaming handhelds, robotics, and industrial edge devices. Intel Core Ultra Series 3 is expected to be the most broadly adopted and globally available AI PC platform Intel has ever delivered.\n▪ Intel and Cisco announced a collaboration on an integrated platform for distributed AI workloads. Powered"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 34862,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-26-000018",
+      "text": "billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon™ gaming GPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\n52\nTable of Contents\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in 2024. Net revenue decreased as certain end market demand remained mixed.\nEmbedded operating income was $1.2 billion in 2025, compared to operating income of $1.4 billion in 2024. The decrease in operating income was primarily driven by lower revenue.\nAll Other\nAll Other operating loss of $4.0 billion in 2025 primarily consisted of $2.3 billion of amortization of acquisition-related intangibles and $1.6 billion of stock-based compensation expense. All Other operating loss of $4.2 billion in 2024 primarily consisted of $2.4 billion of amortization of acquisition-related intangibles and $1.4 billion of stock-based compensation expense.\nInternational Sales"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 35534,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000123",
+      "text": "2025 and December 28, 2024, and for each of the three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n22\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and six months ended June 27, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended June 27, 2026 was $11.5 billion, a 50% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by strong demand for our AMD EPYC™"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 33713,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "well-positioned to capitalize on this trend that we expect will support a long-term PC TAM of 300 million units3.\nWe deliver value to our customers by leveraging our engineering capabilities and working with our partners across an open, innovative ecosystem to deliver technology that drives every major aspect of the computing experience, including performance, power efficiency, battery life, connectivity, graphics, and form factors, to create the most advanced PC platforms. We design our products with a philosophy of openness and choice, and seek to continually provide more competitive products with more capabilities for customers.\nProducts and Competition\nIn 2023, we introduced a significant update to our client compute brands to make it easier for customers to identify the right client solutions for their compute needs. Those brands include Intel, Intel Core and Intel Core Ultra. The Intel and Intel Core brands have been staples of the PC industry for nearly two decades and represented our highest volume products by unit sales in 2024. These products are designed to serve a broad cross-section of the customer and computing needs in the client market.\nThe Intel Core Ultra processor family, which we launched at the end of 2023, delivers significant advancements in graphics, AI, and multi-threaded CPU performance and introduced the AI PC to the market. In the second half of 2024, the next-generation Intel Core Ultra 200V Series became our highest performance client processors, with increased battery life for mobile PCs. We also introduced the Intel Core Ultra 200S Series processors,"
+    }
+  ],
+  "answer": "The evidence does not specify which factor—unit shipments or pricing—drove AMD's 2025 Client processor growth. The 10-K/A and 10-K both state that Client and Gaming segment net revenue increased by 51% in 2025 compared to 2024, primarily driven by strong demand for AMD Ryzen processors, semi-custom game consoles SoCs, and Radeon gaming GPUs. However, neither document explicitly attributes this growth to unit shipments or pricing alone, and the evidence does not provide the specific breakdown of unit shipments versus pricing for Client processors in 2025. The 10-K/A (E1) and 10-K (E2) both mention the 51% increase but do not detail the drivers as unit shipments or pricing. The 10-K (E6) states that Client net revenue increased by 51% in 2025 compared to 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, but this is for the entire Client segment (not just processors) and does not isolate the specific contribution of unit shipments versus pricing to the growth. The question asks which drove the growth, but the evidence does not provide a clear answer to this specific question.",
+  "draft_answer": "The evidence does not specify which factor—unit shipments or pricing—drove AMD's 2025 Client processor growth. The 10-K/A and 10-K both state that Client and Gaming segment net revenue increased by 51% in 2025 compared to 2024, primarily driven by strong demand for AMD Ryzen processors, semi-custom game consoles SoCs, and Radeon gaming GPUs. However, neither document explicitly attributes this growth to unit shipments or pricing alone, and the evidence does not provide the specific breakdown of unit shipments versus pricing for Client processors in 2025. The 10-K/A (E1) and 10-K (E2) both mention the 51% increase but do not detail the drivers as unit shipments or pricing. The 10-K (E6) states that Client net revenue increased by 51% in 2025 compared to 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, but this is for the entire Client segment (not just processors) and does not isolate the specific contribution of unit shipments versus pricing to the growth. The question asks which drove the growth, but the evidence does not provide a clear answer to this specific question.",
+  "facts": [
+    {
+      "text": "AMD's Client and Gaming segment net revenue increased by 51% in 2025 compared to 2024, primarily driven by strong demand for AMD Ryzen processors, semi-custom game consoles SoCs, and Radeon gaming GPUs.",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E6"
+      ],
+      "sources": [
+        "AMD 10-K/A, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000021",
+        "AMD 10-K, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000018",
+        "AMD 10-K, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    },
+    {
+      "text": "Client net revenue of $10.6 billion in 2025 increased by 51% compared to $7.1 billion in 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors.",
+      "type": "fact",
+      "evidence": [
+        "E6"
+      ],
+      "sources": [
+        "AMD 10-K, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "inferences": [],
+  "missing": [
+    "The specific factor—unit shipments or pricing—that drove AMD's 2025 Client processor growth",
+    "The 10-K and 10-K/A do not explicitly state whether they disagree on which factor drove the growth (the question asks if they disagree)"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3698,
+    "output": 538
+  },
+  "latency": {
+    "retrieval_s": 0.02,
+    "generation_s": 9.843,
+    "total_s": 9.863
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "query_id": "q29",
+  "question": "What happens to Apple's cut if app makers start selling directly to users instead of through its store?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30327,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0000320193-26-000026",
+      "text": "customers and lower customer demand for the Company’s products.\nThe Company distributes third-party applications through the App Store. Where applicable, the Company may retain a commission from sales of applications and sales of digital services or goods initiated within an application. If third-party developers use alternative methods of distribution and payment for their applications and digital content, including direct-to-consumer distribution models, the Company may earn a lower commission on such sales, or may not earn a commission at all.\nThird-party developers may also engage in fraudulent, deceptive or illegal conduct that could harm the Company’s business, customers and reputation. Despite the Company’s significant investment in review processes, security measures and other controls designed to prevent abuse of its platforms, some third-party developers have engaged, and may in the future engage, in fraudulent activity or other illegal or improper behavior and the Company may not be able to timely or effectively prevent, detect or remediate such conduct. These risks may be exacerbated by the use of artificial intelligence by bad actors seeking to circumvent the Company’s review processes, security measures and other controls. Any such conduct, or the perception that the Company has failed to adequately prevent, detect or respond to such risks, could damage customer trust and the Company’s brand and reputation, result in a decline in customer use of the Company’s products and services, and subject the Company to litigation, regulatory investigations, fines or other legal liability.\nAny of the foregoing can materially adversely affect the Company’s business, reputation,"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 37418,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "annual report PDF",
+      "period": "2026-09-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "AAPL_FY2026_10K.pdf",
+      "text": "subject to rapid technological change, and when third-party\ndevelopers are unable to or choose not to keep up with this pace of change, their applications can fail to take advantage of these\nchanges to deliver improved customer experiences, can operate incorrectly, and can result in dissatisfied customers and lower\ncustomer demand for the Company’s products.\nThe Company distributes third-party applications through the App Store. Where applicable, the Company may retain a\ncommission from sales of applications and sales of digital services or goods initiated within an application. If third-party\ndevelopers use alternative methods of distribution and payment for their applications and digital content, including direct-to-\nconsumer distribution models, the Company may earn a lower commission on such sales, or may not earn a commission at all.\nThird-party developers may also engage in fraudulent, deceptive or illegal conduct that could harm the Company’s business,\ncustomers and reputation. Despite the Company’s significant investment in review processes, security measures and other\ncontrols designed to prevent abuse of its platforms, some third-party developers have engaged, and may in the future engage, in\nfraudulent activity or other illegal or improper behavior and the Company may not be able to timely or effectively prevent, detect\nor remediate such conduct. These risks may be exacerbated by the use of artificial intelligence by bad actors seeking to\ncircumvent the Company’s review processes, security measures and other controls. Any such conduct, or the perception that the\nCompany has failed to adequately prevent, detect or respond to such risks, could"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30682,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 1A. Risk Factors",
+      "source": "0000320193-26-000020",
+      "text": "platforms, the availability and quality of applications for the Company’s devices can suffer.\nThe Company relies on the continued availability and development of compelling and innovative software applications for its products. The Company’s products and operating systems are subject to rapid technological change, and when third-party developers are unable to or choose not to keep up with this pace of change, their applications can fail to take advantage of these changes to deliver improved customer experiences, can operate incorrectly, and can result in dissatisfied customers and lower customer demand for the Company’s products.\nThe Company distributes third-party applications through the App Store. Where applicable, the Company may retain a commission from sales of applications and sales of digital services or goods initiated within an application. If third-party developers use alternative methods of distribution and payment for their apps and digital content, including direct-to-consumer distribution models, the Company may earn a lower commission on such sales, or may not earn a commission at all, which can materially adversely affect the Company’s revenue, gross margin, results of operations, financial condition and stock price.\nThe technology industry, including, in some instances, the Company, is subject to intense media, political and regulatory scrutiny, which exposes the Company to increasing regulation, government investigations, legal actions and penalties.\nFrom time to time, the Company has made changes to its business, including actions taken in response to litigation, competition, market conditions and legal and regulatory requirements. The Company expects to make further business changes in the future."
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 30500,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 1A. Risk Factors",
+      "source": "0000320193-25-000079",
+      "text": "Company has been notified that it may be infringing certain intellectual property rights of third parties. The Company is not always able to obtain all necessary licenses to third-party intellectual property rights on commercially reasonable terms or at all. Failure to obtain the right to use third-party intellectual property, or to use such intellectual property on commercially reasonable terms, can require the Company to modify certain products, services or features or preclude the Company from selling certain products or services and expose the Company to significant licensing costs, all of which can materially adversely affect the Company’s business, reputation, results of operations, financial condition and stock price.\nApple Inc. | 2025 Form 10-K | 9\nThe Company’s future performance depends in part on support from third-party software developers.\nThe Company believes decisions by customers to purchase its hardware products depend in part on the availability of third-party software applications and services. Third-party developers may discontinue the development and maintenance of software applications and services for the Company’s products. If third-party software applications and services cease to be developed and maintained for the Company’s products, customers may choose not to buy the Company’s products, adversely impacting the Company’s business, results of operations, financial condition and stock price.\nThe Company believes that third-party developer support depends on the perceived benefits of creating software and services for the Company’s products compared to competitors’ platforms, such as Android for smartphones and tablets, Windows for personal computers and tablets, and PlayStation, Nintendo and Xbox for"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30569,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-25-000079",
+      "text": "to these undelivered services.\nFor the sale of third-party products where the Company obtains control of the product before transferring it to the customer, the Company recognizes revenue based on the gross amount billed to customers. The Company considers multiple factors when determining whether it obtains control of third-party products, including evaluating if it can establish the price of the product, retains inventory risk for tangible products or has the responsibility for ensuring acceptability of the product. For third-party applications sold through the App Store, the Company does not obtain control of the product before transferring it to the customer. Therefore, the Company accounts for all third-party application–related sales on a net basis by recognizing in Services net sales only the commission it retains.\nApple Inc. | 2025 Form 10-K | 35\nThe following table shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for 2025, 2024 and 2023 (in millions):\n2025 | 2024 | 2023\niPhone | $209,586 | $201,183 | $200,583\nMac | 33,708 | 29,984 | 29,357\niPad | 28,023 | 26,694 | 28,300\nWearables, Home and Accessories | 35,686 | 37,005 | 39,845\nServices (1) | 109,158 | 96,169 | 85,200\nTotal net sales | $416,161 | $391,035 | $383,285\nPortion of total net sales that was included in deferred revenue as of the beginning of the period | $8,229 | $7,728 | $8,169\n(1)Services net sales include amortization of the deferred value of services bundled in the"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 30404,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-26-000026",
+      "text": "or has the responsibility for ensuring acceptability of the product. For third-party applications sold through the App Store, the Company does not obtain control of the product before transferring it to the customer. Therefore, the Company accounts for all third-party application–related sales on a net basis by recognizing in Services net sales only the commission it retains.\nApple Inc. | 2026 Form 10-K | 38\nThe following table shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for 2026, 2025 and 2024 (in millions):\n2026 | 2025 | 2024\niPhone | $254,098 | $209,586 | $201,183\nMac | 37,929 | 33,708 | 29,984\niPad | 27,929 | 28,023 | 26,694\nWearables, Home and Accessories | 35,577 | 35,686 | 37,005\nServices (1) | 123,301 | 109,158 | 96,169\nTotal net sales | $478,834 | $416,161 | $391,035\nPortion of total net sales that was included in deferred revenue as of the beginning of the period | $8,717 | $8,229 | $7,728\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\nThe Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment (refer to Note 14, “Segment Information and Geographic Data”) for 2026, 2025 and 2024, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales. In addition, in 2026, Services revenue represented a moderately lower proportion of net sales in Greater"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 30326,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0000320193-26-000026",
+      "text": "personal computers and tablets, and PlayStation, Nintendo and Xbox for gaming platforms. This analysis may be based on factors such as the market position of the Company and its products, the anticipated revenue that may be generated, expected future growth of product sales, and the costs of developing such applications and services.\nThe Company’s minority market share in the global smartphone, personal computer, tablet and wearables markets can make developers less inclined to develop or upgrade software for the Company’s products and more inclined to devote their resources to developing and upgrading software for competitors’ products with larger market share. When developers focus their efforts on these competing platforms, the availability and quality of applications for the Company’s devices can suffer.\nApple Inc. | 2026 Form 10-K | 10\nThe Company relies on the continued availability and development of compelling and innovative software applications for its products. The Company’s products and operating systems are subject to rapid technological change, and when third-party developers are unable to or choose not to keep up with this pace of change, their applications can fail to take advantage of these changes to deliver improved customer experiences, can operate incorrectly, and can result in dissatisfied customers and lower customer demand for the Company’s products.\nThe Company distributes third-party applications through the App Store. Where applicable, the Company may retain a commission from sales of applications and sales of digital services or goods initiated within an application. If third-party developers use alternative methods of distribution and"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 30300,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 1. Business",
+      "source": "0000320193-26-000026",
+      "text": "generally been able to obtain such licenses on commercially reasonable terms in the past, there is no guarantee that such licenses could be obtained in the future on commercially reasonable terms or at all. In addition, the Company’s products and services have been, and may in the future be, alleged to infringe the intellectual property rights of others due to extensive existing intellectual property coverage, the rapid pace of new intellectual property rights generation, and technological changes in the industries in which the Company currently competes or may compete in the future. This risk may be exacerbated by the use of new and emerging technologies, including machine learning and artificial intelligence, which can involve, among other things, the acquisition and use of copyrighted materials for training as well as the potential reproduction of copyrighted materials in their outputs.\nApple Inc. | 2026 Form 10-K | 4\nBusiness Seasonality and Product Introductions\nThe Company has historically experienced higher net sales in its first quarter compared to other quarters in its fiscal year due in part to seasonal holiday demand. Additionally, new product and service introductions can significantly impact net sales, cost of sales and operating expenses. The timing of product introductions can also impact the Company’s net sales to its indirect distribution channels as these channels are filled with new inventory following a product launch, and channel inventory of an older product often declines as the launch of a newer product approaches. Net sales can also be affected when consumers and"
+    }
+  ],
+  "answer": "Apple's cut from app sales may decrease or become zero if app makers sell directly to users instead of through its store, as stated in E1, E2, E3, E6, and E7. This is because the Company may earn a lower commission on such sales or may not earn a commission at all when third-party developers use alternative distribution models including direct-to-consumer distribution.",
+  "draft_answer": "Apple's cut from app sales may decrease or become zero if app makers sell directly to users instead of through its store, as stated in E1, E2, E3, E6, and E7. This is because the Company may earn a lower commission on such sales or may not earn a commission at all when third-party developers use alternative distribution models including direct-to-consumer distribution.",
+  "facts": [],
+  "inferences": [
+    {
+      "text": "Apple's cut from app sales may decrease or become zero if app makers sell directly to users instead of through its store",
+      "type": "inference",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E6",
+        "E7"
+      ],
+      "sources": [
+        "AAPL 10-K, period 2026-09-26, Item 1A. Risk Factors, 0000320193-26-000026",
+        "AAPL annual report PDF, period 2026-09-26, Item 1A. Risk Factors, AAPL_FY2026_10K.pdf",
+        "AAPL 10-Q, period 2026-06-27, Item 1A. Risk Factors, 0000320193-26-000020",
+        "AAPL 10-K, period 2026-09-26, Item 8. Financial Statements and Supplementary Data, 0000320193-26-000026",
+        "AAPL 10-K, period 2026-09-26, Item 1A. Risk Factors, 0000320193-26-000026"
+      ],
+      "unsupported_citation": false
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3366,
+    "output": 173
+  },
+  "latency": {
+    "retrieval_s": 0.017,
+    "generation_s": 5.206,
+    "total_s": 5.224
+  }
+}

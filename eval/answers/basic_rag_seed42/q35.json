@@ -1,0 +1,127 @@
+{
+  "query_id": "q35",
+  "question": "Size of the unpaid customer invoices on NVIDIA's balance sheet at October 25, 2026?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32663,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000101",
+      "text": "system integrators to complete their build. Two direct customers accounted for 18% and 17% of our accounts receivable balance as of October 25, 2026. Three direct customers accounted for 25%, 18%, and 13% of our accounts receivable balance as of January 25, 2026.\nPayment from customers is generally due shortly after delivery of our products. In certain cases, for investment-grade customer purchases, we have provided and may in the future provide longer payment terms ranging from 90 days up to one year to assist customers with large data center builds.\nCertain balance sheet components were as follows:\nOct 25, 2026 | Jan 25, 2026\nInventories: | (In millions)\nRaw materials | $15,802 | $3,807\nWork in process | 17,767 | 8,822\nFinished goods | 6,155 | 8,774\nTotal inventories (1) | $39,724 | $21,403\n(1) We recognized inventory provisions of $680 million and $378 million for the third quarter, and $2.3 billion and $3.6 billion for the first nine months, of fiscal years 2027 and 2026, respectively, in Cost of revenue.\n14\nNVIDIA Corporation and Subsidiaries\nNotes to Condensed Consolidated Financial Statements (Continued)\n(Unaudited)\nProperty and Equipment:\nProperty, equipment, and intangible assets acquired but not paid for in the first nine months of fiscal years 2027 and 2026 were $2.4 billion and $790 million, respectively.\nOct 25, 2026 | Jan 25, 2026\nAccrued and Other Current Liabilities: | (In millions)\nCustomer program accruals | $10,480 | $5,318\nTaxes payable | 6,660 | 2,669\nAccrued purchase consideration (1) | 3,938 |"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 36940,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 15. Exhibits and Financial Statement Schedules",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "25, 2026 and\nJanuary 26, 2025, respectively.\nNote 9 - Balance Sheet Components\nWe refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors,\nODMs, OEMs, CSPs, AI model makers, and system integrators. Certain direct customers may use either internal resources\nor third-party system integrators to complete their build. Three direct customers accounted for 25%, 18%, and 13% of\nour accounts receivable balance as of January 25, 2026. Two direct customers accounted for 17% and 16% of our\naccounts receivable balance as of January 26, 2025.\nCertain balance sheet components are as follows:\nJan 25, 2026 Jan 26, 2025\nInventories: (In millions)\nRaw materials $ 3,807 $ 3,408\nWork in process 8,822 3,399\nFinished goods 8,774 3,273\nTotal inventories (1) $ 21,403 $ 10,080\n(1) In fiscal years 2026 and 2025, we recorded inventory provisions of $4.0 billion and $1.6 billion, respectively, in cost of revenue.\nEstimated\nJan 25, 2026 Jan 26, 2025 Useful Life\nProperty and Equipment: (In millions) (In years)\nLand $ 777 $ 511 (A)\nBuildings, leasehold improvements, and furniture 2,891 2,076 (B)\nEquipment, compute hardware, and software 12,619 7,568 2-7\nConstruction in process 683 529 (C)\nTotal property and equipment, gross 16,970 10,684\nAccumulated depreciation and amortization (6,587) (4,401)\nTotal property and equipment, net $ 10,383 $ 6,283\n(A) Land is a non-depreciable asset.\n67\n(B) The estimated useful lives of our buildings are up to thirty years. Leasehold improvements and finance leases are amortized based on the lesser of"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33188,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-11-17",
+      "location": "section not recorded",
+      "source": "0001045810-26-000088",
+      "text": "25, | October 26,\n2026 | 2025 | 2026 | 2025\nRevenue | $115,844 | $57,006 | $293,681 | $147,811\nCost of revenue | 29,168 | 15,157 | 73,705 | 45,441\nGross profit | 86,676 | 41,849 | 219,976 | 102,370\nOperating expenses\nResearch and development | 7,454 | 4,705 | 20,829 | 12,985\nSales, general and administrative | 1,702 | 1,134 | 4,356 | 3,297\nTotal operating expenses | 9,156 | 5,839 | 25,185 | 16,282\nOperating income | 77,520 | 36,010 | 194,791 | 86,088\nOther income, net | 1,497 | 1,926 | 25,636 | 4,964\nIncome before income tax | 79,017 | 37,936 | 220,427 | 91,052\nIncome tax expense | 13,730 | 6,026 | 37,130 | 13,945\nNet income | $65,287 | $31,910 | $183,297 | $77,107\nNet income per share:\nBasic | $2.71 | $1.31 | $7.58 | $3.16\nDiluted | $2.70 | $1.30 | $7.55 | $3.14\nWeighted average shares used in per share computation:\nBasic | 24,106 | 24,327 | 24,194 | 24,378\nDiluted | 24,186 | 24,483 | 24,287 | 24,542\nNVIDIA CORPORATION\nCONDENSED CONSOLIDATED BALANCE SHEETS\n(In millions)\n(Unaudited)\nOctober 25, | January 25,\n2026 | 2026\nASSETS\nCurrent assets:\nCash and cash equivalents | $29,089 | $10,605\nMarketable debt securities | 24,423 | 39,065\nMarketable equity securities | 44,219 | 12,886\nAccounts receivable, net | 81,033 | 38,466\nInventories | 39,724 | 21,403\nPrepaid expenses and other current assets | 3,506 | 3,180\nTotal current assets | 221,994 | 125,605"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 32594,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 15. Exhibits and Financial Statement Schedules",
+      "source": "0001045810-25-000023",
+      "text": "$1.1 billion and $270 million, and cumulative gross unrealized losses and impairments of $105 million and $45 million on securities held as of January 26, 2025 and January 28, 2024, respectively.\nIn the fourth quarter of fiscal year 2025, one of our private company investments completed a secondary equity transaction that resulted in an unrealized gain of $565 million.\nNote 9 - Balance Sheet Components\nWe refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, and system integrators. We have certain customers that may purchase products directly from NVIDIA and may use either internal resources or third-party system integrators to complete their build. Two direct customers accounted for 17% and 16% of our accounts receivable balance as of January 26, 2025. Two direct customers accounted for 24% and 11% of our accounts receivable balance as of January 28, 2024.\nCertain balance sheet components are as follows:\nJan 26, 2025 | Jan 28, 2024\nInventories: | (In millions)\nRaw materials | $3,408 | $1,719\nWork in process | 3,399 | 1,505\nFinished goods | 3,273 | 2,058\nTotal inventories (1) | $10,080 | $5,282\n(1) In fiscal years 2025 and 2024, we recorded an inventory provision of $1.6 billion and $774 million, respectively, in cost of revenue.\nJan 26, 2025 | Jan 28, 2024 | Estimated Useful Life\nProperty and Equipment: | (In millions) | (In years)\nLand | $511 | $218 | (A)\nBuildings, leasehold improvements, and furniture | 2,076 |"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 33079,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2025-10-26",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-25-000230",
+      "text": "TO CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (Continued)\n(Unaudited)\nThe following table outlines the estimated future amortization expense related to the net carrying amount of intangible assets as of October 26, 2025:\nFuture Amortization Expense\n(In millions)\nFiscal Year:\n2026 (excluding the first nine months, of fiscal year 2026) | $107\n2027 | 416\n2028 | 222\n2029 | 87\n2030 | 11\n2031 and thereafter | 93\nTotal | $936\nIn the first nine months of fiscal year 2026, goodwill increased by $1.1 billion from acquisitions and was allocated to our Compute & Networking reporting unit.\nNote 8 - Balance Sheet Components\nWe refer to customers who purchase products directly from NVIDIA as direct customers, such as add-in board manufacturers, distributors, original device manufacturers, or ODMs, original equipment manufacturers, or OEMs, cloud service providers, or CSPs, hyperscale companies, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. Four direct customers accounted for 22%, 17%, 14% and 12% of our accounts receivable balance as of October 26, 2025. Two direct customers accounted for 17% and 16% of our accounts receivable balance as of January 26, 2025.\nCertain balance sheet components are as follows:\nOct 26, 2025 | Jan 26, 2025\nInventories: | (In millions)\nRaw materials | $4,209 | $3,408\nWork in process | 8,735 | 3,399\nFinished goods | 6,840 | 3,273\nTotal inventories (1) | $19,784 | $10,080\n(1) We recorded inventory provisions of $378 million and $322 million for"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32973,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-04-26",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000052",
+      "text": "were $6 billion as of April 26, 2026, of which the majority will be paid through fiscal year 2027.\n16\nNVIDIA Corporation and Subsidiaries\nNotes to Condensed Consolidated Financial Statements (Continued)\n(Unaudited)\nAccrual for Product Warranty Liabilities\nThe estimated amount of product warranty liabilities was $2.9 billion and $2.8 billion as of April 26, 2026 and January 25, 2026, respectively. The estimated product returns and product warranty activity consisted of the following:\nThree Months Ended\nApr 26, 2026 | Apr 27, 2025\n(In millions)\nBalance at beginning of period | $2,807 | $1,290\nAdditions | 330 | 870\nUtilization | ( 189 ) | ( 80 )\nBalance at end of period | $2,948 | $2,080\nFor the first quarter of fiscal years 2027 and 2026, the additions in product warranty liabilities primarily related to our Compute & Networking segment.\nWe have provided indemnities for matters such as tax, product, and employee liabilities. We have included intellectual property indemnification provisions in our technology-related agreements with third parties. Maximum potential future payments cannot be estimated because many of these agreements do not have a maximum stated liability. We have not recorded any liability in our Condensed Consolidated Financial Statements for such indemnifications.\nLitigation\nSecurities Class Action and Derivative Lawsuits\nThe plaintiffs in the putative securities class action lawsuit, captioned 4:18-cv-07669-HSG, initially filed on December 21, 2018 in the United States District Court for the Northern District of California, and titled In Re NVIDIA Corporation Securities Litigation, filed an amended complaint on"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 32846,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-07-26",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000075",
+      "text": "Supplemental Financial Statement Information\nWe refer to customers who purchase products directly from NVIDIA as direct customers, such as add-in board manufacturers, or AIBs, distributors, original design manufacturers, or ODMs, original equipment manufacturers, or OEMs, cloud service providers, or CSPs, AI model makers, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. Five direct customers accounted for 22%, 14%, 13%, 11%, and 10% of our accounts receivable balance as of July 26, 2026. Three direct customers accounted for 25%, 18%, and 13% of our accounts receivable balance as of January 25, 2026.\nPayment from customers is generally due shortly after delivery of our products. In certain cases, for investment-grade customer purchases, we have and may in the future provide longer payment terms ranging from 90 days up to one year to assist customers with large data center builds depending on size.\nCertain balance sheet components were as follows:\nJul 26, 2026 | Jan 25, 2026\nInventories: | (In millions)\nRaw materials | $11,341 | $3,807\nWork in process | 13,377 | 8,822\nFinished goods | 6,857 | 8,774\nTotal inventories (1) | $31,575 | $21,403\n(1) We recognized inventory provisions of $784 million and $886 million for the second quarter, and $1.6 billion and $3.2 billion for the first half, of fiscal years 2027 and 2026, respectively, in Cost of revenue.\nProperty and Equipment:\nProperty, equipment, and intangible assets acquired but not paid for in the first half of fiscal"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 32285,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 15. Exhibits and Financial Statement Schedules",
+      "source": "0001045810-26-000021",
+      "text": "— | — | 6,387\nBalances as of Jan 25, 2026 | 24,304 | $24 | $10,118 | $178 | $146,973 | $157,293\nSee accompanying Notes to the Consolidated Financial Statements.\n54\nTable of Contents\nNVIDIA Corporation and Subsidiaries\nConsolidated Statements of Cash Flows\n(In millions)\nYear Ended\nJan 25, 2026 | Jan 26, 2025 | Jan 28, 2024\nCash flows from operating activities:\nNet income | $120,067 | $72,880 | $29,760\nAdjustments to reconcile net income to net cash provided by operating activities:\nStock-based compensation expense | 6,386 | 4,737 | 3,549\nDepreciation and amortization | 2,843 | 1,864 | 1,508\nGains on non-marketable equity securities and publicly-held equity securities, net | ( 8,918 ) | ( 1,030 ) | ( 238 )\nDeferred income taxes | ( 1,424 ) | ( 4,477 ) | ( 2,489 )\nOther | ( 287 ) | ( 502 ) | ( 278 )\nChanges in operating assets and liabilities, net of acquisitions:\nAccounts receivable | ( 15,399 ) | ( 13,063 ) | ( 6,172 )\nInventories | ( 11,324 ) | ( 4,781 ) | ( 98 )\nPrepaid expenses and other assets | 577 | ( 395 ) | ( 1,522 )\nAccounts payable | 3,096 | 3,357 | 1,531\nAccrued and other current liabilities | 5,257 | 4,278 | 2,025\nOther long-term liabilities | 1,844 | 1,221 | 514\nNet cash provided by operating activities | 102,718 | 64,089 | 28,090\nCash flows from investing activities:\nProceeds from"
+    }
+  ],
+  "answer": "The question asks for the size of unpaid customer invoices on NVIDIA's balance sheet as of October 25, 2026. I need to find evidence about unpaid customer invoices (which would be part of accounts receivable) on that date.",
+  "draft_answer": "The question asks for the size of unpaid customer invoices on NVIDIA's balance sheet as of October 25, 2026. I need to find evidence about unpaid customer invoices (which would be part of accounts receivable) on that date.",
+  "facts": [],
+  "inferences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4719,
+    "output": 77
+  },
+  "latency": {
+    "retrieval_s": 0.055,
+    "generation_s": 4.555,
+    "total_s": 4.612
+  }
+}

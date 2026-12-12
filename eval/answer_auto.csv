@@ -1,0 +1,51 @@
+id,query_type,key_numbers,final,final_found,draft,draft_found,basic,basic_found
+q01,exact,,n/a (human only),,n/a (human only),,n/a (human only),
+q02,exact,"42,000; 38; 31,000; 11,000",0.00,0/4,0.25,1/4,0.25,1/4
+q03,exact,60%,1.00,1/1,1.00,1/1,1.00,1/1
+q04,exact,,n/a (human only),,n/a (human only),,n/a (human only),
+q05,semantic,7,0.00,0/1,0.00,0/1,0.00,0/1
+q06,semantic,,n/a (human only),,n/a (human only),,n/a (human only),
+q07,semantic,,n/a (human only),,n/a (human only),,n/a (human only),
+q08,semantic,51%,1.00,1/1,1.00,1/1,0.00,0/1
+q09,temporal,"115,844M; 57,006M",0.50,1/2,0.50,1/2,0.50,1/2
+q10,temporal,"92,279M; 77,673M; 19%",1.00,3/3,1.00,3/3,0.00,0/3
+q11,temporal,"478,834M; 416,161M; 15%",1.00,3/3,0.33,1/3,1.00,3/3
+q12,temporal,43%; 38.2%; 4.8,1.00,3/3,1.00,3/3,1.00,3/3
+q13,relational,,n/a (human only),,n/a (human only),,n/a (human only),
+q14,relational,6,1.00,1/1,1.00,1/1,1.00,1/1
+q15,relational,,n/a (human only),,n/a (human only),,n/a (human only),
+q16,relational,"115,844M; 13,377M; 9,246M; 8.7",0.50,2/4,0.50,2/4,0.25,1/4
+mq01,multi_hop,"18.8%; 92,279M; 77,673M; 19%; 17.8%; 331,839M; 281,724M",0.00,0/7,0.14,1/7,0.00,0/7
+mq02,multi_hop,,n/a (human only),,n/a (human only),,n/a (human only),
+mq03,multi_hop,"678,000M; 677,000M; 84%; 73%",0.75,3/4,0.75,3/4,0.75,3/4
+mq04,multi_hop,"15.5%; 64,377M; 416,161M; 17.8%; 64,839M; 364,357M",0.00,0/6,0.00,0/6,0.17,1/6
+q21,contradiction,"83,727M; 72,634M",0.50,1/2,0.50,1/2,0.50,1/2
+q22,contradiction,"115,800M; 115,844M",1.00,2/2,1.00,2/2,1.00,2/2
+q23,contradiction,"76,795M; 61,672M; 24.5%; 25%; 76,800M",0.20,1/5,0.80,4/5,0.60,3/5
+q24,unanswerable,,1,abstained,1,abstained,1,abstained
+q25,unanswerable,,1,abstained,0,answered,0,answered
+q26,exact,,n/a (human only),,n/a (human only),,n/a (human only),
+q27,exact,,n/a (human only),,n/a (human only),,n/a (human only),
+q28,exact,,n/a (human only),,n/a (human only),,n/a (human only),
+q29,semantic,,n/a (human only),,n/a (human only),,n/a (human only),
+q30,semantic,,n/a (human only),,n/a (human only),,n/a (human only),
+q31,semantic,,n/a (human only),,n/a (human only),,n/a (human only),
+q32,semantic,,n/a (human only),,n/a (human only),,n/a (human only),
+q33,temporal,"15,721M; 15,421M",0.50,1/2,0.00,0/2,0.00,0/2
+q34,temporal,"3,490M; 3,231M",0.50,1/2,0.50,1/2,0.00,0/2
+q35,temporal,"81,033M; 38,466M",0.00,0/2,0.00,0/2,0.00,0/2
+q36,temporal,"554M; 1,202M; 648M",0.00,0/3,0.00,0/3,0.00,0/3
+q37,relational,,n/a (human only),,n/a (human only),,n/a (human only),
+q38,relational,,n/a (human only),,n/a (human only),,n/a (human only),
+q39,relational,,n/a (human only),,n/a (human only),,n/a (human only),
+q40,multi_hop,"4,379M; 22,271M; 5,568M",0.67,2/3,0.67,2/3,0.00,0/3
+q41,multi_hop,"85,269M; 54,252M; 31,017M",0.00,0/3,0.00,0/3,0.00,0/3
+q42,multi_hop,"20,829M; 18,497M",0.50,1/2,0.50,1/2,0.00,0/2
+q43,multi_hop,"4,294M; 2,191M",0.50,1/2,0.50,1/2,0.50,1/2
+q44,multi_hop,"2,959M; 3,454M; 86%",0.00,0/3,0.00,0/3,0.00,0/3
+q45,contradiction,31%; 15%,1.00,2/2,1.00,2/2,1.00,2/2
+q46,contradiction,"34,153M; 29,433M; 4,720M; 609M; 5,329M; 136,162M",0.00,0/6,0.00,0/6,0.00,0/6
+q47,contradiction,"3,320M; 4,063M",0.00,0/2,0.50,1/2,0.00,0/2
+q48,unanswerable,,1,abstained,1,abstained,1,abstained
+q49,unanswerable,,1,abstained,0,answered,0,answered
+q50,unanswerable,,1,abstained,1,abstained,1,abstained

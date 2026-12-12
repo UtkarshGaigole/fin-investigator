@@ -1,0 +1,131 @@
+{
+  "query_id": "q48",
+  "question": "How many Vera Rubin systems will NVIDIA ship in calendar 2027?",
+  "model": "qwen3:4b",
+  "variant": "basic_rag",
+  "config": {
+    "retrieval": "dense BAAI/bge-small-en-v1.5 top 8",
+    "seed": 42,
+    "temperature": 0,
+    "num_ctx": 8192
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 33178,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-11-17",
+      "location": "section not recorded",
+      "source": "0001045810-26-000088",
+      "text": "shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI.\n• Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud’s Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI’s infrastructure.\n• Announced Vera Rubin open architecture advances to help the industry scale faster, and revealed that Cisco, Google, Meta, Microsoft and Visionbay are joining many technology leaders advancing infrastructure for Vera Rubin.\n• Revealed that leading AI natives, cloud providers and neoclouds, including CoreWeave, Meta, Nebius, Nscale, OpenAI and Verda, are building with NVIDIA Vera CPUs to support the growing computing needs of businesses and developers, joining AWS, Oracle Cloud Infrastructure and SpaceXSI.\n• Expanded Anthropic’s access to NVIDIA Grace Blackwell and Vera Rubin capacity through cloud providers, and continued to collaborate on design and engineering to optimize future NVIDIA architectures for Anthropic’s workloads.\n• Announced the NVIDIA Vera CPU rack-scale platform for high-performance computing — combining NVIDIA’s first fully custom data center CPU with the gold standard for HPC networking to drive extreme efficiency and throughput for scientific modeling, simulation and agentic science.\n• Introduced NVIDIA Rubin HPC, a new GPU in the Vera Rubin platform designed to accelerate simulation and data processing for science, engineering and analytics workflows.\n• Expanded collaboration with Meta"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 36539,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "page 24",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "the NVIDIA Vera Rubin platform – including new chips and racks – built for agentic AI and co-designed\nto deliver up to 10x lower token cost versus Blackwell\n• Entered into a non-exclusive licensing agreement with Groq and introduced the NVIDIA Groq 3 LPX, an\naccelerator for NVIDIA Vera Rubin, designed to meet the low-latency and large-context demands of agentic\nsystems\n• Announced new and expanding partnerships to cultivate ecosystem growth, unlock new markets, and accelerate\nNVIDIA platform adoption, including those with Anthropic, Meta, Nokia, and OpenAI\n• Turbocharged AI market development with an accelerating release cadence of NVIDIA open models including\nNemotron for agentic AI, Cosmos for physical AI, and Alpamayo for autonomous vehicles\n• Announced key physical AI milestones including $6 billion in Fiscal 2026 physical AI revenue, NVIDIA DRIVE-\npowered L4-ready Mercedes-Benz vehicles, and an Uber partnership to scale the world’s largest L4-ready mobility\nnetwork\n• Advanced quantum computing with new technologies and NVIDIA-powered systems including NVIDIA NVQLink\nGPU-QPU interconnect and ABCI-Q, the world’s largest Quantum research supercomputer\nFiscal 2026 Shareholder Returns\nTotal Shareholder Return (TSR)* Return of Capital to Shareholders (in billions)\n*Represents cumulative stock price appreciation with dividends\nreinvested and is measured for the applicable fiscal year periods\nbased on the closing price ($187.67) of NVIDIA’s common stock\non January 23, 2026, the last trading day before the end of our\nFiscal 2026, as reported by Nasdaq.\nPlease see our Form 10-K for more financial information for Fiscal 2026.\n5\nPROXY SUMMARY\nThis summary highlights"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33179,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-11-17",
+      "location": "section not recorded",
+      "source": "0001045810-26-000088",
+      "text": "the gold standard for HPC networking to drive extreme efficiency and throughput for scientific modeling, simulation and agentic science.\n• Introduced NVIDIA Rubin HPC, a new GPU in the Vera Rubin platform designed to accelerate simulation and data processing for science, engineering and analytics workflows.\n• Expanded collaboration with Meta on AI agent Muse and its family of models, with Meta planning expanded deployment of Vera Rubin, Vera CPUs, NVIDIA Spectrum-X™ networking and BlueField®-4 to scale training, inference and agents.\n• Introduced DSX POD, a reference design for complete Vera Rubin AI factories built by partners inside modular containers, integrated and validated before delivery to accelerate infrastructure deployment.\n• Announced European ecosystem adoption of NVIDIA DSX™ to reduce AI factory power requirements and enable near-zero facility cooling water consumption.\n• Announced that NVIDIA swept every MLPerf Training and Endpoints benchmark, and Vera Rubin NVL72 demonstrated leading inference performance in its MLPerf Inference preview debut.\n• Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enforce security policies in silicon.\n• Announced an agreement to acquire Hugging Face to scale its platform and make intelligence more open, capable and accessible.\n• Announced plans with global supply chain partners, including Amkor Technology, IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics, Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33198,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-08-26",
+      "location": "section not recorded",
+      "source": "0001045810-26-000073",
+      "text": "75.0% | 75.0% | 72.5% | — | 2.5 pts\nOperating expenses | $8,232 | $7,449 | $5,361 | 11% | 54%\nOperating income | $63,956 | $53,783 | $28,541 | 19% | 124%\nNet income | $53,954 | $45,548 | $24,763 | 18% | 118%\nDiluted earnings per share | $2.22 | $1.87 | $1.01 | 19% | 120%\nOutlook\nNVIDIA’s outlook for the third quarter of fiscal 2027 is as follows:\n• Revenue is expected to be $108.0 billion, plus or minus 2%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook.\n• GAAP and non-GAAP gross margins are expected to be 74.0%, plus or minus 50 basis points.\n• GAAP and non-GAAP operating expenses are expected to be approximately $9.2 billion and $9.0 billion, respectively.\nFor the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA’s tax environment.\nHighlights\nData Center\n• Second-quarter revenue was $89.0 billion, up 18% from the previous quarter and up 117% from a year ago.\n• Announced the NVIDIA Vera Rubin platform is ramping into full production with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius.\n• Revealed that NVIDIA Spectrum™-6 switch systems — supporting both pluggable and co-packaged optics as part of the NVIDIA Vera Rubin platform — are arriving across the world’s gigascale AI factories.\n• Unveiled NVIDIA Vera, the first"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 33236,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-02-25",
+      "location": "section not recorded",
+      "source": "0001045810-26-000019",
+      "text": "22% from the previous quarter and up 75% from a year ago, driven by the major platform shifts — accelerated computing and AI. Full-year revenue rose 68% to a record $193.7 billion.\n• Unveiled the NVIDIA Rubin platform, comprising six new chips to deliver up to a 10x reduction in inference token cost, compared with the NVIDIA Blackwell platform; cloud providers Amazon Web Services (AWS), Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure will be among the first to deploy Vera Rubin-based instances.\n• Announced that the NVIDIA BlueField®-4 data processor powers the NVIDIA Inference Context Memory Storage Platform, a new class of AI-native storage infrastructure for the next frontier of AI.\n• Announced a multiyear, multigenerational strategic partnership with Meta spanning on-premises, cloud and AI infrastructure, including the large-scale deployment of NVIDIA CPUs, networking and millions of NVIDIA Blackwell and Rubin GPUs.\n• Revealed that NVIDIA Blackwell Ultra delivers up to 50x better performance and 35x lower cost for agentic AI compared with the NVIDIA Hopper platform, according to new SemiAnalysis InferenceX benchmark results.\n• Expanded AWS partnership with new technology integrations across interconnect technology, cloud infrastructure, open models and physical AI.\n• Revealed that leading inference providers, including Baseten, DeepInfra, Fireworks AI and Together AI, cut AI costs by up to 10x with open source models on NVIDIA Blackwell.\n• Debuted the NVIDIA Nemotron™ 3 family of open models, data and libraries designed to power transparent, efficient and specialized agentic AI development across industries; released new open models,"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 33199,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-08-26",
+      "location": "section not recorded",
+      "source": "0001045810-26-000073",
+      "text": "at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius.\n• Revealed that NVIDIA Spectrum™-6 switch systems — supporting both pluggable and co-packaged optics as part of the NVIDIA Vera Rubin platform — are arriving across the world’s gigascale AI factories.\n• Unveiled NVIDIA Vera, the first CPU built for AI agents, with broad adoption planned across the world’s leading technology providers.\n• Announced that NVIDIA Groq 3 LPX, the interactive AI inference accelerator, is now in full production.\n• Introduced new security innovations for NVIDIA Vera BlueField™-4 STX, delivering agentic AI storage processing with in-silicon security for AI factories.\n• Launched the NVIDIA DSX™ platform, providing infrastructure builders a complete playbook to design, build and operate AI factories at scale.\n• Announced strategic partnerships to establish independent compute financing platforms with Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR to mobilize over $500 billion of third-party capital for the buildout of AI infrastructure over time, subject to definitive agreements.\n• Announced that SpaceXAI will deploy NVIDIA Vera CPUs to accelerate its next generation of agentic AI applications.\n• Secured land, power and shell capacity through a partnership with SB Energy at the PORTS-Pike Technology Campus in Ohio to host NVIDIA compute.\n• Revealed that NVIDIA Blackwell led across every category in the MLPerf Training 6.0 benchmarks and in AgentPerf, the industry’s first agentic AI infrastructure benchmark.\n• Announced new software, open source models and partnerships with the world’s leading software platform providers to build autonomous AI"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 33177,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-11-17",
+      "location": "section not recorded",
+      "source": "0001045810-26-000088",
+      "text": "| 73.5% | (0.1) pts | 1.4 pts\nOperating expenses | $8.8 | $8.2 | $5.8 | 7% | 52%\nOperating income | $77.9 | $64.0 | $36.1 | 22% | 116%\nNet income | $64.9 | $54.0 | $31.0 | 20% | 109%\nDiluted earnings per share | $2.68 | $2.22 | $1.27 | 21% | 111%\n*Q/Q and Y/Y calculated based on $ in millions\nOutlook\nNVIDIA’s outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows:\n• Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook.\n• GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%.\n• GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively.\n• For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA’s tax environment.\nHighlights\nData Center\n• Third-quarter revenue was $107.6 billion, up 21% from the previous quarter and up 110% from a year ago.\n• Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI.\n• Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 33201,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-08-26",
+      "location": "section not recorded",
+      "source": "0001045810-26-000073",
+      "text": "infrastructure; revealed that Japan’s leading enterprises, startups and research institutions are building industry-specialized AI models with NVIDIA Nemotron™ open models.\n• Announced that the NVIDIA Vera Rubin platform delivers world-class supercomputers for science; announced a record 35 new NVIDIA AI HPC supercomputers in development across Europe.\nEdge Computing\n• Second-quarter Edge Computing revenue was $7.2 billion, up 13% from the previous quarter and up 27% from a year ago.\n• Partnered with Microsoft to reinvent the Windows PC with NVIDIA RTX Spark™ — a 1-petaflop superchip with the full CUDA™ and NVIDIA RTX™ ecosystem.\n• Announced NVIDIA DGX Station™ for Windows, the world’s most powerful deskside AI supercomputer for developing and running agents on Windows.\n• Launched a local AI initiative with optimizations for top open models — DeepSeek v4 Flash, Diffusion Gemma, Nemotron 3.5 Lightning and Qwen 3.8 — and agent harnesses Hermes Agent and OpenClaw across RTX and DGX platforms.\n• Expanded the NVIDIA DRIVE Hyperion™ robotaxi-ready platform ecosystem, including strategic collaborations with Foxconn, VinFast, Uber and HUMAIN.\n• Introduced NVIDIA Alpamayo 2 Super, the frontier open reasoning model for safe robotaxi and autonomous vehicle development, for commercial use.\n• Launched NVIDIA Cosmos™ 3, the world’s first fully open frontier omnimodel for physical AI.\n• Announced the NVIDIA Isaac™ GR00T Reference Humanoid Robot, the first open humanoid robot reference design built on NVIDIA Jetson Thor™ and the NVIDIA Isaac GR00T open development platform.\n• Announced NVIDIA Halos for Robotics, the industry’s first full-stack safety system for physical AI,"
+    }
+  ],
+  "answer": "The evidence does not provide any information about how many Vera Rubin systems NVIDIA will ship in calendar 2027. The evidence discusses the Vera Rubin platform, its features, partnerships, and some financial outlooks for fiscal 2027, but there is no specific number or estimate of systems shipped for calendar 2027.",
+  "draft_answer": "The evidence does not provide any information about how many Vera Rubin systems NVIDIA will ship in calendar 2027. The evidence discusses the Vera Rubin platform, its features, partnerships, and some financial outlooks for fiscal 2027, but there is no specific number or estimate of systems shipped for calendar 2027.",
+  "facts": [],
+  "inferences": [],
+  "missing": [
+    "Specific number of Vera Rubin systems to be shipped in calendar 2027",
+    "Calendar 2027 shipping targets or forecasts from NVIDIA",
+    "Quantitative data on Vera Rubin system shipments for the calendar year 2027"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3598,
+    "output": 151
+  },
+  "latency": {
+    "retrieval_s": 0.036,
+    "generation_s": 5.164,
+    "total_s": 5.2
+  }
+}
