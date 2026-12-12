@@ -96,7 +96,7 @@ def why(r: dict) -> str:
         return f"Same company and period, but A covers {r['scope_a']} and B covers {r['scope_b']}."
     if g == "terminology":
         return ("Same company, period and scope, but the statements use different names or definitions for the "
-                "figure (renamed line, net sales vs revenue, GAAP vs non-GAAP, a different metric).")
+                "figure (renamed line, net sales vs revenue, GAAP vs non-GAAP).")
     if g == "rounding":
         (x, _), (y, _) = parse_amounts(r["text_a"])[0], parse_amounts(r["text_b"])[0]
         return f"The same figure shown at different precision: {x / 1e9:,.3f} vs {y / 1e9:,.3f} billion USD."
@@ -184,9 +184,10 @@ def main() -> None:
             "label is wrong, add a line `Correct label: <label>` anywhere in the pair's section, and tick it too. "
             "Then run `python scripts/apply_contradiction_review.py`.", "",
             "**Label order** (the first that applies wins): entity (different company) → period (different period) → "
-            "scope (consolidated vs a segment or region, or two different parts) → terminology (different metric names) "
+            "scope (consolidated vs a segment or region, or two different parts) → terminology (the same metric under a different name or basis, such as GAAP vs non-GAAP or a renamed line, "
+            "where the values differ beyond rounding) "
             "→ rounding (same figure, different precision) → recast (later filing restates it) → genuine (a real "
-            "conflict) → none (no conflict).", "",
+            "conflict) → none (no conflict). Different metrics (e.g. operating income vs net income) → none. Same value at different precision → rounding, even if the names differ.", "",
             "**Pairs per label:** " + ", ".join(f"{g} {counts[g]}" for g in ORDER if counts[g]), ""]
     if not_found:
         head += ["## NOT FOUND, check first", "", *[f"- {x}" for x in not_found], ""]

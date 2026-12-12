@@ -4,7 +4,7 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8
 
 **How to check a pair:** open the link, press Ctrl+F and paste the "Search for" words (for a table row: search the row label, the number is in that row), compare the quote, company, period and scope, then decide the label. Tick `- [x] checked` when the pair is right. If the label is wrong, add a line `Correct label: <label>` anywhere in the pair's section, and tick it too. Then run `python scripts/apply_contradiction_review.py`.
 
-**Label order** (the first that applies wins): entity (different company) → period (different period) → scope (consolidated vs a segment or region, or two different parts) → terminology (different metric names) → rounding (same figure, different precision) → recast (later filing restates it) → genuine (a real conflict) → none (no conflict).
+**Label order** (the first that applies wins): entity (different company) → period (different period) → scope (consolidated vs a segment or region, or two different parts) → terminology (the same metric under a different name or basis, such as GAAP vs non-GAAP or a renamed line, where the values differ beyond rounding) → rounding (same figure, different precision) → recast (later filing restates it) → genuine (a real conflict) → none (no conflict). Different metrics (e.g. operating income vs net income) → none. Same value at different precision → rounding, even if the names differ.
 
 **Pairs per label:** entity 5, period 9, scope 8, terminology 3, rounding 8, recast 2, genuine 9, none 2
 
@@ -448,7 +448,7 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8
 
 - [x] checked
 
-## c26 — gold label: terminology   (real)
+## c26 — gold label: none   (real)
 
 **Statement A**
 > Operating income was $45.9 billion and increased 21%
@@ -464,7 +464,7 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8
 - Link: [open filing](https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm)  ·  Section: not recorded
 - Search for: "Net income was $36.6 billion and increased"
 
-**Why this label:** Same company, period and scope, but the statements name different metrics.
+**Why this label:** Operating income and net income are different metrics, so there is no conflict. Corrected after evaluation (definition narrowed; see the AI usage log).
 
 - [x] checked
 
@@ -484,7 +484,7 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8
 - Link: [open filing](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)  ·  Section: Item 1
 - Search for: "XBOX 5,379"
 
-**Why this label:** Same company, period and scope, but the statements use different names or definitions for the figure (renamed line, net sales vs revenue, GAAP vs non-GAAP, a different metric).
+**Why this label:** Same company, period and scope, but the statements use different names or definitions for the figure (renamed line, net sales vs revenue, GAAP vs non-GAAP).
 
 - [ ] checked
 
@@ -504,7 +504,7 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8
 - Link: [open filing](https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm)  ·  Section: not recorded
 - Search for: "was $36.4 billion and increased 18% (up"
 
-**Why this label:** Same company, period and scope, but the statements use different names or definitions for the figure (renamed line, net sales vs revenue, GAAP vs non-GAAP, a different metric).
+**Why this label:** Same company, period and scope, but the statements use different names or definitions for the figure (renamed line, net sales vs revenue, GAAP vs non-GAAP).
 
 - [ ] checked
 

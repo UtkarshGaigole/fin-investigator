@@ -1,7 +1,7 @@
 """Evaluate contradiction detection (layer 2, investigator/contradiction/nli.py) on eval/contradiction_pairs_draft.csv.
 
-Four methods side by side: accuracy (all pairs, real, synthetic) and accuracy on the binary question "is this a
-genuine conflict?"; then a confusion table per method (rows gold, columns predicted):
+Four methods side by side: accuracy (all pairs, real, synthetic), and precision and recall of the genuine class (a
+real conflict); then a confusion table per method (rows gold, columns predicted):
   v1        company/period/scope rules, rounding/recast rules on the headline amounts, then NLI (P(contradiction) >= 0.5)
   v2        v1 plus the terminology step after scope (nli.py docstring)
   nli only  the same NLI model without any rule: shows what the rules add
@@ -29,13 +29,15 @@ COSINE_THRESHOLD = 0.9
 
 
 def scores(rows: list[dict], pred: list[str]) -> list[float]:
-    """[accuracy all, real, synthetic, genuine-vs-rest accuracy]"""
+    """[accuracy all, real, synthetic, genuine precision, genuine recall]"""
     gold = [r["gold_label"] for r in rows]
     acc = lambda idx: sum(gold[i] == pred[i] for i in idx) / len(idx) if idx else float("nan")
     real = [i for i, r in enumerate(rows) if r["synthetic"] != "yes"]
     synth = [i for i, r in enumerate(rows) if r["synthetic"] == "yes"]
-    binary = sum((g == "genuine") == (p == "genuine") for g, p in zip(gold, pred)) / len(rows)
-    return [acc(range(len(rows))), acc(real), acc(synth), binary]
+    hit = sum(g == p == "genuine" for g, p in zip(gold, pred))
+    said, true = pred.count("genuine"), gold.count("genuine")
+    return [acc(range(len(rows))), acc(real), acc(synth), hit / said if said else float("nan"),
+            hit / true if true else float("nan")]
 
 
 def confusion(name: str, rows: list[dict], pred: list[str]) -> None:
@@ -79,10 +81,10 @@ def main() -> None:
     methods = {"v1 (rules + NLI)": [v.label for v in v1_out], "v2 (+ terminology)": [v.label for v in v2_out],
                "NLI alone (no rules)": [v.label for v in alone],
                f"baseline (bge-small cosine >= {COSINE_THRESHOLD})": baseline}
-    print(f"\n{'method':<40}{'all':>7}{'real':>7}{'synth':>7}{'genuine?':>10}   (* = official, config {official})")
+    print(f"\n{'method':<40}{'all':>7}{'real':>7}{'synth':>7}{'gen P':>7}{'gen R':>7}   (* = official, config {official})")
     for name, pred in methods.items():
         mark = "*" if name.startswith(official + " ") else " "
-        print(f"{mark}{name:<39}" + "".join(f"{x:>7.3f}" for x in scores(rows, pred)[:3]) + f"{scores(rows, pred)[3]:>10.3f}")
+        print(f"{mark}{name:<39}" + "".join(f"{x:>7.3f}" for x in scores(rows, pred)))
     for name, pred in methods.items():
         confusion(name, rows, pred)
 

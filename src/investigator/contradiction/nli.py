@@ -11,7 +11,8 @@ was $90.0 billion" a contradiction even when they are about different quarters:
      - different basis: one statement says non-GAAP, adjusted, excluding or constant currency, the other does not;
      - different name for the same metric: both name a metric of the alias table (config retrieval.facts.metrics,
        as in facts_lookup.py) and it is the same metric, worded differently ("net sales" vs "revenue"; a leading
-       "total" and a plural "s" do not count). Still terminology if the numbers agree within rounding;
+       "total" and a plural "s" do not count), and the headline amounts differ beyond rounding (if they agree within
+       rounding, the rounding rule decides);
      - renamed: either statement or its source chunk says "formerly", "renamed" or "previously reported as".
   4. headline amounts (the first money amount in each statement) differ, but
      within rounding (numbers.same_within_rounding)           -> rounding
@@ -81,7 +82,9 @@ def terminology(a: Statement, b: Statement, aliases: list[tuple[str, str]] | Non
         return True
     x, y = (metric_name(a.text, aliases), metric_name(b.text, aliases)) if aliases else (None, None)
     if x and y and x[0] == y[0] and x[1] != y[1]:
-        return True
+        u, v = parse_amounts(a.text)[:1], parse_amounts(b.text)[:1]
+        if u and v and not same_within_rounding(*u[0], *v[0]):
+            return True
     texts = [a.text, b.text] + ([context(a), context(b)] if context else [])
     return any(RENAMED.search(t) for t in texts if t)
 

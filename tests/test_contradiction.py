@@ -120,8 +120,9 @@ def test_terminology_different_basis():
 def test_terminology_same_metric_different_name():
     pr = Statement("The Company posted quarterly revenue of $109.4 billion", "AAPL", "Q3 FY2026", "x")
     tq = Statement("Total net sales | 109,417 | 94,036", "AAPL", "Q3 FY2026", "y")
-    assert v2(pr, tq) == "terminology"  # even though within rounding
-    assert rule_label(pr, tq) == "rounding"
+    assert v2(pr, tq) == "rounding"  # names differ, but the values agree within rounding: rounding decides
+    other = Statement("Total net sales | 94,036 | 85,777", "AAPL", "Q3 FY2026", "y")
+    assert v2(pr, other) == "terminology"  # names differ and values differ beyond rounding
     # "Total revenue" vs "Revenue" is the same wording: not terminology, so rounding still applies
     assert v2(Statement("Revenue was $92.3 billion", "MSFT", "Q1 FY2027", "x"),
               Statement("Total revenue | 92,279 | 77,673", "MSFT", "Q1 FY2027", "y")) == "rounding"
