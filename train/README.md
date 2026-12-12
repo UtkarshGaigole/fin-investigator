@@ -41,6 +41,9 @@ matters for training.
 | contradiction | Asks whether two statements or figures (from two documents, periods or sources) agree, are consistent, or were changed |
 | unanswerable | Asks for something the corpus cannot contain: future periods, companies not in the corpus, undisclosed figures, or a false premise |
 
+Questions about possible risks or what could happen are answerable (semantic): companies describe them in their
+risk factors. Only future facts (actual future figures or events) are unanswerable.
+
 **Priority rule.** If a question fits two types, it gets the one the search needs most:
 unanswerable > contradiction > multi_hop > relational > temporal > exact > semantic.
 Example boundary: a change between two periods that one table shows is *temporal*; one that needs two documents is
@@ -73,9 +76,9 @@ prints the agreement overall and per type, Cohen's kappa, and every disagreement
 
 | | Result |
 |---|---|
-| Agreement overall | _fill in after labelling_ |
-| Cohen's kappa | _fill in_ |
-| Weakest type(s) | _fill in_ |
+| Agreement overall | 92.9% |
+| Cohen's kappa | 0.92 |
+| Weakest type(s) | semantic |
 
 ## Files
 

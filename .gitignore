@@ -9,3 +9,5 @@ data/processed/*
 !data/processed/.gitkeep
 # Temporary output of scripts/pool_judgments.py (regenerate when needed)
 pool.txt
+# Trained models: rebuild with scripts/train_query_classifier.py
+models/

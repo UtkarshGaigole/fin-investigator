@@ -1,71 +1,71 @@
 train_id,question,my_label
-tr007,"Apple insider trading policy, ""Who is Covered by this Policy?"" section",
-tr009,"Apple ""Critical Accounting Estimates"" on income tax reserves?",
-tr042,Which limitations of internal control does Item 9A of AMD's 10-K mention?,
-tr302,Does the share count on Apple's press-release balance sheet match the 10-Q?,
-tr397,What did NVIDIA's 10-K for fiscal 2028 say about China?,
-tr245,Was Apple's gross margin percentage in the June 2026 quarter above its fiscal 2025 level?,
-tr228,Is Microsoft a customer of Intel Foundry?,
-tr132,How did Microsoft's general and administrative expenses change in the September 2025 quarter versus the prior year?,
-tr204,How does AMD's x86 business depend on Microsoft?,
-tr088,How does Intel explain the squeeze on its server chip business from AI accelerators?,
-tr320,Are marketable equity securities on NVIDIA's July 2026 balance sheet the same in the release and the 10-Q?,
-tr415,"Plainly put, why does Microsoft carry tax reserves at all?",
-tr109,How has the rise of the public cloud changed Intel's competitive position?,
-tr190,Which robotics companies are using NVIDIA's physical AI models?,
-tr392,What revenue did NVIDIA's crypto mining segment report in fiscal 2027?,
-tr161,"What were AMD's total debt obligations on March 28, 2026?",
-tr252,"What portion of Microsoft's fiscal 2026 operating income came in the fourth quarter, based on the 10-K and the Q3 10-Q?",
-tr202,How does AMD use distributors to reach its customers?,
-tr211,do amd and microsoft work together on operating system support,
-tr434,AMD share repurchases: the 2025 10-K total against year-to-date 2026 in the September 10-Q,
-tr312,Does Microsoft's annual report PDF give the same fiscal 2026 net income as the 10-K?,
-tr166,What were AMD's retained earnings at the end of fiscal 2025?,
-tr062,Currency swings on Apple's foreign bonds: how does it guard against them?,
-tr391,How did Apple's car segment perform in fiscal 2026?,
-tr002,"What does ""Note 2 – Revenue"" in Apple's 2026 10-K say about how revenue is recognized?",
-tr396,Who replaced Intel's CEO after the 2026 merger with AMD?,
-tr417,Is Intel nervous about tariffs?,
-tr186,Who does Microsoft compete against in devices and platforms?,
-tr155,What was Intel's pension projected benefit obligation at year-end 2025?,
-tr008,"According to Item 9A of Apple's 10-K, what reasonable assurance is internal control over financial reporting meant to provide?",
-tr130,"What was Microsoft's operating income for the nine months ended March 31, 2026?",
-tr293,Which grew more at Intel from 2025 to year-to-date 2026: DCAI or CCG revenue?,
-tr049,"AMD 10-K Item 1: consequences of failing to comply with ""government laws and regulations""?",
-tr131,Stock-based comp at Microsoft in the December 2025 quarter?,
-tr066,What outside forces does Apple think could knock its share price around?,
-tr193,Which partners are building on NVIDIA's Isaac GR00T humanoid reference design?,
-tr244,What's the trend in Apple's Mac sales across its three 2026 quarterly reports?,
-tr386,What is Intel's internal target for its 2027 stock price?,
-tr298,Do Apple's PDF annual report and the EDGAR 10-K show the same cash from operations?,
-tr322,Has NVIDIA's description of the Compute & Networking segment changed between its last two 10-Ks?,
-tr098,Why does software compatibility matter so much to AMD?,
-tr214,"Which accounting firms audit Apple, Microsoft and NVIDIA?",
-tr439,"AMD Embedded operating income: release vs 10-Q, consistent?",
-tr352,Intel expected supply constraints to persist; did the next quarter's results bear that out?,
-tr225,Do Apple and Intel both outsource final assembly to partners?,
-tr018,"Microsoft accounting policies, ""Income Taxes"": what goes into income tax expense?",
-tr269,How did the cushion between Mobileye's fair value and carrying value change from the 10-K to the March 2026 10-Q?,
-tr257,Did NVIDIA's non-GAAP gross margin improve from Q4 FY26 to Q2 FY27?,
-tr248,Did Microsoft's sales and marketing costs grow faster in the March 2026 quarter than in fiscal 2025 overall?,
-tr347,Is the investment income in Microsoft's 10-K note the same as in the annual report PDF?,
-tr261,Was NVIDIA's tax rate higher in Q3 fiscal 2026 than in fiscal 2025 as a whole?,
-tr095,Why might existing Intel shareholders see their stake diluted?,
-tr152,What were Intel's retained earnings on its most recent balance sheet?,
-tr363,What will AMD's data center GPU market share be in 2028?,
-tr361,How much will NVIDIA pay in dividends in 2029?,
-tr158,How much amortization of acquisition-related intangibles did AMD record in 2025?,
-tr420,Do the short-term investment totals in Intel's investments note match the balance sheet?,
-tr289,Did Microsoft's fiscal 2026 capex more than double compared with what its fiscal 2025 10-K reported?,
-tr381,What gross margin does NVIDIA earn on a single Blackwell rack?,
-tr063,What could happen to Apple if it falls short of privacy and data rules?,
-tr380,Exactly how much does Google pay Apple each year for search placement?,
-tr015,"What does Microsoft's 10-Q say about ""related party transactions"" with unconsolidated entities?",
-tr337,Is AMD's goodwill on the press release balance sheet consistent with the 10-Q?,
-tr374,Dell's server revenue in its latest quarter?,
-tr104,could outages or data leaks seriously hurt AMD,
-tr176,What is Apple's commercial arrangement with Google around search distribution?,
-tr165,AMD diluted share count in the latest quarter,
-tr016,"Explain the ""Constant Currency"" definition given in Microsoft's earnings press release.",
-tr058,"What does the phrase ""shell ahead"" mean in Intel's 10-K?",
-tr119,How much stock did Apple buy back in the third quarter of fiscal 2026?,
+tr007,"Apple insider trading policy, ""Who is Covered by this Policy?"" section",exact
+tr009,"Apple ""Critical Accounting Estimates"" on income tax reserves?",exact
+tr042,Which limitations of internal control does Item 9A of AMD's 10-K mention?,exact
+tr302,Does the share count on Apple's press-release balance sheet match the 10-Q?,contradiction
+tr397,What did NVIDIA's 10-K for fiscal 2028 say about China?,unanswerable
+tr245,Was Apple's gross margin percentage in the June 2026 quarter above its fiscal 2025 level?,multi_hop
+tr228,Is Microsoft a customer of Intel Foundry?,relational
+tr132,How did Microsoft's general and administrative expenses change in the September 2025 quarter versus the prior year?,temporal
+tr204,How does AMD's x86 business depend on Microsoft?,relational
+tr088,How does Intel explain the squeeze on its server chip business from AI accelerators?,semantic
+tr320,Are marketable equity securities on NVIDIA's July 2026 balance sheet the same in the release and the 10-Q?,contradiction
+tr415,"Plainly put, why does Microsoft carry tax reserves at all?",semantic
+tr109,How has the rise of the public cloud changed Intel's competitive position?,semantic
+tr190,Which robotics companies are using NVIDIA's physical AI models?,relational
+tr392,What revenue did NVIDIA's crypto mining segment report in fiscal 2027?,unanswerable
+tr161,"What were AMD's total debt obligations on March 28, 2026?",temporal
+tr252,"What portion of Microsoft's fiscal 2026 operating income came in the fourth quarter, based on the 10-K and the Q3 10-Q?",multi_hop
+tr202,How does AMD use distributors to reach its customers?,relational
+tr211,do amd and microsoft work together on operating system support,relational
+tr434,AMD share repurchases: the 2025 10-K total against year-to-date 2026 in the September 10-Q,multi_hop
+tr312,Does Microsoft's annual report PDF give the same fiscal 2026 net income as the 10-K?,contradiction
+tr166,What were AMD's retained earnings at the end of fiscal 2025?,temporal
+tr062,Currency swings on Apple's foreign bonds: how does it guard against them?,semantic
+tr391,How did Apple's car segment perform in fiscal 2026?,unanswerable
+tr002,"What does ""Note 2 – Revenue"" in Apple's 2026 10-K say about how revenue is recognized?",exact
+tr396,Who replaced Intel's CEO after the 2026 merger with AMD?,unanswerable
+tr417,Is Intel nervous about tariffs?,unanswerable
+tr186,Who does Microsoft compete against in devices and platforms?,relational
+tr155,What was Intel's pension projected benefit obligation at year-end 2025?,temporal
+tr008,"According to Item 9A of Apple's 10-K, what reasonable assurance is internal control over financial reporting meant to provide?",exact
+tr130,"What was Microsoft's operating income for the nine months ended March 31, 2026?",temporal
+tr293,Which grew more at Intel from 2025 to year-to-date 2026: DCAI or CCG revenue?,multi_hop
+tr049,"AMD 10-K Item 1: consequences of failing to comply with ""government laws and regulations""?",exact
+tr131,Stock-based comp at Microsoft in the December 2025 quarter?,exact
+tr066,What outside forces does Apple think could knock its share price around?,semantic
+tr193,Which partners are building on NVIDIA's Isaac GR00T humanoid reference design?,relational
+tr244,What's the trend in Apple's Mac sales across its three 2026 quarterly reports?,multi_hop
+tr386,What is Intel's internal target for its 2027 stock price?,unanswerable
+tr298,Do Apple's PDF annual report and the EDGAR 10-K show the same cash from operations?,contradiction
+tr322,Has NVIDIA's description of the Compute & Networking segment changed between its last two 10-Ks?,contradiction
+tr098,Why does software compatibility matter so much to AMD?,semantic
+tr214,"Which accounting firms audit Apple, Microsoft and NVIDIA?",relational
+tr439,"AMD Embedded operating income: release vs 10-Q, consistent?",contradiction
+tr352,Intel expected supply constraints to persist; did the next quarter's results bear that out?,contradiction
+tr225,Do Apple and Intel both outsource final assembly to partners?,relational
+tr018,"Microsoft accounting policies, ""Income Taxes"": what goes into income tax expense?",exact
+tr269,How did the cushion between Mobileye's fair value and carrying value change from the 10-K to the March 2026 10-Q?,multi_hop
+tr257,Did NVIDIA's non-GAAP gross margin improve from Q4 FY26 to Q2 FY27?,temporal
+tr248,Did Microsoft's sales and marketing costs grow faster in the March 2026 quarter than in fiscal 2025 overall?,multi_hop
+tr347,Is the investment income in Microsoft's 10-K note the same as in the annual report PDF?,contradiction
+tr261,Was NVIDIA's tax rate higher in Q3 fiscal 2026 than in fiscal 2025 as a whole?,multi_hop
+tr095,Why might existing Intel shareholders see their stake diluted?,unanswerable
+tr152,What were Intel's retained earnings on its most recent balance sheet?,temporal
+tr363,What will AMD's data center GPU market share be in 2028?,unanswerable
+tr361,How much will NVIDIA pay in dividends in 2029?,unanswerable
+tr158,How much amortization of acquisition-related intangibles did AMD record in 2025?,temporal
+tr420,Do the short-term investment totals in Intel's investments note match the balance sheet?,contradiction
+tr289,Did Microsoft's fiscal 2026 capex more than double compared with what its fiscal 2025 10-K reported?,multi_hop
+tr381,What gross margin does NVIDIA earn on a single Blackwell rack?,unanswerable
+tr063,What could happen to Apple if it falls short of privacy and data rules?,unanswerable
+tr380,Exactly how much does Google pay Apple each year for search placement?,unanswerable
+tr015,"What does Microsoft's 10-Q say about ""related party transactions"" with unconsolidated entities?",exact
+tr337,Is AMD's goodwill on the press release balance sheet consistent with the 10-Q?,contradiction
+tr374,Dell's server revenue in its latest quarter?,unanswerable
+tr104,could outages or data leaks seriously hurt AMD,semantic
+tr176,What is Apple's commercial arrangement with Google around search distribution?,relational
+tr165,AMD diluted share count in the latest quarter,temporal
+tr016,"Explain the ""Constant Currency"" definition given in Microsoft's earnings press release.",exact
+tr058,"What does the phrase ""shell ahead"" mean in Intel's 10-K?",exact
+tr119,How much stock did Apple buy back in the third quarter of fiscal 2026?,temporal
