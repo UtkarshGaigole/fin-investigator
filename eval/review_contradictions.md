@@ -486,7 +486,7 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8
 
 **Why this label:** Same company, period and scope, but the statements use different names or definitions for the figure (renamed line, net sales vs revenue, GAAP vs non-GAAP).
 
-- [ ] checked
+- [x] checked
 
 ## c46 — gold label: terminology   (real)
 
