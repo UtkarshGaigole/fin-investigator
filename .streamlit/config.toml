@@ -1,0 +1,8 @@
+[theme]
+base = "light"
+primaryColor = "#1F6F8B"            # the one accent colour (calm teal-blue)
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6F8"
+textColor = "#1E2A33"
+font = "sans serif"
+baseRadius = "0.6rem"

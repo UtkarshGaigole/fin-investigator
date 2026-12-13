@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from investigator.config import load_config  # noqa: E402
 from investigator.demo import remove_uploaded, upload  # noqa: E402
 
-st.set_page_config(page_title="Financial filings investigator", layout="wide")
+st.set_page_config(page_title="Financial filings investigator", page_icon="🔎", layout="wide")
 
 
 def config_path() -> str | None:
@@ -96,13 +96,25 @@ def sec_link(e: dict) -> str | None:
     return None
 
 
+def chip(label: str, color: str = "gray") -> str:
+    """A compact markdown badge; brackets would end the badge, $ would start LaTeX."""
+    return f":{color}-badge[{md(label).replace('[', '(').replace(']', ')')}]"
+
+
+# ---------------------------------------------------------------- header
+st.title("🔎 Financial filings investigator")
+st.caption("Evidence-grounded investigation of SEC filings, AAPL · MSFT · NVDA · INTC · AMD")
+
 # ---------------------------------------------------------------- sidebar
 up = ollama_up()
 with st.sidebar:
     st.header("System")
-    st.write(f"**Model:** `{G['model']}`")
-    st.write(f"**Ollama:** {'🟢 reachable' if up else '🔴 not reachable'}  \n`{OLLAMA}`")
-    if st.button("Warm up model", disabled=not up, help="One tiny request so the model is loaded before the demo"):
+    status_box = st.container(border=True)
+    status_box.markdown("**Ollama**  \n" + (chip("reachable", "green") if up else chip("not reachable", "red"))
+                        + f"  \n`{OLLAMA}`")
+    status_box.markdown(f"**Model**  \n`{G['model']}`")
+    if st.button("Warm up model", disabled=not up, type="primary", icon="🔥", width="stretch",
+                 help="One tiny request so the model is loaded before the demo"):
         t0 = time.perf_counter()
         try:
             requests.post(f"{OLLAMA}/api/generate", timeout=G["timeout_s"], json={
@@ -114,10 +126,10 @@ with st.sidebar:
         except requests.RequestException as e:
             st.error(f"Warm-up failed: {type(e).__name__}")
     mem = psutil.virtual_memory()
-    st.write(f"**Free RAM:** {mem.available / 2**30:.1f} of {mem.total / 2**30:.1f} GB")
+    status_box.markdown(f"**Free RAM**  \n{mem.available / 2**30:.1f} of {mem.total / 2**30:.1f} GB")
     if mem.available < 2 * 2**30:
-        st.warning("Less than 2 GB free: loading models or the LLM may fail. Close other programs.")
-    stats_box = st.container()  # filled at the end, after an upload / removal
+        status_box.warning("Less than 2 GB free: loading models or the LLM may fail. Close other programs.")
+    stats_box = st.container(border=True)  # filled at the end, after an upload / removal
 
 tab_ask, tab_cmp, tab_docs = st.tabs(["Ask", "Compare retrieval", "Documents"])
 
@@ -156,32 +168,37 @@ with tab_ask:
             st.error("The model did not answer (Ollama call failed). Check that Ollama is running.")
 
         def sources(c: dict) -> str:
-            return "; ".join(f"[{x}] {by_id[x]['company']} {by_id[x]['form']} {by_id[x]['period']}" for x in
-                             c["evidence"]) or "no valid citation"
+            return " ".join(chip(f"{x} · {by_id[x]['company']} {by_id[x]['form']} {by_id[x]['period']}", "blue")
+                            for x in c["evidence"]) or chip("no valid citation", "red")
 
-        def claims(title: str, items: list[dict], reasons: bool = False) -> None:
-            st.subheader(title)
+        def section(icon: str, title: str, n: int | None = None) -> None:
+            st.markdown(f"#### {icon} {title}" + (f" &nbsp;{chip(str(n))}" if n is not None else ""))
+
+        def claims(icon: str, title: str, items: list[dict], reasons: bool = False) -> None:
+            section(icon, title, len(items))
             if not items:
                 st.caption("(none)")
             for c in items:
-                why = f"  \n  *verifier:* {md('; '.join(c.get('reasons', [])))}" if reasons and c.get("reasons") else ""
-                st.markdown(f"- {md(c['text'])}  \n  *sources:* {sources(c)}{why}")
+                why = f"  \n*verifier:* {md('; '.join(c.get('reasons', [])))}" if reasons and c.get("reasons") else ""
+                st.container(border=True).markdown(f"{md(c['text'])}  \n{sources(c)}{why}")
 
-        def pairs(title: str, items: list[dict]) -> None:
-            st.subheader(title)
+        def pairs(icon: str, title: str, items: list[dict]) -> None:
+            section(icon, title, len(items))
             if not items:
                 st.caption("(none)")
             for it in items:
                 reason = f" — reason: **{it['reason']}**" if "reason" in it else ""
-                st.markdown(f"- **{it['metric']}**: {it['label']}{reason}  \n"
-                            f"  [{it['a']['eid']}] {md(it['a']['text'][:200])} *({it['a']['source']})*  \n"
-                            f"  [{it['b']['eid']}] {md(it['b']['text'][:200])} *({it['b']['source']})*")
+                st.container(border=True).markdown(
+                    f"**{it['metric']}**: {it['label']}{reason}  \n"
+                    f"{chip(it['a']['eid'], 'blue')} {md(it['a']['text'][:200])} *({it['a']['source']})*  \n"
+                    f"{chip(it['b']['eid'], 'blue')} {md(it['b']['text'][:200])} *({it['b']['source']})*")
 
-        st.subheader("Decision")
         d = res["decision"]
-        show = {"accept": st.success, "partial": st.warning, "abstain": st.error}.get(d, st.info)
-        show(f"**{d.upper()}**" + (" (after 1 retry round)" if res["retried"] else "") if d else
-             "Not verified (verify was off)")
+        color = {"accept": "green", "partial": "orange", "abstain": "gray"}.get(d, "gray")
+        st.markdown("### Decision &nbsp;" + (f":{color}-badge[{d.upper()}]" if d else
+                                             ":gray-badge[NOT VERIFIED]")
+                    + (" &nbsp;:gray-badge[after 1 retry round]" if d and res["retried"] else "")
+                    + ("" if d else " &nbsp;*verify was off*"))
         for r in res["decision_reasons"]:
             st.caption(f"• {r}")
         st.subheader("Answer")
@@ -217,14 +234,14 @@ with tab_ask:
                 st.caption("(no supported claim)")
             st.markdown(f"**This answer combines evidence from {len(used)} document{'s' if len(used) != 1 else ''}.**")
         verified = d is not None
-        claims("Supported facts" if verified else "Facts", res["facts"], reasons=True)
-        claims("Supported inferences" if verified else "Inferences", res["inferences"], reasons=True)
-        pairs("Conflicts", res["conflicts"])
-        pairs("Explained differences", res["explained_differences"])
+        claims("✓", "Supported facts" if verified else "Facts", res["facts"], reasons=True)
+        claims("→", "Supported inferences" if verified else "Inferences", res["inferences"], reasons=True)
+        pairs("⚠", "Conflicts", res["conflicts"])
+        pairs("ℹ", "Explained differences", res["explained_differences"])
         if verified:
-            claims("Uncertain claims", res["uncertain_claims"], reasons=True)
-            claims("Rejected claims", res["rejected_claims"], reasons=True)
-        st.subheader("Missing information")
+            claims("?", "Uncertain claims", res["uncertain_claims"], reasons=True)
+            claims("✗", "Rejected claims", res["rejected_claims"], reasons=True)
+        section("∅", "Missing information", len(res["missing"]))
         st.markdown("\n".join(f"- {md(m)}" for m in res["missing"]) or "(none)")
         if res["flags"]:
             st.caption("Flags: " + "; ".join(res["flags"]))
@@ -237,13 +254,16 @@ with tab_ask:
                 st.text(e["text"])
                 st.divider()
         lat, tok = res["latency"], res["tokens"]
+        st.markdown("#### ⏱ Latency and tokens")
         cols = st.columns(6)
         for col, (name, key) in zip(cols, [("Retrieval", "retrieval_s"), ("Generation", "generation_s"),
                                            ("Verifier", "verifier_s"), ("Retry", "retry_s"),
                                            ("Contradiction", "contradiction_s"), ("Total", "total_s")]):
-            col.metric(name, f"{lat.get(key, 0):.2f} s")
-        st.caption(f"Tokens: prompt {tok.get('prompt')}, output {tok.get('output')}, "
-                   f"{tok.get('output_per_s')} output tokens/s")
+            col.metric(name, f"{lat.get(key, 0):.2f} s", border=True)
+        cols = st.columns(6)
+        cols[0].metric("Prompt tokens", tok.get("prompt"), border=True)
+        cols[1].metric("Output tokens", tok.get("output"), border=True)
+        cols[2].metric("Output tokens/s", tok.get("output_per_s"), border=True)
 
 # ---------------------------------------------------------------- tab 2: compare retrieval
 with tab_cmp:
@@ -289,18 +309,24 @@ with tab_cmp:
             for cid, _ in hits:
                 seen.setdefault(cid, []).append(name)
         meta = chunk_meta(list(seen))
-        st.caption("★ n = the chunk is in n methods' top 10 (highlighted).")
+        st.markdown("#### ⏱ Search time per method")
+        for col, name in zip(st.columns(len(results)), results):
+            col.metric(name, f"{times[name] * 1000:.0f} ms", border=True)
+        st.caption("Highlighted (orange, ★ n) = the chunk is in n methods' top 10; the same chunk is highlighted the "
+                   "same way in every method.")
         cols = st.columns(len(results))
         for col, (name, hits) in zip(cols, results.items()):
-            with col:
-                st.markdown(f"**{name}**  \n{times[name] * 1000:.0f} ms · {len(hits)} hits")
+            with col.container(border=True):
+                st.markdown(f"**{name}**  \n{chip(f'{len(hits)} hits')}")
                 for rank, (cid, score) in enumerate(hits, 1):
                     m, n = meta.get(cid, {}), len(seen[cid])
                     loc = m.get("section") or (f"page {m['page']}" if m.get("page") else "")
                     box = st.container(border=True)
-                    box.markdown(f"{'★ ' + str(n) + ' · ' if n > 1 else ''}**#{rank}** · chunk {cid} · "
-                                 f"score {score:.3f}  \n{m.get('ticker')} {m.get('form_type')} "
-                                 f"{m.get('period_of_report')}  \n*{loc[:60]}*")
+                    box.markdown((chip(f"★ {n}", "orange") + " " if n > 1 else "")
+                                 + f"**#{rank}** · chunk {cid} · score {score:.3f}  \n"
+                                 + chip(" ".join(str(m.get(k) or "–") for k in ("ticker", "form_type",
+                                                                                 "period_of_report")))
+                                 + (f"  \n*{md(loc[:60])}*" if loc else ""))
                     preview = md(" ".join((m.get("text") or "").split())[:220]).replace("[", "(").replace("]", ")")
                     box.caption(f":orange-background[{preview}]" if n > 1 else preview)
                 if not hits:
@@ -355,13 +381,16 @@ with tab_docs:
         else:
             st.success(f"**{name}** added as document {out['doc_id']}. "
                        f"Index updated incrementally in {out['index_s']:.2f} s.")
-            c = st.columns(6)
-            c[0].metric("Chunks added", out["n_chunks"])
-            c[1].metric("Facts added", out["n_facts"])
-            c[2].metric("Predicted class", out["doc_class"] or "–")
-            c[3].metric("Entities", out["entities"])
-            c[4].metric("Relations", out["relations"])
-            c[5].metric("Time taken", f"{out['ingest_s'] + out['index_s']:.1f} s")
+            c = st.columns(4)
+            c[0].metric("Chunks added", out["n_chunks"], border=True)
+            c[1].metric("Facts added", out["n_facts"], border=True)
+            c[2].metric("Predicted class", out["doc_class"] or "–", border=True)
+            c[3].metric("Near-duplicate documents", len(out["near_duplicates"]), border=True)
+            c = st.columns(4)
+            c[0].metric("Entities", out["entities"], border=True)
+            c[1].metric("Relations", out["relations"], border=True)
+            c[2].metric("Index time", f"{out['index_s']:.2f} s", border=True)
+            c[3].metric("Total time", f"{out['ingest_s'] + out['index_s']:.1f} s", border=True)
             st.markdown("**Near-duplicate documents** (containment ≥ threshold)")
             if out["near_duplicates"]:
                 st.dataframe(pd.DataFrame(out["near_duplicates"]).rename(columns={
@@ -390,5 +419,5 @@ with tab_docs:
 # ---------------------------------------------------------------- corpus size (after any change above)
 with stats_box:
     s = store.stats()
-    st.write(f"**Corpus:** {s['documents']} documents, {s['chunks']:,} chunks, {s['facts']:,} facts")
+    st.markdown(f"**Corpus**  \n{s['documents']} documents · {s['chunks']:,} chunks · {s['facts']:,} facts")
     st.caption("Indexes: " + f"BM25 {len(retriever.indexes['bm25']):,} · dense {len(retriever.indexes['dense']):,} chunks")
