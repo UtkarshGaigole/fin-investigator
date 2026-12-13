@@ -11,3 +11,5 @@ data/processed/*
 pool.txt
 # Trained models: rebuild with scripts/train_query_classifier.py
 models/
+# Scratch copies of data/processed for eval/experiments_g/ runs
+eval/experiments_g/work/

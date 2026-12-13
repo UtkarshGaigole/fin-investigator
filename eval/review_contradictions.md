@@ -890,7 +890,7 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8
 
 **Why this label:** Same figure in both documents: no conflict.
 
-- [ ] checked
+- [x] checked
 
 ## c36 — gold label: none   (real)
 
@@ -910,4 +910,4 @@ AI-drafted pairs from `eval/contradiction_pairs_draft.csv`: 46 pairs, 38 real, 8
 
 **Why this label:** Same figure in both documents: no conflict.
 
-- [ ] checked
+- [x] checked

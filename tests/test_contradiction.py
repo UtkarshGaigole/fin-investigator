@@ -86,11 +86,12 @@ def test_review_sheet_round_trip():
              "## c03 — gold label: none   (real)\nCorrect label: wrong\n- [ ] checked\n")
     review = parse_review(sheet)
     assert review == {"c01": (True, None), "c02": (True, "scope"), "c03": (False, "wrong")}
-    rows = [{"pair_id": f"c0{i}", "gold_label": g, "verified": "no"} for i, g in ((1, "period"), (2, "terminology"),
-                                                                                  (3, "none"))]
+    rows = [{"pair_id": f"c0{i}", "gold_label": g, "synthetic": "no", "verified": "no"}
+            for i, g in ((1, "period"), (2, "terminology"), (3, "none"))]
     checked, changed, problems = apply(rows, review)
     assert (checked, changed) == (2, 1) and len(problems) == 1
     assert [(r["gold_label"], r["verified"]) for r in rows] == [("period", "yes"), ("scope", "yes"), ("none", "no")]
+    assert all(r["synthetic"] == "no" for r in rows)  # only verified and gold_label are written
 
 
 def test_add_new_keeps_existing_sections_verbatim():

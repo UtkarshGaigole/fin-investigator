@@ -1,6 +1,7 @@
 """Run a project script with load_config() pointed at another config file: with_config.py CONFIG SCRIPT [args]."""
 import runpy, sys
-sys.path.insert(0, "C:/Courses/Projects/NLP/fin-investigator/src")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))  # repo root / src
 import investigator.config as c
 c.DEFAULT_CONFIG = c.Path(sys.argv[1])
 script = sys.argv[2]

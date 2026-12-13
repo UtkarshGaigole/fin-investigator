@@ -59,11 +59,20 @@ Sources: `data/processed/investigator.db` (read-only counts, 13 Dec); `scripts/i
 | Pooled relevance judgments | 225 rows (113 set 1, 112 set 2); author-verified 136; set 1: 35 of 38 "yes" and 47 of 75 "no" verified | `eval/pooled_judgments.csv`, `docs/ai_usage_log.md` |
 | Training questions (question-type classifier) | 420 (60 per type), 29 of 449 removed by the leak check, highest remaining similarity 0.848 | `train/README.md` |
 | Human check of training labels | 70 labels: agreement 92.9%, Cohen's kappa 0.92, weakest type semantic | `train/README.md` |
-| Contradiction pairs | 46: 38 real, 8 synthetic; 36 real verified (c35, c36 not verified) | `eval/contradiction_pairs_draft.csv` |
+| Contradiction pairs | 46: 38 real, 8 synthetic; all 38 real verified | `eval/contradiction_pairs_draft.csv` |
 
 ---
 
 ## 3. Retrieval
+
+**Saved outputs (re-run 13 Dec, commit 5d769ce, current store of 7,772 chunks and current judgments):** one run of
+`python scripts/eval_retrieval.py`, one file per configuration in `eval/results/`, each with strict and lenient
+tables for set 1, set 2 and all: `retrieval_bm25.txt` (stop words kept), `retrieval_bm25_nostop.txt`,
+`retrieval_dense.txt`, `retrieval_rrf.txt`, `retrieval_router_frozen.txt` (official), `retrieval_router_fixed.txt`,
+`retrieval_router_fixed_tfidf.txt`, `retrieval_router_fixed_tfidf_facts.txt`, `retrieval_multistep.txt` (with the
+Complete@10 ablation). They reproduce every score of EXP-005 (with judgments), EXP-006, EXP-008 and EXP-009. The
+script always applies the hand judgments, so the tables of EXP-001 to EXP-004 (before the judgments, 7,715 chunks)
+are not reproduced by it and stay session-log values. Per-question times differ between runs (see §12).
 
 ### EXP-001 BM25 baseline (from scratch; k1 1.5, b 0.75; stop words kept) — set 1, 24 questions, 11 Dec
 
@@ -141,6 +150,7 @@ Source: session log 11 Dec.
 Then stop-word removal was switched on for the hybrid methods **[in-sample]**: RRF strict R@10 0.542 → 0.583; router
 R@10 0.667, MRR 0.437, C@10 0.500 → 0.583 (the frozen official router result of ADR-009; lenient R@10 0.750).
 Source: session log 11 Dec; `docs/adr/ADR-009-query-router-test-set-exposure.md`; `docs/ai_usage_log.md` (corrections).
+"With judgments" columns and the stop-word / router values: set-1 tables of `eval/results/retrieval_{bm25,bm25_nostop,dense,rrf,router_frozen}.txt`.
 
 ### EXP-006 Held-out question set 2 (written after the router was frozen) — 12 Dec
 
@@ -165,8 +175,8 @@ Router, all three groupings:
 | lenient, all 48 | 0.646 | 0.409 | 0.580 | 0.521 |
 
 Set 2's lenient scores equal its strict scores for every method (its judgments already include the other filings).
-multi_hop is the weakest type (set 2 C@10 0.200). Source: session log 12 Dec; `scripts/eval_retrieval.py` reproduces
-these rows with the current files.
+multi_hop is the weakest type (set 2 C@10 0.200). Source: session log 12 Dec; saved in
+`eval/results/retrieval_{bm25_nostop,dense,rrf,router_frozen}.txt`.
 
 ### EXP-007 Question-type classifier — test = the 25 set-1 questions, validation = 84 training questions, 12 Dec
 
@@ -201,7 +211,8 @@ EvR@10 / C@10 (strict, all 48): frozen 0.562 / 0.521; fixed + TF-IDF 0.573 / 0.5
 - The system's router (`build_router(cfg, facts=True)`: frozen rules + TF-IDF + facts) gives the same scores,
   0.729 / 0.487 strict and 0.750 / 0.512 lenient (`eval/experiments_g.md`).
 
-Source: session log 12 Dec; `docs/ai_usage_log.md` (facts row); `scripts/eval_retrieval.py`.
+Source: session log 12 Dec; `docs/ai_usage_log.md` (facts row); saved in
+`eval/results/retrieval_router_{frozen,fixed,fixed_tfidf,fixed_tfidf_facts}.txt`.
 
 ### EXP-009 Multi-step retrieval (rule-based decomposition) — ablation, 12 Dec
 
@@ -219,7 +230,8 @@ Lenient all 48: 0.750 / 0.512 → 0.729 / 0.508.
 | contradiction | 6 | 0.333 | 0.333 | 0.333 | 0.333 |
 
 11 of 50 questions are split; 3 change, all worse (q32 loses its evidence through a false split on "than"; mq01, q43
-drop 1–2 ranks). Source: session log 12 Dec; `docs/ai_usage_log.md`; `docs/failure_analysis.md` §5.
+drop 1–2 ranks). Source: session log 12 Dec; `docs/ai_usage_log.md`; `docs/failure_analysis.md` §5; saved in
+`eval/results/retrieval_router_fixed_tfidf_facts.txt` and `eval/results/retrieval_multistep.txt`.
 
 ### Retrieval experiments of requirement G (chunk size, embedding model, exact vs HNSW)
 
@@ -310,8 +322,9 @@ Remaining errors: c33 (recast → genuine in v1 and v2; "609" not read as an amo
 first-column limitation), c46 (terminology → none in v1 only). Layer 1 on the facts table: 310 terminology, 18
 rounding, 15 recast, 2 genuine pairs (recast/genuine all from NVIDIA's 2024 stock split).
 
-These results were computed with c45 and c46 as **real, unverified** pairs. Since commit 2150e4c (13 Dec) the CSV has
-`synthetic = yes` for c45 and c46 as well as `verified = yes`; see "Open issues" at the end.
+These results were computed with c45 and c46 as real, then unverified pairs. Re-run on 13 Dec after all 38 real pairs
+were verified (c35, c36, c45, c46 ticked; no label changed; c45, c46 `synthetic` set back to `no`): identical numbers
+(`scripts/eval_contradiction.py`).
 Sources: `docs/ai_usage_log.md` (contradiction rows and corrections); session logs 12 Dec; `scripts/eval_contradiction.py`;
 `eval/contradiction_pairs_draft.csv`.
 
@@ -333,7 +346,10 @@ Sources: `docs/ai_usage_log.md` (contradiction rows and corrections); session lo
 | LLM self-check (qwen3:4b) | 1.00 / 0.15 / 0.27 / 0.45 | – / 0.00 / 0.00 / 0.70 | 1.00 / 0.20 / 0.33 / 0.20 |
 | citation present | – / 0.00 / 0.00 / 0.35 | – / 0.00 / 0.00 / 0.70 | – / 0.00 / 0.00 / 0.00 |
 
-Verifier confusion (all 60): TP 31, FP 12, FN 8, TN 9. Time per claim per method: not recorded in the repository.
+Verifier confusion (all 60): TP 31, FP 12, FN 8, TN 9.
+
+Time per claim (mean over the 60 claims): verifier 0.0517 s, NLI alone 0.0473 s, LLM self-check 2.8062 s,
+citation 0.0000 s. Source: session log (`scripts/eval_verifier.py methods`, line "Seconds per claim").
 
 **Real claims by stratum** (gold labels: supported stratum 9 supported / 1 unsupported; uncertain 8 / 2; rejected 4 / 6)
 
@@ -559,6 +575,8 @@ three with 4B = 1.0 in all runs, one is a real 8B error (q45). Source: `eval/exp
 | Re-chunk (incl. extraction and MinHash) | 375–394 s | `eval/experiments_g.md` |
 | Query classifier training | TF-IDF 0.02 s; DistilBERT 13 s; bge-small 8 s (GPU) | session log 12 Dec |
 | Answer, official run | median 8.7 s, p90 12.8 s (generation median 6.1 s) | `eval/experiments_g.md` |
+| Verifier per answer, official run | median 0.12 s (`verifier_s`; 50 answers, 4 of them 0 s with no claim to check; median of the other 46: 0.14 s) | *computed from `eval/answers/qwen3_4b_seed42_run1/*.json`* |
+| Verifier methods per claim (60 claims) | verifier 0.0517 s, NLI alone 0.0473 s, LLM self-check 2.8062 s, citation 0.0000 s | session log (`scripts/eval_verifier.py methods`) |
 | One-off load of indexes and models (scripts) | about 17 s | session log 12 Dec |
 
 ## 13. App (Streamlit): memory and upload timings — isolated database copy, 12 Dec
@@ -584,8 +602,6 @@ Warm-up button (after the fix that sends num_ctx/temperature/seed): model loaded
 
 ## Open issues found while compiling this file
 
-- `eval/contradiction_pairs_draft.csv`: c45 and c46 have `synthetic = yes` since commit 2150e4c, although they are real
-  pairs; the edit that set `verified = yes` also changed `synthetic`. Re-running `scripts/eval_contradiction.py` would
-  count them as synthetic and change the real/synthetic split. c35 and c36 (real) are still `verified = no`.
-- `docs/failure_analysis.md` §3 still says c45 is "not yet verified".
-- Verifier method timings per claim were requested but are not saved anywhere.
+- `eval/contradiction_pairs_draft.csv`: c45 and c46 had `synthetic = yes` from commit 2150e4c to 13 Dec, although they
+  are real pairs; fixed (`synthetic = no`). `scripts/apply_contradiction_review.py` does not write that column
+  (replaying it on the state before 2150e4c leaves `synthetic = no`), so the change came from a hand edit of the CSV.

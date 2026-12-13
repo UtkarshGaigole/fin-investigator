@@ -18,7 +18,7 @@ import time
 from contextlib import redirect_stdout
 from pathlib import Path
 
-ROOT = Path("C:/Courses/Projects/NLP/fin-investigator")
+ROOT = Path(__file__).resolve().parents[2]  # repo root
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 

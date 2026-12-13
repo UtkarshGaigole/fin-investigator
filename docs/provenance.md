@@ -42,9 +42,10 @@ Notes for evaluation:
   version. This is a real, documented correction usable as a genuine-conflict example (requirement E).
 - Numbers for evaluation are taken from HTML/XBRL; PDF text is used as a source type and for prose.
 
-## Scope (frozen as corpus v1 on: ____ )
+## Scope (frozen as corpus v1 on: 2026-12-10; one extra filing added 2026-12-12)
 - Companies: Apple (CIK 320193), Microsoft (789019), NVIDIA (1045810), Intel (50863), AMD (2488)
-- Per company: 2 most recent 10-K, 2 most recent 10-Q, 4 most recent results 8-Ks (EX-99.1), XBRL companyfacts
+- Per company: 2 most recent 10-K, 4 most recent 10-Q, 4 most recent results 8-Ks (EX-99.1), XBRL companyfacts
+- Download run: 2026-12-10 (`downloaded_at` in `data/raw/manifest.jsonl`; newest filing 2026-12-09). One filing outside the rule was added on 2026-12-12 through `extra_filings` in the config: the AMD 10-K/A (0000002488-26-000021), last document ingested into `data/processed/investigator.db` (2026-12-12 07:53).
 - Selection rule is in `config/config.yaml`; the date of the download run defines "most recent".
 
 ## Why this corpus can demonstrate the requirements

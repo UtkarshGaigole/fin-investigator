@@ -38,15 +38,15 @@ corpus:
     accession: 0000002488-26-000021
   download_companyfacts: true
 paths:
-  raw_dir: C:/Courses/Projects/NLP/fin-investigator/data/raw
-  processed_dir: C:/Users/utkar/AppData/Local/Temp/claude/s/275109552995/scratchpad/g/work_gen
-  manifest: C:/Courses/Projects/NLP/fin-investigator/data/raw/manifest.jsonl
-  database: C:/Users/utkar/AppData/Local/Temp/claude/s/275109552995/scratchpad/g/work_gen/investigator.db
-  bm25_index: C:/Users/utkar/AppData/Local/Temp/claude/s/275109552995/scratchpad/g/work_gen/bm25_index.json
-  dense_index: C:/Users/utkar/AppData/Local/Temp/claude/s/275109552995/scratchpad/g/work_gen/dense_index.npz
-  query_types: C:/Courses/Projects/NLP/fin-investigator/train/query_types.csv
-  query_type_model: C:/Courses/Projects/NLP/fin-investigator/models/query_type
-  doc_type_model: C:/Courses/Projects/NLP/fin-investigator/models/doc_type.pkl
+  raw_dir: data/raw
+  processed_dir: eval/experiments_g/work/work_gen
+  manifest: data/raw/manifest.jsonl
+  database: eval/experiments_g/work/work_gen/investigator.db
+  bm25_index: eval/experiments_g/work/work_gen/bm25_index.json
+  dense_index: eval/experiments_g/work/work_gen/dense_index.npz
+  query_types: train/query_types.csv
+  query_type_model: models/query_type
+  doc_type_model: models/doc_type.pkl
 chunking:
   chunk_words: 250
   overlap_words: 50
@@ -295,7 +295,7 @@ contradiction:
   contradiction_version: v1
 logging:
   level: INFO
-  file: C:/Users/utkar/AppData/Local/Temp/claude/s/275109552995/scratchpad/g/work_gen/investigator.log
+  file: eval/experiments_g/work/work_gen/investigator.log
 pdf_sources:
 - file: MSFT_FY2026_annual_report.pdf
   ticker: MSFT

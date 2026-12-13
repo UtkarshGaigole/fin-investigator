@@ -140,7 +140,7 @@ conflict was seen in a real answer.
   (FY2025 10-K) vs "...| (11,047) | 5,329" (FY2026 10-K). The FY2025 value was recast from 609 to 5,329.
   **Gold: recast; v1 predicted genuine.** "609" has no "$" and no thousands comma, so it isn't read as an amount.
   The module also reads the first column, which in the second row is FY2026 (11,047), not FY2025.
-- **c45 (gold: terminology; pair not yet verified).** "Gaming | 5,508 | 5,621" vs "XBOX | 5,379 | 5,508": the same
+- **c45 (gold: terminology).** "Gaming | 5,508 | 5,621" vs "XBOX | 5,379 | 5,508": the same
   Q1 FY2026 number under a new name. v1 calls it a recast. The module takes the first column of each row (5,508 vs
   5,379, which are two different quarters), so the values seem to differ. The chunks contain no "formerly" or
   "renamed" wording that the v2 terminology rule could find.

@@ -1,0 +1,121 @@
+# python scripts/eval_retrieval.py (k=10), run 13 Dec 2026 on commit 5d769ce; one run, this file = one configuration.
+# Tables: strict and lenient scoring x set 1 / set 2 / all. Timings vary between runs.
+Hand judgments used: 225 (eval/pooled_judgments.csv)
+
+=== BM25 k1=1.5 b=0.75, remove_query_stopwords=false, 7772 chunks ===
+Index loaded/updated in 0.27s
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    3      1/1             1      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    1      1/1             1      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                 -      0/1             -      0/1 
+q07    semantic                 -      0/1             -      0/1 
+q08    semantic                 -      0/1             -      0/1 
+q09    temporal                 -      0/1             9      1/1 
+q10    temporal                 -      0/1             -      0/1 
+q11    temporal                 2      1/1             2      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      1/3             1      1/3 
+q14    relational               2      2/3             2      2/3 
+q15    relational               -      0/2             -      0/2 
+q16    relational               -      0/2             -      0/2 
+mq01   multi_hop                -      0/2             -      0/2 
+mq02   multi_hop               10      1/3             2      1/3 
+mq03   multi_hop                -      0/2             -      0/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            -      0/3             -      0/3 
+q22    contradiction            -      0/2             -      0/2 
+q23    contradiction            -      0/2             -      0/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    4      1/1             4      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 -      0/1             -      0/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 2      1/1             2      1/1 
+q32    semantic                 -      0/1             -      0/1 
+q33    temporal                 -      0/1             -      0/1 
+q34    temporal                 -      0/1             -      0/1 
+q35    temporal                 -      0/1             -      0/1 
+q36    temporal                 1      1/1             1      1/1 
+q37    relational               1      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               -      0/3             -      0/3 
+q40    multi_hop                -      0/2             -      0/2 
+q41    multi_hop                1      2/2             1      2/2 
+q42    multi_hop                -      0/2             -      0/2 
+q43    multi_hop                9      1/2             9      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            1      2/3             1      2/3 
+q46    contradiction            -      0/3             -      0/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             1      1/1             1      1/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.000  0.000        0.000        0.000
+                exact            4      0.750  0.458        0.750        0.750
+                multi_hop        4      0.250  0.025        0.083        0.000
+                relational       4      0.500  0.375        0.250        0.000
+                semantic         4      0.000  0.000        0.000        0.000
+                temporal         4      0.500  0.375        0.500        0.500
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.333  0.206        0.264        0.208
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.333        0.222        0.000
+                exact            3      0.667  0.417        0.667        0.667
+                multi_hop        5      0.400  0.222        0.300        0.200
+                relational       3      0.333  0.333        0.333        0.333
+                semantic         4      0.250  0.125        0.250        0.250
+                temporal         4      0.250  0.250        0.250        0.250
+                unanswerable     2      0.500  0.500        0.500        0.500
+                ALL             24      0.375  0.286        0.340        0.292
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.167  0.167        0.111        0.000
+                 exact            7      0.714  0.440        0.714        0.714
+                 multi_hop        9      0.333  0.135        0.204        0.111
+                 relational       7      0.429  0.357        0.286        0.143
+                 semantic         8      0.125  0.062        0.125        0.125
+                 temporal         8      0.375  0.312        0.375        0.375
+                 unanswerable     3      0.333  0.333        0.333        0.333
+                 ALL             48      0.354  0.246        0.302        0.250
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.000  0.000        0.000        0.000
+                 exact            4      0.750  0.750        0.750        0.750
+                 multi_hop        4      0.250  0.125        0.083        0.000
+                 relational       4      0.500  0.375        0.250        0.000
+                 semantic         4      0.000  0.000        0.000        0.000
+                 temporal         4      0.750  0.403        0.750        0.750
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.375  0.275        0.306        0.250
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.333  0.333        0.222        0.000
+                 exact            3      0.667  0.417        0.667        0.667
+                 multi_hop        5      0.400  0.222        0.300        0.200
+                 relational       3      0.333  0.333        0.333        0.333
+                 semantic         4      0.250  0.125        0.250        0.250
+                 temporal         4      0.250  0.250        0.250        0.250
+                 unanswerable     2      0.500  0.500        0.500        0.500
+                 ALL             24      0.375  0.286        0.340        0.292
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.167  0.167        0.111        0.000
+                  exact            7      0.714  0.607        0.714        0.714
+                  multi_hop        9      0.333  0.179        0.204        0.111
+                  relational       7      0.429  0.357        0.286        0.143
+                  semantic         8      0.125  0.062        0.125        0.125
+                  temporal         8      0.500  0.326        0.500        0.500
+                  unanswerable     3      0.333  0.333        0.333        0.333
+                  ALL             48      0.375  0.281        0.323        0.271
+
+Answering 50 questions: 0.43s (8.7 ms per question)

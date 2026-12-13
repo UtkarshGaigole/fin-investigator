@@ -11,8 +11,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path("C:/Courses/Projects/NLP/fin-investigator")
-LOGS = Path("C:/Users/utkar/AppData/Local/Temp/claude/s/275109552995/scratchpad/g/logs")
+ROOT = Path(__file__).resolve().parents[2]  # repo root
+LOGS = Path(__file__).resolve().parent / "logs"
 sys.path.insert(0, str(ROOT / "scripts"))
 import eval_answers as ea  # noqa: E402
 
