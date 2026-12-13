@@ -1,0 +1,218 @@
+{
+  "query_id": "q45",
+  "question": "Unit shipments or pricing: which drove AMD's 2025 Client processor growth, and do the original 10-K and the 10-K/A disagree?",
+  "documents": {
+    "0000002488-26-000021": {
+      "company": "AMD",
+      "form": "10-K/A",
+      "period": "2025-12-27",
+      "eids": [
+        "E1",
+        "E8"
+      ]
+    },
+    "0000002488-26-000018": {
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "eids": [
+        "E2",
+        "E5"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 2,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0000002488-26-000021",
+      "0000002488-26-000018"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "1 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "The original 10-K (E1, E2, E5) stated that Client net revenue increased by 51% in 2025, driven by a 31% increase in unit shipments and a 15% increase in average selling price.",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E2",
+          "E5"
+        ],
+        "documents": [
+          "0000002488-26-000021",
+          "0000002488-26-000018"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "The 10-K/A (E8) corrected the original 10-K to state that Client net revenue increased by 51% in 2025, driven by a 15% increase in unit shipments and a 31% increase in average selling price.",
+        "type": "fact",
+        "evidence": [
+          "E8"
+        ],
+        "documents": [
+          "0000002488-26-000021"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 2,
+    "n_inferences": 0,
+    "documents": [
+      "0000002488-26-000021",
+      "0000002488-26-000018"
+    ],
+    "uncertain": 1,
+    "rejected": 0,
+    "missing": [
+      "The evidence does not explicitly state which factor (unit shipments or pricing) drove AMD's 2025 Client processor growth more."
+    ],
+    "draft_answer": "The question asks which drove AMD's 2025 Client processor growth (unit shipments or pricing) and whether the original 10-K and 10-K/A disagree. From the evidence, we see that in the 10-K/A (E8), AMD corrected an error in the 10-K where the year-over-year changes in ASP and unit shipments were transposed. The original 10-K (E1, E2, E5) stated that Client net revenue increased by 51% in 2025, driven by a 31% increase in unit shipments and a 15% increase in average selling price. The 10-K/A (E8) corrected this to state that there was a 15% increase in unit shipments and a 31% increase in average selling price. This shows that the original 10-K and 10-K/A disagree on the exact figures for unit shipments and ASP, but both agree that both factors contributed to the growth. The evidence does not explicitly state which factor (unit shipments or pricing) drove the growth more, but it does state that both were significant contributors. The question asks which drove the growth, so we need to infer from the evidence. The evidence states that the growth was driven by strong demand for AMD Ryzen processors, semi-custom game consoles SoCs and Radeon gaming GPUs, but it doesn't specify which factor (unit shipments or pricing) was more important. However, the evidence does indicate that both unit shipments and pricing increased, so we can't definitively say which one drove the growth more. The evidence does not provide a clear answer to which factor drove the growth more, but it does show that both were significant. The 10-K and 10-K/A disagree on the exact figures for unit shipments and ASP, but both agree that both factors contributed to the growth.",
+    "flags": [],
+    "latency": {
+      "generation_s": 11.83,
+      "verifier_s": 0.26,
+      "total_s": 12.1
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0000002488-26-000021",
+      "removed_eids": [
+        "E1",
+        "E7",
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The 2025 Client processor growth was driven by a 31% increase in unit shipments and a 15% increase in average selling price of processors",
+            "type": "inference",
+            "evidence": [
+              "E3",
+              "E5"
+            ],
+            "documents": [
+              "0001193125-26-129106",
+              "0000002488-26-000018"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 1,
+        "documents": [
+          "0001193125-26-129106",
+          "0000002488-26-000018"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "The 2025 Client processor growth was driven by a 31% increase in unit shipments and a 15% increase in average selling price of processors, as stated in E2 and E4. The original 10-K (E1, E4) and 10-K/A (E2) both report the same drivers for Client and Gaming segment growth, so they do not disagree.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.76,
+          "verifier_s": 0.16,
+          "total_s": 5.92
+        }
+      },
+      "lost": [
+        "supported claims 2->1"
+      ]
+    },
+    {
+      "removed": "0000002488-26-000018",
+      "removed_eids": [
+        "E2",
+        "E5"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E6",
+        "E5": "E7",
+        "E6": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Unit shipments of AMD Ryzen processors increased by 15% in 2025",
+            "type": "fact",
+            "evidence": [
+              "E8"
+            ],
+            "documents": [
+              "0000002488-26-000021"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "Average selling price of AMD Ryzen processors increased by 31% in 2025",
+            "type": "fact",
+            "evidence": [
+              "E8"
+            ],
+            "documents": [
+              "0000002488-26-000021"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 2,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000021"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Unit shipments and pricing both drove AMD's 2025 Client processor growth. The 10-K/A corrected the 10-K to show a 15% increase in unit shipments and 31% increase in average selling price, so they agree on the drivers.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.68,
+          "verifier_s": 0.14,
+          "total_s": 5.82
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of AMD 10-K 2025-12-27 (`0000002488-26-000018`)"
+}

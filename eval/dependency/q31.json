@@ -1,0 +1,855 @@
+{
+  "query_id": "q31",
+  "question": "how could a warming climate hit AMD's business",
+  "documents": {
+    "0000002488-26-000076": {
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "eids": [
+        "E1"
+      ]
+    },
+    "0001193125-26-129106": {
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "eids": [
+        "E2"
+      ]
+    },
+    "0000002488-26-000018": {
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "eids": [
+        "E3"
+      ]
+    },
+    "0000002488-25-000012": {
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "eids": [
+        "E4"
+      ]
+    },
+    "0000002488-26-000072": {
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-05-05",
+      "eids": [
+        "E5"
+      ]
+    },
+    "0000002488-26-000188": {
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-11-03",
+      "eids": [
+        "E6"
+      ]
+    },
+    "0000002488-26-000121": {
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-08-04",
+      "eids": [
+        "E7"
+      ]
+    },
+    "0000002488-26-000014": {
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-02-03",
+      "eids": [
+        "E8"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 3,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0000002488-26-000076",
+      "0001193125-26-129106",
+      "0000002488-26-000018",
+      "0000002488-25-000012",
+      "0000002488-26-000072",
+      "0000002488-26-000188",
+      "0000002488-26-000121",
+      "0000002488-26-000014"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "1 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Climate change may adversely affect AMD's business and that of its suppliers and customers.",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0000002488-25-000012",
+          "0000002488-26-000072",
+          "0000002488-26-000188",
+          "0000002488-26-000121",
+          "0000002488-26-000014"
+        ],
+        "reasons": [
+          "NLI entailment 0.98"
+        ]
+      },
+      {
+        "text": "AMD's headquarters and some operations are located in areas susceptible to natural disasters including earthquakes, tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, tropical cyclones.",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0000002488-25-000012",
+          "0000002488-26-000072",
+          "0000002488-26-000188",
+          "0000002488-26-000121",
+          "0000002488-26-000014"
+        ],
+        "reasons": [
+          "NLI entailment 0.79"
+        ]
+      },
+      {
+        "text": "Water and energy availability and reliability in regions where AMD has facilities and suppliers/customers operate is important to AMD's business.",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0000002488-25-000012",
+          "0000002488-26-000072",
+          "0000002488-26-000188",
+          "0000002488-26-000121",
+          "0000002488-26-000014"
+        ],
+        "reasons": [
+          "NLI entailment 0.98"
+        ]
+      }
+    ],
+    "n_supported": 3,
+    "n_inferences": 0,
+    "documents": [
+      "0000002488-26-000076",
+      "0001193125-26-129106",
+      "0000002488-26-000018",
+      "0000002488-25-000012",
+      "0000002488-26-000072",
+      "0000002488-26-000188",
+      "0000002488-26-000121",
+      "0000002488-26-000014"
+    ],
+    "uncertain": 1,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "Climate change could disrupt AMD's business by increasing the frequency and severity of natural disasters in regions where operations and facilities are located, potentially affecting water and energy availability and reliability, which are critical for business operations. This is stated in E1, E2, E3, E4, E5, E6, E7, and E8. Additionally, climate change may adversely affect AMD's business and suppliers/customers, as noted in these filings.",
+    "flags": [],
+    "latency": {
+      "generation_s": 8.16,
+      "verifier_s": 0.29,
+      "total_s": 8.45
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0000002488-26-000076",
+      "removed_eids": [
+        "E1"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Climate change may adversely affect AMD's business, suppliers, and customers through natural disasters and climate-related events.",
+            "type": "fact",
+            "evidence": [
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "documents": [
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012",
+              "0000002488-26-000072",
+              "0000002488-26-000188",
+              "0000002488-26-000121",
+              "0000002488-26-000014"
+            ],
+            "reasons": [
+              "NLI entailment 0.99"
+            ]
+          },
+          {
+            "text": "Water and energy availability in regions where AMD has facilities and suppliers operate is critical to AMD's business.",
+            "type": "fact",
+            "evidence": [
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "documents": [
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012"
+            ],
+            "reasons": [
+              "NLI entailment 0.98"
+            ]
+          },
+          {
+            "text": "Increasing frequency and severity of natural disasters could disrupt AMD's operations and those of suppliers and customers.",
+            "type": "inference",
+            "evidence": [
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "documents": [
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012"
+            ],
+            "reasons": [
+              "NLI entailment 0.98"
+            ]
+          }
+        ],
+        "n_supported": 3,
+        "n_inferences": 1,
+        "documents": [
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0000002488-25-000012",
+          "0000002488-26-000072",
+          "0000002488-26-000188",
+          "0000002488-26-000121",
+          "0000002488-26-000014"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Climate change could impact AMD's business through natural disasters affecting operations and supply chains, as well as disruptions to water and energy availability in regions where AMD has facilities or suppliers operate. The evidence states that increasing frequency and severity of natural disasters could disrupt operations and that water and energy availability is critical to AMD's business. Climate change may adversely affect AMD's business, suppliers, and customers through natural disasters and climate-related events.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.23,
+          "verifier_s": 0.24,
+          "total_s": 6.47
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0001193125-26-129106",
+      "removed_eids": [
+        "E2"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "2 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Climate change may adversely affect AMD's business, as well as that of its suppliers and customers.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E3",
+              "E4"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0000002488-26-000018",
+              "0000002488-25-000012"
+            ],
+            "reasons": [
+              "NLI entailment 0.98"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000076",
+          "0000002488-26-000018",
+          "0000002488-25-000012"
+        ],
+        "uncertain": 2,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Climate change could impact AMD's business through natural disasters affecting operations and supply chains, as well as disruptions to water and energy availability in regions where AMD has facilities or suppliers operate. AMD's headquarters and some operations are in areas susceptible to earthquakes, tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, and tropical cyclones. Climate change may adversely affect AMD's business, suppliers, and customers by increasing the frequency and severity of natural disasters and climate-related events.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.53,
+          "verifier_s": 0.23,
+          "total_s": 6.76
+        }
+      },
+      "lost": [
+        "supported claims 3->1"
+      ]
+    },
+    {
+      "removed": "0000002488-26-000018",
+      "removed_eids": [
+        "E3"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Climate change may adversely affect AMD's business, suppliers, and customers through increasing frequency and severity of natural disasters.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E4"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-25-000012"
+            ],
+            "reasons": [
+              "NLI entailment 0.99"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-25-000012"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Climate change could disrupt AMD's business through natural disasters affecting operations and supply chains, as well as impacts on water and energy availability in regions where AMD has facilities or suppliers operate. This is stated in E1, E2, E3, E4, E5, E6, and E7. The evidence indicates that climate change may adversely affect AMD's business, suppliers, and customers by increasing the frequency and severity of natural disasters, which could disrupt operations and the availability of energy or water necessary for business operations.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.66,
+          "verifier_s": 0.15,
+          "total_s": 5.81
+        }
+      },
+      "lost": [
+        "supported claims 3->1"
+      ]
+    },
+    {
+      "removed": "0000002488-25-000012",
+      "removed_eids": [
+        "E4"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Climate change may adversely affect AMD's business, as well as that of its suppliers and customers.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018"
+            ],
+            "reasons": [
+              "NLI entailment 0.98"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-26-000018"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Climate change could disrupt AMD's business through natural disasters affecting operations and supply chains, as well as impacts on water and energy availability in regions where AMD has facilities or suppliers operate. This is stated in E1, E2, and E3. The evidence also mentions that climate change may adversely affect AMD's business, suppliers, and customers, and that natural disasters could disrupt operations by impacting energy or water availability.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.34,
+          "verifier_s": 0.15,
+          "total_s": 5.49
+        }
+      },
+      "lost": [
+        "supported claims 3->1"
+      ]
+    },
+    {
+      "removed": "0000002488-26-000072",
+      "removed_eids": [
+        "E5"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "3 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Water and energy availability in regions where AMD has facilities and suppliers/customers is important to their business",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E6",
+              "E7",
+              "E8"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012",
+              "0000002488-26-000188",
+              "0000002488-26-000121",
+              "0000002488-26-000014"
+            ],
+            "reasons": [
+              "NLI entailment 0.93"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0000002488-25-000012",
+          "0000002488-26-000188",
+          "0000002488-26-000121",
+          "0000002488-26-000014"
+        ],
+        "uncertain": 3,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Climate change may adversely affect AMD's business by disrupting operations and supply chains through natural disasters, as their headquarters and facilities are in regions susceptible to earthquakes, tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, and tropical cyclones. Water and energy availability in these regions is critical to their operations, and climate-related events could disrupt these resources, impacting both AMD and its suppliers/customers. The evidence states that climate change may have an adverse impact on AMD's business and that increasing frequency and severity of natural disasters could disrupt operations.",
+        "flags": [],
+        "latency": {
+          "generation_s": 7.79,
+          "verifier_s": 0.53,
+          "total_s": 8.32
+        }
+      },
+      "lost": [
+        "supported claims 3->1"
+      ]
+    },
+    {
+      "removed": "0000002488-26-000188",
+      "removed_eids": [
+        "E6"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "AMD's headquarters and some operations are in regions susceptible to earthquakes, tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, and tropical cyclones",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E7",
+              "E8"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012",
+              "0000002488-26-000072",
+              "0000002488-26-000121",
+              "0000002488-26-000014"
+            ],
+            "reasons": [
+              "NLI entailment 0.93"
+            ]
+          },
+          {
+            "text": "Climate change may adversely affect AMD's business by disrupting operations and supply chains through natural disasters",
+            "type": "inference",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E7",
+              "E8"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012",
+              "0000002488-26-000072",
+              "0000002488-26-000121",
+              "0000002488-26-000014"
+            ],
+            "reasons": [
+              "NLI entailment 0.50"
+            ]
+          }
+        ],
+        "n_supported": 2,
+        "n_inferences": 1,
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0000002488-25-000012",
+          "0000002488-26-000072",
+          "0000002488-26-000121",
+          "0000002488-26-000014"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Climate change may adversely affect AMD's business by disrupting operations and supply chains through natural disasters, as stated in E1, E2, E3, E4, E5, E6, and E7. The evidence indicates that AMD's headquarters and facilities are in regions susceptible to earthquakes, tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, and tropical cyclones, which could be impacted by climate change. Water and energy availability in these regions is critical to AMD's operations, and disruptions could affect both AMD and its suppliers/customers.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.65,
+          "verifier_s": 0.21,
+          "total_s": 6.86
+        }
+      },
+      "lost": [
+        "supported claims 3->2"
+      ]
+    },
+    {
+      "removed": "0000002488-26-000121",
+      "removed_eids": [
+        "E7"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Climate change may adversely affect AMD's business, as well as that of its suppliers and customers through increasing frequency and severity of natural disasters.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012"
+            ],
+            "reasons": [
+              "NLI entailment 0.99"
+            ]
+          },
+          {
+            "text": "AMD's headquarters and some operations are located in regions susceptible to earthquakes, tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, and tropical cyclones.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012"
+            ],
+            "reasons": [
+              "NLI entailment 0.73"
+            ]
+          },
+          {
+            "text": "Water and energy availability in regions where AMD has facilities or suppliers/customers operate is critical to AMD's business.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012"
+            ],
+            "reasons": [
+              "NLI entailment 0.99"
+            ]
+          }
+        ],
+        "n_supported": 3,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0000002488-25-000012"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Climate change could disrupt AMD's business by impacting operations and supply chains through natural disasters, as AMD's headquarters and facilities are in regions susceptible to earthquakes, tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, and tropical cyclones. This could affect water and energy availability, which are critical for operations, and potentially disrupt supply chains for products like semiconductors. The evidence states that climate change may adversely affect AMD's business, suppliers, and customers through increasing frequency and severity of natural disasters.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.18,
+          "verifier_s": 0.22,
+          "total_s": 6.4
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0000002488-26-000014",
+      "removed_eids": [
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E7"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "3 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Climate change may adversely affect AMD's business, as well as that of its suppliers and customers.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012",
+              "0000002488-26-000072",
+              "0000002488-26-000188",
+              "0000002488-26-000121"
+            ],
+            "reasons": [
+              "NLI entailment 0.98"
+            ]
+          },
+          {
+            "text": "Water and energy availability and reliability in regions where AMD has facilities and suppliers/customers operate is important to AMD's business.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7"
+            ],
+            "documents": [
+              "0000002488-26-000076",
+              "0001193125-26-129106",
+              "0000002488-26-000018",
+              "0000002488-25-000012",
+              "0000002488-26-000072",
+              "0000002488-26-000188",
+              "0000002488-26-000121"
+            ],
+            "reasons": [
+              "NLI entailment 0.98"
+            ]
+          }
+        ],
+        "n_supported": 2,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000076",
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0000002488-25-000012",
+          "0000002488-26-000072",
+          "0000002488-26-000188",
+          "0000002488-26-000121"
+        ],
+        "uncertain": 3,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Climate change could disrupt AMD's business by impacting operations and supply chains through natural disasters, as AMD's headquarters and facilities are in regions susceptible to earthquakes, tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, tropical cyclones, and other natural disasters. This could affect water and energy availability and reliability, which are critical for operations, suppliers, and customers. Climate change may also adversely affect demand for AMD's products through gray market competition and product diversion risks.",
+        "flags": [],
+        "latency": {
+          "generation_s": 8.08,
+          "verifier_s": 0.36,
+          "total_s": 8.44
+        }
+      },
+      "lost": [
+        "supported claims 3->2"
+      ]
+    }
+  ],
+  "verdict": "survives removal of AMD 10-Q 2026-03-28 (`0000002488-26-000076`), AMD 8-K 2026-08-04 (`0000002488-26-000121`)"
+}

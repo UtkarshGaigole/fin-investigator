@@ -1,0 +1,233 @@
+{
+  "query_id": "q43",
+  "question": "Are Intel's restructuring and other charges for January to September 2026 bigger than its whole-year 2025 figure?",
+  "documents": {
+    "0000050863-26-000191": {
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "eids": [
+        "E2"
+      ]
+    },
+    "0000050863-26-000011": {
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "eids": [
+        "E6"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 3,
+    "n_inferences": 1,
+    "gaps": [],
+    "documents": [
+      "0000050863-26-000191",
+      "0000050863-26-000011"
+    ]
+  },
+  "control": {
+    "decision": "accept",
+    "decision_reasons": [],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Intel's restructuring and other charges for January to September 2026 are $3,969 million",
+        "type": "fact",
+        "evidence": [
+          "E2"
+        ],
+        "documents": [
+          "0000050863-26-000191"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "Intel's whole-year 2025 restructuring and other charges are $2,200 million",
+        "type": "fact",
+        "evidence": [
+          "E6"
+        ],
+        "documents": [
+          "0000050863-26-000011"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "Intel's restructuring and other charges for January to September 2026 ($3,969 million) are bigger than its whole-year 2025 figure ($2,200 million)",
+        "type": "inference",
+        "evidence": [
+          "E2",
+          "E6"
+        ],
+        "documents": [
+          "0000050863-26-000191",
+          "0000050863-26-000011"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 3,
+    "n_inferences": 1,
+    "documents": [
+      "0000050863-26-000191",
+      "0000050863-26-000011"
+    ],
+    "uncertain": 0,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "The question asks if Intel's restructuring and other charges for January to September 2026 are bigger than its whole-year 2025 figure. The evidence shows that for the period January to September 2026 (YTD 2026), Intel reported restructuring and other charges of $3,969 million (E2), while for the whole year 2025, Intel reported restructuring and other charges of $2,200 million (E6). Therefore, the YTD 2026 figure is bigger than the whole-year 2025 figure.",
+    "flags": [],
+    "latency": {
+      "generation_s": 7.55,
+      "verifier_s": 0.17,
+      "total_s": 7.72
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0000050863-26-000191",
+      "removed_eids": [
+        "E2",
+        "E3",
+        "E5",
+        "E7",
+        "E9"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E4",
+        "E3": "E6",
+        "E4": "E8",
+        "E5": "E10"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "the model abstained"
+        ],
+        "gaps": [],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [
+          "restructuring and other charges for January to September 2026",
+          "whole-year 2025 figure (specifically the value for the entire year 2025)"
+        ],
+        "draft_answer": "The question asks whether Intel's restructuring and other charges for January to September 2026 are bigger than its whole-year 2025 figure. However, the evidence provided does not mention any restructuring or charges for January to September 2026. The evidence only covers up to 2025, with the latest filings being for 2025 (10-K) and 2025 Q2 (10-Q). There is no data for 2026 in the evidence.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.71,
+          "verifier_s": 0.0,
+          "total_s": 4.71
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 3->0",
+        "inference lost"
+      ]
+    },
+    {
+      "removed": "0000050863-26-000011",
+      "removed_eids": [
+        "E1",
+        "E6",
+        "E10"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E7",
+        "E6": "E8",
+        "E7": "E9"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The restructuring and other charges for January to September 2026 are $3,969 million.",
+            "type": "fact",
+            "evidence": [
+              "E2"
+            ],
+            "documents": [
+              "0000050863-26-000191"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "Intel's whole-year 2025 restructuring and other charges are $2,200 million.",
+            "type": "fact",
+            "evidence": [
+              "E4",
+              "E5",
+              "E7"
+            ],
+            "documents": [
+              "0000050863-25-000179",
+              "0000050863-26-000191"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "The restructuring and other charges for January to September 2026 ($3,969 million) are bigger than Intel's whole-year 2025 figure ($2,200 million).",
+            "type": "inference",
+            "evidence": [
+              "E2",
+              "E4",
+              "E5",
+              "E7"
+            ],
+            "documents": [
+              "0000050863-26-000191",
+              "0000050863-25-000179"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 3,
+        "n_inferences": 1,
+        "documents": [
+          "0000050863-26-000191",
+          "0000050863-25-000179"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "The restructuring and other charges for January to September 2026 ($3,969 million) are bigger than Intel's whole-year 2025 figure ($2,200 million).",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.06,
+          "verifier_s": 0.2,
+          "total_s": 6.26
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of INTC 10-K 2025-12-27 (`0000050863-26-000011`)"
+}

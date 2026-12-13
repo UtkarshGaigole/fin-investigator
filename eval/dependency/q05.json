@@ -1,0 +1,179 @@
+{
+  "query_id": "q05",
+  "question": "How does AMD describe its dependence on outside chip manufacturers?",
+  "documents": {
+    "0000002488-26-000121": {
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-08-04",
+      "eids": [
+        "E1"
+      ]
+    },
+    "0000002488-26-000014": {
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-02-03",
+      "eids": [
+        "E3"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 1,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0000002488-26-000121",
+      "0000002488-26-000014"
+    ]
+  },
+  "control": {
+    "decision": "accept",
+    "decision_reasons": [],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "AMD describes its dependence on outside chip manufacturers by stating that it relies on third-party companies for design, manufacture and supply of motherboards, software, memory and other computer platform components",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E3"
+        ],
+        "documents": [
+          "0000002488-26-000121",
+          "0000002488-26-000014"
+        ],
+        "reasons": [
+          "NLI entailment 1.00"
+        ]
+      }
+    ],
+    "n_supported": 1,
+    "n_inferences": 0,
+    "documents": [
+      "0000002488-26-000121",
+      "0000002488-26-000014"
+    ],
+    "uncertain": 0,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "AMD describes its dependence on outside chip manufacturers by stating that it relies on third-party companies for design, manufacture and supply of motherboards, software, memory and other computer platform components. This is explicitly mentioned in E1 and E3, which list 'AMD's reliance on third-party companies for design, manufacture and supply of motherboards, software, memory and other computer platform components' as a material factor that could cause actual results to differ materially from current expectations.",
+    "flags": [],
+    "latency": {
+      "generation_s": 5.36,
+      "verifier_s": 0.03,
+      "total_s": 5.39
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0000002488-26-000121",
+      "removed_eids": [
+        "E1"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "AMD describes its dependence on outside chip manufacturers as a risk factor that is difficult to predict and generally beyond AMD's control",
+            "type": "inference",
+            "evidence": [
+              "E3",
+              "E8"
+            ],
+            "documents": [
+              "0000002488-26-000014",
+              "0000002488-26-000188"
+            ],
+            "reasons": [
+              "NLI entailment 0.95"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 1,
+        "documents": [
+          "0000002488-26-000014",
+          "0000002488-26-000188"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "AMD describes its dependence on outside chip manufacturers as a risk factor that is difficult to predict and generally beyond AMD's control, as stated in E2: 'ability of third party manufacturers to manufacture AMD's products on a timely basis in sufficient quantities and using competitive technologies' and E7: 'AMD's reliance on third-party companies for design, manufacture and supply of motherboards, software, memory and other computer platform components'.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.05,
+          "verifier_s": 0.03,
+          "total_s": 5.08
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0000002488-26-000014",
+      "removed_eids": [
+        "E3"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "AMD describes its dependence on outside chip manufacturers by stating that it relies on third-party companies for design, manufacture and supply of motherboards, software, memory and other computer platform components",
+            "type": "fact",
+            "evidence": [
+              "E1"
+            ],
+            "documents": [
+              "0000002488-26-000121"
+            ],
+            "reasons": [
+              "NLI entailment 1.00"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000121"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "AMD describes its dependence on outside chip manufacturers by stating that it relies on third-party companies for design, manufacture and supply of motherboards, software, memory and other computer platform components. This is explicitly mentioned in E1: 'AMD's reliance on third-party companies for design, manufacture and supply of motherboards, software, memory and other computer platform components'.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.95,
+          "verifier_s": 0.02,
+          "total_s": 4.97
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of AMD 8-K 2026-08-04 (`0000002488-26-000121`), AMD 8-K 2026-02-03 (`0000002488-26-000014`)"
+}

@@ -1,0 +1,257 @@
+{
+  "query_id": "q04",
+  "question": "In Microsoft's 10-Q for the quarter ended September 30, 2026, Note 16, what does the 'Agents and Infra' segment bring together?",
+  "documents": {
+    "0001193125-26-436149": {
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "eids": [
+        "E1",
+        "E4",
+        "E5",
+        "E7"
+      ]
+    },
+    "0001193125-26-436133": {
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "eids": [
+        "E2",
+        "E3",
+        "E8"
+      ]
+    },
+    "0001193125-26-436122": {
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-10-28",
+      "eids": [
+        "E6"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 1,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0001193125-26-436149",
+      "0001193125-26-436133",
+      "0001193125-26-436122"
+    ]
+  },
+  "control": {
+    "decision": "accept",
+    "decision_reasons": [],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "The 'Agents and Infra' segment brings together our applications and agents, our multi-model system, and Azure infrastructure.",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E7",
+          "E8"
+        ],
+        "documents": [
+          "0001193125-26-436149",
+          "0001193125-26-436133"
+        ],
+        "reasons": [
+          "NLI entailment 1.00"
+        ]
+      }
+    ],
+    "n_supported": 1,
+    "n_inferences": 0,
+    "documents": [
+      "0001193125-26-436149",
+      "0001193125-26-436133"
+    ],
+    "uncertain": 0,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "The 'Agents and Infra' segment brings together our applications and agents, our multi-model system, and Azure infrastructure, as stated in E1, E2, E3, E4, E5, E7, and E8.",
+    "flags": [],
+    "latency": {
+      "generation_s": 4.85,
+      "verifier_s": 0.36,
+      "total_s": 5.21
+    }
+  },
+  "noise": "documents cited: run1 3 vs control 2",
+  "ablations": [
+    {
+      "removed": "0001193125-26-436149",
+      "removed_eids": [
+        "E1",
+        "E4",
+        "E5",
+        "E7"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E6",
+        "E4": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The 'Agents and Infra' segment brings together our applications and agents, our multi-model system, and Azure infrastructure.",
+            "type": "fact",
+            "evidence": [
+              "E2",
+              "E8"
+            ],
+            "documents": [
+              "0001193125-26-436133"
+            ],
+            "reasons": [
+              "NLI entailment 1.00"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-436133"
+        ],
+        "uncertain": 0,
+        "rejected": 1,
+        "missing": [],
+        "draft_answer": "The 'Agents and Infra' segment brings together our applications and agents, our multi-model system, and Azure infrastructure, as stated in E1 and E4. This segment primarily comprises Azure (consumption-based services across non-GPU workloads and GPU workloads), Microsoft 365 cloud, and productivity and server licensing.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.02,
+          "verifier_s": 0.08,
+          "total_s": 5.1
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0001193125-26-436133",
+      "removed_eids": [
+        "E2",
+        "E3",
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E4",
+        "E3": "E5",
+        "E4": "E6",
+        "E5": "E7"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The 'Agents and Infra' segment brings together our applications and agents, our multi-model system, and Azure infrastructure.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E4"
+            ],
+            "documents": [
+              "0001193125-26-436149"
+            ],
+            "reasons": [
+              "NLI entailment 0.99"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-436149"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "The 'Agents and Infra' segment brings together our applications and agents, our multi-model system, and Azure infrastructure, as stated in E1 and E2.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.07,
+          "verifier_s": 0.05,
+          "total_s": 4.12
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0001193125-26-436122",
+      "removed_eids": [
+        "E6"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The 'Agents and Infra' segment brings together our applications and agents, our multi-model system, and Azure infrastructure.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E8"
+            ],
+            "documents": [
+              "0001193125-26-436149",
+              "0001193125-26-436133"
+            ],
+            "reasons": [
+              "NLI entailment 1.00"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-436149",
+          "0001193125-26-436133"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "The 'Agents and Infra' segment brings together our applications and agents, our multi-model system, and Azure infrastructure, as stated in E1, E2, E3, E4, E5, and E7.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.25,
+          "verifier_s": 0.07,
+          "total_s": 4.31
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of MSFT annual report PDF 2026-06-30 (`0001193125-26-436149`), MSFT 10-Q 2026-09-30 (`0001193125-26-436133`), MSFT 8-K 2026-10-28 (`0001193125-26-436122`)"
+}

@@ -1,0 +1,231 @@
+{
+  "query_id": "q06",
+  "question": "Does Apple rely on just one or a handful of vendors for some of its parts, and why does that matter?",
+  "documents": {
+    "0000320193-26-000020": {
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "eids": [
+        "E1"
+      ]
+    },
+    "0000320193-26-000006": {
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "eids": [
+        "E2"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 5,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0000320193-26-000020",
+      "0000320193-26-000006"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "1 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Apple relies on two vendors that individually represent 10% or more of total vendor non-trade receivables",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "documents": [
+          "0000320193-26-000020",
+          "0000320193-26-000006"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "The largest vendor accounted for 47% of total vendor non-trade receivables as of June 27, 2026",
+        "type": "fact",
+        "evidence": [
+          "E1"
+        ],
+        "documents": [
+          "0000320193-26-000020"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "The second largest vendor accounted for 22% of total vendor non-trade receivables as of June 27, 2026",
+        "type": "fact",
+        "evidence": [
+          "E1"
+        ],
+        "documents": [
+          "0000320193-26-000020"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "The largest vendor accounted for 46% of total vendor non-trade receivables as of September 27, 2025",
+        "type": "fact",
+        "evidence": [
+          "E2"
+        ],
+        "documents": [
+          "0000320193-26-000006"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "The second largest vendor accounted for 23% of total vendor non-trade receivables as of September 27, 2025",
+        "type": "fact",
+        "evidence": [
+          "E2"
+        ],
+        "documents": [
+          "0000320193-26-000006"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 5,
+    "n_inferences": 0,
+    "documents": [
+      "0000320193-26-000020",
+      "0000320193-26-000006"
+    ],
+    "uncertain": 1,
+    "rejected": 0,
+    "missing": [
+      "Why does this concentration matter beyond supply chain risks (e.g., financial exposure, strategic implications)"
+    ],
+    "draft_answer": "Apple relies on two vendors that individually represent 10% or more of total vendor non-trade receivables, with the largest vendor accounting for 47% and the second largest for 22% (as of June 27, 2026) or 46% and 23% (as of September 27, 2025). This concentration matters because it indicates significant dependency on a small number of suppliers, which could increase supply chain risks and financial exposure if those vendors face disruptions.",
+    "flags": [],
+    "latency": {
+      "generation_s": 9.33,
+      "verifier_s": 0.25,
+      "total_s": 9.58
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0000320193-26-000020",
+      "removed_eids": [
+        "E1"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "no supported claim for AAPL",
+          "no supported claim"
+        ],
+        "gaps": [
+          "no supported claim for AAPL"
+        ],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 1,
+        "rejected": 1,
+        "missing": [
+          "Why does that matter beyond credit risk limitations?"
+        ],
+        "draft_answer": "Apple relies on two vendors that individually represented 10% or more of total vendor non-trade receivables, accounting for 47% and 26% as of December 27, 2025. This concentration matters because the Company requires third-party credit support or collateral from certain customers to limit credit risk, indicating potential vulnerability to disruptions in these key vendor relationships.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.32,
+          "verifier_s": 0.08,
+          "total_s": 6.41
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 5->0",
+        "new gap: no supported claim for AAPL"
+      ]
+    },
+    {
+      "removed": "0000320193-26-000006",
+      "removed_eids": [
+        "E2"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "2 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Apple relies on two vendors that individually represented 10% or more of total vendor non-trade receivables as of June 27, 2026 (47% and 22%)",
+            "type": "fact",
+            "evidence": [
+              "E1"
+            ],
+            "documents": [
+              "0000320193-26-000020"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000320193-26-000020"
+        ],
+        "uncertain": 1,
+        "rejected": 1,
+        "missing": [],
+        "draft_answer": "Apple relies on two vendors that individually represented 10% or more of total vendor non-trade receivables as of June 27, 2026 (47% and 22%) and as of September 27, 2025 (46% and 23%). This concentration matters because it indicates significant dependency on a small number of suppliers, which could expose the company to supply chain risks if those vendors face disruptions.",
+        "flags": [],
+        "latency": {
+          "generation_s": 7.66,
+          "verifier_s": 0.14,
+          "total_s": 7.8
+        }
+      },
+      "lost": [
+        "supported claims 5->1"
+      ]
+    }
+  ],
+  "verdict": "depends on the combination"
+}

@@ -82,6 +82,19 @@ claim (R26). All 8 were passed with the reason "numbers found in the cited evide
    S27 and S06, evidence E3–E9 is never read by NLI.
 4. **NLI did not rescue it.** The contradiction score of all 8 misses is at most 0.11, far below the 0.5
    threshold. On table rows such as `Total | $92,279 | $77,673` a sentence-level NLI model has little to work with.
+5. **Labels are not checked.** The verifier confirms that a number is in the cited evidence, and that any period
+   the claim names appears there. It never checks what the claim *calls* the number. The evidence-dependency test
+   (`eval/dependency_test.md`) found three such claims, all passed with "numbers found in the cited evidence":
+   - q40: $22,271M is labelled "average quarter" of fiscal 2026, but it is the full fiscal year (XBRL fact
+     2025-07-01 to 2026-06-30). The average quarter is about $5,568M. This is R26 again, now reproduced in a new
+     run.
+   - q43: with the FY2025 10-K removed, "whole-year 2025 restructuring charges $2.2 billion" is taken from the
+     Q3-2025 10-Q, where the figure is "YTD 2025" (nine months). The figure happens to equal the full-year one,
+     so the conclusion still holds.
+   - q22: with the Q3 FY2027 10-Q removed, the model compares the Q3 press release ($115.8bn) with the Q2 10-Q
+     ($96,221M, quarter ended 26 July 2026) and concludes "does not match". Each number is in its cited text, and
+     the claim even names the July quarter correctly. Nothing checks that the question asked about the *same*
+     quarter, so a wrong answer is supported.
 
 The 12 false positives have the opposite cause. 8 are non-numeric claims that are "uncertain" because NLI
 entailment is under 0.5, even when the claim is almost a copy of the evidence. R02 scores entailment 0.005 against
@@ -100,6 +113,20 @@ let S27 through at 0.05%: it ignores how precisely a number is written. R08 and 
 - Rank the cited lines by relevance to the claim (number, metric, company) before the cap, or drop the cap for
   claims with a number.
 - Check XBRL lines as data (concept, period, value), not with NLI.
+- Check the label against the evidence's period length: "quarter" needs a ~3-month period, "whole-year" or
+  "fiscal year" a ~12-month one, "YTD"/"nine months" a ~9-month one. For comparison questions, also check that
+  both sides have the period the question asks for.
+
+**Evidence redundancy.** Filings repeat themselves: a 10-K and its annual-report PDF, risk factors copied into
+every 10-K, 10-Q and 8-K, and press-release numbers that are also in the 10-Q. In the dependency test, 11 of the
+18 answers that cite two or more documents could be answered from one of them. Removing a copy cost nothing in
+those cases, which is the correct behaviour. Two consequences:
+- "Cites N documents" overstates how much evidence was combined, and the app's trace shows the raw count.
+- Duplicates take evidence slots (q31 cites 8 AMD filings with the same climate text), and they can produce the
+  same claim twice (q27).
+
+Grouping near-duplicate chunks (chunk-level MinHash pairs are already in the `near_duplicates` table) before taking the top k would free those
+slots for different evidence.
 
 ---
 

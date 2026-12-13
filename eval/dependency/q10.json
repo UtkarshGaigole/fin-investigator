@@ -1,0 +1,265 @@
+{
+  "query_id": "q10",
+  "question": "What was Microsoft's total revenue in its most recent quarter, and how did it compare with the same quarter a year earlier?",
+  "documents": {
+    "0001193125-26-436133": {
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "eids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E9"
+      ]
+    },
+    "0001193125-26-436122": {
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-10-28",
+      "eids": [
+        "E8"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 2,
+    "n_inferences": 1,
+    "gaps": [],
+    "documents": [
+      "0001193125-26-436133",
+      "0001193125-26-436122"
+    ]
+  },
+  "control": {
+    "decision": "accept",
+    "decision_reasons": [],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Microsoft's total revenue for the most recent quarter (ended September 30, 2026) was $92,279 million.",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "documents": [
+          "0001193125-26-436133",
+          "0001193125-26-436122"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "This represents a 19% increase compared to the same quarter a year earlier (ended September 30, 2025), which had revenue of $77,673 million.",
+        "type": "inference",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "documents": [
+          "0001193125-26-436133",
+          "0001193125-26-436122"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 2,
+    "n_inferences": 1,
+    "documents": [
+      "0001193125-26-436133",
+      "0001193125-26-436122"
+    ],
+    "uncertain": 0,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "Microsoft's total revenue for the most recent quarter (ended September 30, 2026) was $92,279 million. This represents a 19% increase compared to the same quarter a year earlier (ended September 30, 2025), which had revenue of $77,673 million.",
+    "flags": [],
+    "latency": {
+      "generation_s": 7.05,
+      "verifier_s": 0.15,
+      "total_s": 7.21
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0001193125-26-436133",
+      "removed_eids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E9"
+      ],
+      "mapping": {
+        "E1": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Microsoft's total revenue increased 25% compared to the same quarter a year earlier",
+            "type": "inference",
+            "evidence": [
+              "E8"
+            ],
+            "documents": [
+              "0001193125-26-436122"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 1,
+        "documents": [
+          "0001193125-26-436122"
+        ],
+        "uncertain": 0,
+        "rejected": 1,
+        "missing": [],
+        "draft_answer": "Microsoft's total revenue in its most recent quarter was $4.13 billion, which increased 25% compared to the same quarter a year earlier. The comparison shows a 25% year-over-year increase in total revenue, with Microsoft Cloud revenue increasing 30% and Azure revenue increasing 48%.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.29,
+          "verifier_s": 0.08,
+          "total_s": 4.37
+        }
+      },
+      "lost": [
+        "supported claims 2->1"
+      ]
+    },
+    {
+      "removed": "0001193125-26-436122",
+      "removed_eids": [
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E7",
+        "E8": "E9"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Microsoft's total revenue for the quarter ended September 30, 2026 was $92,279 million",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E9"
+            ],
+            "documents": [
+              "0001193125-26-436133"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "Microsoft's total revenue for the quarter ended September 30, 2025 was $77,673 million",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E9"
+            ],
+            "documents": [
+              "0001193125-26-436133"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "Microsoft's total revenue increased by 19% compared to the same quarter in 2025",
+            "type": "inference",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E9"
+            ],
+            "documents": [
+              "0001193125-26-436133"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 3,
+        "n_inferences": 1,
+        "documents": [
+          "0001193125-26-436133"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Microsoft's total revenue for the quarter ended September 30, 2026 was $92,279 million. This represents a 19% increase compared to the same quarter in 2025, which had total revenue of $77,673 million.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.35,
+          "verifier_s": 0.2,
+          "total_s": 6.55
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of MSFT 8-K 2026-10-28 (`0001193125-26-436122`)"
+}

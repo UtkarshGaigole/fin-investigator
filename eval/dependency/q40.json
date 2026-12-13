@@ -1,0 +1,224 @@
+{
+  "query_id": "q40",
+  "question": "Did Microsoft spend less on buybacks in the September 2026 quarter than in an average quarter of fiscal 2026?",
+  "documents": {
+    "0001193125-26-436133": {
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "eids": [
+        "E9"
+      ]
+    },
+    "0001193125-26-323660": {
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "eids": [
+        "E10"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 3,
+    "n_inferences": 1,
+    "gaps": [],
+    "documents": [
+      "0001193125-26-436133",
+      "0001193125-26-323660"
+    ]
+  },
+  "control": {
+    "decision": "accept",
+    "decision_reasons": [],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Microsoft spent $4,379 million on buybacks in the September 2026 quarter",
+        "type": "fact",
+        "evidence": [
+          "E9"
+        ],
+        "documents": [
+          "0001193125-26-436133"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "Microsoft spent $22,271 million on buybacks in the fiscal year 2026 average quarter",
+        "type": "fact",
+        "evidence": [
+          "E10"
+        ],
+        "documents": [
+          "0001193125-26-323660"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "The September 2026 quarter buyback spending ($4,379 million) is less than the fiscal year 2026 average quarter buyback spending ($22,271 million)",
+        "type": "inference",
+        "evidence": [
+          "E9",
+          "E10"
+        ],
+        "documents": [
+          "0001193125-26-436133",
+          "0001193125-26-323660"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 3,
+    "n_inferences": 1,
+    "documents": [
+      "0001193125-26-436133",
+      "0001193125-26-323660"
+    ],
+    "uncertain": 0,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "Microsoft spent $4,379 million on buybacks in the September 2026 quarter (Q3 2026), which is less than the $22,271 million spent on buybacks in the fiscal year 2026 average quarter (Q4 2025 to Q3 2026).",
+    "flags": [],
+    "latency": {
+      "generation_s": 7.25,
+      "verifier_s": 0.05,
+      "total_s": 7.3
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0001193125-26-436133",
+      "removed_eids": [
+        "E1",
+        "E5",
+        "E8",
+        "E9"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E6",
+        "E5": "E7",
+        "E6": "E10"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "no supported comparison",
+          "2 claim(s) not supported"
+        ],
+        "gaps": [
+          "no supported comparison"
+        ],
+        "supported": [
+          {
+            "text": "Microsoft spent $17,254 million on buybacks in an average quarter of fiscal 2026",
+            "type": "fact",
+            "evidence": [
+              "E2"
+            ],
+            "documents": [
+              "0001193125-26-323660"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-323660"
+        ],
+        "uncertain": 0,
+        "rejected": 2,
+        "missing": [],
+        "draft_answer": "Microsoft spent $22,271 million on buybacks in the September 2026 quarter (Q3 2026) and $17,254 million in an average quarter of fiscal 2026. Therefore, Microsoft spent less on buybacks in the September 2026 quarter than in an average quarter of fiscal 2026.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.23,
+          "verifier_s": 0.09,
+          "total_s": 6.32
+        }
+      },
+      "lost": [
+        "supported claims 3->1",
+        "inference lost",
+        "new gap: no supported comparison"
+      ]
+    },
+    {
+      "removed": "0001193125-26-323660",
+      "removed_eids": [
+        "E2",
+        "E7",
+        "E10"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E8",
+        "E7": "E9"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "no supported comparison",
+          "1 claim(s) not supported"
+        ],
+        "gaps": [
+          "no supported comparison"
+        ],
+        "supported": [
+          {
+            "text": "Microsoft spent $4,379 million on buybacks in the September 2026 quarter",
+            "type": "fact",
+            "evidence": [
+              "E9"
+            ],
+            "documents": [
+              "0001193125-26-436133"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-436133"
+        ],
+        "uncertain": 0,
+        "rejected": 1,
+        "missing": [],
+        "draft_answer": "Microsoft spent $4,379 million on buybacks in the September 2026 quarter (Q3 2026), which is less than the average of $5,650 million per quarter for fiscal 2026 (Q4 2025 to Q3 2026).",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.46,
+          "verifier_s": 0.05,
+          "total_s": 5.51
+        }
+      },
+      "lost": [
+        "supported claims 3->1",
+        "inference lost",
+        "new gap: no supported comparison"
+      ]
+    }
+  ],
+  "verdict": "depends on the combination"
+}

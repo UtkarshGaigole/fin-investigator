@@ -1,0 +1,263 @@
+{
+  "query_id": "q13",
+  "question": "Which of the five companies name TSMC as a supplier or manufacturing partner?",
+  "documents": {
+    "0001045810-26-000021": {
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "eids": [
+        "E2"
+      ]
+    },
+    "0001045810-25-000023": {
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "eids": [
+        "E3"
+      ]
+    },
+    "NVDA_FY2026_annual_report.pdf": {
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "eids": [
+        "E8"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 1,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0001045810-26-000021",
+      "0001045810-25-000023",
+      "NVDA_FY2026_annual_report.pdf"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "2 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "NVDA names TSMC as a foundry for producing semiconductor wafers",
+        "type": "fact",
+        "evidence": [
+          "E2",
+          "E3",
+          "E8"
+        ],
+        "documents": [
+          "0001045810-26-000021",
+          "0001045810-25-000023",
+          "NVDA_FY2026_annual_report.pdf"
+        ],
+        "reasons": [
+          "NLI entailment 0.99"
+        ]
+      }
+    ],
+    "n_supported": 1,
+    "n_inferences": 0,
+    "documents": [
+      "0001045810-26-000021",
+      "0001045810-25-000023",
+      "NVDA_FY2026_annual_report.pdf"
+    ],
+    "uncertain": 1,
+    "rejected": 1,
+    "missing": [
+      "The question asks for five companies, but the evidence only explicitly mentions three companies (AMD, NVDA, INTC) that name TSMC as a supplier or manufacturing partner. The evidence does not provide information about the other two companies that would complete the five-company list."
+    ],
+    "draft_answer": "The question asks which of the five companies name TSMC as a supplier or manufacturing partner. The evidence shows that AMD, NVDA, and INTC name TSMC as a supplier or manufacturing partner. The five companies are not explicitly listed in the evidence, but based on the filings, the companies mentioned are AMD, NVDA, INTC, and others (like Samsung, UMC) but the question specifies five companies. The evidence does not explicitly list five companies, so I'll focus on the companies that are clearly named in the evidence as using TSMC.",
+    "flags": [],
+    "latency": {
+      "generation_s": 7.25,
+      "verifier_s": 0.19,
+      "total_s": 7.44
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0001045810-26-000021",
+      "removed_eids": [
+        "E2"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "2 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "NVDA utilizes TSMC to produce semiconductor wafers",
+            "type": "fact",
+            "evidence": [
+              "E3",
+              "E8"
+            ],
+            "documents": [
+              "0001045810-25-000023",
+              "NVDA_FY2026_annual_report.pdf"
+            ],
+            "reasons": [
+              "NLI entailment 0.78"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001045810-25-000023",
+          "NVDA_FY2026_annual_report.pdf"
+        ],
+        "uncertain": 2,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "TSMC is a supplier or manufacturing partner for AMD, NVDA, and INTC.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.18,
+          "verifier_s": 0.17,
+          "total_s": 5.35
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0001045810-25-000023",
+      "removed_eids": [
+        "E3"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "2 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "NVDA names TSMC as a supplier or manufacturing partner for semiconductor wafers",
+            "type": "fact",
+            "evidence": [
+              "E2",
+              "E8"
+            ],
+            "documents": [
+              "0001045810-26-000021",
+              "NVDA_FY2026_annual_report.pdf"
+            ],
+            "reasons": [
+              "NLI entailment 0.97"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001045810-26-000021",
+          "NVDA_FY2026_annual_report.pdf"
+        ],
+        "uncertain": 1,
+        "rejected": 1,
+        "missing": [
+          "The evidence does not mention whether NVIDIA (NVDA) is one of the five companies (the question says 'five companies' but the evidence only shows three companies: AMD, NVDA, INTC).",
+          "The evidence does not mention the other two companies (the question says 'five companies' but only three are identified in the evidence)."
+        ],
+        "draft_answer": "The question asks which of the five companies name TSMC as a supplier or manufacturing partner. The evidence shows that AMD, NVDA, and INTC name TSMC as a supplier or manufacturing partner. The evidence does not mention the other two companies (likely NVIDIA and Intel, but the question says 'five companies' so I need to check if there are five companies mentioned). Let me review the evidence to see which companies are mentioned.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.89,
+          "verifier_s": 0.17,
+          "total_s": 7.06
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "NVDA_FY2026_annual_report.pdf",
+      "removed_eids": [
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E7"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "2 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "NVDA names TSMC as a supplier or manufacturing partner for semiconductor wafers",
+            "type": "fact",
+            "evidence": [
+              "E2",
+              "E3"
+            ],
+            "documents": [
+              "0001045810-26-000021",
+              "0001045810-25-000023"
+            ],
+            "reasons": [
+              "NLI entailment 0.97"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001045810-26-000021",
+          "0001045810-25-000023"
+        ],
+        "uncertain": 1,
+        "rejected": 1,
+        "missing": [
+          "The evidence does not explicitly list a fifth company that names TSMC as a supplier or manufacturing partner."
+        ],
+        "draft_answer": "The question asks which of the five companies name TSMC as a supplier or manufacturing partner. The evidence shows that AMD, NVDA, and INTC name TSMC as a supplier or manufacturing partner. The five companies are not explicitly listed in the evidence, but based on the filings, the companies mentioned are AMD, NVDA, INTC, and TSMC itself (though TSMC is the supplier, not the company naming TSMC as a supplier). The evidence does not explicitly list a fifth company that names TSMC as a supplier or manufacturing partner. The companies that name TSMC as a supplier or manufacturing partner are AMD (E1, E4, E5), NVDA (E2, E3), and INTC (E6, E7).",
+        "flags": [],
+        "latency": {
+          "generation_s": 7.03,
+          "verifier_s": 0.16,
+          "total_s": 7.18
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of NVDA 10-K 2026-01-25 (`0001045810-26-000021`), NVDA 10-K 2025-01-26 (`0001045810-25-000023`), NVDA annual report PDF 2026-01-25 (`NVDA_FY2026_annual_report.pdf`)"
+}

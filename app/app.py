@@ -138,8 +138,16 @@ with tab_ask:
                 try:
                     st.session_state.result = answer_question(question.strip(), cfg, store, retriever, R["nli"],
                                                               R["recast"], verify=verify).to_dict()
+                    # Display only (multi-step trace): how multistep.decompose splits the question and what the
+                    # router finds per sub-question. Does not change the answer above.
+                    from investigator.retrieval.multistep import multistep_search
+                    fu = cfg["retrieval"]["fusion"]
+                    ms = multistep_search(retriever.router, retriever.indexes, question.strip(), G["top_k_evidence"],
+                                          fu["candidates"], fu["rrf_k"])
+                    st.session_state.trace = (ms.subquestions, [(cid, ms.found_by[cid]) for cid, _ in ms.results])
                 except Exception as e:  # shown as a message, never as a traceback
                     st.session_state.pop("result", None)
+                    st.session_state.pop("trace", None)
                     st.error(f"The answer could not be produced: {type(e).__name__}: {e}")
     res = st.session_state.get("result")
     if res:
@@ -178,6 +186,36 @@ with tab_ask:
             st.caption(f"• {r}")
         st.subheader("Answer")
         st.markdown(md(res["answer"]) or "(none)")
+        with st.expander("Multi-step trace"):
+            subs, found = st.session_state.get("trace", ([], []))
+            if len(subs) <= 1:
+                st.markdown("**Sub-questions:** not decomposed (one search with the whole question)")
+            else:
+                st.markdown(f"**Sub-questions** (multistep.decompose): {len(subs)}")
+            meta = chunk_meta([cid for cid, _ in found])
+            in_answer = {e["chunk_id"] for e in res["evidence"] if e["kind"] == "chunk"}
+            for i, sq in enumerate(subs or [question]):
+                st.markdown(f"{i + 1}. *{md(sq)}*")
+                for cid, _ in [(c, j) for c, j in found if j == i]:
+                    m = meta.get(cid, {})
+                    loc = m.get("section") or (f"page {m['page']}" if m.get("page") else "section not recorded")
+                    st.markdown(f"   - chunk {cid} · {m.get('ticker')} · {m.get('form_type')} · "
+                                f"{m.get('period_of_report')} · {md(loc[:60])}"
+                                + (" · *in the answer's evidence*" if cid in in_answer else ""))
+            st.caption("The answer's evidence comes from the router on the whole question (plus one retry round per "
+                       "company without a supported claim); this trace shows the decomposition for inspection only.")
+            st.markdown(f"**Documents cited by each {'supported ' if res['decision'] else ''}claim**")
+            used: set[str] = set()
+            for c in res["facts"] + res["inferences"]:
+                docs: dict[str, dict] = {}  # a document = accession, else file name (as in eval_dependency.py)
+                for x in c["evidence"]:
+                    docs.setdefault(by_id[x]["source"], by_id[x])
+                used.update(docs)
+                labels = "; ".join(f"{e['company']} {e['form']} {e['period']} ({s})" for s, e in docs.items())
+                st.markdown(f"- ({c['type']}) {md(c['text'][:120])}  \n  → {labels or 'no valid citation'}")
+            if not res["facts"] + res["inferences"]:
+                st.caption("(no supported claim)")
+            st.markdown(f"**This answer combines evidence from {len(used)} document{'s' if len(used) != 1 else ''}.**")
         verified = d is not None
         claims("Supported facts" if verified else "Facts", res["facts"], reasons=True)
         claims("Supported inferences" if verified else "Inferences", res["inferences"], reasons=True)

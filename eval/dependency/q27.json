@@ -1,0 +1,184 @@
+{
+  "query_id": "q27",
+  "question": "Microsoft 10-K, Item 1B 'Unresolved Staff Comments': anything still open?",
+  "documents": {
+    "0000950170-25-100235": {
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "eids": [
+        "E2"
+      ]
+    },
+    "0001193125-26-323660": {
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "eids": [
+        "E1"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 2,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0000950170-25-100235",
+      "0001193125-26-323660"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "1 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of their fiscal year 2025 that remain unresolved.",
+        "type": "fact",
+        "evidence": [
+          "E2"
+        ],
+        "documents": [
+          "0000950170-25-100235"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of their fiscal year 2026 that remain unresolved.",
+        "type": "fact",
+        "evidence": [
+          "E1"
+        ],
+        "documents": [
+          "0001193125-26-323660"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 2,
+    "n_inferences": 0,
+    "documents": [
+      "0000950170-25-100235",
+      "0001193125-26-323660"
+    ],
+    "uncertain": 1,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of their fiscal year 2025 that remain unresolved. Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of their fiscal year 2026 that remain unresolved. The SEC staff has not issued any unresolved comments for either fiscal year 2025 or 2026.",
+    "flags": [],
+    "latency": {
+      "generation_s": 7.15,
+      "verifier_s": 0.16,
+      "total_s": 7.31
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0000950170-25-100235",
+      "removed_eids": [
+        "E2",
+        "E3",
+        "E4",
+        "E7"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E5",
+        "E3": "E6",
+        "E4": "E8"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Microsoft has received no written comments regarding their periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of their fiscal year 2026 that remain unresolved",
+            "type": "fact",
+            "evidence": [
+              "E1"
+            ],
+            "documents": [
+              "0001193125-26-323660"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-323660"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Microsoft has received no written comments regarding their periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of their fiscal year 2026 that remain unresolved. This is stated in Item 1B of the 2026 10-K filing.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.41,
+          "verifier_s": 0.04,
+          "total_s": 4.45
+        }
+      },
+      "lost": [
+        "supported claims 2->1"
+      ]
+    },
+    {
+      "removed": "0001193125-26-323660",
+      "removed_eids": [
+        "E1",
+        "E5",
+        "E6",
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E7"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "no supported claim for MSFT",
+          "no supported claim"
+        ],
+        "gaps": [
+          "no supported claim for MSFT"
+        ],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Microsoft has no unresolved staff comments from the SEC for the fiscal year ended June 30, 2025, as stated in Item 1B of the 10-K filing for the period ending June 30, 2025.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.09,
+          "verifier_s": 0.03,
+          "total_s": 4.13
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 2->0",
+        "new gap: no supported claim for MSFT"
+      ]
+    }
+  ],
+  "verdict": "depends on the combination"
+}

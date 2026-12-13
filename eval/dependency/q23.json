@@ -1,0 +1,169 @@
+{
+  "query_id": "q23",
+  "question": "Microsoft's earnings release says Agents and Infra revenue grew 25%. Does the 10-Q segment note support that?",
+  "documents": {
+    "0001193125-26-436133": {
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "eids": [
+        "E4"
+      ]
+    },
+    "0001193125-26-436122": {
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-10-28",
+      "eids": [
+        "E7"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 1,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0001193125-26-436133",
+      "0001193125-26-436122"
+    ]
+  },
+  "control": {
+    "decision": "accept",
+    "decision_reasons": [],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Agents and Infra revenue grew 25% in the quarter ended September 30, 2026",
+        "type": "fact",
+        "evidence": [
+          "E4",
+          "E7"
+        ],
+        "documents": [
+          "0001193125-26-436133",
+          "0001193125-26-436122"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 1,
+    "n_inferences": 0,
+    "documents": [
+      "0001193125-26-436133",
+      "0001193125-26-436122"
+    ],
+    "uncertain": 0,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "The 10-Q segment note supports that Agents and Infra revenue grew 25% as stated in E4: 'Agents and Infra Revenue $76,795 $61,672 25%' and E7: 'Agents and Infra $76,795 $61,672 25%'.",
+    "flags": [],
+    "latency": {
+      "generation_s": 5.75,
+      "verifier_s": 0.06,
+      "total_s": 5.81
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0001193125-26-436133",
+      "removed_eids": [
+        "E3",
+        "E4"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E5",
+        "E4": "E6",
+        "E5": "E7",
+        "E6": "E8"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "no supported claim for MSFT",
+          "no supported claim"
+        ],
+        "gaps": [
+          "no supported claim for MSFT"
+        ],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 0,
+        "rejected": 1,
+        "missing": [],
+        "draft_answer": "Microsoft's 10-Q segment note supports that Agents and Infra revenue grew 25% for fiscal year 2026. This is stated in E2: 'Revenue in Agents and Infra was $76.8 billion and increased 25%'. E3 also confirms the 23% increase for fiscal year 2026, but the question specifically asks about the 25% growth mentioned in the earnings release, which is directly supported by E2.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.1,
+          "verifier_s": 0.03,
+          "total_s": 5.14
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 1->0",
+        "new gap: no supported claim for MSFT"
+      ]
+    },
+    {
+      "removed": "0001193125-26-436122",
+      "removed_eids": [
+        "E2",
+        "E7"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E8"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Agents and Infra revenue grew 25% for the period ending September 30, 2026",
+            "type": "fact",
+            "evidence": [
+              "E4"
+            ],
+            "documents": [
+              "0001193125-26-436133"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-436133"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "The 10-Q segment note supports that Agents and Infra revenue grew 25% for the period ending September 30, 2026. This is stated in E3: Agents and Infra Revenue increased $76,795 million or 25% for the three months ended September 30, 2026 compared to $61,672 million for the same period in 2025.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.09,
+          "verifier_s": 0.04,
+          "total_s": 5.13
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of MSFT 8-K 2026-10-28 (`0001193125-26-436122`)"
+}

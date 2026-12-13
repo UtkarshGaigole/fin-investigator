@@ -1,0 +1,176 @@
+{
+  "query_id": "q33",
+  "question": "Total cash Apple handed shareholders as dividends and dividend equivalents in its 2026 fiscal year?",
+  "documents": {
+    "0000320193-26-000026": {
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "eids": [
+        "E1"
+      ]
+    },
+    "AAPL_FY2026_10K.pdf": {
+      "company": "AAPL",
+      "form": "annual report PDF",
+      "period": "2026-09-26",
+      "eids": [
+        "E5"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 1,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0000320193-26-000026",
+      "AAPL_FY2026_10K.pdf"
+    ]
+  },
+  "control": {
+    "decision": "accept",
+    "decision_reasons": [],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Apple paid $15.7 billion in dividends and dividend equivalents during its 2026 fiscal year.",
+        "type": "fact",
+        "evidence": [
+          "E11"
+        ],
+        "documents": [
+          "0000320193-26-000026"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 1,
+    "n_inferences": 0,
+    "documents": [
+      "0000320193-26-000026"
+    ],
+    "uncertain": 0,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "The question asks for total cash Apple handed shareholders as dividends and dividend equivalents in its 2026 fiscal year. I need to find the relevant evidence that specifies this amount for the 2026 fiscal year.",
+    "flags": [],
+    "latency": {
+      "generation_s": 5.93,
+      "verifier_s": 0.04,
+      "total_s": 5.97
+    }
+  },
+  "noise": "documents cited: run1 2 vs control 1",
+  "ablations": [
+    {
+      "removed": "0000320193-26-000026",
+      "removed_eids": [
+        "E1",
+        "E2",
+        "E9",
+        "E11",
+        "E12"
+      ],
+      "mapping": {
+        "E1": "E3",
+        "E2": "E4",
+        "E3": "E5",
+        "E4": "E6",
+        "E5": "E7",
+        "E6": "E8",
+        "E7": "E10",
+        "E8": "E13"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "no supported claim for AAPL",
+          "no supported claim"
+        ],
+        "gaps": [
+          "no supported claim for AAPL"
+        ],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "The question asks for total cash Apple handed shareholders as dividends and dividend equivalents in its 2026 fiscal year. I need to find the relevant information from the evidence provided. Let me analyze the evidence to see what information is available about Apple's dividends and dividend equivalents for the 2026 fiscal year.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.75,
+          "verifier_s": 0.0,
+          "total_s": 4.75
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 1->0",
+        "new gap: no supported claim for AAPL"
+      ]
+    },
+    {
+      "removed": "AAPL_FY2026_10K.pdf",
+      "removed_eids": [
+        "E5"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8",
+        "E8": "E9",
+        "E9": "E10",
+        "E10": "E11",
+        "E11": "E12",
+        "E12": "E13"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The total cash Apple handed shareholders as dividends and dividend equivalents in its 2026 fiscal year was $15,704 million",
+            "type": "fact",
+            "evidence": [
+              "E11"
+            ],
+            "documents": [
+              "0000320193-26-000026"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000320193-26-000026"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "The total cash Apple handed shareholders as dividends and dividend equivalents in its 2026 fiscal year was $15,704 million (E10).",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.48,
+          "verifier_s": 0.04,
+          "total_s": 5.52
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of AAPL annual report PDF 2026-09-26 (`AAPL_FY2026_10K.pdf`)"
+}

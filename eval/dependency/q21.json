@@ -1,0 +1,188 @@
+{
+  "query_id": "q21",
+  "question": "Is Apple's 'Other non-current assets' for September 27, 2025 the same in the FY2025 10-K and the June 2026 10-Q?",
+  "documents": {
+    "0000320193-25-000079": {
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "eids": [
+        "E3"
+      ]
+    },
+    "0000320193-26-000020": {
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "eids": [
+        "E1"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 2,
+    "n_inferences": 1,
+    "gaps": [],
+    "documents": [
+      "0000320193-25-000079",
+      "0000320193-26-000020"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "1 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Apple's 'Other non-current assets' for September 27, 2025 is $83,727 million in the FY2025 10-K",
+        "type": "fact",
+        "evidence": [
+          "E3"
+        ],
+        "documents": [
+          "0000320193-25-000079"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 1,
+    "n_inferences": 0,
+    "documents": [
+      "0000320193-25-000079"
+    ],
+    "uncertain": 0,
+    "rejected": 1,
+    "missing": [],
+    "draft_answer": "Apple's 'Other non-current assets' for September 27, 2025 is $83,727 million in the FY2025 10-K and $77,557 million in the Q3 2026 10-Q, so they are not the same.",
+    "flags": [],
+    "latency": {
+      "generation_s": 6.75,
+      "verifier_s": 0.14,
+      "total_s": 6.89
+    }
+  },
+  "noise": "n_supported: run1 2 vs control 1; n_inferences: run1 1 vs control 0; documents cited: run1 2 vs control 1",
+  "ablations": [
+    {
+      "removed": "0000320193-25-000079",
+      "removed_eids": [
+        "E2",
+        "E3",
+        "E6"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E4",
+        "E3": "E5",
+        "E4": "E7",
+        "E5": "E8"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "no supported claim for AAPL",
+          "no supported claim"
+        ],
+        "gaps": [
+          "no supported claim for AAPL"
+        ],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 0,
+        "rejected": 3,
+        "missing": [
+          "The exact fiscal year for the FY2025 10-K (the evidence does not specify the fiscal year for the 10-K)"
+        ],
+        "draft_answer": "Apple's 'Other non-current assets' for September 27, 2025 is $72,634 million (as per E1 and E4), while for September 27, 2025 the 10-K shows $72,634 million (as per E5). The question asks about September 27, 2025 in the FY2025 10-K and June 2026 10-Q. The 10-Q for June 2026 shows $72,634 million for September 27, 2025 (as per E1 and E4). The 10-K for FY2025 would show September 27, 2025 as the end of the fiscal year. However, the evidence does not specify the exact fiscal year for the 10-K. The 10-Q for June 2026 shows the September 27, 2025 figure as $72,634 million. The 10-K for FY2025 would show the same figure for September 27, 2025 as $72,634 million. Therefore, they are the same.",
+        "flags": [],
+        "latency": {
+          "generation_s": 9.26,
+          "verifier_s": 0.18,
+          "total_s": 9.44
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 1->0",
+        "new gap: no supported claim for AAPL"
+      ]
+    },
+    {
+      "removed": "0000320193-26-000020",
+      "removed_eids": [
+        "E1",
+        "E4",
+        "E5"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E6",
+        "E4": "E7",
+        "E5": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Apple's 'Other non-current assets' for September 27, 2025 is $83,727 million in the FY2025 10-K",
+            "type": "fact",
+            "evidence": [
+              "E2"
+            ],
+            "documents": [
+              "0000320193-25-000079"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "The values are not the same",
+            "type": "inference",
+            "evidence": [
+              "E2",
+              "E7"
+            ],
+            "documents": [
+              "0000320193-25-000079",
+              "0000320193-26-000018"
+            ],
+            "reasons": [
+              "NLI entailment 0.98"
+            ]
+          }
+        ],
+        "n_supported": 2,
+        "n_inferences": 1,
+        "documents": [
+          "0000320193-25-000079",
+          "0000320193-26-000018"
+        ],
+        "uncertain": 0,
+        "rejected": 1,
+        "missing": [],
+        "draft_answer": "Apple's 'Other non-current assets' for September 27, 2025 is $83,727 million in the FY2025 10-K and $77,557 million in the June 2026 10-Q. The values are not the same.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.32,
+          "verifier_s": 0.18,
+          "total_s": 6.5
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of AAPL 10-Q 2026-06-27 (`0000320193-26-000020`)"
+}

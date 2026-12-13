@@ -1,0 +1,528 @@
+{
+  "query_id": "q14",
+  "question": "Which of the five companies disclose a deal or partnership with OpenAI in their latest 10-K, and what kind?",
+  "documents": {
+    "0001193125-26-436149": {
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "eids": [
+        "E1",
+        "E7"
+      ]
+    },
+    "0001193125-26-323660": {
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "eids": [
+        "E5"
+      ]
+    },
+    "0001193125-26-427876": {
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "eids": [
+        "E6"
+      ]
+    },
+    "0001193125-26-129106": {
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "eids": [
+        "E3"
+      ]
+    },
+    "0000002488-26-000018": {
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "eids": [
+        "E8"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 2,
+    "n_inferences": 2,
+    "gaps": [],
+    "documents": [
+      "0001193125-26-436149",
+      "0001193125-26-323660",
+      "0001193125-26-427876",
+      "0001193125-26-129106",
+      "0000002488-26-000018"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "1 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Microsoft has a long-term strategic partnership with OpenAI that was extended in October 2025 and April 2026, with Microsoft holding a 25% equity interest and recording $24.1 billion in revenue from commercial arrangements with OpenAI for fiscal year 2026.",
+        "type": "inference",
+        "evidence": [
+          "E1",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "documents": [
+          "0001193125-26-436149",
+          "0001193125-26-323660",
+          "0001193125-26-427876"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "AMD has a product purchase agreement with OpenAI to deploy 6 gigawatts of AMD GPUs, with the first gigawatt deployed in October 2025.",
+        "type": "inference",
+        "evidence": [
+          "E3",
+          "E8"
+        ],
+        "documents": [
+          "0001193125-26-129106",
+          "0000002488-26-000018"
+        ],
+        "reasons": [
+          "NLI entailment 0.99"
+        ]
+      }
+    ],
+    "n_supported": 2,
+    "n_inferences": 2,
+    "documents": [
+      "0001193125-26-436149",
+      "0001193125-26-323660",
+      "0001193125-26-427876",
+      "0001193125-26-129106",
+      "0000002488-26-000018"
+    ],
+    "uncertain": 1,
+    "rejected": 0,
+    "missing": [
+      "The type of deal or partnership for each company (e.g., equity investment, product purchase agreement, revenue-sharing)"
+    ],
+    "draft_answer": "Microsoft discloses a deal or partnership with OpenAI in their latest 10-K (period 2026-06-30) as a long-term strategic partnership that was extended in October 2025 and April 2026, with Microsoft holding a 25% equity interest and recording $24.1 billion in revenue from commercial arrangements with OpenAI for fiscal year 2026. AMD discloses a product purchase agreement with OpenAI in their latest 10-K (period 2025-12-27) to deploy 6 gigawatts of AMD GPUs, with the first gigawatt deployed in October 2025. NVDA does not disclose a deal or partnership with OpenAI in their latest 10-K (period 2026-01-25) as they are finalizing an investment and partnership agreement but have no assurance of completion.",
+    "flags": [],
+    "latency": {
+      "generation_s": 8.66,
+      "verifier_s": 0.19,
+      "total_s": 8.85
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0001193125-26-436149",
+      "removed_eids": [
+        "E1",
+        "E7"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "AMD entered a product purchase agreement with OpenAI in October 2025 to deploy 6 gigawatts of AMD GPUs",
+            "type": "fact",
+            "evidence": [
+              "E3",
+              "E8"
+            ],
+            "documents": [
+              "0001193125-26-129106",
+              "0000002488-26-000018"
+            ],
+            "reasons": [
+              "NLI entailment 0.97"
+            ]
+          },
+          {
+            "text": "Microsoft receives revenue-sharing payments from OpenAI and holds rights to OpenAI's intellectual property",
+            "type": "fact",
+            "evidence": [
+              "E2",
+              "E5",
+              "E6"
+            ],
+            "documents": [
+              "0001193125-26-427876",
+              "0001193125-26-323660"
+            ],
+            "reasons": [
+              "NLI entailment 0.98"
+            ]
+          }
+        ],
+        "n_supported": 2,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-129106",
+          "0000002488-26-000018",
+          "0001193125-26-427876",
+          "0001193125-26-323660"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [
+          "NVDA's status: The evidence mentions NVDA is finalizing an investment and partnership agreement with OpenAI but does not confirm if it has disclosed a deal or partnership in their latest 10-K (E3).",
+          "Intellectual property details for NVDA: The evidence does not specify what kind of partnership or deal NVDA has with OpenAI (if any).",
+          "Other companies: The question asks for 'five companies', but only Microsoft, AMD, and NVDA are mentioned in the evidence (E1, E2, E3, E4, E5, E6)."
+        ],
+        "draft_answer": "Microsoft (E1, E4, E5) and AMD (E2, E6) disclose deals with OpenAI. Microsoft has a long-term strategic partnership since 2019, extended in October 2025 and April 2026, with revenue-sharing payments and IP rights. AMD entered a product purchase agreement in October 2025 to deploy 6 gigawatts of AMD GPUs for OpenAI.",
+        "flags": [],
+        "latency": {
+          "generation_s": 7.72,
+          "verifier_s": 0.18,
+          "total_s": 7.9
+        }
+      },
+      "lost": [
+        "inference lost"
+      ]
+    },
+    {
+      "removed": "0001193125-26-323660",
+      "removed_eids": [
+        "E5"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "2 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "AMD entered into a product purchase agreement with OpenAI in October 2025 to deploy 6 gigawatts of AMD GPUs, with the first gigawatt powered by AMD Instinct MI450 series products.",
+            "type": "fact",
+            "evidence": [
+              "E3",
+              "E8"
+            ],
+            "documents": [
+              "0001193125-26-129106",
+              "0000002488-26-000018"
+            ],
+            "reasons": [
+              "NLI entailment 0.97"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-129106",
+          "0000002488-26-000018"
+        ],
+        "uncertain": 1,
+        "rejected": 1,
+        "missing": [
+          "The specific type of deal or partnership for each company (e.g., equity investment, revenue-sharing, product agreement)"
+        ],
+        "draft_answer": "Microsoft discloses a deal or partnership with OpenAI in their latest 10-K (E1, E5, E6). The partnership is a long-term strategic partnership with a 25% equity interest, revenue-sharing payments, and $24.1 billion in revenue for fiscal year 2026. AMD discloses a product purchase agreement to deploy 6 gigawatts of AMD GPUs with OpenAI in October 2025 (E3, E7). NVDA mentions an investment and partnership agreement with OpenAI but states there is no assurance of completion (E4).",
+        "flags": [],
+        "latency": {
+          "generation_s": 7.06,
+          "verifier_s": 0.17,
+          "total_s": 7.23
+        }
+      },
+      "lost": [
+        "supported claims 2->1",
+        "inference lost"
+      ]
+    },
+    {
+      "removed": "0001193125-26-427876",
+      "removed_eids": [
+        "E2",
+        "E6"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E7",
+        "E6": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Microsoft is a major investor in OpenAI and will continue to receive revenue-sharing payments",
+            "type": "fact",
+            "evidence": [
+              "E5",
+              "E7"
+            ],
+            "documents": [
+              "0001193125-26-323660",
+              "0001193125-26-436149"
+            ],
+            "reasons": [
+              "NLI entailment 0.99"
+            ]
+          },
+          {
+            "text": "AMD entered into a product purchase agreement with OpenAI in October 2025 to deploy 6 gigawatts of AMD GPUs",
+            "type": "fact",
+            "evidence": [
+              "E3",
+              "E8"
+            ],
+            "documents": [
+              "0001193125-26-129106",
+              "0000002488-26-000018"
+            ],
+            "reasons": [
+              "NLI entailment 0.97"
+            ]
+          },
+          {
+            "text": "The deployment of the first gigawatt of capacity powered by AMD Instinct MI450 series products occurred in October 2025",
+            "type": "fact",
+            "evidence": [
+              "E3",
+              "E8"
+            ],
+            "documents": [
+              "0001193125-26-129106",
+              "0000002488-26-000018"
+            ],
+            "reasons": [
+              "NLI entailment 0.99"
+            ]
+          }
+        ],
+        "n_supported": 3,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-323660",
+          "0001193125-26-436149",
+          "0001193125-26-129106",
+          "0000002488-26-000018"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [
+          "NVDA's disclosure status (E3 mentions they are finalizing an investment and partnership agreement but no deal is confirmed)",
+          "Intel's disclosure status (not mentioned in evidence)",
+          "Apple's disclosure status (not mentioned in evidence)"
+        ],
+        "draft_answer": "Microsoft (MSFT) and AMD disclose a deal or partnership with OpenAI in their latest 10-Ks. Microsoft has a long-term strategic partnership with OpenAI that was extended in October 2025 and April 2026, with Microsoft being a major investor in OpenAI and receiving revenue-sharing payments. AMD entered into a product purchase agreement with OpenAI in October 2025 to deploy 6 gigawatts of AMD GPUs, with the first gigawatt deployed in October 2025.",
+        "flags": [],
+        "latency": {
+          "generation_s": 7.53,
+          "verifier_s": 0.24,
+          "total_s": 7.76
+        }
+      },
+      "lost": [
+        "inference lost"
+      ]
+    },
+    {
+      "removed": "0001193125-26-129106",
+      "removed_eids": [
+        "E3"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The partnership is a long-term strategic partnership with an approximate 25% equity interest, extending through October 2025 and April 2026, with revenue of $24.1 billion and accounts receivable of $6.0 billion for fiscal year 2026.",
+            "type": "inference",
+            "evidence": [
+              "E1",
+              "E6"
+            ],
+            "documents": [
+              "0001193125-26-436149",
+              "0001193125-26-427876"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 1,
+        "documents": [
+          "0001193125-26-436149",
+          "0001193125-26-427876"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [
+          "The question asks for five companies, but the evidence only mentions Microsoft, NVIDIA, and AMD as having partnerships with OpenAI. The other two companies are not covered in the evidence."
+        ],
+        "draft_answer": "Microsoft discloses a deal or partnership with OpenAI in their latest 10-K (period 2026-06-30). The partnership is a long-term strategic partnership with an approximate 25% equity interest, extending through October 2025 and April 2026, with revenue of $24.1 billion and accounts receivable of $6.0 billion for fiscal year 2026. NVIDIA and AMD also disclose partnerships with OpenAI, but the question asks for the five companies, so only Microsoft is confirmed from the evidence.",
+        "flags": [],
+        "latency": {
+          "generation_s": 7.1,
+          "verifier_s": 0.14,
+          "total_s": 7.24
+        }
+      },
+      "lost": [
+        "supported claims 2->1"
+      ]
+    },
+    {
+      "removed": "0000002488-26-000018",
+      "removed_eids": [
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E7"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "2 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Microsoft holds a 25% equity interest in OpenAI",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E6"
+            ],
+            "documents": [
+              "0001193125-26-436149",
+              "0001193125-26-427876"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "Microsoft recorded $24.1 billion in revenue from commercial arrangements with OpenAI for fiscal year 2026",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E6"
+            ],
+            "documents": [
+              "0001193125-26-436149",
+              "0001193125-26-427876"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "Microsoft had $6.0 billion in accounts receivable from OpenAI as of June 30, 2026",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E6"
+            ],
+            "documents": [
+              "0001193125-26-436149",
+              "0001193125-26-427876"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "Microsoft is a major investor in OpenAI and receives revenue-sharing payments",
+            "type": "fact",
+            "evidence": [
+              "E5",
+              "E6",
+              "E7"
+            ],
+            "documents": [
+              "0001193125-26-323660",
+              "0001193125-26-427876",
+              "0001193125-26-436149"
+            ],
+            "reasons": [
+              "NLI entailment 0.99"
+            ]
+          }
+        ],
+        "n_supported": 4,
+        "n_inferences": 0,
+        "documents": [
+          "0001193125-26-436149",
+          "0001193125-26-427876",
+          "0001193125-26-323660"
+        ],
+        "uncertain": 2,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Microsoft discloses a deal or partnership with OpenAI in their latest 10-K (E1, E5, E6, E7). The partnership is a long-term strategic partnership established in 2019, extended in October 2025 and April 2026, with Microsoft holding a 25% equity interest in OpenAI and receiving revenue-sharing payments. For fiscal year 2026, Microsoft recorded $24.1 billion in revenue from commercial arrangements with OpenAI and $6.0 billion in accounts receivable from OpenAI as of June 30, 2026.",
+        "flags": [],
+        "latency": {
+          "generation_s": 8.47,
+          "verifier_s": 0.33,
+          "total_s": 8.8
+        }
+      },
+      "lost": [
+        "inference lost"
+      ]
+    }
+  ],
+  "verdict": "depends on the combination"
+}

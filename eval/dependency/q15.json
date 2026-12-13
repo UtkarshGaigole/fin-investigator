@@ -1,0 +1,173 @@
+{
+  "query_id": "q15",
+  "question": "Which companies say they use Samsung to manufacture their chips?",
+  "documents": {
+    "0001045810-25-000023": {
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "eids": [
+        "E1"
+      ]
+    },
+    "0001045810-26-000021": {
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "eids": [
+        "E5"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 1,
+    "n_inferences": 0,
+    "gaps": [],
+    "documents": [
+      "0001045810-25-000023",
+      "0001045810-26-000021"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "1 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "NVDA uses Samsung to manufacture their chips",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E5"
+        ],
+        "documents": [
+          "0001045810-25-000023",
+          "0001045810-26-000021"
+        ],
+        "reasons": [
+          "NLI entailment 0.61"
+        ]
+      }
+    ],
+    "n_supported": 1,
+    "n_inferences": 0,
+    "documents": [
+      "0001045810-25-000023",
+      "0001045810-26-000021"
+    ],
+    "uncertain": 0,
+    "rejected": 1,
+    "missing": [],
+    "draft_answer": "The companies that say they use Samsung to manufacture their chips are NVDA and INTC. Both NVDA and INTC explicitly state in their filings that they utilize Samsung Electronics Co., Ltd., or Samsung, to produce their semiconductor wafers.",
+    "flags": [],
+    "latency": {
+      "generation_s": 5.01,
+      "verifier_s": 0.09,
+      "total_s": 5.1
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0001045810-25-000023",
+      "removed_eids": [
+        "E1",
+        "E2",
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E3",
+        "E2": "E4",
+        "E3": "E5",
+        "E4": "E6",
+        "E5": "E7"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "no supported claim"
+        ],
+        "gaps": [],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 0,
+        "rejected": 2,
+        "missing": [
+          "Which companies explicitly state they use Samsung to manufacture their chips (e.g., Samsung itself, other foundries, or end manufacturers)?",
+          "The evidence does not specify which companies claim to use Samsung as a foundry for chip manufacturing."
+        ],
+        "draft_answer": "The evidence shows that Intel (INTC) and Samsung are mentioned as companies that use Samsung to manufacture their chips. However, the question asks which companies say they use Samsung to manufacture their chips, and the evidence indicates that Samsung is a foundry that Intel competes with, not a company that uses Samsung to manufacture its chips. The evidence does not explicitly state which companies claim to use Samsung for chip manufacturing. The answer is that the evidence does not provide clear information on which companies say they use Samsung to manufacture their chips.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.96,
+          "verifier_s": 0.12,
+          "total_s": 6.08
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 1->0"
+      ]
+    },
+    {
+      "removed": "0001045810-26-000021",
+      "removed_eids": [
+        "E5"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "NVDA uses Samsung to manufacture their chips",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2"
+            ],
+            "documents": [
+              "0001045810-25-000023"
+            ],
+            "reasons": [
+              "NLI entailment 0.61"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001045810-25-000023"
+        ],
+        "uncertain": 0,
+        "rejected": 1,
+        "missing": [],
+        "draft_answer": "The evidence shows that NVDA and INTC both mention using Samsung to manufacture their chips. NVDA states in E1 and E2 that they use Samsung Electronics Co., Ltd. to produce semiconductor wafers. INTC states in E3, E4, E5, and E6 that they compete directly with Samsung in the leading-edge semiconductor process technology market.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.94,
+          "verifier_s": 0.11,
+          "total_s": 5.05
+        }
+      },
+      "lost": []
+    }
+  ],
+  "verdict": "survives removal of NVDA 10-K 2026-01-25 (`0001045810-26-000021`)"
+}

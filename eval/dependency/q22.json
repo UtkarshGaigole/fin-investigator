@@ -1,0 +1,337 @@
+{
+  "query_id": "q22",
+  "question": "Does NVIDIA's Q3 FY2027 press release revenue agree with the 10-Q for the same quarter?",
+  "documents": {
+    "0001045810-26-000101": {
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "eids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E12"
+      ]
+    },
+    "0001045810-26-000075": {
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-07-26",
+      "eids": [
+        "E11"
+      ]
+    },
+    "0001045810-26-000088": {
+      "company": "NVDA",
+      "form": "8-K",
+      "period": "2026-11-17",
+      "eids": [
+        "E13"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "partial",
+    "n_supported": 2,
+    "n_inferences": 1,
+    "gaps": [],
+    "documents": [
+      "0001045810-26-000101",
+      "0001045810-26-000075",
+      "0001045810-26-000088"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "1 claim(s) not supported"
+    ],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "The 10-Q for Q3 FY2027 (period ending October 25, 2026) reports revenue of $115,844 million.",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9",
+          "E10",
+          "E11",
+          "E12"
+        ],
+        "documents": [
+          "0001045810-26-000101",
+          "0001045810-26-000075"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "The revenue figures from the press release and the 10-Q agree at $115.8 billion (or $115,844 million).",
+        "type": "inference",
+        "evidence": [
+          "E13",
+          "E1"
+        ],
+        "documents": [
+          "0001045810-26-000088",
+          "0001045810-26-000101"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 2,
+    "n_inferences": 1,
+    "documents": [
+      "0001045810-26-000101",
+      "0001045810-26-000075",
+      "0001045810-26-000088"
+    ],
+    "uncertain": 0,
+    "rejected": 1,
+    "missing": [],
+    "draft_answer": "The question asks whether NVIDIA's Q3 FY2027 press release revenue agrees with the 10-Q for the same quarter. The evidence shows that the 10-Q (E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12) for the period ending October 25, 2026 (which is Q3 FY2027) reports revenue of $115,844 million (or $115.8 billion). The press release (E13) states that NVIDIA reported revenue of $115.8 billion for the third quarter ended October 25, 2026, up 103% from a year ago. Both the 10-Q and the press release report the same revenue figure of $115.8 billion (or $115,844 million), so they agree.",
+    "flags": [],
+    "latency": {
+      "generation_s": 10.95,
+      "verifier_s": 0.19,
+      "total_s": 11.14
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0001045810-26-000101",
+      "removed_eids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E12"
+      ],
+      "mapping": {
+        "E1": "E11",
+        "E2": "E13"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The 10-Q reports revenue of $96,221 million for the quarter ended July 26, 2026.",
+            "type": "fact",
+            "evidence": [
+              "E11"
+            ],
+            "documents": [
+              "0001045810-26-000075"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          },
+          {
+            "text": "The press release revenue ($115.8 billion) does not match the 10-Q revenue ($96.221 billion) for the same quarter.",
+            "type": "inference",
+            "evidence": [
+              "E11",
+              "E13"
+            ],
+            "documents": [
+              "0001045810-26-000075",
+              "0001045810-26-000088"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 2,
+        "n_inferences": 1,
+        "documents": [
+          "0001045810-26-000075",
+          "0001045810-26-000088"
+        ],
+        "uncertain": 0,
+        "rejected": 1,
+        "missing": [
+          "The specific quarter dates for the 10-Q and press release (the 10-Q is for the quarter ended July 26, 2026, while the press release is for the quarter ended October 25, 2026, so they are not the same quarter)"
+        ],
+        "draft_answer": "The Q3 FY2027 press release revenue of $115.8 billion does not agree with the 10-Q for the same quarter. The 10-Q shows revenue of $96,221 million for the quarter ended Jul 26, 2026, which is $96.221 billion, while the press release states $115.8 billion for the quarter ended Oct 25, 2026.",
+        "flags": [],
+        "latency": {
+          "generation_s": 7.04,
+          "verifier_s": 0.14,
+          "total_s": 7.18
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0001045810-26-000075",
+      "removed_eids": [
+        "E11"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E7",
+        "E8": "E8",
+        "E9": "E9",
+        "E10": "E10",
+        "E11": "E12",
+        "E12": "E13"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "2 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The 10-Q reports revenue of $115,844 million for the quarter ended October 25, 2026 (Q3 FY2027).",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8",
+              "E9",
+              "E10",
+              "E12",
+              "E13"
+            ],
+            "documents": [
+              "0001045810-26-000101",
+              "0001045810-26-000088"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001045810-26-000101",
+          "0001045810-26-000088"
+        ],
+        "uncertain": 0,
+        "rejected": 2,
+        "missing": [],
+        "draft_answer": "The question asks whether NVIDIA's Q3 FY2027 press release revenue agrees with the 10-Q for the same quarter. The evidence shows that the 10-Q (E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12) reports revenue of $115,844 million for the quarter ended October 25, 2026 (Q3 FY2027), which matches the press release (E12) stating revenue of $115.8 billion (i.e., $115,800 million) for the same quarter. The difference is due to rounding: $115,844 million vs. $115,800 million. Both figures are reported in millions of USD, and the press release rounds to one decimal place while the 10-Q reports to the nearest dollar. The evidence shows that the 10-Q and press release both report revenue for the same period (Q3 FY2027) with the same underlying figure, differing only in presentation precision.",
+        "flags": [],
+        "latency": {
+          "generation_s": 9.96,
+          "verifier_s": 0.22,
+          "total_s": 10.18
+        }
+      },
+      "lost": [
+        "supported claims 2->1",
+        "inference lost"
+      ]
+    },
+    {
+      "removed": "0001045810-26-000088",
+      "removed_eids": [
+        "E13"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E7",
+        "E8": "E8",
+        "E9": "E9",
+        "E10": "E10",
+        "E11": "E11",
+        "E12": "E12"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "The 10-Q for the period ending October 25, 2026 (Q3 FY2027) reports revenue of $115,844 million.",
+            "type": "fact",
+            "evidence": [
+              "E1",
+              "E3",
+              "E7",
+              "E8",
+              "E9",
+              "E10"
+            ],
+            "documents": [
+              "0001045810-26-000101"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0001045810-26-000101"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [
+          "The specific revenue figure from NVIDIA's Q3 FY2027 press release (not provided in the evidence)"
+        ],
+        "draft_answer": "The question asks whether NVIDIA's Q3 FY2027 press release revenue agrees with the 10-Q for the same quarter. The evidence shows that the 10-Q for the period ending October 25, 2026 (which is Q3 FY2027 based on the fiscal year) reports revenue of $115,844 million. The press release revenue is not explicitly stated in the evidence, but the 10-Q is the official filing that would be used to verify the press release. The evidence includes multiple 10-Q filings with the same period (October 25, 2026) reporting the same revenue figure ($115,844 million), so the press release revenue likely agrees with the 10-Q.",
+        "flags": [],
+        "latency": {
+          "generation_s": 6.77,
+          "verifier_s": 0.07,
+          "total_s": 6.84
+        }
+      },
+      "lost": [
+        "supported claims 2->1",
+        "inference lost"
+      ]
+    }
+  ],
+  "verdict": "survives removal of NVDA 10-Q 2026-10-25 (`0001045810-26-000101`)"
+}

@@ -1,0 +1,222 @@
+{
+  "query_id": "q16",
+  "question": "Compare NVIDIA's and AMD's revenue in their most recent quarters.",
+  "documents": {
+    "0001045810-26-000101": {
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "eids": [
+        "E1",
+        "E3",
+        "E5",
+        "E9"
+      ]
+    },
+    "0000002488-26-000191": {
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "eids": [
+        "E7",
+        "E10"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 3,
+    "n_inferences": 1,
+    "gaps": [],
+    "documents": [
+      "0001045810-26-000101",
+      "0000002488-26-000191"
+    ]
+  },
+  "control": {
+    "decision": "partial",
+    "decision_reasons": [
+      "no supported comparison",
+      "1 claim(s) not supported"
+    ],
+    "gaps": [
+      "no supported comparison"
+    ],
+    "supported": [
+      {
+        "text": "NVIDIA's revenue for the quarter ended October 25, 2026 was $115,844 million",
+        "type": "fact",
+        "evidence": [
+          "E1",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E8",
+          "E9"
+        ],
+        "documents": [
+          "0001045810-26-000101"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      },
+      {
+        "text": "AMD's revenue for the quarter ended September 26, 2026 was $13,377 million",
+        "type": "fact",
+        "evidence": [
+          "E7",
+          "E10"
+        ],
+        "documents": [
+          "0000002488-26-000191"
+        ],
+        "reasons": [
+          "numbers found in the cited evidence"
+        ]
+      }
+    ],
+    "n_supported": 2,
+    "n_inferences": 0,
+    "documents": [
+      "0001045810-26-000101",
+      "0000002488-26-000191"
+    ],
+    "uncertain": 0,
+    "rejected": 1,
+    "missing": [
+      "The exact dates of the most recent quarters for both companies (NVIDIA's quarter ended October 25, 2026 vs AMD's quarter ended September 26, 2026)",
+      "The specific fiscal year for each company's reporting period (NVIDIA's fiscal year vs AMD's fiscal year)",
+      "The comparison of revenue for the same quarter (e.g., both Q4 2026 or both Q3 2026) as the most recent quarters are not aligned"
+    ],
+    "draft_answer": "NVIDIA's revenue for the quarter ended October 25, 2026 was $115,844 million, while AMD's revenue for the quarter ended September 26, 2026 was $13,377 million. The most recent quarters are not directly comparable due to different reporting periods (NVIDIA reported Q4 2026 ending Oct 25, 2026, AMD reported Q3 2026 ending Sept 26, 2026).",
+    "flags": [],
+    "latency": {
+      "generation_s": 9.94,
+      "verifier_s": 0.2,
+      "total_s": 10.14
+    }
+  },
+  "noise": "decision: run1 accept vs control partial; n_supported: run1 3 vs control 2; n_inferences: run1 1 vs control 0",
+  "ablations": [
+    {
+      "removed": "0001045810-26-000101",
+      "removed_eids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E8",
+        "E9"
+      ],
+      "mapping": {
+        "E1": "E7",
+        "E2": "E10"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "no supported claim for NVDA",
+          "no supported comparison"
+        ],
+        "gaps": [
+          "no supported claim for NVDA",
+          "no supported comparison"
+        ],
+        "supported": [
+          {
+            "text": "AMD's total net revenue for the quarter ended September 26, 2026 was $13,377 million.",
+            "type": "fact",
+            "evidence": [
+              "E7"
+            ],
+            "documents": [
+              "0000002488-26-000191"
+            ],
+            "reasons": [
+              "numbers found in the cited evidence"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000002488-26-000191"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [
+          "NVIDIA's most recent quarter revenue data",
+          "The specific quarter for NVIDIA's most recent revenue (the evidence only shows AMD's data for the quarter ended September 26, 2026)"
+        ],
+        "draft_answer": "NVIDIA's most recent quarter revenue is not provided in the evidence. The evidence only contains AMD's financial data for the quarter ended September 26, 2026, showing a total net revenue of $13,377 million. NVIDIA's revenue data is missing.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.6,
+          "verifier_s": 0.03,
+          "total_s": 4.63
+        }
+      },
+      "lost": [
+        "supported claims 2->1",
+        "new gap: no supported claim for NVDA"
+      ]
+    },
+    {
+      "removed": "0000002488-26-000191",
+      "removed_eids": [
+        "E7",
+        "E10"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E8",
+        "E8": "E9"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "no supported claim for NVDA",
+          "no supported claim for AMD",
+          "no supported comparison",
+          "no supported claim"
+        ],
+        "gaps": [
+          "no supported claim for NVDA",
+          "no supported claim for AMD",
+          "no supported comparison"
+        ],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 0,
+        "rejected": 1,
+        "missing": [
+          "AMD's most recent quarter revenue"
+        ],
+        "draft_answer": "NVIDIA's most recent quarter revenue was $115,844 million (Q3 2026), while AMD's most recent quarter revenue is not provided in the evidence.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.43,
+          "verifier_s": 0.06,
+          "total_s": 4.49
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 2->0",
+        "new gap: no supported claim for NVDA; no supported claim for AMD"
+      ]
+    }
+  ],
+  "verdict": "depends on the combination"
+}

@@ -1,0 +1,317 @@
+{
+  "query_id": "q29",
+  "question": "What happens to Apple's cut if app makers start selling directly to users instead of through its store?",
+  "documents": {
+    "0000320193-25-000079": {
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "eids": [
+        "E3"
+      ]
+    },
+    "0000320193-26-000026": {
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "eids": [
+        "E4",
+        "E6"
+      ]
+    },
+    "AAPL_FY2026_10K.pdf": {
+      "company": "AAPL",
+      "form": "annual report PDF",
+      "period": "2026-09-26",
+      "eids": [
+        "E7"
+      ]
+    },
+    "0000320193-26-000020": {
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "eids": [
+        "E8"
+      ]
+    }
+  },
+  "run1": {
+    "decision": "accept",
+    "n_supported": 1,
+    "n_inferences": 1,
+    "gaps": [],
+    "documents": [
+      "0000320193-25-000079",
+      "0000320193-26-000026",
+      "AAPL_FY2026_10K.pdf",
+      "0000320193-26-000020"
+    ]
+  },
+  "control": {
+    "decision": "accept",
+    "decision_reasons": [],
+    "gaps": [],
+    "supported": [
+      {
+        "text": "Apple's cut (commission) on app sales would decrease or potentially be eliminated if app makers start selling directly to users outside the App Store",
+        "type": "inference",
+        "evidence": [
+          "E3",
+          "E4",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "documents": [
+          "0000320193-25-000079",
+          "0000320193-26-000026",
+          "AAPL_FY2026_10K.pdf",
+          "0000320193-26-000020"
+        ],
+        "reasons": [
+          "NLI entailment 0.91"
+        ]
+      }
+    ],
+    "n_supported": 1,
+    "n_inferences": 1,
+    "documents": [
+      "0000320193-25-000079",
+      "0000320193-26-000026",
+      "AAPL_FY2026_10K.pdf",
+      "0000320193-26-000020"
+    ],
+    "uncertain": 0,
+    "rejected": 0,
+    "missing": [],
+    "draft_answer": "Apple's cut (commission) on app sales would decrease or potentially be eliminated if app makers start selling directly to users outside the App Store, as the Company accounts for these sales on a net basis by recognizing only the commission it retains. This is stated in E3 and E4, which explain that for third-party applications sold through the App Store, Apple does not obtain control before transferring to customers, so it recognizes net sales only the commission it retains. If developers use alternative distribution channels, Apple may earn a lower commission or none at all, as noted in E6, E7, and E8.",
+    "flags": [],
+    "latency": {
+      "generation_s": 5.74,
+      "verifier_s": 0.1,
+      "total_s": 5.84
+    }
+  },
+  "noise": "",
+  "ablations": [
+    {
+      "removed": "0000320193-25-000079",
+      "removed_eids": [
+        "E3"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E4",
+        "E4": "E5",
+        "E5": "E6",
+        "E6": "E7",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Apple's cut (commission) on app sales may decrease or be eliminated if app makers start selling directly to users outside the App Store",
+            "type": "inference",
+            "evidence": [
+              "E6",
+              "E7"
+            ],
+            "documents": [
+              "0000320193-26-000026",
+              "AAPL_FY2026_10K.pdf"
+            ],
+            "reasons": [
+              "NLI entailment 0.93"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 1,
+        "documents": [
+          "0000320193-26-000026",
+          "AAPL_FY2026_10K.pdf"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [
+          "Specific percentage or amount of the cut that Apple would lose",
+          "How the Commission's potential fines or orders would directly affect the commission rate",
+          "Current commission rate for app sales"
+        ],
+        "draft_answer": "Apple's cut (commission) on app sales may decrease or be eliminated if app makers start selling directly to users outside the App Store, as the Company may earn a lower commission or no commission at all on such sales. This is stated in E5 and E6, which note that if third-party developers use alternative distribution models (including direct-to-consumer), the Company may earn a lower commission or no commission at all. The Commission's actions in E1 and E2 show regulatory pressure that could further impact the commission structure.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.55,
+          "verifier_s": 0.06,
+          "total_s": 5.61
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0000320193-26-000026",
+      "removed_eids": [
+        "E1",
+        "E4",
+        "E6"
+      ],
+      "mapping": {
+        "E1": "E2",
+        "E2": "E3",
+        "E3": "E5",
+        "E4": "E7",
+        "E5": "E8"
+      },
+      "run": {
+        "decision": "abstain",
+        "decision_reasons": [
+          "no supported claim for AAPL",
+          "no supported claim"
+        ],
+        "gaps": [
+          "no supported claim for AAPL"
+        ],
+        "supported": [],
+        "n_supported": 0,
+        "n_inferences": 0,
+        "documents": [],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Apple's cut (commission) on app sales would decrease or be eliminated if app makers sell directly to users instead of through its store, as the evidence states that the Company may earn a lower commission or no commission at all for such direct-to-consumer distribution models.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.36,
+          "verifier_s": 0.07,
+          "total_s": 4.42
+        }
+      },
+      "lost": [
+        "abstain",
+        "supported claims 1->0",
+        "inference lost",
+        "new gap: no supported claim for AAPL"
+      ]
+    },
+    {
+      "removed": "AAPL_FY2026_10K.pdf",
+      "removed_eids": [
+        "E7"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E2",
+        "E3": "E3",
+        "E4": "E4",
+        "E5": "E5",
+        "E6": "E6",
+        "E7": "E8"
+      },
+      "run": {
+        "decision": "partial",
+        "decision_reasons": [
+          "1 claim(s) not supported"
+        ],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Apple's cut (commission) on app sales would decrease or potentially be eliminated if app makers start selling directly to users outside the App Store",
+            "type": "inference",
+            "evidence": [
+              "E6",
+              "E8"
+            ],
+            "documents": [
+              "0000320193-26-000026",
+              "0000320193-26-000020"
+            ],
+            "reasons": [
+              "NLI entailment 0.91"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 1,
+        "documents": [
+          "0000320193-26-000026",
+          "0000320193-26-000020"
+        ],
+        "uncertain": 1,
+        "rejected": 0,
+        "missing": [
+          "Specific percentage or amount of the cut that Apple would lose if app makers start selling directly to users"
+        ],
+        "draft_answer": "Apple's cut (commission) on app sales would decrease or potentially be eliminated if app makers start selling directly to users outside the App Store, as the Company does not retain a commission for such direct sales. This is stated in E6 and E7, which indicate that if third-party developers use alternative distribution methods, including direct-to-consumer models, Apple may earn a lower commission or none at all. The Commission's actions under the DMA (E1, E2) could further impact this by requiring Apple to remove restrictions that prevent developers from steering users to alternative channels, potentially reducing its commission.",
+        "flags": [],
+        "latency": {
+          "generation_s": 5.82,
+          "verifier_s": 0.1,
+          "total_s": 5.92
+        }
+      },
+      "lost": []
+    },
+    {
+      "removed": "0000320193-26-000020",
+      "removed_eids": [
+        "E2",
+        "E5",
+        "E8"
+      ],
+      "mapping": {
+        "E1": "E1",
+        "E2": "E3",
+        "E3": "E4",
+        "E4": "E6",
+        "E5": "E7"
+      },
+      "run": {
+        "decision": "accept",
+        "decision_reasons": [],
+        "gaps": [],
+        "supported": [
+          {
+            "text": "Apple's cut (commission) on app sales would decrease or potentially disappear if app makers sell directly to users outside the App Store",
+            "type": "fact",
+            "evidence": [
+              "E6",
+              "E7"
+            ],
+            "documents": [
+              "0000320193-26-000026",
+              "AAPL_FY2026_10K.pdf"
+            ],
+            "reasons": [
+              "NLI entailment 0.76"
+            ]
+          }
+        ],
+        "n_supported": 1,
+        "n_inferences": 0,
+        "documents": [
+          "0000320193-26-000026",
+          "AAPL_FY2026_10K.pdf"
+        ],
+        "uncertain": 0,
+        "rejected": 0,
+        "missing": [],
+        "draft_answer": "Apple's cut (commission) on app sales would decrease or potentially disappear if app makers sell directly to users outside the App Store, as the Company does not retain commission for such direct sales. This is stated in E4 and E5, which specify that if third-party developers use alternative distribution methods including direct-to-consumer models, the Company may earn a lower commission or none at all.",
+        "flags": [],
+        "latency": {
+          "generation_s": 4.51,
+          "verifier_s": 0.06,
+          "total_s": 4.57
+        }
+      },
+      "lost": [
+        "inference lost"
+      ]
+    }
+  ],
+  "verdict": "survives removal of AAPL 10-K 2025-09-27 (`0000320193-25-000079`), AAPL annual report PDF 2026-09-26 (`AAPL_FY2026_10K.pdf`)"
+}
