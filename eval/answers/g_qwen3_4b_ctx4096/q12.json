@@ -1,0 +1,418 @@
+{
+  "query_id": "q12",
+  "question": "What was Intel's GAAP gross margin in Q3 2026 versus Q3 2025?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 34571,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-10-29",
+      "location": "section not recorded",
+      "source": "0000050863-26-000188",
+      "text": "including our strongest data center revenue growth in 15 years,” said David Zinsner, Intel CFO. “Looking ahead, we see the PC slowdown continuing at least through the first half of next year, but we remain optimistic about the opportunities across our broader portfolio, and we will continue making disciplined investments in capacity and working capital to increase supply and support future growth.”\nQ3 2026 Financial Results\nGAAP | Non-GAAP\nQ3 2026 | Q3 2025 | vs. Q3 2025 | Q3 2026 | Q3 2025 | vs. Q3 2025\nRevenue ($B) | $16.5 | $13.7 | up 21%\nGross margin | 43.0% | 38.2% | up 4.8 ppts | 44.1% | 40.0% | up 4.1 ppts\nR&D and MG&A ($B) | $4.5 | $4.4 | up 4% | $4.1 | $3.9 | up 3%\nOperating margin | 15.3% | 5.0% | up 10.3 ppts | 19.6% | 11.2% | up 8.4 ppts\nTax rate | 11.6% | 6.6% | up 5 ppts | 11.0% | 12.0% | down 1 ppt\nNet income attributable to Intel ($B) | $3.3 | $4.1 | down 18% | $2.8 | $1.0 | up 169%\nEarnings per share attributable to Intel—diluted | $0.60 | $0.90 | down 33% | $0.52 | $0.23 | up 126%\nFull reconciliations between GAAP and non-GAAP measures are provided below.\nIn the third quarter, the company generated $5.1 billion in cash from operations.\nIntel/Page 2\nBusiness Unit Summary\nBusiness Unit Revenue and Trends (In Billions) | Q3 2026 1 | vs."
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 34539,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "section not recorded",
+      "source": "0000050863-25-000179",
+      "text": "from our Intel Products business sales through our CCG and DCAI operating segments.\nGross Profit $B\n(Percentages in chart indicate gross profit as a percentage of total revenue)\nQ3 2025 vs. Q3 2024\nOur consolidated gross profit in Q3 2025 increased by $3.2 billion, or 161% , compared to Q3 2024, primarily driven by the absence of $3.1 billion of non-cash impairment and accelerated depreciation charges that were recognized in Q3 2024 primarily related to Intel Foundry manufacturing assets for our Intel 7 process node.\nYTD 2025 vs. YTD 2024\nOur consolidated gross profit in YTD 2025 increased by $1.7 billion , or 14% , compared to YTD 2024, primarily due to a reduction in asset impairment and depreciation charges. In YTD 2025, we incurred $797 million of asset impairment and accelerated depreciation charges related to certain manufacturing assets that were determined in Q2 2025 to have no remaining operational use in comparison to $3.1 billion of YTD 2024 non-cash impairment and accelerated depreciation charges described above. In addition, our YTD 2025 consolidated gross profit was also unfavorably impacted by higher period charges including higher inventory reserves and higher other costs.\nMD&A | 38\nTable of Contents\nConsolidated R&D and MG&A Expenses\nTotal R&D and MG&A expenses for Q3 2025 were $4.4 billion, down 20% from Q3 2024, and $14.0 billion for YTD 2025, down 17% from YTD 2024. These expenses represent 31.9% of revenue for Q3 2025 and 40.9% of revenue for Q3 2024, and 35.7% of revenue for"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 34136,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "was $6.7 billion in Q3 2026, up $2.5 billion from Q3 2025. Intersegment revenue was $6.3 billion in Q3 2026, up $2.1 billion from Q3 2025, driven by higher wafer volumes from Intel 18A, Intel 3 and Intel 4 process nodes, which carry higher ASPs relative to predecessor process nodes and higher intersegment back-end services revenue. External revenue was $411 million in Q3 2026, up $379 million from Q3 2025, primarily due to revenue recognized under a non-recurring foundry contract.\nYTD 2026 vs. YTD 2025\nRevenue was $17.9 billion in YTD 2026, up $4.6 billion from YTD 2025. Intersegment revenue was $17.0 billion in YTD 2026, up $3.8 billion from YTD 2025, driven by higher wafer volumes from Intel 18A, Intel 3 and Intel 4 process nodes, which carry higher ASPs relative to predecessor process nodes and higher intersegment back-end services revenue. External revenue was $878 million in YTD 2026, up $793 million from YTD 2025, primarily due to Altera's transition to an external customer following our Q3 2025 deconsolidation of the business.\nSegment Operating Loss Summary\nQ3 2026 vs. Q3 2025\nOperating loss was $1.9 billion in Q3 2026 compared to an operating loss of $2.3 billion in Q3 2025, driven by $793 million of lower period charges in Q3 2026, including lower costs associated with our Intel 3 and Intel 4 process nodes and the sell-through of inventory with lower of cost or net realizable value intersegment reserves during the early ramp of our Intel 18A process node."
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 34604,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-07-23",
+      "location": "section not recorded",
+      "source": "0000050863-26-000155",
+      "text": "Intel’s global legal, ethics, compliance, people, and culture organization. These appointments further align Intel’s product, technology, manufacturing, and culture organizations with the company’s innovation and execution priorities.\n▪ Intel and Google Cloud expanded their multi-year strategic collaboration to scale AI capabilities across Intel’s workforce and strengthen existing workflows as part of Intel’s AI-powered transformation.\nBusiness Outlook\nIntel's guidance for the third quarter of 2026 includes both GAAP and non-GAAP estimates as follows:\nQ3 2026 | GAAP | Non-GAAP\nRevenue | $15.8-16.8 billion\nGross margin | 41.0% | 42.0%\nTax Rate | 1% | 11%\nEarnings (Loss) Per Share Attributable to Intel—Diluted | $0.31 | $0.38\nReconciliations between GAAP and non-GAAP financial measures are included below. Actual results may differ materially from Intel’s business outlook as a result of, among other things, the factors described under “Forward-Looking Statements” below. The gross margin and EPS outlooks are based on the midpoint of the revenue range.\nEarnings Webcast\nIntel will hold a public webcast at 2 p.m. PT today to discuss the results for its second quarter. The live public webcast can be accessed on Intel's Investor Relations website at www.intc.com. The corresponding earnings presentation and webcast replay will also be available on the site.\nForward-Looking Statements\nThis release contains forward-looking statements that involve a number of risks and uncertainties. Words such as \"accelerate\", \"achieve\", \"aim\", \"ambitions\", \"anticipate\", \"believe\", \"committed\", \"continue\", \"could\", \"designed\", \"estimate\", \"expect\", \"forecast\", \"future\", \"goals\", \"grow\", \"guidance\", \"intend\", \"likely\", \"may\", \"might\", \"milestones\", \"next-generation\", \"objective\", \"on track\", \"opportunity\", \"outlook\", \"pending\", \"plan\","
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 34146,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "costs due to an increased mix of premium products sold in Q3 2026. Gross profit also benefited from $328 million of lower period charges as a result of lower costs associated with our Intel 3 and Intel 4 process nodes, partially offset by higher inventory-related charges recognized in Q3 2026 as we aligned client product mix with customer demand.\nYTD 2026 vs. YTD 2025\nOur consolidated gross profit in YTD 2026 increased by $5.5 billion, or 41%, compared to YTD 2025, driven by $2.9 billion of higher product profit in YTD 2026, primarily resulting from higher revenue, partially offset by higher unit costs due to an increased mix of premium products sold in YTD 2026. Gross profit also benefited from $2.6 billion of lower period charges including lower costs associated with our Intel 3, Intel 4 and Intel 7 process nodes, the absence in YTD 2026 of $797 million of non-cash asset impairment and accelerated depreciation charges we recognized in Q2 2025 related to certain manufacturing assets that were determined at such time to have no remaining operational use, and lower inventory-related charges driven by the sell-through of inventory with lower of cost or net realizable value reserves during the early ramp of our Intel 18A process node.\nMD&A | 39\nTable of Contents\nConsolidated R&D and MG&A Expenses\nTotal R&D and MG&A expenses were $4.5 billion for Q3 2026, up 4% from Q3 2025, and $13.5 billion for YTD 2026, down 4% from YTD 2025. These expenses represent 27.4%"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 34570,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-10-29",
+      "location": "section not recorded",
+      "source": "0000050863-26-000188",
+      "text": "EX-99.1\n2\nq326earningsrelease.htm\nEX-99.1\nDocument\nExhibit 99.1\nIntel Corporation\n2200 Mission College Blvd.\nSanta Clara, CA 95054-1549\nNews Release\nIntel Reports Third-Quarter 2026 Financial Results\nNews Summary\n▪ Third-quarter revenue was $16.5 billion, up 21% year-over-year (YoY).\n▪ Third-quarter earnings per share (EPS) attributable to Intel was $0.60; non-GAAP EPS attributable to Intel was $0.52.\n▪ Forecasting fourth-quarter 2026 revenue of $15.0 billion to $16.0 billion; forecasting fourth-quarter EPS attributable to Intel of $0.10 and non-GAAP EPS attributable to Intel of $0.25.\nSANTA CLARA, Calif., October 29, 2026 – Intel Corporation today reported third-quarter 2026 financial results.\n“Our Q3 results demonstrate improving execution, meaningful progress expanding supply and continued advancement of our process technology,” said Lip-Bu Tan, Intel CEO. “Despite near-term headwinds across the PC industry, demand for our CPUs remains robust, reinforcing our confidence in the long-term growth opportunities for our business. Our immediate priority is to unlock additional supply to meet extraordinary demand for our Xeon family, while strengthening our product portfolio and roadmap. We are moving with urgency and focus to capitalize on these opportunities to deliver sustainable growth and long-term shareholder value.”\n“We delivered another solid quarter. Revenue, gross margin and earnings per share exceeded guidance, including our strongest data center revenue growth in 15 years,” said David Zinsner, Intel CFO. “Looking ahead, we see the PC slowdown continuing at least through the first half of next year, but we remain optimistic about the opportunities across our broader portfolio, and we will continue making disciplined investments"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 34145,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "53% from YTD 2025, and CCPG revenue increased 3% from YTD 2025. These increases were driven by a higher mix of premium products sold, with demand-based pricing actions contributing to a lesser extent, in part to offset higher input costs in YTD 2026. Intel Foundry revenue increased, and All Other revenue decreased, compared to YTD 2025, primarily due to Altera's transition to an external customer following the deconsolidation of Altera in Q3 2025.\nIn YTD 2026, our revenue was impacted by the industry-wide supply constraints discussed above under \"Q3 2026 vs. Q3 2025.\"\nMD&A | 38\nTable of Contents\nConsolidated Gross Profit\nWe derived a substantial majority of our consolidated gross profit in Q3 2026 and in YTD 2026 from our Intel Products business sales through our CCPG and DCAI operating segments.\nGross Profit $B 1\n(Percentages in chart indicate gross profit as a percentage of total revenue)\n1 Amounts presented may not recalculate due to rounding.\nQ3 2026 vs. Q3 2025\nOur consolidated gross profit in Q3 2026 increased by $1.9 billion, or 36%, compared to Q3 2025, driven by $1.6 billion of higher product profit in Q3 2026, primarily resulting from higher revenue, partially offset by higher unit costs due to an increased mix of premium products sold in Q3 2026. Gross profit also benefited from $328 million of lower period charges as a result of lower costs associated with our Intel 3 and Intel 4 process nodes, partially offset by higher inventory-related charges recognized in Q3 2026"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 34537,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "section not recorded",
+      "source": "0000050863-25-000179",
+      "text": "| 7,903 | 59.5% | 860 | 2.2% | 7,271 | 18.7%\nNet income (loss) | 4,270 | 31.3% | (16,989) | (127.9)% | 359 | 0.9% | (19,080) | (49.1)%\nLess: net income (loss) attributable to non-controlling interests | 207 | 1.5% | (350) | (2.6)% | 35 | 0.1% | (450) | (1.2)%\nNet income (loss) attributable to Intel | $4,063 | 29.8% | $(16,639) | (125.3)% | $324 | 0.8% | $(18,630) | (48.0)%\nEarnings (loss) per share attributable to Intel—diluted¹ | $0.90 | $(3.88) | $0.07 | $(4.37)\n1 For the three and nine months ended September 27, 2025, earnings (loss) per share attributable to Intel-diluted has been calculated by adjusting net income (loss) attributable to Intel for the loss of $2 million related to the mark to market of that portion of the derivative liability that is attributable to 342 thousand contingent Escrowed Shares that were included in the weighted average shares of common stock outstanding-diluted during the period.\nMD&A | 36\nTable of Contents\nConsolidated Revenue\nConsolidated Revenue Walk $B 1\nQ3 2025 vs. Q3 2024\nOur Q3 2025 revenue was $13.7 billion, up $369 million from Q3 2024, primarily due to 3% higher Intel Products revenue, which increased primarily due to 5% higher CCG revenue resulting from higher client demand. DCAI, Intel Foundry and all other revenue amounts were roughly flat with Q3 2024.\nYTD 2025 vs. YTD 2024\nOur YTD 2025 revenue was $39.2 billion, up $338 million from YTD 2024. Intel"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 34575,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-10-29",
+      "location": "section not recorded",
+      "source": "0000050863-26-000188",
+      "text": "Business Outlook\nIntel's guidance for the fourth quarter of 2026 includes both GAAP and non-GAAP estimates as follows:\nQ4 2026 | GAAP | Non-GAAP\nRevenue ($B) | $15.0 - $16.0\nGross margin | 37.1% | 38.0%\nTax Rate | 31% | 11%\nEarnings (Loss) Per Share Attributable to Intel—Diluted | $0.10 | $0.25\nReconciliations between GAAP and non-GAAP financial measures are included below. Actual results may differ materially from Intel’s business outlook as a result of, among other things, the factors described under “Forward-Looking Statements” below. The gross margin and EPS outlooks are based on the midpoint of the revenue range.\nEarnings Webcast\nIntel will hold a public webcast at 2 p.m. PT today to discuss the results for its third quarter. The live public webcast can be accessed on Intel's Investor Relations website at www.intc.com. The corresponding earnings presentation and webcast replay will also be available on the site.\nForward-Looking Statements\nThis release contains forward-looking statements that involve a number of risks and uncertainties. Words such as \"accelerate\", \"achieve\", \"aim\", \"ambitions\", \"anticipate\", \"believe\", \"committed\", \"continue\", \"could\", \"designed\", \"estimate\", \"expect\", \"forecast\", \"future\", \"goals\", \"grow\", \"guidance\", \"intend\", \"likely\", \"may\", \"might\", \"milestones\", \"next-generation\", \"objective\", \"on track\", \"opportunity\", \"outlook\", \"pending\", \"plan\", \"position\", \"possible\", \"potential\", \"predict\", \"progress\", \"ramp\", \"roadmap\", \"seek\", \"should\", \"strive\", \"targets\", \"to be\", \"upcoming\", \"will\", \"would\" and variations of such words and similar expressions are intended to identify such forward-looking statements, which may include statements regarding:\n▪ our business plans and strategy and anticipated benefits therefrom;\n▪ projections of our future financial"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 34623,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-07-23",
+      "location": "section not recorded",
+      "source": "0000050863-26-000155",
+      "text": "Three Months Ended\n($ In Millions, Except Per Share Amounts; Unaudited) | Jun 27, 2026 | Jun 28, 2025\nGAAP gross profit | $6,509 | $3,542\nAcquisition-related adjustments | 100 | 101\nShare-based compensation | 128 | 170\nNon-GAAP gross profit | $6,737 | $3,813\nGAAP gross margin percentage | 40.4% | 27.5%\nAcquisition-related adjustments | 0.6% | 0.8%\nShare-based compensation | 0.8% | 1.3%\nNon-GAAP gross margin percentage | 41.8% | 29.7%\nGAAP R&D and MG&A | $4,543 | $4,828\nAcquisition-related adjustments | (17) | (18)\nShare-based compensation | (559) | (494)\nNon-GAAP R&D and MG&A | $3,967 | $4,316\nGAAP operating income (loss) | $1,796 | $(3,176)\nAcquisition-related adjustments | 117 | 119\nShare-based compensation | 687 | 664\nRestructuring and other charges | 170 | 1,890\nNon-GAAP operating income (loss) | $2,770 | $(503)\nGAAP operating margin (loss) | 11.1% | (24.7)%\nAcquisition-related adjustments | 0.7% | 0.9%\nShare-based compensation | 4.3% | 5.2%\nRestructuring and other charges | 1.1% | 14.7%\nNon-GAAP operating margin (loss) | 17.2% | (3.9)%\nGAAP tax rate | (0.3)% | (9.2)%\nIncome tax effects | 11.3% | 21.2%\nNon-GAAP tax rate | 11.0% | 12.0%\nGAAP net income (loss) attributable to Intel | $(11,033) | $(2,918)\nAcquisition-related adjustments | 117 | 119\nShare-based compensation | 687 | 664\nRestructuring and other charges | 170 | 1,890\n(Gains) losses on equity investments, net | 39 | (502)\n(Gains) losses from divestiture | 1 | —\n(Gains) losses on mark-to-market of Escrowed Shares"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 34625,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-07-23",
+      "location": "section not recorded",
+      "source": "0000050863-26-000155",
+      "text": "$7,006 | $2,050\nAdditions to property, plant, and equipment (gross capital expenditures) | (2,652) | (4,492)\nProceeds from capital-related government incentives | 60 | 145\nPartner contributions, net | (12,216) | 1,250\nPayments on finance leases | (617) | (3)\nAdjusted free cash flow | $(8,419) | $(1,050)\nGAAP net cash provided by (used for) investing activities | $(3,762) | $(2,086)\nGAAP net cash provided by (used for) financing activities | $(7,342) | $782\nIntel/Page 14\nIntel Corporation\nSupplemental Reconciliations of GAAP Outlook to Non-GAAP Outlook\nSet forth below are reconciliations of the non-GAAP financial measure to the most directly comparable US GAAP financial measure. These non-GAAP financial measures should not be considered a substitute for, or superior to, financial measures calculated in accordance with US GAAP, and the financial outlook prepared in accordance with US GAAP and the reconciliations from this Business Outlook should be carefully evaluated. Please refer to \"Explanation of Non-GAAP Measures\" in this document for a detailed explanation of the adjustments made to the comparable US GAAP measures, the ways management uses the non-GAAP measures, and the reasons why management believes the non-GAAP measures provide useful information for investors.\n(Unaudited) | Q3 2026 Outlook 1\nApproximately\nGAAP gross margin percentage | 41.0%\nAcquisition-related adjustments | 0.3%\nShare-based compensation | 0.7%\nNon-GAAP gross margin percentage | 42.0%\nGAAP tax rate | 1%\nIncome tax effects | 10%\nNon-GAAP tax rate | 11%\nGAAP earnings (loss) per share attributable to Intel—diluted | $0.31\nAcquisition-related adjustments | 0.01\nShare-based"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 34628,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-04-23",
+      "location": "section not recorded",
+      "source": "0000050863-26-000077",
+      "text": "the growing and essential role of the CPU in the AI era and unprecedented demand for silicon, as well as our disciplined execution to expand available supply,” said David Zinsner, Intel CFO. “We remain focused on maximizing our factory network to improve available supply and meet our customers’ needs throughout the year.”\nQ1 2026 Financial Results\nGAAP | Non-GAAP\nQ1 2026 | Q1 2025 | vs. Q1 2025 | Q1 2026 | Q1 2025 | vs. Q1 2025\nRevenue ($B) | $13.6 | $12.7 | up 7%\nGross margin | 39.4% | 36.9% | up 2.5 ppts | 41.0% | 39.2% | up 1.8 ppts\nR&D and MG&A ($B) | $4.4 | $4.8 | down 8% | $3.9 | $4.3 | down 9%\nOperating margin (loss) | (23.1)% | (2.4)% | down 20.7 ppts | 12.3% | 5.4% | up 6.9 ppts\nTax rate | (8.5)% | (51.4)% | up 42.9 ppts | 11.0% | 12.0% | down 1 ppt\nNet income (loss) attributable to Intel ($B) | $(3.7) | $(0.8) | n/m* | $1.5 | $0.6 | up 156%\nEarnings (loss) per share attributable to Intel—diluted | $(0.73) | $(0.19) | n/m* | $0.29 | $0.13 | up 123%\nFull reconciliations between GAAP and non-GAAP measures are provided below.\n*Not meaningful\nIn the first quarter, the company generated $1.1 billion in cash from operations.\nIntel/Page 2\nBusiness Unit Summary\nThe comparability of our Consolidated Condensed Financial Statements YoY was impacted by the deconsolidation of Altera. Altera, which was previously"
+    },
+    {
+      "eid": "E13",
+      "kind": "chunk",
+      "chunk_id": 37079,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 31",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "our Intel 7 process node. DCAI revenue increased 5% from 2024 driven\nby higher server revenue due to higher hyperscale customer-related demand and higher product revenue from higher networking\ncustomer-related demand. Our 2025 DCAI revenue was limited in Q4 2025 by our available supply of products due to wafer fabrication\nsupply constraints at our manufacturing facilities, primarily with respect to our Intel 7 and Intel 3 process nodes, which impacted our\nability to fully meet customer demand. We expect these supply constraints to persist into 2026 and industry wide shortages of\nsubstrates, memory and other critical components may further limit our ability to meet CCG and DCAI customer demand in 2026.\nConsolidated Gross Profit\nWe derived a majority of our consolidated gross profit in 2025 and 2024 from our Intel Products business sales through our CCG and\nDCAI operating segments.\nGross Profit $B\n(Percentages in chart indicate gross profit as a percentage of total revenue)\n$21.7\n$18.4 $17.3\n40.0%\n34.8%\n32.7%\n2025 2024 2023\n2025 vs. 2024\nOur consolidated gross profit in 2025 increased by $1.0 billion, or 6%, compared to 2024, primarily due to a reduction in asset\nimpairments and accelerated depreciation charges. In 2025, we incurred $950 million of asset impairments and accelerated depreciation\ncharges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash\nimpairments and accelerated depreciation charges recognized in 2024, primarily related to manufacturing assets for our Intel 7 process\nnode. In addition, our consolidated gross profit"
+    },
+    {
+      "eid": "E14",
+      "kind": "chunk",
+      "chunk_id": 33350,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "our Intel 7 process node. DCAI revenue increased 5% from 2024 driven by higher server revenue due to higher hyperscale customer-related demand and higher product revenue from higher networking customer-related demand. Our 2025 DCAI revenue was limited in Q4 2025 by our available supply of products due to wafer fabrication supply constraints at our manufacturing facilities, primarily with respect to our Intel 7 and Intel 3 process nodes, which impacted our ability to fully meet customer demand. We expect these supply constraints to persist into 2026 and industry wide shortages of substrates, memory and other critical components may further limit our ability to meet CCG and DCAI customer demand in 2026.\nMD&A | 25\nConsolidated Gross Profit\nWe derived a majority of our consolidated gross profit in 2025 and 2024 from our Intel Products business sales through our CCG and DCAI operating segments.\nGross Profit $B\n(Percentages in chart indicate gross profit as a percentage of total revenue)\n2025 vs. 2024\nOur consolidated gross profit in 2025 increased by $1.0 billion, or 6%, compared to 2024, primarily due to a reduction in asset impairments and accelerated depreciation charges. In 2025, we incurred $950 million of asset impairments and accelerated depreciation charges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash impairments and accelerated depreciation charges recognized in 2024, primarily related to manufacturing assets for our Intel 7 process node. In addition, our consolidated gross profit in 2025 benefited from reduced Gaudi"
+    },
+    {
+      "eid": "E15",
+      "kind": "chunk",
+      "chunk_id": 37080,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 32",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "of asset impairments and accelerated depreciation\ncharges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash\nimpairments and accelerated depreciation charges recognized in 2024, primarily related to manufacturing assets for our Intel 7 process\nnode. In addition, our consolidated gross profit in 2025 benefited from reduced Gaudi AI accelerator inventory-related charges relative to\n2024. These favorable impacts to 2025 gross margin were partially offset by $878 million of higher 2025 inventory reserves, primarily\nrelated to lower of cost or net realizable value charges for products manufactured on the early ramp of our Intel 18A process node.\nWe are making capital investments in furtherance of our strategy. As of December 27, 2025, our capital investments classified as\nconstruction in progress totaled $34.5 billion ($50.4 billion as of December 28, 2024) and decreased in 2025 as Arizona SCIP placed the\nfirst tranche of manufacturing assets into service in connection with the ramp of our 18A process node. Construction in progress assets\nhave not yet been placed into service and have not yet begun depreciating. As these construction-in-progress assets are placed into\nservice, we expect to incur depreciation expense that impacts future production costs and ultimately cost of sales. To the extent we are\nunable to grow our revenues to offset these production costs, our gross margin and operating income will be unfavorably affected.\nAdditionaly, we could incur asset impairments on property, plant and equipment assets if our strategy is not successful.\nConsolidated R&D"
+    },
+    {
+      "eid": "E16",
+      "kind": "chunk",
+      "chunk_id": 34531,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "section not recorded",
+      "source": "0000050863-25-000179",
+      "text": "2025 | Sep 28, 2024\nRevenue | $4,235 | $4,339 | $13,319 | $12,977\nCost of sales and operating expenses | 6,556 | 10,138 | 21,128 | 24,019\nOperating loss | $(2,321) | $(5,799) | $(7,809) | $(11,042)\nOperating loss % | (55)% | (134)% | (59)% | (85)%\n1 Operating segment results include intersegment financial activity; refer to \"Note 2: Operating Segments\" within Notes to Consolidated Condensed Financial Statements for a reconciliation between our operating segment and consolidated financial results for the periods presented.\nOperating Segment Revenue Summary\nQ3 2025 vs. Q3 2024\nRevenue was $4.2 billion in Q3 2025 , down $104 million from Q3 2024 . Intersegment revenue was $4.2 billion, down $81 million from Q3 2024, primarily due to lower front-end services revenue and lower sample revenue, partially offset by higher intersegment back-end services revenue. External revenue was $32 million , down $23 million from Q3 2024.\nMD&A | 33\nTable of Contents\nYTD 2025 vs. YTD 2024\nRevenue was $13.3 billion in YTD 2025, up $342 million from YTD 2024. Intersegment revenue was $13.2 billion, up $364 million from YTD 2024, primarily due to higher back-end services revenue, and higher wafer volume from our Intel 3 and Intel 4 process nodes, partially offset by lower intersegment sample revenue. External revenue was $85 million, down $22 million from YTD 2024.\nSegment Operating Loss Summary\nQ3 2025 vs. Q3 2024\nOperating loss was $2.3 billion in Q3 2025, compared to an operating loss of $5.8 billion in"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The user has provided a series of financial data and reports from Intel's annual and quarterly reports for 2025. The data includes financial metrics such as tax rates, net income, earnings per share, gross profit, and operating segments. The user has not asked a specific question but has provided this information, likely expecting an analysis or summary of the financial performance of Intel for 2025 based on the data provided. The task is to analyze the provided financial data and create a concise summary of Intel's financial performance for 2025, highlighting key trends, challenges, and future outlook based on the information given.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "The user has not asked a specific question, so the response should be a concise summary of Intel's financial performance for 2025 based on the provided data."
+  ],
+  "abstain": true,
+  "dropped_citations": [
+    {
+      "claim": 0,
+      "eid": "Our consolidated gross profit in 2025 increased by $1.0 billion, or 6%, compared to 2024, primarily due to a reduction in asset impairments and accelerated depreciation charges."
+    },
+    {
+      "claim": 1,
+      "eid": "In 2025, we incurred $950 million of asset impairments and accelerated depreciation charges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash impairments and accelerated depreciation charges recognized in 2024, primarily related to manufacturing assets for our Intel 7 process node."
+    },
+    {
+      "claim": 2,
+      "eid": "DCAI revenue increased 5% from 2024 driven by higher server revenue due to higher hyperscale customer-related demand and higher product revenue from higher networking customer-related demand."
+    },
+    {
+      "claim": 3,
+      "eid": "Gross Profit $B (Percentages in chart indicate gross profit as a percentage of total revenue) $21.7 $18.4 $17.3 40.0% 34.8% 32.7% 2025 2024 2023"
+    },
+    {
+      "claim": 4,
+      "eid": "Our 2025 DCAI revenue was limited in Q4 2025 by our available supply of products due to wafer fabrication supply constraints at our manufacturing facilities, primarily with respect to our Intel 7 and Intel 3 process nodes, which impacted our ability to fully meet customer demand."
+    },
+    {
+      "claim": 5,
+      "eid": "We expect these supply constraints to persist into 2026 and industry wide shortages of substrates, memory and other critical components may further limit our ability to meet CCG and DCAI customer demand in 2026."
+    },
+    {
+      "claim": 6,
+      "eid": "As of December 27, 2025, our capital investments classified as construction in progress totaled $34.5 billion ($50.4 billion as of December 28, 2024)"
+    },
+    {
+      "claim": 7,
+      "eid": "Revenue was $4.2 billion in Q3 2025 , down $104 million from Q3 2024 ."
+    },
+    {
+      "claim": 8,
+      "eid": "Operating loss was $2.3 billion in Q3 2025, compared to an operating loss of $5.8 billion in Q3 2024"
+    }
+  ],
+  "flags": [
+    "9 claim(s) without a valid citation",
+    "9 invalid citation(s) removed"
+  ],
+  "tokens": {
+    "prompt": 2050,
+    "output": 1213,
+    "output_per_s": 85.2
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "retry: 8 new evidence item(s) added; coverage gap remains after the retry",
+    "no supported claim for INTC",
+    "no supported comparison",
+    "no supported claim"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "Intel's gross profit increased by $1.0 billion in 2025 compared to 2024, representing a 6% increase.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel incurred $950 million of asset impairments and accelerated depreciation charges in 2025, compared to $3.3 billion in 2024.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel's DCAI revenue increased by 5% in 2025 compared to 2024, driven by higher server and networking customer demand.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel's gross profit margin in 2025 was 40.0%, compared to 34.8% in 2024.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel's 2025 DCAI revenue was limited in Q4 2025 due to wafer fabrication supply constraints, particularly for Intel 7 and Intel 3 process nodes.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel expects supply constraints to persist into 2026, with industry-wide shortages of substrates, memory, and other critical components potentially limiting customer demand.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel's capital investments classified as construction in progress totaled $34.5 billion as of December 27, 2025, down from $50.4 billion as of December 28, 2024.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel's Q3 2025 revenue was $4.2 billion, down $104 million from Q3 2024.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel's Q3 2025 operating loss was $2.3 billion, compared to an operating loss of $5.8 billion in Q3 2024.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.019,
+    "generation_s": 7.182,
+    "verifier_s": 0.0,
+    "retry_s": 16.998,
+    "contradiction_s": 0.012,
+    "total_s": 24.212
+  }
+}

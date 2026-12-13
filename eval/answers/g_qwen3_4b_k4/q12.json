@@ -1,0 +1,156 @@
+{
+  "query_id": "q12",
+  "question": "What was Intel's GAAP gross margin in Q3 2026 versus Q3 2025?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 4,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 34571,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-10-29",
+      "location": "section not recorded",
+      "source": "0000050863-26-000188",
+      "text": "including our strongest data center revenue growth in 15 years,” said David Zinsner, Intel CFO. “Looking ahead, we see the PC slowdown continuing at least through the first half of next year, but we remain optimistic about the opportunities across our broader portfolio, and we will continue making disciplined investments in capacity and working capital to increase supply and support future growth.”\nQ3 2026 Financial Results\nGAAP | Non-GAAP\nQ3 2026 | Q3 2025 | vs. Q3 2025 | Q3 2026 | Q3 2025 | vs. Q3 2025\nRevenue ($B) | $16.5 | $13.7 | up 21%\nGross margin | 43.0% | 38.2% | up 4.8 ppts | 44.1% | 40.0% | up 4.1 ppts\nR&D and MG&A ($B) | $4.5 | $4.4 | up 4% | $4.1 | $3.9 | up 3%\nOperating margin | 15.3% | 5.0% | up 10.3 ppts | 19.6% | 11.2% | up 8.4 ppts\nTax rate | 11.6% | 6.6% | up 5 ppts | 11.0% | 12.0% | down 1 ppt\nNet income attributable to Intel ($B) | $3.3 | $4.1 | down 18% | $2.8 | $1.0 | up 169%\nEarnings per share attributable to Intel—diluted | $0.60 | $0.90 | down 33% | $0.52 | $0.23 | up 126%\nFull reconciliations between GAAP and non-GAAP measures are provided below.\nIn the third quarter, the company generated $5.1 billion in cash from operations.\nIntel/Page 2\nBusiness Unit Summary\nBusiness Unit Revenue and Trends (In Billions) | Q3 2026 1 | vs."
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 34539,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "section not recorded",
+      "source": "0000050863-25-000179",
+      "text": "from our Intel Products business sales through our CCG and DCAI operating segments.\nGross Profit $B\n(Percentages in chart indicate gross profit as a percentage of total revenue)\nQ3 2025 vs. Q3 2024\nOur consolidated gross profit in Q3 2025 increased by $3.2 billion, or 161% , compared to Q3 2024, primarily driven by the absence of $3.1 billion of non-cash impairment and accelerated depreciation charges that were recognized in Q3 2024 primarily related to Intel Foundry manufacturing assets for our Intel 7 process node.\nYTD 2025 vs. YTD 2024\nOur consolidated gross profit in YTD 2025 increased by $1.7 billion , or 14% , compared to YTD 2024, primarily due to a reduction in asset impairment and depreciation charges. In YTD 2025, we incurred $797 million of asset impairment and accelerated depreciation charges related to certain manufacturing assets that were determined in Q2 2025 to have no remaining operational use in comparison to $3.1 billion of YTD 2024 non-cash impairment and accelerated depreciation charges described above. In addition, our YTD 2025 consolidated gross profit was also unfavorably impacted by higher period charges including higher inventory reserves and higher other costs.\nMD&A | 38\nTable of Contents\nConsolidated R&D and MG&A Expenses\nTotal R&D and MG&A expenses for Q3 2025 were $4.4 billion, down 20% from Q3 2024, and $14.0 billion for YTD 2025, down 17% from YTD 2024. These expenses represent 31.9% of revenue for Q3 2025 and 40.9% of revenue for Q3 2024, and 35.7% of revenue for"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 34136,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "was $6.7 billion in Q3 2026, up $2.5 billion from Q3 2025. Intersegment revenue was $6.3 billion in Q3 2026, up $2.1 billion from Q3 2025, driven by higher wafer volumes from Intel 18A, Intel 3 and Intel 4 process nodes, which carry higher ASPs relative to predecessor process nodes and higher intersegment back-end services revenue. External revenue was $411 million in Q3 2026, up $379 million from Q3 2025, primarily due to revenue recognized under a non-recurring foundry contract.\nYTD 2026 vs. YTD 2025\nRevenue was $17.9 billion in YTD 2026, up $4.6 billion from YTD 2025. Intersegment revenue was $17.0 billion in YTD 2026, up $3.8 billion from YTD 2025, driven by higher wafer volumes from Intel 18A, Intel 3 and Intel 4 process nodes, which carry higher ASPs relative to predecessor process nodes and higher intersegment back-end services revenue. External revenue was $878 million in YTD 2026, up $793 million from YTD 2025, primarily due to Altera's transition to an external customer following our Q3 2025 deconsolidation of the business.\nSegment Operating Loss Summary\nQ3 2026 vs. Q3 2025\nOperating loss was $1.9 billion in Q3 2026 compared to an operating loss of $2.3 billion in Q3 2025, driven by $793 million of lower period charges in Q3 2026, including lower costs associated with our Intel 3 and Intel 4 process nodes and the sell-through of inventory with lower of cost or net realizable value intersegment reserves during the early ramp of our Intel 18A process node."
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 34604,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-07-23",
+      "location": "section not recorded",
+      "source": "0000050863-26-000155",
+      "text": "Intel’s global legal, ethics, compliance, people, and culture organization. These appointments further align Intel’s product, technology, manufacturing, and culture organizations with the company’s innovation and execution priorities.\n▪ Intel and Google Cloud expanded their multi-year strategic collaboration to scale AI capabilities across Intel’s workforce and strengthen existing workflows as part of Intel’s AI-powered transformation.\nBusiness Outlook\nIntel's guidance for the third quarter of 2026 includes both GAAP and non-GAAP estimates as follows:\nQ3 2026 | GAAP | Non-GAAP\nRevenue | $15.8-16.8 billion\nGross margin | 41.0% | 42.0%\nTax Rate | 1% | 11%\nEarnings (Loss) Per Share Attributable to Intel—Diluted | $0.31 | $0.38\nReconciliations between GAAP and non-GAAP financial measures are included below. Actual results may differ materially from Intel’s business outlook as a result of, among other things, the factors described under “Forward-Looking Statements” below. The gross margin and EPS outlooks are based on the midpoint of the revenue range.\nEarnings Webcast\nIntel will hold a public webcast at 2 p.m. PT today to discuss the results for its second quarter. The live public webcast can be accessed on Intel's Investor Relations website at www.intc.com. The corresponding earnings presentation and webcast replay will also be available on the site.\nForward-Looking Statements\nThis release contains forward-looking statements that involve a number of risks and uncertainties. Words such as \"accelerate\", \"achieve\", \"aim\", \"ambitions\", \"anticipate\", \"believe\", \"committed\", \"continue\", \"could\", \"designed\", \"estimate\", \"expect\", \"forecast\", \"future\", \"goals\", \"grow\", \"guidance\", \"intend\", \"likely\", \"may\", \"might\", \"milestones\", \"next-generation\", \"objective\", \"on track\", \"opportunity\", \"outlook\", \"pending\", \"plan\","
+    }
+  ],
+  "answer": "Intel's GAAP gross margin in Q3 2026 was 43.0%. Intel's GAAP gross margin in Q3 2025 was 38.2%. Intel's GAAP gross margin increased by 4.8 percentage points from Q3 2025 to Q3 2026.",
+  "draft_answer": "Intel's GAAP gross margin in Q3 2026 was 43.0% versus 38.2% in Q3 2025, an increase of 4.8 percentage points.",
+  "facts": [
+    {
+      "text": "Intel's GAAP gross margin in Q3 2026 was 43.0%",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "INTC 8-K, period 2026-10-29, section not recorded, 0000050863-26-000188"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.001,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Gross margin | 43.0% | 38.2% | up 4.8 ppts | 44.1% | 40.0% | up 4.1 ppts"
+      ]
+    },
+    {
+      "text": "Intel's GAAP gross margin in Q3 2025 was 38.2%",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "INTC 8-K, period 2026-10-29, section not recorded, 0000050863-26-000188"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.001,
+      "contradiction": 0.0,
+      "contradiction_scored": [
+        "Gross margin | 43.0% | 38.2% | up 4.8 ppts | 44.1% | 40.0% | up 4.1 ppts"
+      ]
+    }
+  ],
+  "inferences": [
+    {
+      "text": "Intel's GAAP gross margin increased by 4.8 percentage points from Q3 2025 to Q3 2026",
+      "type": "inference",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "INTC 8-K, period 2026-10-29, section not recorded, 0000050863-26-000188"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.002,
+      "contradiction": 0.0,
+      "contradiction_scored": [
+        "Gross margin | 43.0% | 38.2% | up 4.8 ppts | 44.1% | 40.0% | up 4.1 ppts"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 2272,
+    "output": 224,
+    "output_per_s": 86.8
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.015,
+    "generation_s": 5.358,
+    "verifier_s": 0.096,
+    "retry_s": 0.0,
+    "contradiction_s": 0.004,
+    "total_s": 5.473
+  }
+}

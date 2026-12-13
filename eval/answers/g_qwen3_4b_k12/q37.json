@@ -1,0 +1,301 @@
+{
+  "query_id": "q37",
+  "question": "Who did Intel team up with to pay for expanding its Arizona factory campus?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 12,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 33922,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "eliminated in our Consolidated Financial Statements.\nArizona SCIP\nWe consolidate the results of an Arizona limited liability company (Arizona SCIP), a VIE, into our Consolidated Financial Statements because we are the primary beneficiary. Generally, contributions will be made to, and distributions will be received from Arizona SCIP based on Intel's and Brookfield Asset Management's (Brookfield's) proportional ownership. We will be the sole operator and main beneficiary of two new chip factories that will be constructed by Arizona SCIP, and we will have the right to purchase 100% of the related factory output. Once production commences, we will be required to both operate Arizona SCIP at minimum production levels (measured in wafer starts per week) and limit excess inventory held on site or we will be subject to certain damages.\nWe have an unrecognized commitment to fund our respective share of the total construction costs of Arizona SCIP. The total construction costs were estimated at $29.0 billion when we entered into the definitive agreement with Brookfield in 2022.\nAs of December 28, 2024, substantially all of the assets of Arizona SCIP consisted of property, plant, and equipment. The remaining assets and liabilities of Arizona SCIP were eliminated in our Consolidated Financial Statements. The assets held by Arizona SCIP, which can be used only to settle obligations of the VIE and are not available to us, were $11.5 billion as of December 28, 2024 ($4.8 billion as of December 30, 2023).\nMobileye\nIn 2022, Mobileye completed its IPO and certain other equity"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 34603,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-07-23",
+      "location": "section not recorded",
+      "source": "0000050863-26-000155",
+      "text": "200GbE across cloud, AI, enterprise, edge and telco infrastructure, demonstrating its networking leadership.\nFoundry Momentum\n▪ Intel Foundry advanced the Intel 18A family as Intel 18A-P entered risk production, meeting the timeline shared with customers and partners last year while extending the platform with enhanced performance, power, and thermal resistance.\n▪ Intel Foundry has entered high-volume manufacturing for a subset of Intel® Core™ Ultra Series 3 processors, code-named Panther Lake, using ASML’s EXE High NA EUV technology.\n▪ Intel expanded its purpose-built silicon business beyond networking and IPUs through a strategic collaboration with Fortinet to develop Fortinet Security Processor 6 using Intel's advanced design, packaging and manufacturing capabilities.\nIntel/Page 3\n▪ Intel announced a €5 billion investment to expand manufacturing capacity and increase production of Intel® Xeon® 6 and next-generation Intel® Xeon® processors built on Intel 3.\n▪ Intel expanded Bowers campus capacity, increasing Intel Mask Operations capability to support current and future leading-edge process technology development and manufacturing.\nCulture & Leadership\n▪ Intel strengthened its leadership team with the appointments of Alex Katouzian to lead the Client Computing and Physical AI Group, Pushkar Ranade as chief technology officer, Seok-Hee Lee to lead advanced packaging, and Aparna Bawa to lead Intel’s global legal, ethics, compliance, people, and culture organization. These appointments further align Intel’s product, technology, manufacturing, and culture organizations with the company’s innovation and execution priorities.\n▪ Intel and Google Cloud expanded their multi-year strategic collaboration to scale AI capabilities across Intel’s workforce and strengthen existing workflows as part"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33650,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "22, 2022, by and among Intel Corporation, Arizona Fab HoldCo Inc., Foundry JV Holdco LLC, and Arizona Fab LLC | 8-K | 000-06217 | 10.1 | 8/23/2022\n10.13^ | Amended and Restated Limited Liability Company Agreement of Arizona Fab LLC by and between Arizona Fab HoldCo Inc. and Foundry JV Holdco LLC | 8-K | 000-06217 | 10.1 | 11/22/2022\n10.14^ | Purchase and Sale Agreement, dated as of June 4, 2024, by and among Intel Ireland Limited, Grange Newco LLC, and AP Grange Holdings, LLC | 8-K | 000-06217 | 10.1 | 6/4/2024\n10.15^ | Form of Amended and Restated Limited Liability Company Agreement of Grange Newco LLC by and among Grange Newco LLC, Intel Ireland Limited and AP Grange Holdings, LLC | 8-K | 000-06217 | 10.2 | 6/4/2024\nSupplemental Details | 113\nExhibit Number | Incorporated by Reference | Filed or Furnished Herewith\nExhibit Description | Form | File Number | Exhibit | Filing Date\n10.16 † | Offer Letter between Intel Corporation and David A. Zinsner dated January 6, 2022 | 8-K | 000-06217 | 10.1 | 1/10/2022\n10.17 † | Offer Letter between Intel Corporation and Naga Chandrasekaran dated July 1 2 , 2024 | X\n10.18 † | Intel Corporation Executive Officer Cash Severance Policy | 8-K | 000-06217 | 10.1 | 2/16/2024\n10.19 † | Direct Funding Agreement between Intel Corporation and U.S. Department of Commerce dated November 25, 2024 | 10-K | 000-06217 | 2.2 | 1/31/2025\n10.20 † | Warrant and"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 34660,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-01-22",
+      "location": "section not recorded",
+      "source": "0000050863-26-000009",
+      "text": "premium to mainstream laptops, gaming handhelds, robotics, and industrial edge devices. Intel Core Ultra Series 3 is expected to be the most broadly adopted and globally available AI PC platform Intel has ever delivered.\n▪ Intel and Cisco announced a collaboration on an integrated platform for distributed AI workloads. Powered by Intel® Xeon® 6 system-on-chip (SoC), Cisco Unified Edge brings compute, networking, storage, and security closer to where data is generated, enabling real-time AI inferencing and agentic workloads at the edge. Intel also centralized its Data Center and AI businesses under Kevork Kechichian, executive vice president and general manager of the Data Center Group, ensuring tight coordination across CPUs, GPUs and platform strategy.\n▪ Intel 18A ramped to high-volume manufacturing in Arizona and Oregon, reinforcing Intel’s position as the only company undertaking research, design and development of leading-edge and next generation semiconductor manufacturing technologies, as well as the high volume manufacturing of logic semiconductors utilizing leading-edge nodes in the U.S. Intel Foundry and ASML have demonstrated technical viability of the most advanced lithography scanner available in delivering improved accuracy and productivity that positions High Numerical Aperture (High NA) EUV for future high-volume manufacturing.\n▪ Intel strengthened its leadership team with the appointments of Cindy Stoddard as senior vice president and chief information officer, Robin Colwell as senior vice president of government affairs, and Annie Shea Weckesser as senior vice president and chief marketing and communications officer. The company also announced that Craig H. Barratt, Ph.D., was appointed as an independent"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 33404,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "investments in recent years, we pursued alternative financing arrangements including our 2022 joint investment with Brookfield in the manufacturing expansion of our Arizona campus and our 2024 joint investment with Apollo related to Fab 34 in Ireland. Our potential pause or discontinuation of the design, development and manufacture of Intel 14A may accelerate our move to third-party foundry services for our products and result in our inability to satisfy construction and/or wafer demand and purchase commitments in those arrangements, potentially requiring substantial additional payments to our SCIP partners.\n▪ Loss of Talent. Historically, as one of the only companies in the world, and the only company in the U.S., pursuing the design, development and manufacturing of next generation leading-edge nodes, we have benefitted from being in a unique position as an employer to hire and retain scientists, engineers, and other technical talent interested in being on the cutting edge of semiconductor innovation. If we were to pause or discontinue leading-edge node design, development and manufacturing, or any perception that we may do so in the future, may materially adversely impact our ability to hire and retain key talent across our foundry organization and the company more broadly, and we risk substantial loss of historical, technical and other expertise.\n▪ Limited External Foundry Potential. We have been unsuccessful to date in attracting significant customers to our external foundry business. If we were to pause or discontinue our pursuit of Intel 14A and successor nodes, it is highly uncertain whether we would"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 33751,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "test, including investments in our process technology roadmap; investments in our product roadmap; working capital requirements, including cash outlays associated with the 2024 Restructuring Plan; partner distributions to our non-controlling interest holders; and strategic investments. We expect reductions in operating expenditures, capital expenditures, and cost of sales after implementing our 2024 Restructuring Plan and related cost-reduction measures, including reductions in headcount, which are designed to enable further operational efficiency and agility and create capacity for sustained investment in technology and manufacturing competitiveness. Our long-term funding requirements incrementally contemplate investments in significant manufacturing expansion plans and investments to accelerate our process technology. These plans include expanding existing operations in Arizona, New Mexico, and Oregon, and investing in a new leading-edge manufacturing facility in Ohio. They may also include longer-term projects, certain of which we have currently put on hold or slowed the completion of, including a new leading-edge manufacturing facility, a new assembly and test facility, and a new advanced packaging facility, among others.\nWe entered into government incentive arrangements with the US federal government pursuant to the CHIPS Act. In September 2024, we were awarded up to $3.0 billion in direct funding for the Secure Enclave program to expand the trusted manufacturing of leading-edge semiconductors for the US government. In November 2024, we signed a Direct Funding Agreement with the US Department of Commerce for the award of $7.9 billion in government incentives pursuant to the CHIPS Act, and we received $1.1 billion of cash in 2024 and have received"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 33675,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "and Intel 3 process nodes into high volume.\nFactory network. Our global factory network has been foundational to our success, enabling product optimization, improved economics, and supply resilience. We operate wafer manufacturing facilities in the United States (Oregon and Arizona), Ireland, and Israel, assembly and testing facilities in Costa Rica, China, Malaysia, and Vietnam, and packaging facilities in the United States (New Mexico), Costa Rica, Vietnam, and Malaysia. We intend to remain a leading developer of process technology and a major manufacturer of semiconductors and we plan to continue to build the majority of our products in our factories.\nFoundry services. The very high capital requirements of modern leading-edge semiconductor process technology development and manufacturing, especially those nodes requiring EUV lithography such as Intel 4, Intel 3, Intel 18A and future nodes, require us to expand the use of our process technologies as they mature and grow the number of wafers produced beyond the expected growth for our own products. To this end, we are seeking to build a world-class foundry business also serving external customers and have made significant investments in ecosystem support to enable the usage of our manufacturing network by external customers. Our foundry offerings include four components: wafer fabrication, packaging, chiplets, and software and services. We intend to build our customers' silicon designs and deliver full end-to-end customizable products built with our advanced packaging technology. We plan to differentiate our foundry offerings from those of others through a combination of leading-edge packaging and process technology, committed"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 37136,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 47",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "we may be required to make additional payments to our partners. For\nexample, in the fourth quarter of 2024, we recognized a $755 million charge related to penalties we expect to pay in connection with\nIreland SCIP for construction delays we decided to make as we reduced our near-term capacity requirements. Further, both arrangements\nare expected to significantly and increasingly impact our net income (loss) attributable to Intel and earnings (loss) per share attributable to\nIntel in future periods as wafer production volumes increase at our expanded Arizona campus and at Fab 34 in Ireland. Our partners may\nalso fail to satisfy financial or other obligations on which we rely and we may fail to resolve any potential disputes. Any of these risks,\nincluding our ability to effectuate any additional transactions at all, could have a material adverse effect on our business, results of\noperations, financial condition or cash flows, which may limit our ability to raise sufficient capital for our required investments.\nIn addition, we have applied for, received and expect to receive additional grants and incentives from domestic and foreign local, regional\nand national governments. Legislation in the U.S. and EU has been adopted to provide government funding for semiconductor\nmanufacturing expansions in those regions. However, any amounts we may receive under any agreements enabled by such legislation\nmay not be sufficient in amount or timeliness to support our capital investment plans and offset the higher costs of operations in many of\nthe locations of our facilities as"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 37080,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 32",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "of asset impairments and accelerated depreciation\ncharges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash\nimpairments and accelerated depreciation charges recognized in 2024, primarily related to manufacturing assets for our Intel 7 process\nnode. In addition, our consolidated gross profit in 2025 benefited from reduced Gaudi AI accelerator inventory-related charges relative to\n2024. These favorable impacts to 2025 gross margin were partially offset by $878 million of higher 2025 inventory reserves, primarily\nrelated to lower of cost or net realizable value charges for products manufactured on the early ramp of our Intel 18A process node.\nWe are making capital investments in furtherance of our strategy. As of December 27, 2025, our capital investments classified as\nconstruction in progress totaled $34.5 billion ($50.4 billion as of December 28, 2024) and decreased in 2025 as Arizona SCIP placed the\nfirst tranche of manufacturing assets into service in connection with the ramp of our 18A process node. Construction in progress assets\nhave not yet been placed into service and have not yet begun depreciating. As these construction-in-progress assets are placed into\nservice, we expect to incur depreciation expense that impacts future production costs and ultimately cost of sales. To the extent we are\nunable to grow our revenues to offset these production costs, our gross margin and operating income will be unfavorably affected.\nAdditionaly, we could incur asset impairments on property, plant and equipment assets if our strategy is not successful.\nConsolidated R&D"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 33403,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "which we estimate relate to our foundry business. While the significant majority of this relates to our existing and in-development nodes, including Intel 18A and Intel 18A-P, with each transition to a new node we continue to utilize some R&D and manufacturing assets from prior nodes. If we were to pause or discontinue the design, development and manufacturing of Intel 14A and other next generation leading-edge nodes, we would expect to incur significant material impairments with respect to foundry assets that may impact our results of operations. For example, we would likely discontinue the new leading-edge fabrication facilities we are building in Ohio. We also would expect to incur additional costs and expenses as we wind down other projects and facilities and reduce headcount.\n▪ Loss of Eligibility for Government Incentives. We have also entered into government incentive arrangements with local, regional and national governments, both U.S. and non-U.S. If we were to pause or discontinue the design, development and manufacturing of Intel 14A, we may lose eligibility for various incentives contemplated by these arrangements, and we may be required to repay amounts already received under these arrangements.\n▪ Potential Penalty Payments Under our SCIP Agreements. To support our capital investments in recent years, we pursued alternative financing arrangements including our 2022 joint investment with Brookfield in the manufacturing expansion of our Arizona campus and our 2024 joint investment with Apollo related to Fab 34 in Ireland. Our potential pause or discontinuation of the design, development and manufacture of Intel"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 33351,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "charges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash impairments and accelerated depreciation charges recognized in 2024, primarily related to manufacturing assets for our Intel 7 process node. In addition, our consolidated gross profit in 2025 benefited from reduced Gaudi AI accelerator inventory-related charges relative to 2024. These favorable impacts to 2025 gross margin were partially offset by $878 million of higher 2025 inventory reserves, primarily related to lower of cost or net realizable value charges for products manufactured on the early ramp of our Intel 18A process node.\nWe are making capital investments in furtherance of our strategy. As of December 27, 2025, our capital investments classified as construction in progress totaled $34.5 billion ($50.4 billion as of December 28, 2024) and decreased in 2025 as Arizona SCIP placed the first tranche of manufacturing assets into service in connection with the ramp of our 18A process node. Construction in progress assets have not yet been placed into service and have not yet begun depreciating. As these construction-in-progress assets are placed into service, we expect to incur depreciation expense that impacts future production costs and ultimately cost of sales. To the extent we are unable to grow our revenues to offset these production costs, our gross margin and operating income will be unfavorably affected. Additionally, we could incur asset impairments on property, plant and equipment assets if our strategy is not successful.\nMD&A | 26\nConsolidated R&D and MG&A Expenses"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 33781,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "approach to capital spending in an effort to appropriately time and scale our capital investments. To support our capital investments, we have pursued alternative financing arrangements, such as our 2022 joint investment with Brookfield in the manufacturing expansion of our Arizona campus, and our 2024 joint investment with Apollo related to Fab 34 in Ireland, and may enter into similar arrangements in the future. These transactions may fail to advance our business strategy, may include unfavorable pricing or other terms such as penalties should key metrics not be attained as prescribed by our agreements, and may fail to achieve their anticipated benefits. Both arrangements include commitments we may not be able to satisfy, including commitments relating to construction and/or wafer demand or purchase, in which case we may be required to make additional payments to our partners. For example, in the fourth quarter of 2024, we recognized a $755 million charge related to penalties we expect to pay in connection with Ireland SCIP for construction delays we decided to make as we reduced our near-term capacity requirements. Further, both arrangements are expected to significantly and increasingly impact our net income (loss) attributable to Intel and earnings (loss) per share attributable to Intel in future periods as wafer production volumes increase at our expanded Arizona campus and at Fab 34 in Ireland. Our partners may also fail to satisfy financial or other obligations on which we rely and we may fail to resolve any potential disputes. Any of these risks, including"
+    },
+    {
+      "eid": "E13",
+      "kind": "chunk",
+      "chunk_id": 37062,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 25",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "will\ncontinue to increase in 2026 as additional tranches of Arizona SCIP’'s manufacturing assets are placed into service, and to increase\nsignificantly in 2027 following our expected completion of construction of Fab 34 in Ireland. Refer to \"Note 4: Non-Controlling Interests\"\nwithin Notes to Consolidated Financial Statements.\nManufacturing Expansion Projects and Future Node Development\nAs part of the transformation of the company, in Q2 2025 we announced that we would take a more disciplined approach to the\ndeployment of capital. The design, development and manufacturing of leading-edge semiconductor manufacturing process technologies,\nor nodes, is risky and capital-intensive, and it takes years for capital investments to yield a return. Under our more disciplined approach,\nwe intend to invest capital in future node development and new or upgraded manufacturing facilities only where we have a clear line of\nsight to an acceptable return on that capital.\nOn the manufacturing side, we initiated the consolidation of our Costa Rican assembly and test operations into larger existing sites in\nVietnam and Malaysia, slowed the pace of construction for our new Ohio fab and discontinued planned expansions in Germany (fab) and\nPoland (assembly and test) to better align capital spending with market demand. These actions reflect our focus on deploying capital in\ncoordination with tangible milestones and scaling capacity as needed.\nWith respect to leading-edge process technology development, we recently released the Intel Core Ultra Series 3 processors, our first\nproducts manufactured on our new leading-edge node, Intel 18A, and we continue to develop its"
+    },
+    {
+      "eid": "E14",
+      "kind": "chunk",
+      "chunk_id": 33534,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "the results of an Arizona limited liability company (Arizona SCIP), a VIE, into our Consolidated Financial Statements because we are the primary beneficiary. Contributions and distributions made between Arizona SCIP and investors are generally made based on our and Brookfield's proportional ownership interest in Arizona SCIP.\nWe are the primary beneficiary of two new chip factories still partially under construction by Arizona SCIP; we have the right to direct how and for what purpose the underlying assets will be used and to purchase 100% of the wafer output. During the year ended December 27, 2025, Arizona SCIP placed the first tranche of manufacturing assets into service, making the assets available for our use. When the production contract commences in 2026, as the sole operator we will be required to operate Arizona SCIP at minimum production levels and will be required to limit excess inventory held on site or we will be subject to certain volume-related damages payable to Arizona SCIP.\nThe property, plant and equipment assets owned by Arizona SCIP and included in our Consolidated Balance Sheets as of December 27, 2025, which are not available to us as they can be used only to settle obligations of the VIE, consisted of construction in progress assets of $5.6 billion ($11.5 billion as of December 28, 2024) and assets that have been placed into service of $12.2 billion (none as of December 28, 2024). The remaining assets and liabilities of Arizona SCIP were eliminated in our Consolidated Balance Sheets.\nMobileye\nWe"
+    },
+    {
+      "eid": "E15",
+      "kind": "chunk",
+      "chunk_id": 34628,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-04-23",
+      "location": "section not recorded",
+      "source": "0000050863-26-000077",
+      "text": "the growing and essential role of the CPU in the AI era and unprecedented demand for silicon, as well as our disciplined execution to expand available supply,” said David Zinsner, Intel CFO. “We remain focused on maximizing our factory network to improve available supply and meet our customers’ needs throughout the year.”\nQ1 2026 Financial Results\nGAAP | Non-GAAP\nQ1 2026 | Q1 2025 | vs. Q1 2025 | Q1 2026 | Q1 2025 | vs. Q1 2025\nRevenue ($B) | $13.6 | $12.7 | up 7%\nGross margin | 39.4% | 36.9% | up 2.5 ppts | 41.0% | 39.2% | up 1.8 ppts\nR&D and MG&A ($B) | $4.4 | $4.8 | down 8% | $3.9 | $4.3 | down 9%\nOperating margin (loss) | (23.1)% | (2.4)% | down 20.7 ppts | 12.3% | 5.4% | up 6.9 ppts\nTax rate | (8.5)% | (51.4)% | up 42.9 ppts | 11.0% | 12.0% | down 1 ppt\nNet income (loss) attributable to Intel ($B) | $(3.7) | $(0.8) | n/m* | $1.5 | $0.6 | up 156%\nEarnings (loss) per share attributable to Intel—diluted | $(0.73) | $(0.19) | n/m* | $0.29 | $0.13 | up 123%\nFull reconciliations between GAAP and non-GAAP measures are provided below.\n*Not meaningful\nIn the first quarter, the company generated $1.1 billion in cash from operations.\nIntel/Page 2\nBusiness Unit Summary\nThe comparability of our Consolidated Condensed Financial Statements YoY was impacted by the deconsolidation of Altera. Altera, which was previously"
+    },
+    {
+      "eid": "E16",
+      "kind": "chunk",
+      "chunk_id": 37005,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 11",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "high-yield\nmanufacturing services is essential to earning and retaining external foundry customers. Our foundry offerings include four components:\nwafer fabrication, advanced packaging, chiplet integration and design enablement services. In 2025, we ramped Intel 18A into high-\nvolume production and are seeking to establish it as our first significant node for government and enterprise foundry customers. We\nenhanced operational processes and quality systems to meet the rigorous standards expected in the foundry industry, and continued\ninvesting in ecosystem enablement to make our manufacturing network accessible to third-party external customers, including support for\nindustry-standard EDA tools, process design kits and a broad portfolio of foundation IP that customers can utilize as a part of their\ndesigns. We are actively seeking customers for our future Intel 14A node, which is our first node designed from inception as an offering to\nexternal customers.\nExpanding Our Market Opportunities\nWe aim to leverage our engineering and design expertise to develop purpose-built ASICs and GPUs for customers to address the\nexpanding variety of AI-driven compute workloads. In 2025, we unified our horizontal engineering functions into a central engineering\ngroup to drive efficiencies across foundational IP development, test chip design, EDA tools and design platforms to help us deliver the\ncombination of infrastructure and software needed for agentic AIl workloads, which require integration across multiple models and\ncompute types. With this new internal consolidation of capabilities, we also aim to develop an ASICs and design services business to\ndeliver purpose-built silicon for a broad range of external customers."
+    },
+    {
+      "eid": "E17",
+      "kind": "chunk",
+      "chunk_id": 33694,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "Act program, which is designed to support leading-edge semiconductor manufacturing in the US, as well as an agreement under which we may receive up to $3 billion in direct funding under the CHIPS Act's Secure Enclave program, which is designed to expand the trusted manufacturing of leading-edge semiconductors for the US government. We also expect and have begun to benefit significantly from the Advanced Manufacturing Investment Credit, given that the significant portion of our R&D and manufacturing investments are made in the United States.\nIn 2024, as part of our SCIP program, we entered into an arrangement with Apollo in which we received a one-time capital infusion in exchange for an interest in the rights to operate Fab 34 in Leixlip, Ireland. This follows our first SCIP agreement, with Brookfield, completed in 2022 and relating to our Arizona facility expansion. In total, we expect greater than $25 billion of capital offsets through these partnerships.\nFinally, as we build out our external foundry services, we expect to receive customer pre-payments to secure capacity and other benefits. Customer pre-payments are a standard practice for semiconductor manufacturers.\nSupply Chain\nOur supply chain is a cornerstone of our success and a critical enabler of our mission to deliver cutting-edge technology solutions to our customers. Our global supply chain supports internal partners across architecture, product design, technology development, manufacturing and operations, and sales and marketing. It encompasses thousands of suppliers worldwide, forming a robust supply ecosystem designed to enable product and process competitiveness, deliver industry-leading"
+    },
+    {
+      "eid": "E18",
+      "kind": "chunk",
+      "chunk_id": 34573,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-10-29",
+      "location": "section not recorded",
+      "source": "0000050863-26-000188",
+      "text": "offering to support future growth opportunities while maintaining a strong balance sheet and investment-grade rating.\n• Announced plans to acquire Classiq, combining its quantum software synthesis platform with Intel’s spin-qubit manufacturing and software expertise to create a full-stack quantum computing platform.\nProduct Momentum\n• Announced plans for a multiyear collaboration with Oracle intended to expand Intel® Xeon®-based computing on Oracle Cloud Infrastructure (OCI), which is expected to span current and future Intel Xeon platforms, including planned OCI X14 offerings powered by Intel’s next-generation server processor code-named Diamond Rapids.\n• Shared new technical details on the Intel® GPU D-series, formerly code-named Crescent Island, introduced new Intel Xeon-based rack designs and highlighted open software and ecosystem innovations at OCP Global Summit 2026. Intel also demonstrated day-0 support for Meta's Muse Spark Open, which has been tested and is running on the upcoming Intel GPU D-series and Intel Xeon platforms.\n• Showcased three architectures for Agentic AI and Enterprise-scale workloads at Hot Chips 2026: next-generation Intel Xeon code-named Diamond Rapids for high-performance orchestration, Intel GPU D-series for efficient inference, and Intel® Core™ Series 3 for intelligent client and edge computing.\n• Announced the first Googlebook devices powered by Intel Core Ultra Series 3 processors with premium devices from Acer, ASUS and Lenovo, bringing together Google's next-generation computing and Intel's flagship client platform.\n• Collaborated with AMD to bring x86 CPU optimizations for PyTorch together in oneDNN, simplifying AI development and deployment across Intel and AMD CPUs.\n• Announced a collaboration with SAP to"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "Intel team up with Brookfield Asset Management to pay for expanding its Arizona factory campus. This is stated in E1: 'We consolidated the results of an Arizona limited liability company (Arizona SCIP), a VIE, into our Consolidated Financial Statements because we are the primary beneficiary. Generally, contributions will be made to, and distributions will be received from Arizona SCIP based on Intel's and Brookfield Asset Management's (Brookfield's) proportional ownership.'",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "inventory",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Once production commences, we will be required to both operate Arizona SCIP at minimum production levels (measured in wafer starts per week) and limit excess inventory held on site or we will be subject to certain damages.",
+        "source": "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      },
+      "b": {
+        "eid": "E14",
+        "text": "When the production contract commences in 2026, as the sole operator we will be required to operate Arizona SCIP at minimum production levels and will be required to limit excess inventory held on site or we will be subject to certain volume-related damages payable to Arizona SCIP.",
+        "source": "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 7335,
+    "output": 162,
+    "output_per_s": 71.1
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "retry: 6 new evidence item(s) added; coverage gap remains after the retry",
+    "no supported claim for INTC",
+    "no supported claim"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "Intel team up with Brookfield Asset Management to pay for expanding its Arizona factory campus",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.01 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.006,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Generally, contributions will be made to, and distributions will be received from Arizona SCIP based on Intel's and Brookfield Asset Management's (Brookfield's) proportional ownership."
+      ]
+    }
+  ],
+  "rejected_claims": [],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.016,
+    "generation_s": 5.901,
+    "verifier_s": 0.053,
+    "retry_s": 5.217,
+    "contradiction_s": 0.023,
+    "total_s": 11.211
+  }
+}

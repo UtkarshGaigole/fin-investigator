@@ -1,0 +1,13 @@
+== chunk250 start 23:47:40
+== chunk250 exit 0 23:55:17
+== chunk150 start 23:55:17
+== chunk150 exit 0 00:02:30
+== chunk400 start 00:02:31
+== chunk400 exit 0 00:09:35
+== emb_small start 00:09:35
+== emb_small exit 0 00:10:34
+== emb_base start 00:10:34
+== emb_base exit 0 00:12:45
+== emb_minilm start 00:12:45
+== emb_minilm exit 0 00:13:08
+== part1 done 00:13:08

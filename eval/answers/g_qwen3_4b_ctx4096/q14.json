@@ -1,0 +1,220 @@
+{
+  "query_id": "q14",
+  "question": "Which of the five companies disclose a deal or partnership with OpenAI in their latest 10-K, and what kind?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37939,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA",
+      "source": "0001193125-26-436149",
+      "text": "on our consolidated\nfinancial statements in the period in which they occurred.\nInvestments that are considered variable interest entities (“VIEs”) are evaluated to determine whether we are the primary beneficiary of the\nVIE, in which case we would be required to consolidate the entity. We evaluate whether we have (1) the power to direct the activities that\nmost significantly impact the VIE’s economic performance, and (2) the obligation to absorb losses or the right to receive benefits from the VIE\nthat could potentially be significant to the VIE. We have determined we are not the primary beneficiary of any of our VIE investments.\nTherefore, our VIE investments are not consolidated and the majority are accounted for under the equity method of accounting or the\nmeasurement alternative.\nWe have a long-term strategic partnership with OpenAI. In October 2025, we signed a new definitive agreement with OpenAI that extends\nthis partnership. We have an investment accounted for under the equity method that represents an approximate 25% interest on an as-\nconverted basis. As an equity method investee, OpenAI is a related party as defined in Accounting Standards Codification Topic 850,\nRelated Party Disclosures (“ASC 850”). In accordance with ASC 850, we are disclosing revenue and accounts receivable balances from\ntransactions with OpenAI. For fiscal year 2026, we recorded revenue from commercial arrangements with OpenAI, inclusive of revenue-\nsharing payments, of $24.1 billion, and accounts receivable from OpenAI as of June 30, 2026 was $6.0 billion. We have made total funding\ncommitments of"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 37755,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 23",
+      "source": "0001193125-26-427876",
+      "text": "We have a long-term strategic partnership with OpenAI which was originally established in 2019. In October 2025\nand April 2026, we extended this partnership and continue to build on our shared vision to advance artificial\nintelligence responsibly and make its benefits broadly accessible. Microsoft is a major investor in OpenAI and will\ncontinue to receive revenue-sharing payments. We hold rights to OpenAI’s intellectual property, including models\nand infrastructure, for integration into our products.\nEconomic Conditions, Challenges, and Risks\nThe markets for software, devices, and cloud-based services are dynamic and highly competitive. Our competitors are\ndeveloping new software and devices, while also deploying competing cloud-based services for consumers and\nbusinesses. The devices and form factors customers prefer evolve rapidly, influencing how users access services in the\ncloud and, in some cases, the user’s choice of which suite of cloud-based services to use. Aggregate demand for our\nsoftware, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain\ndynamic. We must continue to evolve and adapt over an extended time in pace with this changing environment.\nThe investments we are making in cloud and AI infrastructure and devices will continue to increase our operating\ncosts and may decrease our operating margins. We continue to identify and evaluate opportunities to expand our\ndatacenter locations and increase our server capacity to meet the evolving needs of our customers, particularly given\nthe growing demand for AI services. Our datacenters depend on the availability of permitted and buildable land,\npredictable energy, networking"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 36154,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0001193125-26-129106",
+      "text": "cloud. In October 2025, we sold the ZT data center infrastructure manufacturing business (ZT Manufacturing\nBusiness) to Sanmina Corporation (Sanmina). We made other strategic acquisitions during the year to advance\nour software capabilities and enable highly optimized solutions across the stack, support co-packaged optics\nsolutions for next-generation AI systems, and bring deep expertise in high-speed inference and reasoning-based\nAI technologies for large-scale deployments.\nWe believe that AI systems will require not only powerful chips, but also full-stack innovation across compute,\nnetworking, systems architecture and software. AMD is uniquely positioned to deliver across this stack,\ncombining industry-leading CPUs, GPUs and adaptive SoCs with networking, software and system integration\nexpertise. We continue to invest in software capabilities and the open ecosystem through the AMD ROCm™\nplatform, delivering new features for high-performance AI training and inference. In 2025, we introduced key\noptimizations and expanded support for frameworks and libraries, improving performance for generative AI\nworkloads and simplifying the developer experience.\nIn October 2025, we entered into a product purchase agreement with OpenAI OpCo, LLC, (OpenAI) to deploy 6\ngigawatts of AMD GPUs, with the deployment of the first gigawatt of capacity powered by our AMD Instinct\nMI450 series products. This multiyear strategic partnership with OpenAI demonstrates our continued execution\nof hardware, software and full-stack solutions roadmaps.\nOur Business\nBeginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one\nreportable segment to align with how we manage our business. All prior period segment data were\nretrospectively"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 36885,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "of the Notes to the Consolidated Financial Statements in Part IV, Item 15 of this Annual Report on Form\n10-K for further discussion.\nMaterial Cash Requirements and Other Obligations\nFor descriptions of our facility lease guarantees, long-term debt, purchase commitments, and operating lease obligations,\nrefer to Note 10, Note 11, Note 12, and Note 17 of the Notes to the Consolidated Financial Statements in Part IV, Item 15\nof this Annual Report on Form 10-K, respectively.\nWe expect to continue investing in our ecosystem. We are finalizing an investment and partnership agreement with\nOpenAI. There is no assurance that we will enter into an investment and partnership agreement with OpenAI or that a\ntransaction will be completed. Refer to Item 1A. Risk Factors for additional information regarding our investments.\nDuring fiscal year 2026 and fiscal year 2025, we spent $6.1 billion and $3.4 billion on capital expenditures, respectively.\nWe expect to increase capital expenditures in fiscal year 2027 relative to fiscal year 2026 to support the future growth of\nour business.\nUnrecognized tax benefits of $4.0 billion, which includes related interest and penalties of $374 million, were recorded in\nnon-current income tax payable at the end of fiscal year 2026. We are unable to estimate the timing of any potential tax\nliability, interest payments, or penalties in individual years due to uncertainties in the underlying income tax positions and\nthe timing of the effective settlement of such tax positions. We are currently under examination by the Internal Revenue\nService for"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 31007,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-26-323660",
+      "text": "We have a long-term strategic partnership with OpenAI which was originally established in 2019. In October 2025 and April 2026, we extended this partnership and continue to build on our shared vision to advance artificial intelligence responsibly and make its benefits broadly accessible. Microsoft is a major investor in OpenAI and will continue to receive revenue-sharing payments. We hold rights to OpenAI’s intellectual property, including models and infrastructure, for integration into our products.\n34\nPART II\nItem 7\nEconomic Conditions, Challenges, and Risks\nThe markets for software, devices, and cloud-based services are dynamic and highly competitive. Our competitors are developing new software and devices, while also deploying competing cloud-based services for consumers and businesses. The devices and form factors customers prefer evolve rapidly, influencing how users access services in the cloud and, in some cases, the user’s choice of which suite of cloud-based services to use. Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain dynamic. We must continue to evolve and adapt over an extended time in pace with this changing environment.\nThe investments we are making in cloud and AI infrastructure and devices will continue to increase our operating costs and may decrease our operating margins. We continue to identify and evaluate opportunities to expand our datacenter locations and increase our server capacity to meet the evolving needs of our customers, particularly given the growing demand for AI services. Our datacenters depend on the availability of permitted and"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 37811,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 50",
+      "source": "0001193125-26-427876",
+      "text": "statements in the period in which they occurred.\nInvestments that are considered variable interest entities (“VIEs”) are evaluated to determine whether we are the\nprimary beneficiary of the VIE, in which case we would be required to consolidate the entity. We evaluate whether we\nhave (1) the power to direct the activities that most significantly impact the VIE’s economic performance, and (2) the\nobligation to absorb losses or the right to receive benefits from the VIE that could potentially be significant to the\nVIE. We have determined we are not the primary beneficiary of any of our VIE investments. Therefore, our VIE\ninvestments are not consolidated and the majority are accounted for under the equity method of accounting or the\nmeasurement alternative.\nWe have a long-term strategic partnership with OpenAI. In October 2025, we signed a new definitive agreement with\nOpenAI that extends this partnership. We have an investment accounted for under the equity method that represents\nan approximate 25% interest on an as-converted basis. As an equity method investee, OpenAI is a related party as\ndefined in Accounting Standards Codification Topic 850, Related Party Disclosures (“ASC 850”). In accordance with\nASC 850, we are disclosing revenue and accounts receivable balances from transactions with OpenAI. For fiscal year\n2026, we recorded revenue from commercial arrangements with OpenAI, inclusive of revenue-sharing payments, of\n$24.1 billion, and accounts receivable from OpenAI as of June 30, 2026 was $6.0 billion. We have made total funding\ncommitments of $13.0 billion related to our investment,"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 37903,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF",
+      "source": "0001193125-26-436149",
+      "text": "models. Each industry shift is an\nopportunity to conceive new products, new technologies, or new ideas that can further transform the industry and our business. At Microsoft,\nwe push the boundaries of what is possible through a broad range of research and development activities that seek to identify and address\nthe changing demands of customers and users, industry trends, and competitive forces.\nWe have a long-term strategic partnership with OpenAI which was originally established in 2019. In October 2025 and April 2026, we\nextended this partnership and continue to build on our shared vision to advance artificial intelligence responsibly and make its benefits\nbroadly accessible. Microsoft is a major investor in OpenAI and will continue to receive revenue-sharing payments. We hold rights to\nOpenAI’s intellectual property, including models and infrastructure, for integration into our products.\nEconomic Conditions, Challenges, and Risks\nThe markets for software, devices, and cloud-based services are dynamic and highly competitive. Our competitors are developing new\nsoftware and devices, while also deploying competing cloud-based services for consumers and businesses. The devices and form factors\ncustomers prefer evolve rapidly, influencing how users access services in the cloud and, in some cases, the user’s choice of which suite of\ncloud-based services to use. Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and\ngeopolitical factors, which remain dynamic. We must continue to evolve and adapt over an extended time in pace with this changing\nenvironment.\nThe investments we are making in cloud and AI infrastructure"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 34702,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-26-000018",
+      "text": "deep expertise in high-speed inference and reasoning-based AI technologies for large-scale deployments.\n2\nTable of Contents\nWe believe that AI systems will require not only powerful chips, but also full-stack innovation across compute, networking, systems architecture and software. AMD is uniquely positioned to deliver across this stack, combining industry-leading CPUs, GPUs and adaptive SoCs with networking, software and system integration expertise. We continue to invest in software capabilities and the open ecosystem through the AMD ROCm™ platform, delivering new features for high-performance AI training and inference. In 2025, we introduced key optimizations and expanded support for frameworks and libraries, improving performance for generative AI workloads and simplifying the developer experience.\nIn October 2025, we entered into a product purchase agreement with OpenAI OpCo, LLC, (OpenAI) to deploy 6 gigawatts of AMD GPUs, with the deployment of the first gigawatt of capacity powered by our AMD Instinct MI450 series products. This multiyear strategic partnership with OpenAI demonstrates our continued execution of hardware, software and full-stack solutions roadmaps.\nOur Business\nBeginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one reportable segment to align with how we manage our business. All prior period segment data were retrospectively adjusted.\nOur three reportable segments are:\n• the Data Center segment, which primarily includes AI accelerators, CPUs for servers, GPUs, APUs, DPUs, AI NICs, FPGAs and SoC products for data centers;\n• the Client and Gaming segment, which primarily includes CPUs, APUs, chipsets for desktops and notebooks,"
+    }
+  ],
+  "answer": "Microsoft has a long-term strategic partnership with OpenAI that was extended in October 2025 and April 2026, with Microsoft holding a 25% equity interest and recording $24.1 billion in revenue from commercial arrangements with OpenAI for fiscal year 2026. AMD has a product purchase agreement with OpenAI to deploy 6 gigawatts of AMD GPUs, with the first gigawatt deployed in October 2025. 1 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "Microsoft discloses a deal or partnership with OpenAI in their latest 10-K (period 2026-06-30) as a long-term strategic partnership that was extended in October 2025 and April 2026, with Microsoft holding a 25% equity interest and recording $24.1 billion in revenue from commercial arrangements with OpenAI for fiscal year 2026. AMD discloses a product purchase agreement with OpenAI in their latest 10-K (period 2025-12-27) to deploy 6 gigawatts of AMD GPUs, with the first gigawatt deployed in October 2025. NVDA does not disclose a deal or partnership with OpenAI in their latest 10-K (period 2026-01-25) as they are finalizing an investment and partnership agreement but have no assurance of completion.",
+  "facts": [],
+  "inferences": [
+    {
+      "text": "Microsoft has a long-term strategic partnership with OpenAI that was extended in October 2025 and April 2026, with Microsoft holding a 25% equity interest and recording $24.1 billion in revenue from commercial arrangements with OpenAI for fiscal year 2026.",
+      "type": "inference",
+      "evidence": [
+        "E1",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "sources": [
+        "MSFT annual report PDF, period 2026-06-30, ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA, 0001193125-26-436149",
+        "MSFT 10-K, period 2026-06-30, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0001193125-26-323660",
+        "MSFT annual report PDF, period 2026-06-30, page 50, 0001193125-26-427876",
+        "MSFT annual report PDF, period 2026-06-30, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF, 0001193125-26-436149"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.013,
+      "contradiction": 0.003,
+      "contradiction_scored": [
+        "We have an investment accounted for under the equity method that represents an approximate 25% interest on an as-",
+        "sharing payments, of $24.1 billion, and accounts receivable from OpenAI as of June 30, 2026 was $6.0 billion."
+      ]
+    },
+    {
+      "text": "AMD has a product purchase agreement with OpenAI to deploy 6 gigawatts of AMD GPUs, with the first gigawatt deployed in October 2025.",
+      "type": "inference",
+      "evidence": [
+        "E3",
+        "E8"
+      ],
+      "sources": [
+        "AMD annual report PDF, period 2025-12-27, ITEM 1. BUSINESS, 0001193125-26-129106",
+        "AMD 10-K, period 2025-12-27, ITEM 1. BUSINESS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 0.99"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.99,
+      "contradiction": 0.013,
+      "contradiction_scored": [
+        "AMD is uniquely positioned to deliver across this stack,",
+        "We continue to invest in software capabilities and the open ecosystem through the AMD ROCm™",
+        "gigawatts of AMD GPUs, with the deployment of the first gigawatt of capacity powered by our AMD Instinct",
+        "AMD is uniquely positioned to deliver across this stack, combining industry-leading CPUs, GPUs and adaptive SoCs with networking, software and system integration expertise.",
+        "We continue to invest in software capabilities and the open ecosystem through the AMD ROCm™ platform, delivering new features for high-performance AI training and inference.",
+        "In October 2025, we entered into a product purchase agreement with OpenAI OpCo, LLC, (OpenAI) to deploy 6 gigawatts of AMD GPUs, with the deployment of the first gigawatt of capacity powered by our AMD Instinct MI450 series products."
+      ]
+    }
+  ],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "The type of deal or partnership for each company (e.g., equity investment, revenue-sharing, product agreement)"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3327,
+    "output": 463,
+    "output_per_s": 83.8
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "1 claim(s) not supported"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "NVDA is finalizing an investment and partnership agreement with OpenAI but has no assurance of completion.",
+      "type": "inference",
+      "evidence": [
+        "E4"
+      ],
+      "sources": [
+        "NVDA annual report PDF, period 2026-01-25, Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations, NVDA_FY2026_annual_report.pdf"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.37 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.372,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.021,
+    "generation_s": 8.758,
+    "verifier_s": 0.182,
+    "retry_s": 0.0,
+    "contradiction_s": 0.019,
+    "total_s": 8.981
+  }
+}

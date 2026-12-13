@@ -1,0 +1,238 @@
+{
+  "query_id": "q44",
+  "question": "Compared with all of 2025, where did AMD's Embedded sales stand after nine months of 2026?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 4,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 35356,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "year period. Embedded net revenue of $3.0 billion for the nine months ended September 26, 2026 increased by 18%, compared to net revenue of $2.5 billion for the prior year period. Net revenue increased in both periods as demand strengthened across end markets.\nEmbedded operating income was $453 million for the three months ended September 26, 2026, compared to operating income of $283 million for the prior year period. Embedded operating income was $1.2 billion for the nine months ended September 26, 2026, compared to operating income of $886 million for the prior year period. The increase in operating income in both periods was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\nAll Other\nAll Other operating loss of $1.1 billion for the three months ended September 26, 2026 increased by 13% compared to All Other operating loss of $954 million for the prior year period. All Other operating loss of $3.2 billion for the nine months ended September 26, 2026 increased by 9%, compared to All Other operating loss of $2.9 billion for the prior year period. The increase in both periods was primarily due to higher stock-based compensation expense as a result of higher headcount, partially offset by a lower amortization of acquisition-related intangibles.\nInternational Sales\nInternational sales, based on billing location of customers who purchased directly from us, were 57% and 64% of net revenue for the three months ended September 26, 2026 and September 27, 2025, respectively, and 66%"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 35346,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n25\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 26, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 35347,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450 Series GPUs, and an increase in Embedded segment revenue as demand strengthened across end markets, partially offset by a decrease in our Client and Gaming segment revenue primarily due to lower demand for semi-custom products.\nGross margin for the three months ended September 26, 2026 was 54% compared to gross margin of 52% for the prior year period, a 2 percentage point increase primarily driven by a favorable product mix, including higher Data Center segment revenue.\nOperating income for the three months ended September 26, 2026 was $2.8 billion compared to operating income of $1.3 billion for the prior year period. The increase in operating income was due to higher gross profit, partially offset by higher operating expenses. Net income for the three months ended September 26, 2026 was $2.4 billion compared to net income of $1.2 billion for the prior year period. The increase in net income was primarily driven by higher operating income.\nAs of September 26, 2026, our cash, cash equivalents and short-term investments were $15.8 billion compared to $10.6 billion as of December 27, 2025. During the nine months ended September 26, 2026, we generated $6.5 billion of cash from operating activities and we returned $221"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 38020,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K/A",
+      "period": "2025-12-27",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-26-000021",
+      "text": "15% increase in unit shipments of processors and a 31% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon™ gaming GPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in 2024. Net revenue decreased as certain end market demand remained mixed.\nEmbedded operating income was $1.2 billion in 2025, compared to operating income of $1.4 billion in 2024. The decrease in operating income was primarily driven by lower revenue.\nAll Other\nAll Other operating loss of $4.0 billion in 2025 primarily consisted of $2.3 billion of amortization of acquisition-related intangibles and $1.6 billion of stock-based compensation expense. All Other operating loss of $4.2 billion in 2024 primarily consisted of $2.4 billion of amortization of acquisition-related intangibles and $1.4 billion of stock-based compensation expense.\nInternational Sales\nInternational sales as a percentage of net revenue were 67% in 2025 and 66% in 2024. We expect that international sales will continue to be a significant portion of total sales"
+    }
+  ],
+  "answer": "AMD's Embedded net revenue for the nine months ended September 26, 2026 was $3.0 billion. Embedded net revenue for the prior year period (2025) was $2.5 billion. Embedded net revenue for 2025 was $3.5 billion. Embedded net revenue for 2024 was $3.6 billion. Embedded net revenue for the nine months ended September 26, 2026 was 18% higher than the prior year period. Embedded net revenue for 2025 was 3% lower than 2024.",
+  "draft_answer": "AMD's Embedded sales for the nine months ended September 26, 2026 were $3.0 billion, which is 18% higher than the prior year period of $2.5 billion. This represents a comparison to all of 2025, where Embedded net revenue was $3.5 billion in 2025 (a 3% decrease from 2024).",
+  "facts": [
+    {
+      "text": "AMD's Embedded net revenue for the nine months ended September 26, 2026 was $3.0 billion",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-09-26, PART I. FINANCIAL INFORMATION, 0000002488-26-000191"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.026,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Embedded net revenue of $3.0 billion for the nine months ended September 26, 2026 increased by 18%, compared to net revenue of $2.5 billion for the prior year period."
+      ]
+    },
+    {
+      "text": "Embedded net revenue for the prior year period (2025) was $2.5 billion",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-09-26, PART I. FINANCIAL INFORMATION, 0000002488-26-000191"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.854,
+      "contradiction": 0.025,
+      "contradiction_scored": [
+        "Embedded net revenue of $3.0 billion for the nine months ended September 26, 2026 increased by 18%, compared to net revenue of $2.5 billion for the prior year period."
+      ]
+    },
+    {
+      "text": "Embedded net revenue for 2025 was $3.5 billion",
+      "type": "fact",
+      "evidence": [
+        "E4"
+      ],
+      "sources": [
+        "AMD 10-K/A, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000021"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.988,
+      "contradiction": 0.004,
+      "contradiction_scored": [
+        "Embedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in 2024."
+      ]
+    },
+    {
+      "text": "Embedded net revenue for 2024 was $3.6 billion",
+      "type": "fact",
+      "evidence": [
+        "E4"
+      ],
+      "sources": [
+        "AMD 10-K/A, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000021"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.962,
+      "contradiction": 0.007,
+      "contradiction_scored": [
+        "Embedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in 2024."
+      ]
+    }
+  ],
+  "inferences": [
+    {
+      "text": "Embedded net revenue for the nine months ended September 26, 2026 was 18% higher than the prior year period",
+      "type": "inference",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-09-26, PART I. FINANCIAL INFORMATION, 0000002488-26-000191"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.996,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Embedded net revenue of $3.0 billion for the nine months ended September 26, 2026 increased by 18%, compared to net revenue of $2.5 billion for the prior year period."
+      ]
+    },
+    {
+      "text": "Embedded net revenue for 2025 was 3% lower than 2024",
+      "type": "inference",
+      "evidence": [
+        "E4"
+      ],
+      "sources": [
+        "AMD 10-K/A, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000021"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.997,
+      "contradiction": 0.0,
+      "contradiction_scored": [
+        "Embedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in 2024."
+      ]
+    }
+  ],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "stock-based compensation",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "The increase in both periods was primarily due to higher stock-based compensation expense as a result of higher headcount, partially offset by a lower amortization of acquisition-related intangibles.",
+        "source": "AMD 10-Q, period 2026-09-26, PART I. FINANCIAL INFORMATION, 0000002488-26-000191"
+      },
+      "b": {
+        "eid": "E4",
+        "text": "All Other operating loss of $4.0 billion in 2025 primarily consisted of $2.3 billion of amortization of acquisition-related intangibles and $1.6 billion of stock-based compensation expense.",
+        "source": "AMD 10-K/A, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000021"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [
+    "The question asks for where AMD's Embedded sales stood after nine months of 2026 compared with all of 2025. The evidence provides Embedded net revenue for the nine months ended September 26, 2026 ($3.0 billion) and Embedded net revenue for 2025 ($3.5 billion), but does not provide the exact Embedded net revenue for the full year 2025 or the full year 2026. The evidence also does not specify the exact period for 'all of 2025' (e.g., whether it's the full calendar year or a fiscal year).",
+    "The evidence does not provide the exact Embedded net revenue for the full year 2026, which would be needed to compare with all of 2025."
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 1990,
+    "output": 576,
+    "output_per_s": 88.0
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.021,
+    "generation_s": 9.237,
+    "verifier_s": 0.134,
+    "retry_s": 0.0,
+    "contradiction_s": 0.002,
+    "total_s": 9.393
+  }
+}

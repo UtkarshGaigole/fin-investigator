@@ -1,0 +1,266 @@
+{
+  "query_id": "q30",
+  "question": "what does intel say its repeated rounds of job cuts can do to the company",
+  "model": "qwen3:1.7b",
+  "config": {
+    "model": "qwen3:1.7b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37048,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 21",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "not include Intel contract employees, interns or employees who\nseparated from Intel due to divestiture, retirement, voluntary separation packages, death, job elimination or redeployment, or Mobileye and other non-\nintegrated subsidiaries employees.\nOur Business Intel 15\nCompensation and Benefits\nWe structure pay, benefits and services to meet the varying needs of our employees, helping support employee financial well-being with\ncompetitive compensation, investment opportunities and financial resources. Our total rewards package includes market-competitive pay,\nbroad-based stock grants and bonuses, an employee stock purchase plan, healthcare and retirement benefits, paid time off and family\nleave, parent reintegration, family expansion assistance, flexible work schedules, sabbaticals and on-site services. We believe that our\nholistic approach toward compensation, career development and creating an inclusive culture enables us to cultivate a workplace that\nhelps employees develop and progress in their careers at all levels.\nHealth, Safety and Wellness\nWe are committed to providing a safe and injury-free workplace. We regularly invest in programs designed to improve physical, mental\nand social well-being. We provide access to a variety of innovative, flexible and convenient health and wellness programs, including on-\nsite health centers, and we aim to increase awareness of and support for mental and behavioral health. We offer various ergonomic\nprogramming, include return-to-office ergo to support wellness in the office. Employees are encouraged to join employee resource groups\nfor community and connection, use the employee assistance program for matters impacting personal and professional life, or the modern\nhealth program for mental well-being. We intend to continue our"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 37047,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 21",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "offer\nmentoring in our technical community and promote engagement and health and wellness resources with all our people. Through our\nperiodic employee experience survey, pulse surveys and a manager pulse tool, employees can voice their perceptions of the company,\ntheir managers, their work experiences and their learning and development opportunities. Our employees' voices are important to enable\nour culture of continuous improvement, and as a result, we link a portion of our executive and employee performance bonus to metrics\nfocused on activating and empowering our talent through improved morale, engagement and retention. Our business depends on how we\nengage, manage and reward our people. Our performance management system is designed to support our culture and to increase our\nfocus on disciplined execution.\nInclusion is a core element of our values and instrumental to driving innovation and positioning us for growth. We aim to create a\nworkplace where individuals from all backgrounds are not only respected and valued but also challenged, acknowledged, rewarded and\nempowered to reach their highest potential.\n1 Employee headcount includes our core Intel workforce as wel as employees at Mobileye and other subsidiaries.\n22 Undesired turnover includes al regular Intel employees who voluntarily left Intel, but does not include Intel contract employees, interns or employees who\nseparated from Intel due to divestiture, retirement, voluntary separation packages, death, job elimination or redeployment, or Mobileye and other non-\nintegrated subsidiaries employees.\nOur Business Intel 15\nCompensation and Benefits\nWe structure pay, benefits and services to meet the varying needs"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33696,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "workforce, which was comprised of 108,900 people as of December 28, 2024, by creating practices, programs, and benefits that support the evolving world of work and our employees' needs.\nOur values—customer first, fearless innovation, results driven, one Intel, inclusion, quality, and integrity—inspire us and are key to delivering on our purpose. All employees are responsible for upholding these values, the Intel Code of Conduct, and Intel's Global Human Rights Principles, which form the foundation of our policies and practices and ethical business culture.\nTalent Management\nWe continue to see significant competition for talent throughout the semiconductor industry. Our hiring was limited in 2024, in line with macroeconomic forecasts, financial performance, and cost-reduction measures, and we took headcount actions in connection with our 2024 Restructuring Plan that are expected to result in an approximate 15% decrease in our core Intel workforce by early 2025. However, the investments we are making to accelerate our process technology require continued and focused efforts to attract and retain talent—especially technical talent. Our undesired turnover rate1 was 5.9% in 2024 and 5.6% in 2023.\nWe invest resources to develop the talent needed to remain at the forefront of innovation and make Intel an employer of choice. We offer training programs and provide rotational assignment opportunities and have updated our job architecture to help employees create custom learning curricula for building skills and owning their careers. To further support the growth and development of our people, we offer mentoring in our technical community, drive engagement through employee"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 37133,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 46",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "and purchase commitments in those arrangements,\npotentially requiring substantial additional payments to our SCIP partners.\n▪ Loss of Talent. Historicaly, as one of the only companies in the world, and the only company in the U.S., pursuing the design,\ndevelopment and manufacturing of next generation leading-edge nodes, we have benefitted from being in a unique position as\nan employer to hire and retain scientists, engineers, and other technical talent interested in being on the cutting edge of\nsemiconductor innovation. If we were to pause or discontinue leading-edge node design, development and manufacturing, or any\nperception that we may do so in the future, may materially adversely impact our ability to hire and retain key talent across our\nfoundry organization and the company more broadly, and we risk substantial loss of historical, technical and other expertise.\n▪ Limited External Foundry Potential. We have been unsuccessful to date in attracting significant customers to our external foundry\nbusiness. If we were to pause or discontinue our pursuit of Intel 14A and successor nodes, it is highly uncertain whether we\nwould be able to develop this business. Among other things, our existing nodes (Intel 7, Intel 4 and Intel 3) were designed for\nIntel products, and if potential customers for our upcoming Intel 18A-P node believe we are no longer committed to continued\ndevelopment of next generation leading-edge nodes (Intel 14A and beyond), they may be inclined to remain with their current\nfoundry partners and unwilling to make the significant investments of time and"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 33698,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "inclusion survey, employees can voice their experiences at Intel and provide feedback on how we can continue to improve. To drive accountability, we linked a portion of our executive and employee compensation to diversity and inclusion metrics in 2024.\nIn 2024, women represented 27.9% of our global employees, 18.3% of our senior leadership positions2, and 25.3% of our technical positions. Underrepresented minorities3, including Black/African American employees, Hispanic, and Native American employees, represented 17.8% of our US employees and 8.7% of our US senior leadership positions.\n1 Undesired turnover includes all regular Intel employees who voluntarily left Intel, but does not include Intel contract employees, interns, or employees who separated from Intel due to divestiture, retirement, voluntary separation packages, death, job elimination, or redeployment, or Mobileye and other non-integrated subsidiaries employees.\n2 Senior leadership is defined as salary grades 10+ or equivalent grades. Population includes all regular Intel employees but does not include Mobileye and other non-integrated subsidiaries employees.\n3 Underrepresented minority population includes all regular Intel employees but does not include Mobileye and other non-integrated subsidiaries employees.\nOur Capital | 10\nCompensation and Benefits\nWe structure pay, benefits, and services to meet the varying needs of our employees, helping support employee financial well-being with competitive compensation, investment opportunities, and financial resources. Our total rewards package includes market-competitive pay, broad-based stock grants and bonuses, an employee stock purchase plan, healthcare and retirement benefits, paid time off and family leave, parent reintegration, family expansion assistance, flexible work schedules, sabbaticals, and on-site services."
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 33697,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "We offer training programs and provide rotational assignment opportunities and have updated our job architecture to help employees create custom learning curricula for building skills and owning their careers. To further support the growth and development of our people, we offer mentoring in our technical community, drive engagement through employee resource groups, and promote health and wellness resources to all our people. Through our annual employee experience survey, employee inclusion survey, and manager development feedback survey, employees can voice their perceptions of the company, their managers, their work experiences, and their learning and development opportunities. Our employees' voices are important to enable our culture of continuous improvement, and as a result, we link a portion of our executive and employee performance bonus to year-over-year improvements of our employee experience survey results. Our performance management system is designed to support our cultural evolution and to increase our focus on disciplined execution.\nInclusion\nInclusion is a core element of Intel's values and instrumental to driving innovation and positioning us for growth. Over the past decade, we have taken actions to integrate diversity and inclusion expectations into our culture, performance and management systems, leadership expectations, and annual bonus metrics. Through our annual employee inclusion survey, employees can voice their experiences at Intel and provide feedback on how we can continue to improve. To drive accountability, we linked a portion of our executive and employee compensation to diversity and inclusion metrics in 2024.\nIn 2024, women represented 27.9% of our global employees, 18.3% of"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 33318,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "depends on how we engage, manage and reward our people. Our performance management system is designed to support our culture and to increase our focus on disciplined execution.\nInclusion is a core element of our values and instrumental to driving innovation and positioning us for growth. We aim to create a workplace where individuals from all backgrounds are not only respected and valued but also challenged, acknowledged, rewarded and empowered to reach their highest potential.\n1 Employee headcount includes our core Intel workforce as well as employees at Mobileye and other subsidiaries.\n2 Undesired turnover includes all regular Intel employees who voluntarily left Intel, but does not include Intel contract employees, interns or employees who separated from Intel due to divestiture, retirement, voluntary separation packages, death, job elimination or redeployment, or Mobileye and other non-integrated subsidiaries employees.\nOur Business | 15\nTable of Contents\nCompensation and Benefits\nWe structure pay, benefits and services to meet the varying needs of our employees, helping support employee financial well-being with competitive compensation, investment opportunities and financial resources. Our total rewards package includes market-competitive pay, broad-based stock grants and bonuses, an employee stock purchase plan, healthcare and retirement benefits, paid time off and family leave, parent reintegration, family expansion assistance, flexible work schedules, sabbaticals and on-site services. We believe that our holistic approach toward compensation, career development and creating an inclusive culture enables us to cultivate a workplace that helps employees develop and progress in their careers at all levels.\nHealth, Safety and Wellness"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 34661,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-01-22",
+      "location": "section not recorded",
+      "source": "0000050863-26-000009",
+      "text": "the appointments of Cindy Stoddard as senior vice president and chief information officer, Robin Colwell as senior vice president of government affairs, and Annie Shea Weckesser as senior vice president and chief marketing and communications officer. The company also announced that Craig H. Barratt, Ph.D., was appointed as an independent member of its board of directors.\n▪ The sale of $5.0 billion of Intel common stock to NVIDIA was completed, further strengthening the company's balance sheet and strategic flexibility.\nBusiness Outlook\nIntel's guidance for the first quarter of 2026 includes both GAAP and non-GAAP estimates as follows:\nQ1 2026 | GAAP | Non-GAAP\nRevenue | $11.7-12.7 billion\nGross margin | 32.3% | 34.5%\nTax Rate | (79)% | 11%\nEarnings (Loss) Per Share Attributable to Intel—Diluted | $(0.21) | $0.00\nReconciliations between GAAP and non-GAAP financial measures are included below. Actual results may differ materially from Intel’s business outlook as a result of, among other things, the factors described under “Forward-Looking Statements” below. The gross margin and EPS outlooks are based on the midpoint of the revenue range.\nEarnings Webcast\nIntel will hold a public webcast at 2 p.m. PT today to discuss the results for its fourth quarter and full year 2025. The live public webcast can be accessed on Intel's Investor Relations website at www.intc.com. The corresponding earnings presentation and webcast replay will also be available on the site.\nIntel/Page 4\nForward-Looking Statements\nThis release contains forward-looking statements that involve a number of risks and uncertainties. Words such"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 34007,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "(aka SARS-CoV-2), which was declared a global pandemic by the World Health Organization\nCPU | Processor or central processing unit\nCSP | Cloud service provider\nCXL | Compute Express Link, an open standard for high-speed CPU-to-device and CPU-to-memory connections\nDCAI | Data Center and Artificial Intelligence operating segment\nEC | European Commission\nEEO-1 | EEO-1 Component 1 report, a mandatory annual data collection that requires employers meeting certain criteria to submit demographic workforce data, including data by race/ethnicity, sex, and job categories.\nESG | Environmental, social, and governance\nEUV | Extreme ultraviolet lithography\nExchange Act | Securities Exchange Act of 1934\n2023 Form 10-K | Annual Report on Form 10-K for the year ended December 30, 2023\nFPGA | Field-programmable gate array\nGenAI | Generative AI, deep-learning models that can generate high-quality text, images, and other content based on the data they were trained on\nGPU | Graphics processing unit\nGRI | Global Reporting Initiative\nHigh-NA EUV | High Numerical Aperture Extreme Ultraviolet\nHPC | High-performance computing\nIntel | Intel Corporation\nIMS | IMS Nanofabrication GmbH, a business within Intel Foundry that develops and produces electron-beam systems for the semiconductor industry\nInternet of Things | Internet of Things market in which we sell our NEX and Mobileye products\nIP | Intellectual property\nIPO | Initial public offering\nSupplemental Details | 100\nTable of Contents\nIPU | Infrastructure processing unit, a programmable networking device designed to enable cloud and communication service providers to reduce overhead and free up performance for CPUs"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 33668,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "a result of new information, new developments, or otherwise, except to the extent that disclosure may be required by law.\nNote Regarding Third-Party Information\nThis Form 10-K includes market data and certain other statistical information and estimates that are based on reports and other publications from industry analysts, market research firms, and other independent sources, as well as management's own good faith estimates and analyses. Intel believes these third-party reports to be reputable, but has not independently verified the underlying data sources, methodologies, or assumptions. The reports and other publications referenced are generally available to the public and were not commissioned by Intel. Information that is based on estimates, forecasts, projections, market research, or similar methodologies is inherently subject to uncertainties, and actual events or circumstances may differ materially from events and circumstances reflected in this information.\nIntel, Arc, Intel Atom, Intel Core, Intel Evo, FlexRAN, Gaudi, the Intel logo, Intel Optane, MAX, Movidius, OpenVINO, the OpenVINO logo, Thunderbolt and the Thunderbolt logo, Intel vPro, and Xeon are trademarks of Intel Corporation or its subsidiaries.\n* Other names and brands may be claimed as the property of others.\nAvailability of Company Information\nWe use our Investor Relations website, www.intc.com, as a routine channel for distribution of important, and often material, information about us, including our quarterly and annual earnings results and presentations; press releases; announcements; information about upcoming webcasts, analyst presentations, and investor days; archives of these events; financial information; corporate governance practices; and corporate responsibility information. We also post"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 34604,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "8-K",
+      "period": "2026-07-23",
+      "location": "section not recorded",
+      "source": "0000050863-26-000155",
+      "text": "Intel’s global legal, ethics, compliance, people, and culture organization. These appointments further align Intel’s product, technology, manufacturing, and culture organizations with the company’s innovation and execution priorities.\n▪ Intel and Google Cloud expanded their multi-year strategic collaboration to scale AI capabilities across Intel’s workforce and strengthen existing workflows as part of Intel’s AI-powered transformation.\nBusiness Outlook\nIntel's guidance for the third quarter of 2026 includes both GAAP and non-GAAP estimates as follows:\nQ3 2026 | GAAP | Non-GAAP\nRevenue | $15.8-16.8 billion\nGross margin | 41.0% | 42.0%\nTax Rate | 1% | 11%\nEarnings (Loss) Per Share Attributable to Intel—Diluted | $0.31 | $0.38\nReconciliations between GAAP and non-GAAP financial measures are included below. Actual results may differ materially from Intel’s business outlook as a result of, among other things, the factors described under “Forward-Looking Statements” below. The gross margin and EPS outlooks are based on the midpoint of the revenue range.\nEarnings Webcast\nIntel will hold a public webcast at 2 p.m. PT today to discuss the results for its second quarter. The live public webcast can be accessed on Intel's Investor Relations website at www.intc.com. The corresponding earnings presentation and webcast replay will also be available on the site.\nForward-Looking Statements\nThis release contains forward-looking statements that involve a number of risks and uncertainties. Words such as \"accelerate\", \"achieve\", \"aim\", \"ambitions\", \"anticipate\", \"believe\", \"committed\", \"continue\", \"could\", \"designed\", \"estimate\", \"expect\", \"forecast\", \"future\", \"goals\", \"grow\", \"guidance\", \"intend\", \"likely\", \"may\", \"might\", \"milestones\", \"next-generation\", \"objective\", \"on track\", \"opportunity\", \"outlook\", \"pending\", \"plan\","
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 34009,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "us to adjust quickly to opportunities in the market, while managing our margin structure and capital spending. The elements of Smart Capital include capacity investments, government incentives, customer commitments, continued use of external foundries.\nSoC | System on a chip, which integrates most of the components of a computer or other electronic system into a single silicon chip. We offer a range of SoC products in CCG, DCAI, and NEX. Our DCAI and NEX businesses offer SoCs across many market segments for a variety of applications, including products targeted for 5G base stations and network infrastructure\nSOFR | Secured Overnight Financing Rate, a benchmark interest rate for US-dollar-denominated derivatives and loans, replacing LIBOR\nSystems foundry | A service provider that offers end-to-end semiconductor manufacturing and design solutions\nTAM | Total addressable market\nTax Reform | US Tax Cuts and Jobs Act\nTCFD | Task Force on Climate-Related Financial Disclosures\nTSR | Total stockholder return\nUS GAAP | US Generally Accepted Accounting Principles\nUS Pension Plan | US Intel Minimum Pension Plan\nUS Retiree Medical Plan | US Postretirement Medical Benefits Plan\nVIE | Variable interest entity\nvRAN | Virtualized radio access network\nxPU | Processors that are designed for one of four major computing architectures: CPU, GPU, AI accelerator, and FPGA\nSupplemental Details | 101\nTable of Contents\nControls and Procedures\nInherent Limitations on Effectiveness of Controls\nOur management, including our principal executive officers and principal financial officer, does not expect that our disclosure controls and procedures or our internal"
+    }
+  ],
+  "answer": "Intel's undesired turnover rate was 5.9% in 2024. 2 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "Intel's repeated rounds of job cuts are intended to reduce costs, improve efficiency, and realign the company with its strategic goals. The evidence shows that Intel is focused on restructuring its workforce, particularly in the semiconductor industry, and is investing in process technology to maintain competitiveness. However, these cuts may impact employee retention and morale, as indicated by the 5.9% undesired turnover rate in 2024 and the emphasis on talent management and employee development.",
+  "facts": [
+    {
+      "text": "Intel's undesired turnover rate was 5.9% in 2024.",
+      "type": "fact",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.003,
+      "contradiction": 0.026,
+      "contradiction_scored": [
+        "Our undesired turnover rate1 was 5.9% in 2024 and 5.6% in 2023."
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "The specific impact of job cuts on employee morale and retention",
+    "Details on how job cuts are implemented across different departments",
+    "Any specific numbers or timelines for the job cuts"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4859,
+    "output": 284,
+    "output_per_s": 143.7
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "retry: 4 new evidence item(s) added; coverage gap closed",
+    "2 claim(s) not supported"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "Intel is investing in process technology to maintain competitiveness.",
+      "type": "inference",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.01 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.011,
+      "contradiction": 0.088,
+      "contradiction_scored": [
+        "Our values—customer first, fearless innovation, results driven, one Intel, inclusion, quality, and integrity—inspire us and are key to delivering on our purpose.",
+        "All employees are responsible for upholding these values, the Intel Code of Conduct, and Intel's Global Human Rights Principles, which form the foundation of our policies and practices and ethical business culture.",
+        "Our hiring was limited in 2024, in line with macroeconomic forecasts, financial performance, and cost-reduction measures, and we took headcount actions in connection with our 2024 Restructuring Plan that are expected to result in an approximate 15% decrease in our core Intel workforce by early 2025.",
+        "We invest resources to develop the talent needed to remain at the forefront of innovation and make Intel an employer of choice."
+      ]
+    }
+  ],
+  "rejected_claims": [
+    {
+      "text": "Intel's repeated rounds of job cuts are intended to reduce costs and improve efficiency.",
+      "type": "fact",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "NLI contradiction 1.00"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.996,
+      "contradiction_scored": [
+        "Our values—customer first, fearless innovation, results driven, one Intel, inclusion, quality, and integrity—inspire us and are key to delivering on our purpose.",
+        "All employees are responsible for upholding these values, the Intel Code of Conduct, and Intel's Global Human Rights Principles, which form the foundation of our policies and practices and ethical business culture.",
+        "Our hiring was limited in 2024, in line with macroeconomic forecasts, financial performance, and cost-reduction measures, and we took headcount actions in connection with our 2024 Restructuring Plan that are expected to result in an approximate 15% decrease in our core Intel workforce by early 2025.",
+        "We invest resources to develop the talent needed to remain at the forefront of innovation and make Intel an employer of choice."
+      ]
+    }
+  ],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.019,
+    "generation_s": 4.337,
+    "verifier_s": 0.208,
+    "retry_s": 4.273,
+    "contradiction_s": 0.018,
+    "total_s": 8.855
+  }
+}

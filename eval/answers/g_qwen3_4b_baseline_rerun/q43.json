@@ -1,0 +1,308 @@
+{
+  "query_id": "q43",
+  "question": "Are Intel's restructuring and other charges for January to September 2026 bigger than its whole-year 2025 figure?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 33484,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "28, 2024 | Dec 30, 2023\nCash and cash equivalents, beginning of period | $8,249 | $7,079 | $11,144\nCash flows provided by (used for) operating activities:\nNet income (loss) | 26 | ( 19,233 ) | 1,675\nAdjustments to reconcile net income (loss) to net cash provided by operating activities:\nDepreciation | 10,757 | 9,951 | 7,847\nShare-based compensation | 2,434 | 3,410 | 3,229\nRestructuring and other charges | 476 | 3,491 | ( 424 )\nAmortization of intangibles | 949 | 1,428 | 1,755\n(Gains) losses on equity investments, net | ( 514 ) | ( 246 ) | ( 42 )\nMark-to-market (gains) losses on Escrowed Shares | 1,796 | — | —\n(Gains) losses on divestitures | ( 5,323 ) | — | —\nDeferred taxes | 328 | 6,132 | ( 2,033 )\nImpairments and net (gain) loss on retirement of property, plant and equipment | 515 | 2,252 | 33\nChanges in assets and liabilities:\nAccounts receivable | ( 449 ) | ( 75 ) | 731\nInventories | ( 138 ) | ( 1,105 ) | 2,097\nAccounts payable | 297 | 634 | ( 801 )\nAccrued compensation and benefits | 788 | ( 218 ) | ( 614 )\nIncome taxes | ( 995 ) | ( 356 ) | ( 1,498 )\nOther assets and liabilities | ( 1,250 ) | 2,223 | ( 484 )\nTotal adjustments | 9,671 | 27,521 | 9,796\nNet cash provided by (used"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 34041,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "stockholders’ equity\nCurrent liabilities:\nAccounts payable | $8,831 | $9,882\nAccrued compensation and benefits | 3,905 | 3,990\nShort-term debt | 3,817 | 2,499\nOther accrued liabilities | 20,843 | 15,204\nTotal current liabilities | 37,396 | 31,575\nDebt | 46,317 | 44,086\nOther long-term liabilities | 13,305 | 9,408\nCommitments and Contingencies (Note 14)\nStockholders’ equity:\nCommon stock and capital in excess of par value , 5,310 issued and outstanding ( 4,994 issued and outstanding as of December 27, 2025) | 78,177 | 65,185\nAccumulated other comprehensive income (loss) | ( 232 ) | 113\nRetained earnings | 36,969 | 48,983\nTotal Intel stockholders' equity | 114,914 | 114,281\nNon-controlling interests | 16,642 | 12,079\nTotal stockholders' equity | 131,556 | 126,360\nTotal liabilities and stockholders’ equity | $228,574 | $211,429\nSee accompanying notes.\nFinancial Statements | Consolidated Condensed Balance Sheets | 5\nTable of Contents\nConsolidated Condensed Statements of Cash Flows\nNine Months Ended\n(In Millions; Unaudited) | Sep 26, 2026 | Sep 27, 2025\nCash, cash equivalents, and restricted cash, beginning of period | $14,712 | $8,249\nCash flows provided by (used for) operating activities:\nNet income (loss) | ( 11,609 ) | 359\nAdjustments to reconcile net income (loss) to net cash provided by operating activities:\nDepreciation | 8,933 | 7,971\nShare-based compensation | 1,894 | 1,896\nRestructuring and other charges | 3,969 | 372\nAmortization of intangibles | 659 | 708\n(Gains) losses on equity investments, net | ( 219 ) | ( 611 )"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 34042,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "net income (loss) to net cash provided by operating activities:\nDepreciation | 8,933 | 7,971\nShare-based compensation | 1,894 | 1,896\nRestructuring and other charges | 3,969 | 372\nAmortization of intangibles | 659 | 708\n(Gains) losses on equity investments, net | ( 219 ) | ( 611 )\nMark-to-market (gains) losses on Escrowed Shares | 12,614 | 1,687\n(Gains) losses on divestitures | 18 | ( 5,355 )\nDeferred taxes | 56 | 123\nImpairments and net (gain) loss on retirement of property, plant, and equipment | 140 | 465\nChanges in assets and liabilities:\nAccounts receivable | ( 281 ) | 162\nInventories | ( 1,450 ) | ( 9 )\nAccounts payable | 821 | ( 281 )\nAccrued compensation and benefits | ( 207 ) | 541\nIncome taxes | ( 405 ) | ( 1,196 )\nOther assets and liabilities | ( 1,749 ) | ( 1,423 )\nTotal adjustments | 24,793 | 5,050\nNet cash provided by (used for) operating activities | 13,184 | 5,409\nCash flows provided by (used for) investing activities:\nAdditions to property, plant, and equipment | ( 10,216 ) | ( 11,158 )\nProceeds from capital-related government incentives | 215 | 1,018\nAcquisitions, net of cash acquired | ( 596 ) | —\nPurchases of short-term investments | ( 32,151 ) | ( 16,401 )\nMaturities of short-term investments | 10,767 | 8,236\nSales of short-term investments | 11,911 | 2,728\nSales of equity investments | 401 | 642"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 34519,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "section not recorded",
+      "source": "0000050863-25-000179",
+      "text": "while reallocating resources toward our core client and server businesses by reducing investment in lower-priority programs and initiatives. We expect these headcount reduction initiatives will reduce our core Intel workforce by approximately 15% by the end of fiscal 2025, as compared to our Q2 2025 ending employee headcount. In YTD 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from our initiating and deploying the 2025 Restructuring Plan and including some remaining charges as we substantially completed the 2024 Restructuring Plan. Charges in YTD 2025 were primarily composed of cash-based employee severance and related employee exit charges of $1.8 billion and non-cash asset impairment charges of $416 million resulting from the exit of certain non-core lines of business and the consolidation and exit of certain real estate properties.\nOur YTD 2025 results of operations were also affected by accelerated depreciation and impairment charges recognized for certain manufacturing assets that were determined to have no remaining operational use. This determination was based on an evaluation of our current process technology node capacities relative to projected market demand for our products and services. These non-cash charges of $797 million, net of certain items, were recorded to cost of sales in Q2 2025, impacting the results for our Intel Foundry segment.\n2024\nThe quarter-over-quarter and year-over-year comparisons in this discussion and analysis are, in many instances, materially impacted by the restructuring actions and other charges that occurred in Q3 2024. In Q3 2024, we announced, initiated and deployed our 2024"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 34074,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "2026 | Sep 27, 2025\nEmployee severance and benefit arrangements | $55 | $146 | $290 | $1,754\nLitigation charges and other | 22 | 33 | 60 | 52\nAsset impairment charges | ( 23 ) | ( 4 ) | 3,944 | 415\nTotal restructuring and other charges | $54 | $175 | $4,294 | $2,221\nIn the second quarter of 2025, we announced and commenced the 2025 Restructuring Plan, which was subsequently approved and committed to by our management. This initiative is intended to lower expenses, streamline our organizational structure and reduce management layers across functions while reallocating resources toward our core client and server businesses by reducing lower-priority programs and initiatives. Restructuring charges are primarily comprised of employee severance and benefit arrangements, non-cash asset impairment and accelerated depreciation charges resulting from exit activities, as well as impairment charges relating to real estate exits and consolidations. These charges were excluded from our operating segments' results and included as \"corporate unallocated expenses\" within the restructuring and other charges category presented in \"Note 2: Operating Segments\" within Notes to Consolidated Condensed Financial Statements. The total expected and cumulative cost of the 2025 Restructuring Plan as of September 26, 2026 was $2.2 billion. Any changes to our estimates or timing will be reflected in our results of operations in future periods. The substantial majority of actions pursuant to the 2025 Restructuring Plan were completed in 2025, with the remainder expected to be completed by the fourth quarter of 2026.\nIn"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 33330,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "while reallocating resources toward our core client and server businesses by reducing investment in lower-priority programs and initiatives. These headcount reduction initiatives reduced our core Intel workforce by approximately 15% by the end of fiscal 2025, as compared to our Q2 2025 ending employee headcount. In 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from initiating and deploying the 2025 Restructuring Plan and incurring charges as we substantially completed the 2024 Restructuring Plan. Charges in 2025 were primarily composed of cash-based employee severance and related employee exit charges of $1.8 billion and non-cash asset impairment charges of $474 million resulting from the exit of certain non-core lines of business and the consolidation and exit of certain real estate properties.\nOur 2025 consolidated results of operations were also affected by accelerated depreciation and impairment charges recognized for certain manufacturing assets that were determined to have no remaining operational use. This determination was based on an evaluation of our current process technology node capacities relative to projected market demand for our products and services. These non-cash charges of $950 million, net of certain items, were recorded to cost of sales in 2025, impacting the results for our Intel Foundry segment.\n2024\nIn 2024, we announced and initiated the 2024 Restructuring Plan, which reduced headcount, consolidated and reduced our global real estate footprint, and reduced our overall operating expenses. As a result of initiating and deploying our 2024 Restructuring Plan, we recognized restructuring charges of $2.8 billion in 2024"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 34149,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "section not recorded",
+      "source": "0000050863-26-000191",
+      "text": "Months Ended\n(In Millions) | Sep 26, 2026 | Sep 27, 2025 | Sep 26, 2026 | Sep 27, 2025\nEmployee severance and benefit arrangements | $55 | $146 | $290 | $1,754\nLitigation charges and other | 22 | 33 | 60 | 52\nAsset impairment charges | (23) | (4) | 3,944 | 415\nTotal restructuring and other charges | $54 | $175 | $4,294 | $2,221\nIn Q2 2025, we announced and commenced the 2025 Restructuring Plan, which was designed to streamline our organizational structure, enable us to focus on our core businesses and lower our overall operating expenses. Refer to \"Note 6: Restructuring and Other Charges\" within Notes to Consolidated Condensed Financial Statements for further information. The substantial majority of the actions contemplated by the 2025 Restructuring Plan were completed in 2025, with the remainder expected to be completed by Q4 2026.\nThe 2024 Restructuring Plan, which we initiated in Q3 2024, was substantially complete by the end of 2025, with the remainder expected to be completed by Q4 2026.\nQ3 2026 vs. Q3 2025 and YTD 2026 vs. YTD 2025\nEmployee severance and benefit arrangements included charges of $55 million in Q3 2026 and $290 million in YTD 2026, primarily relating to the 2025 Restructuring Plan, compared to $146 million in Q3 2025 and $1.8 billion in YTD 2025. Charges in Q3 2025 and YTD 2025 primarily related to the 2025 Restructuring Plan, with the remaining charges relating to the 2024 Restructuring Plan.\nAsset impairment"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 34520,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "section not recorded",
+      "source": "0000050863-25-000179",
+      "text": "in Q2 2025, impacting the results for our Intel Foundry segment.\n2024\nThe quarter-over-quarter and year-over-year comparisons in this discussion and analysis are, in many instances, materially impacted by the restructuring actions and other charges that occurred in Q3 2024. In Q3 2024, we announced, initiated and deployed our 2024 Restructuring Plan, and we recognized $2.8 billion of restructuring charges in Q3 2024, comprised primarily of cash-based employee severance and related employee exit charges of $2.2 billion, non-cash charges directly resulting from our decision to exit manufacturing capabilities for internal-use test hardware, resulting in the impairment of certain construction in progress assets of $442 million, and non-cash charges associated with real estate consolidation and exits that resulted in the impairment of certain operating leased assets and related leasehold improvements of $86 million.\nIn Q3 2024, our consolidated results of operations were also materially impacted by the following:\n▪ $3.1 billion of charges, substantially all of which were recorded to cost of sales, related to non-cash impairments and the acceleration of depreciation for certain manufacturing assets, a substantial majority of which related to our Intel 7 process node and also impacted the results of our Intel Foundry segment;\n▪ $2.9 billion of non-cash charges, all of which were recorded as other charges in the restructuring and other line as presented in our Consolidated Condensed Statements of Operations, which were associated with the impairment of goodwill for certain of our reporting units as well as certain acquired intangible assets; and\n▪ $9.9"
+    },
+    {
+      "eid": "E9",
+      "kind": "fact",
+      "chunk_id": null,
+      "fact_id": 110337,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "XBRL",
+      "source": "0000050863-26-000191",
+      "text": "Intel Corporation restructuring (RestructuringCharges), 2025-12-28 to 2026-09-26: 3,969 million USD (XBRL, 10-Q 0000050863-26-000191)"
+    },
+    {
+      "eid": "E10",
+      "kind": "fact",
+      "chunk_id": null,
+      "fact_id": 110334,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "XBRL",
+      "source": "0000050863-26-000011",
+      "text": "Intel Corporation restructuring (RestructuringCharges), 2024-12-29 to 2025-12-27: 476 million USD (XBRL, 10-K 0000050863-26-000011)"
+    }
+  ],
+  "answer": "Intel's restructuring and other charges for January to September 2026 are $3,969 million. Intel's whole-year 2025 restructuring and other charges are $2,200 million. The YTD 2026 restructuring and other charges ($3,969 million) are bigger than the whole-year 2025 restructuring and other charges ($2,200 million).",
+  "draft_answer": "The question asks if Intel's restructuring and other charges for January to September 2026 are bigger than its whole-year 2025 figure. The evidence shows that for the period January to September 2026 (YTD 2026), Intel reported restructuring and other charges of $3,969 million (E2), while for the whole year 2025, Intel reported restructuring and other charges of $2,200 million (E6). Therefore, the YTD 2026 figure is bigger than the whole-year 2025 figure.",
+  "facts": [
+    {
+      "text": "Intel's restructuring and other charges for January to September 2026 are $3,969 million",
+      "type": "fact",
+      "evidence": [
+        "E2"
+      ],
+      "sources": [
+        "INTC 10-Q, period 2026-09-26, section not recorded, 0000050863-26-000191"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.02,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Restructuring and other charges | 3,969 | 372"
+      ]
+    },
+    {
+      "text": "Intel's whole-year 2025 restructuring and other charges are $2,200 million",
+      "type": "fact",
+      "evidence": [
+        "E6"
+      ],
+      "sources": [
+        "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.012,
+      "contradiction": 0.003,
+      "contradiction_scored": [
+        "In 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from initiating and deploying the 2025 Restructuring Plan and incurring charges as we substantially completed the 2024 Restructuring Plan."
+      ]
+    }
+  ],
+  "inferences": [
+    {
+      "text": "The YTD 2026 restructuring and other charges ($3,969 million) are bigger than the whole-year 2025 restructuring and other charges ($2,200 million)",
+      "type": "inference",
+      "evidence": [
+        "E2",
+        "E6"
+      ],
+      "sources": [
+        "INTC 10-Q, period 2026-09-26, section not recorded, 0000050863-26-000191",
+        "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.088,
+      "contradiction": 0.046,
+      "contradiction_scored": [
+        "Accrued compensation and benefits | 3,905 | 3,990",
+        "Restructuring and other charges | 3,969 | 372",
+        "In 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from initiating and deploying the 2025 Restructuring Plan and incurring charges as we substantially completed the 2024 Restructuring Plan."
+      ]
+    }
+  ],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "operating cash flow",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "Adjustments to reconcile net income (loss) to net cash provided by operating activities:",
+        "source": "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      },
+      "b": {
+        "eid": "E2",
+        "text": "Adjustments to reconcile net income (loss) to net cash provided by operating activities:",
+        "source": "INTC 10-Q, period 2026-09-26, section not recorded, 0000050863-26-000191"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "restructuring",
+      "label": "period",
+      "a": {
+        "eid": "E4",
+        "text": "In YTD 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from our initiating and deploying the 2025 Restructuring Plan and including some remaining charges as we substantially completed the 2024 Restructuring Plan.",
+        "source": "INTC 10-Q, period 2025-09-27, section not recorded, 0000050863-25-000179"
+      },
+      "b": {
+        "eid": "E6",
+        "text": "In 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from initiating and deploying the 2025 Restructuring Plan and incurring charges as we substantially completed the 2024 Restructuring Plan.",
+        "source": "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "restructuring",
+      "label": "period",
+      "a": {
+        "eid": "E5",
+        "text": "Restructuring charges are primarily comprised of employee severance and benefit arrangements, non-cash asset impairment and accelerated depreciation charges resulting from exit activities, as well as impairment charges relating to real estate exits and consolidations.",
+        "source": "INTC 10-Q, period 2026-09-26, section not recorded, 0000050863-26-000191"
+      },
+      "b": {
+        "eid": "E6",
+        "text": "In 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from initiating and deploying the 2025 Restructuring Plan and incurring charges as we substantially completed the 2024 Restructuring Plan.",
+        "source": "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "restructuring",
+      "label": "period",
+      "a": {
+        "eid": "E6",
+        "text": "In 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from initiating and deploying the 2025 Restructuring Plan and incurring charges as we substantially completed the 2024 Restructuring Plan.",
+        "source": "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      },
+      "b": {
+        "eid": "E8",
+        "text": "In Q3 2024, we announced, initiated and deployed our 2024 Restructuring Plan, and we recognized $2.8 billion of restructuring charges in Q3 2024, comprised primarily of cash-based employee severance and related employee exit charges of $2.2 billion, non-cash charges directly resulting from our decision to exit manufacturing capabilities for internal-use test hardware, resulting in the impairment o",
+        "source": "INTC 10-Q, period 2025-09-27, section not recorded, 0000050863-25-000179"
+      },
+      "reason": "period"
+    },
+    {
+      "metric": "restructuring",
+      "label": "period",
+      "a": {
+        "eid": "E6",
+        "text": "In 2025, we recognized restructuring charges of $2.2 billion, consisting primarily of charges from initiating and deploying the 2025 Restructuring Plan and incurring charges as we substantially completed the 2024 Restructuring Plan.",
+        "source": "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      },
+      "b": {
+        "eid": "E9",
+        "text": "Intel Corporation restructuring (RestructuringCharges), 2025-12-28 to 2026-09-26: 3,969 million USD (XBRL, 10-Q 0000050863-26-000191)",
+        "source": "INTC 10-Q, period 2026-09-26, XBRL, 0000050863-26-000191"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4438,
+    "output": 324,
+    "output_per_s": 79.9
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.529,
+    "generation_s": 7.686,
+    "verifier_s": 0.149,
+    "retry_s": 0.0,
+    "contradiction_s": 0.032,
+    "total_s": 8.397
+  }
+}

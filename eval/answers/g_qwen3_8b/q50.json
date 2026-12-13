@@ -1,0 +1,192 @@
+{
+  "query_id": "q50",
+  "question": "When did AMD sell its FPGA business?",
+  "model": "qwen3:8b",
+  "config": {
+    "model": "qwen3:8b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 34715,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-26-000018",
+      "text": "with the tools and methodology needed to program FPGAs and adaptive SoCs. Our Vitis™ unified software platform enables the development and deployment of embedded software and accelerated applications on our FPGAs and adaptive SoCs. Our Vitis AI unified software platform enables the development and deployment of AI software on our FPGAs and adaptive SoCs.\nSales and Marketing\nWe sell our products via a direct sales force, our OEMs (as described in detail below) and through independent distributors and sales representatives in both domestic and international markets. Our sales arrangements generally operate on the basis of product forecasts provided by the particular customer, but do not typically include any commitment or requirement for minimum product purchases. We use purchase orders and related documents, and contractual agreements as evidence of our sales arrangements. Our agreements typically contain standard terms and conditions covering matters such as payment terms, warranties and indemnities for issues specific to our products.\nWe generally warrant that our products sold to our customers will conform to our approved specifications and be free from defects in material and workmanship under normal use and conditions for one year. We offer up to three-year limited warranties for certain product types and sometimes provide other warranty periods based on negotiated terms with certain customers.\nWe market and sell our latest products under the AMD trademark.\nOur product brand for server microprocessors is AMD EPYC™ processors.\nOur product brands for data center graphics are AMD Instinct™ accelerators and AMD Radeon™ PRO V Series.\nOur"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 35018,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-25-000012",
+      "text": "Software Development Platform. Our AMD Vivado™ Design Suite provides hardware design teams with the tools and methodology needed to program FPGAs and Adaptive SoCs. Our Vitis™ unified software platform enables the development and deployment of embedded software and accelerated applications, on our FPGAs and Adaptive SoCs. Our Vitis AI unified software platform enables the development and deployment of AI software on our FPGAs and Adaptive SoCs.\nSales and Marketing\nWe sell our products through our direct sales force and through independent distributors and sales representatives in both domestic and international markets. Our sales arrangements generally operate on the basis of product forecasts provided by the particular customer, but do not typically include any commitment or requirement for minimum product purchases. We primarily use product quotes, purchase orders, sales order acknowledgments and contractual agreements as evidence of our sales arrangements. Our agreements typically contain standard terms and conditions covering matters such as payment terms, warranties and indemnities for issues specific to our products.\nWe generally warrant that our products sold to our customers will conform to our approved specifications and be free from defects in material and workmanship under normal use and conditions for one year. We offer up to three-year limited warranties for certain product types, and sometimes provide other warranty periods based on negotiated terms with certain customers.\nWe market and sell our latest products under the AMD trademark.\nOur product brand for server microprocessors is AMD EPYC™ processors.\nOur product brands for data center graphics are AMD Instinct™"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 35019,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-25-000012",
+      "text": "limited warranties for certain product types, and sometimes provide other warranty periods based on negotiated terms with certain customers.\nWe market and sell our latest products under the AMD trademark.\nOur product brand for server microprocessors is AMD EPYC™ processors.\nOur product brands for data center graphics are AMD Instinct™ accelerators, and Radeon PRO V-series.\nOur client product brands for desktop and notebook PCs include: AMD Ryzen™, AMD Ryzen AI™, AMD Ryzen PRO, AMD Ryzen™ Threadripper™, AMD Ryzen Threadripper PRO, AMD Athlon™, and AMD PRO A-Series processors.\nOur product brand for the consumer graphics market is AMD Radeon™ graphics, and AMD Embedded Radeon graphics is our product brand for the embedded graphics market.\n6\nTable of Contents\nOur product brand for professional graphics products is AMD Radeon PRO graphics.\nWe also market and sell our chipsets under AMD trademarks.\nOur FPGA products are Virtex™-6, Virtex-7, Virtex UltraScale+, Kintex™-7, Kintex UltraScale™, Kintex UltraScale+, Artix™-7, Artix UltraScale+, Spartan™-6, and Spartan-7 brands.\nOur product brands for Adaptive SoCs are Zynq-7000, Zynq UltraScale+ MPSoC, Zynq UltraScale+ RFSoCs, Versal HBM, Versal Premium, Versal Prime, Versal AI Core, Versal AI Edge, Vitis, and Vivado.\nOur product for System-on-Module (SOM) is Kria™ brand.\nWe also sell low-power versions of our AMD Athlon, as well as AMD Geode™, AMD Ryzen, AMD EPYC,\nAMD R-Series and G-Series processors as embedded processor solutions.\nOur compute and network acceleration board products are sold under the Alveo™ and Pensando™ brands.\nWe market our products through direct marketing and co-marketing programs. In addition,"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 35015,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-25-000012",
+      "text": "has moved from developing proprietary, custom designs to leveraging industry-standard instruction set architectures and processors as a way to help reduce costs and speed time to market.\nEmbedded Products\nEmbedded CPUs, APUs and GPUs. Our products for embedded platforms include AMD EPYC Embedded CPUs, AMD Ryzen Embedded series processors including V-Series APUs and CPUs and R-Series APUs and CPUs, and Radeon Embedded GPUs. Our embedded processors and GPUs are designed to support high performance compute, high-bandwidth network connectivity and security, high-performance storage requirements for enterprise and cloud infrastructure, 3D graphics performance and 4K multimedia requirements of automotive infotainment systems.\nFPGAs and Adaptive SoCs. Our FPGA products are hardware-customizable devices that can be tailored to meet the specific needs of each customer, enabling them to differentiate their products and accelerate time to market. Our FPGA families include AMD UltraScale+™, UltraScale™ 7 Series, and other older series. Adaptive SoC products include the AMD Zynq™ SoC and Zynq UltraScale+ Multi-Processing System-on-a-Chip (MPSoC), which combine FPGA technology with a heterogeneous processing system, as well as the industry’s first RFSoC architecture with integrated radio frequency (RF) data converters (Zynq UltraScale+ RFSoC). The AMD Versal™ portfolio, composed of software-programmable Adaptive SoCs, is a heterogeneous compute platform that combines a processing system, programmable logic, AI Engines, and digital signal processing (DSP) Engines to achieve dramatic system-level performance improvements over today's fastest FPGA competitors’ solutions and accelerates applications in a wide variety of markets, including aerospace and defense, automotive, industrial, vision and healthcare, communications infrastructure, test measurement, emulation"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 36168,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0001193125-26-129106",
+      "text": "customers will conform to our approved specifications and be\nfree from defects in material and workmanship under normal use and conditions for one year. We offer up to\nthree-year limited warranties for certain product types and sometimes provide other warranty periods based on\nnegotiated terms with certain customers.\nWe market and sell our latest products under the AMD trademark.\nOur product brand for server microprocessors is AMD EPYC™ processors.\nOur product brands for data center graphics are AMD Instinct™ accelerators and AMD Radeon™ PRO V Series.\nOur product brands for data center networking are AMD Pensando™ Pollara 400 AI NIC and AMD Pensando\nSalina DPU.\n7\nOur product brand for low-latency adapters for FinTech is AMD Solarflare™ adapters.\nOur client product brands for desktop and notebook PCs include: AMD Ryzen™, AMD Ryzen™ AI, AMD\nRyzen™ PRO, AMD Ryzen™ Threadripper™, AMD Ryzen™ Threadripper™ PRO, AMD Athlon™, and AMD\nPRO A-Series processors.\nOur product brand for the consumer graphics market is AMD Radeon™ graphics, and AMD Embedded Radeon\ngraphics is our product brand for the embedded graphics market.\nOur product brand for professional graphics products is AMD Radeon™ PRO graphics.\nWe also market and sell our chipsets under AMD trademarks.\nOur FPGA products are Virtex™ 6, Virtex 7, Virtex UltraScale+, Kintex™ 7, Kintex UltraScale™, Kintex\nUltraScale+, Artix™ 7, Artix UltraScale+, Spartan™ 6, and Spartan 7 brands.\nOur product brands for adaptive SoCs are Zynq™ 7000, Zynq UltraScale+™ MPSoC, Zynq UltraScale+ RFSoCs,\nVersal™ HBM, Versal Premium, Versal Prime, Versal™ AI Core and Versal"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 35346,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "three years for the period ended December 27, 2025 as filed in our Annual Report on Form 10-K for the fiscal year ended December 27, 2025.\n25\nTable of Contents\nOverview and Recent Developments\nWe are a global semiconductor company primarily offering:\n• Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers;\n• CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, semi-custom SoC products and development services; and\n• embedded CPUs, APUs, FPGAs, System on Modules (SOMs), and adaptive SoC products.\nFrom time to time, we may also sell or license portions of our intellectual property (IP) portfolio.\nIn this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 26, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 34716,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-26-000018",
+      "text": "provide other warranty periods based on negotiated terms with certain customers.\nWe market and sell our latest products under the AMD trademark.\nOur product brand for server microprocessors is AMD EPYC™ processors.\nOur product brands for data center graphics are AMD Instinct™ accelerators and AMD Radeon™ PRO V Series.\nOur product brands for data center networking are AMD Pensando™ Pollara 400 AI NIC and AMD Pensando Salina DPU.\nOur product brand for low-latency adapters for FinTech is AMD Solarflare™ adapters.\nOur client product brands for desktop and notebook PCs include: AMD Ryzen™, AMD Ryzen™ AI, AMD Ryzen™ PRO, AMD Ryzen™ Threadripper™, AMD Ryzen™ Threadripper™ PRO, AMD Athlon™, and AMD PRO A-Series processors.\nOur product brand for the consumer graphics market is AMD Radeon™ graphics, and AMD Embedded Radeon graphics is our product brand for the embedded graphics market.\nOur product brand for professional graphics products is AMD Radeon™ PRO graphics.\nWe also market and sell our chipsets under AMD trademarks.\nOur FPGA products are Virtex™ 6, Virtex 7, Virtex UltraScale+, Kintex™ 7, Kintex UltraScale™, Kintex UltraScale+, Artix™ 7, Artix UltraScale+, Spartan™ 6, and Spartan 7 brands.\n7\nTable of Contents\nOur product brands for adaptive SoCs are Zynq™ 7000, Zynq UltraScale+™ MPSoC, Zynq UltraScale+ RFSoCs, Versal™ HBM, Versal Premium, Versal Prime, Versal™ AI Core and Versal AI Edge.\nThe software tools for our programmable devices are Vitis™, Vitis AI™, and Vivado™ tools.\nOur System-on-Module (SOM) product is the Kria™ brand.\nWe also sell low-power versions of our AMD Athlon™, as"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 36164,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0001193125-26-129106",
+      "text": "deliver enhanced performance and extended\nlifecycles for networking, storage, and edge server applications. We also launched the AMD Ryzen Embedded\n9000 Series processors, offering performance-per-watt and low latency for automation systems and machine\nvision applications. In January 2026, we introduced a new family of Ryzen AI Embedded series processors with\ntwo new series: the Ryzen AI Embedded P100 and Ryzen AI Embedded X100 Series. These additions\ncomplement our existing AMD EPYC Embedded CPUs and AMD Ryzen Embedded Series processors including\nV-Series APUs and CPUs and R-Series APUs and CPUs. Our embedded solutions are designed to support high\nperformance compute, high-bandwidth network connectivity and security, high-performance storage\nrequirements for enterprise and cloud infrastructure, 3D graphics performance and 4K multimedia requirements\nof automotive infotainment systems.\nFPGAs and Adaptive SoCs. Our FPGA products are hardware-customizable devices that can be tailored to meet\nthe specific needs of each customer, enabling them to differentiate their products and accelerate time to market.\nOur FPGA families include AMD UltraScale+™, UltraScale™ 7 Series, and other earlier series. Adaptive SoC\nproducts include the AMD Zynq™ SoC and Zynq UltraScale+ Multi-Processing System-on-a-Chip (MPSoC),\nwhich combine FPGA technology with a heterogeneous processing system, as well as the industry’s first RFSoC\narchitecture with integrated radio frequency (RF) data converters (Zynq UltraScale+ RFSoC and Zynq RFSoC\nDFE). The AMD Versal™ portfolio, composed of software-programmable adaptive SoCs, is a heterogeneous\ncompute platform that combines a processing system, programmable logic, AI Engines, and digital signal\nprocessing (DSP) Engines. The Versal devices achieve dramatic system-level performance"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The evidence does not directly state when AMD sold its FPGA business. However, it mentions that AMD continues to market and sell FPGA products under various brands, indicating that the sale did not occur within the periods covered by the provided evidence.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "the exact date or period when AMD sold its FPGA business"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3522,
+    "output": 151,
+    "output_per_s": 55.0
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "the model abstained"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "AMD continues to market and sell FPGA products under various brands.",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E7",
+        "E8"
+      ],
+      "sources": [
+        "AMD 10-K, period 2025-12-27, ITEM 1. BUSINESS, 0000002488-26-000018",
+        "AMD 10-K, period 2024-12-28, ITEM 1. BUSINESS, 0000002488-25-000012",
+        "AMD 10-K, period 2024-12-28, ITEM 1. BUSINESS, 0000002488-25-000012",
+        "AMD 10-K, period 2024-12-28, ITEM 1. BUSINESS, 0000002488-25-000012",
+        "AMD annual report PDF, period 2025-12-27, ITEM 1. BUSINESS, 0001193125-26-129106",
+        "AMD 10-K, period 2025-12-27, ITEM 1. BUSINESS, 0000002488-26-000018",
+        "AMD annual report PDF, period 2025-12-27, ITEM 1. BUSINESS, 0001193125-26-129106"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "NLI contradiction 0.98"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.016,
+      "contradiction": 0.978,
+      "contradiction_scored": [
+        "We market and sell our latest products under the AMD trademark.",
+        "Our product brand for server microprocessors is AMD EPYC™ processors.",
+        "Our product brands for data center graphics are AMD Instinct™ accelerators and AMD Radeon™ PRO V Series.",
+        "Our AMD Vivado™ Design Suite provides hardware design teams with the tools and methodology needed to program FPGAs and Adaptive SoCs.",
+        "We market and sell our latest products under the AMD trademark.",
+        "Our product brand for server microprocessors is AMD EPYC™ processors.",
+        "Our product brands for data center graphics are AMD Instinct™",
+        "We market and sell our latest products under the AMD trademark.",
+        "Our product brand for server microprocessors is AMD EPYC™ processors.",
+        "Our product brands for data center graphics are AMD Instinct™ accelerators, and Radeon PRO V-series.",
+        "Our client product brands for desktop and notebook PCs include: AMD Ryzen™, AMD Ryzen AI™, AMD Ryzen PRO, AMD Ryzen™ Threadripper™, AMD Ryzen Threadripper PRO, AMD Athlon™, and AMD PRO A-Series processors.",
+        "Our product brand for the consumer graphics market is AMD Radeon™ graphics, and AMD Embedded Radeon graphics is our product brand for the embedded graphics market.",
+        "Our product brand for professional graphics products is AMD Radeon PRO graphics.",
+        "We also market and sell our chipsets under AMD trademarks.",
+        "We also sell low-power versions of our AMD Athlon, as well as AMD Geode™, AMD Ryzen, AMD EPYC,",
+        "AMD R-Series and G-Series processors as embedded processor solutions."
+      ]
+    }
+  ],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.015,
+    "generation_s": 6.692,
+    "verifier_s": 0.071,
+    "retry_s": 0.0,
+    "contradiction_s": 0.013,
+    "total_s": 6.791
+  }
+}

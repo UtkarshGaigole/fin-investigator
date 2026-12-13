@@ -1,0 +1,177 @@
+{
+  "query_id": "q36",
+  "question": "What did AMD report as free cash flow for July to September 2026?",
+  "model": "qwen3:8b",
+  "config": {
+    "model": "qwen3:8b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 35347,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-09-26",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000191",
+      "text": "ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450 Series GPUs, and an increase in Embedded segment revenue as demand strengthened across end markets, partially offset by a decrease in our Client and Gaming segment revenue primarily due to lower demand for semi-custom products.\nGross margin for the three months ended September 26, 2026 was 54% compared to gross margin of 52% for the prior year period, a 2 percentage point increase primarily driven by a favorable product mix, including higher Data Center segment revenue.\nOperating income for the three months ended September 26, 2026 was $2.8 billion compared to operating income of $1.3 billion for the prior year period. The increase in operating income was due to higher gross profit, partially offset by higher operating expenses. Net income for the three months ended September 26, 2026 was $2.4 billion compared to net income of $1.2 billion for the prior year period. The increase in net income was primarily driven by higher operating income.\nAs of September 26, 2026, our cash, cash equivalents and short-term investments were $15.8 billion compared to $10.6 billion as of December 27, 2025. During the nine months ended September 26, 2026, we generated $6.5 billion of cash from operating activities and we returned $221"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 36068,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-05-05",
+      "location": "section not recorded",
+      "source": "0000002488-26-000072",
+      "text": "EX-99.1\n2\nq12026991.htm\nEX-99.1\nDocument\nNEWS RELEASE\nMedia Contact:\nPhil Hughes\nAMD Communications\n512-865-9697\nphil.hughes@amd.com\nInvestor Contact:\nLiz Stine\nAMD Investor Relations\n720-652-3965\nliz.stine@amd.com\nAMD Reports First Quarter 2026 Financial Results\nSANTA CLARA, Calif. ― May 5, 2026 ― AMD (NASDAQ:AMD) today announced financial results for the first quarter of 2026. First quarter revenue was $10.3 billion, gross margin was 53%, operating income was $1.5 billion, net income was $1.4 billion and diluted earnings per share was $0.84. On a non-GAAP(*) basis, gross margin was 55%, operating income was $2.5 billion, net income was $2.3 billion and diluted earnings per share was $1.37.\n“We delivered an outstanding first quarter, driven by accelerating demand for AI infrastructure, with Data Center now the primary driver of our revenue and earnings growth,” said Dr. Lisa Su, AMD chair and CEO. “We are seeing strong momentum as inferencing and agentic AI drive increasing demand for high-performance CPUs and accelerators. Looking ahead, we expect server growth to accelerate meaningfully as we scale supply to meet demand. Customer engagement around MI450 Series and Helios is strengthening, with leading customer forecasts exceeding our initial expectations and a growing pipeline of large-scale deployments providing us with increasing visibility into our growth trajectory.\"\n“First quarter results reflect strong performance across all key financial metrics, with accelerating revenue growth, earnings expansion and record quarterly free cash flow,” said Jean Hu, AMD executive vice president, CFO and treasurer. “These results highlight continued momentum and execution across the business, demonstrating the leverage"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 36017,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-11-03",
+      "location": "section not recorded",
+      "source": "0000002488-26-000188",
+      "text": "Ryzen™ AI Max PRO 400 Series processors is now available, bringing the performance, memory and software ecosystem developers and creators need to build and run models locally.\n◦ HP, Lenovo, Framework and GMKtec expanded availability of systems powered by AMD Ryzen™ AI Max PRO 400 Series processors.\n◦ AMD debuted the Threadripper Halo Station, powered by the AMD Threadripper 9955WX CPU and AMD Instinct MI350p GPU, able to run trillion-parameter models locally.\nCurrent Outlook\nAMD’s outlook statements are based on current expectations. The following statements are forward-looking and actual results could differ materially depending on market conditions and the factors set forth under “Cautionary Statement” below.\n3\nFor the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. The mid-point of the revenue range represents year-over-year growth of approximately 66% and a sequential increase of approximately 27%. Non-GAAP gross margin is expected to be approximately 55%.\nAMD Teleconference\nAMD will hold a conference call at 2:00 p.m. PT (5:00 p.m. ET) today to discuss its third quarter 2026 financial results. AMD will provide a real-time audio broadcast of the teleconference on the Investor Relations page of its website at www.amd.com.\n4\nRECONCILIATION OF GAAP TO NON-GAAP FINANCIAL MEASURES\n(in millions, except per share data and percentages) (Unaudited)\nThree Months Ended\nSeptember 26, 2026 | June 27, 2026 | September 27, 2025\nGAAP gross profit | $7,210 | $6,203 | $4,780\nGAAP gross margin | 54% | 54% | 52%\nStock-based compensation | 9"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 35536,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000123",
+      "text": "Net income for the three months ended June 27, 2026 was $2.3 billion compared to net income of $872 million for the prior year period. The increase in net income was primarily driven by higher operating income.\nAs of June 27, 2026, our cash, cash equivalents and short-term investments were $13.1 billion compared to $10.6 billion as of December 27, 2025. During the six months ended June 27, 2026, we generated $5.3 billion of cash from operating activities and we returned $221 million to stockholders through the repurchase of common stock under our stock repurchase program (Repurchase Program).\nIn October 2025 and February 2026, we entered into multi-year agreements with OpenAI OpCo, LLC (OpenAI) and Meta Platforms, Inc. (Meta), respectively, under which each customer intends to deploy up to 6 gigawatts of AMD data center GPUs, with the first gigawatt of each deployment powered by our AMD Instinct MI450 series products. In connection with these agreements, we issued each customer a warrant to purchase up to 160 million shares of our common stock at an exercise price of $0.01 per share, vesting in tranches tied to AMD Instinct GPU purchase milestones and specified AMD stock price and/or performance conditions. As of June 27, 2026, no warrant tranches had vested or become exercisable, and the warrants had no impact on our results for the three and six months ended June 27, 2026.\nWe intend the discussion of our financial condition and results of operations that follows to provide information that will"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 36053,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-08-04",
+      "location": "section not recorded",
+      "source": "0000002488-26-000121",
+      "text": "of acquisitions, joint ventures and/or investments on AMD’s business and AMD’s ability to integrate acquired businesses; impact of any impairment of the combined company’s assets; political, legal and economic risks and natural disasters; future impairments of technology license purchases; AMD’s ability to attract and retain key employees; and AMD’s stock price volatility. Investors are urged to review in detail the risks and uncertainties in AMD’s Securities and Exchange Commission filings, including but not limited to AMD’s most recent reports on Forms 10-K and 10-Q.\n6\n(*) | In this earnings press release, in addition to GAAP financial results, AMD has provided non-GAAP financial measures including non-GAAP gross profit, non-GAAP gross margin, non-GAAP operating expenses, non-GAAP operating expenses/revenue percent, non-GAAP operating income, non-GAAP operating margin, non-GAAP net income and non-GAAP diluted earnings per share. AMD uses a normalized tax rate in its computation of the non-GAAP income tax provision to provide better consistency across the reporting periods. For fiscal 2026, AMD used a non-GAAP tax rate of 13%, which excludes the tax impact of pre-tax non-GAAP adjustments. AMD also provides adjusted EBITDA, free cash flow and free cash flow margin as supplemental non-GAAP measures of its performance. These items are defined in the footnotes to the selected corporate data tables provided at the end of this earnings press release. AMD is providing these financial measures because it believes this non-GAAP presentation makes it easier for investors to compare its operating results for current and historical periods and also because AMD believes"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 35710,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000076",
+      "text": "of changes in our financial condition.\nNet revenue for the three months ended March 28, 2026 was $10.3 billion, a 38% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by strong demand for our 5th generation AMD EPYC™ processors and AMD Instinct™ MI350 Series GPUs, an increase in Client and Gaming segment revenue, primarily driven by strong demand for our AMD Ryzen™ processors and an increase in Embedded segment revenue as certain end market demand increased.\nGross margin for the three months ended March 28, 2026 was 53% compared to gross margin of 50% for the prior year period, a 3% increase primarily driven by a favorable product mix, including higher Data Center segment revenue.\nOperating income for the three months ended March 28, 2026 was $1.5 billion compared to operating income of $806 million for the prior year period. The increase in operating income was due to higher gross profit, partially offset by higher operating expenses. Net income for the three months ended March 28, 2026 was $1.4 billion compared to net income of $709 million for the prior year period. The increase in net income was primarily driven by higher operating income.\nAs of March 28, 2026, our cash, cash equivalents and short-term investments were $12.3 billion compared to $10.6 billion as of December 27, 2025. During the three months ended March 28, 2026, we generated $3.0 billion of cash from operating"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 36080,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "8-K",
+      "period": "2026-05-05",
+      "location": "section not recorded",
+      "source": "0000002488-26-000072",
+      "text": "In this earnings press release, in addition to GAAP financial results, AMD has provided non-GAAP financial measures including non-GAAP gross profit, non-GAAP gross margin, non-GAAP operating expenses, non-GAAP operating expenses/revenue percent, non-GAAP operating income, non-GAAP operating margin, non-GAAP net income and non-GAAP diluted earnings per share. AMD uses a normalized tax rate in its computation of the non-GAAP income tax provision to provide better consistency across the reporting periods. For fiscal 2026, AMD used a non-GAAP tax rate of 13%, which excludes the tax impact of pre-tax non-GAAP adjustments. AMD also provides adjusted EBITDA, free cash flow and free cash flow margin as supplemental non-GAAP measures of its performance. These items are defined in the footnotes to the selected corporate data tables provided at the end of this earnings press release. AMD is providing these financial measures because it believes this non-GAAP presentation makes it easier for investors to compare its operating results for current and historical periods and also because AMD believes it assists investors in comparing AMD’s performance across reporting periods on a consistent basis by excluding items that it does not believe are indicative of its core operating performance and for the other reasons described in the footnotes to the selected data tables. The non-GAAP financial measures disclosed in this earnings press release should be viewed in addition to and not as a substitute for or superior to AMD’s reported results prepared in accordance with GAAP and should be read only in conjunction with AMD’s Consolidated Financial"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 35711,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-26-000076",
+      "text": "in net income was primarily driven by higher operating income.\nAs of March 28, 2026, our cash, cash equivalents and short-term investments were $12.3 billion compared to $10.6 billion as of December 27, 2025. During the three months ended March 28, 2026, we generated $3.0 billion of cash from operating activities and we returned $221 million to stockholders through the repurchase of common stock under our stock repurchase program (Repurchase Program).\nIn February 2026, we amended a master purchase agreement with Meta Platforms, Inc. (Meta) and Meta agreed to deploy up to 6 gigawatts of AMD GPUs, with the first gigawatt of capacity powered by custom AMD Instinct MI450-based GPU and 6th Gen AMD EPYC™ CPUs. Concurrent with the agreement, we issued to Meta a warrant to purchase up to 160 million shares of AMD’s common stock at an exercise price of $0.01 per share. The warrant will vest in tranches based on AMD Instinct GPU purchase milestones by Meta, or its affiliates, or indirectly through authorized third parties and achievement of specified AMD stock price targets. Each vested tranche is further subject to the fulfillment of certain other technical and commercial conditions by Meta prior to exercisability. The warrant is exercisable through February 23, 2031. As of March 28, 2026, none of the warrant shares had vested or become exercisable, and the warrant had no impact on our Condensed Consolidated Financial Statements for the three months then ended.\nWe intend the discussion of our financial condition and results of"
+    }
+  ],
+  "answer": "AMD reported free cash flow of $6.5 billion for the nine months ended September 26, 2026.",
+  "draft_answer": "AMD reported free cash flow of $6.5 billion for the nine months ended September 26, 2026.",
+  "facts": [
+    {
+      "text": "AMD reported free cash flow of $6.5 billion for the nine months ended September 26, 2026.",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-09-26, PART I. FINANCIAL INFORMATION, 0000002488-26-000191"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.622,
+      "contradiction": 0.019,
+      "contradiction_scored": [
+        "During the nine months ended September 26, 2026, we generated $6.5 billion of cash from operating activities and we returned $221"
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "operating expenses",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "The increase in operating income was due to higher gross profit, partially offset by higher operating expenses.",
+        "source": "AMD 10-Q, period 2026-09-26, PART I. FINANCIAL INFORMATION, 0000002488-26-000191"
+      },
+      "b": {
+        "eid": "E6",
+        "text": "The increase in operating income was due to higher gross profit, partially offset by higher operating expenses.",
+        "source": "AMD 10-Q, period 2026-03-28, PART I. FINANCIAL INFORMATION, 0000002488-26-000076"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3605,
+    "output": 107,
+    "output_per_s": 54.9
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.015,
+    "generation_s": 5.883,
+    "verifier_s": 0.026,
+    "retry_s": 0.0,
+    "contradiction_s": 0.003,
+    "total_s": 5.928
+  }
+}

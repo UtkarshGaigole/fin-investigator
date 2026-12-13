@@ -1,0 +1,46 @@
+{
+  "query_id": "q48",
+  "question": "How many Vera Rubin systems will NVIDIA ship in calendar 2027?",
+  "model": "qwen3:8b",
+  "config": {
+    "model": "qwen3:8b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The evidence does not provide information about the number of Vera Rubin systems NVIDIA will ship in calendar 2027.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "number of Vera Rubin systems NVIDIA will ship in calendar 2027"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 258,
+    "output": 66,
+    "output_per_s": 64.1
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "the model abstained"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.003,
+    "generation_s": 3.243,
+    "verifier_s": 0.0,
+    "retry_s": 0.0,
+    "contradiction_s": 0.0,
+    "total_s": 3.246
+  }
+}

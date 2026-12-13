@@ -1,0 +1,208 @@
+{
+  "query_id": "q15",
+  "question": "Which companies say they use Samsung to manufacture their chips?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32392,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1. Business",
+      "source": "0001045810-25-000023",
+      "text": "such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.\nCompetition\nThe market for our products is intensely competitive and is characterized by rapid technological change and evolving industry standards. We believe that the principal competitive factors in this market are performance, breadth of product offerings, access to customers and partners and distribution channels, software support, conformity to industry standard APIs, manufacturing capabilities, processor pricing, and total system costs. We believe that our ability to remain competitive will depend on how well we are able to anticipate the features and functions that customers and partners will demand and whether we are able to deliver consistent volumes of our products at acceptable levels of quality and at competitive prices. We expect competition to increase from both existing competitors and new market entrants with products that may be lower priced than ours or may provide better performance or additional features not provided by our products. In addition, it is possible that new competitors or alliances among competitors could emerge and acquire significant market share.\nA significant source of competition comes from companies that provide or intend to provide GPUs, CPUs, DPUs, embedded"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 32391,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1. Business",
+      "source": "0001045810-25-000023",
+      "text": "for all phases of the manufacturing process, including wafer fabrication, assembly, testing, and packaging. We use the expertise of industry-leading suppliers that are certified by the International Organization for Standardization in such areas as fabrication, assembly, quality control and assurance, reliability, and testing. Additionally, we can avoid many of the significant costs and risks associated with owning and operating manufacturing operations. While we may directly procure certain raw materials used in the production of our products, such as memory, substrates, and a variety of components, our suppliers are responsible for procurement of most raw materials used in the production of our products. As a result, we can focus our resources on product design, quality assurance, marketing, and customer support. In periods\n8\nTable of Contents\nof growth, we may place non-cancellable inventory orders for certain product components in advance of our historical lead times, pay premiums, or provide deposits to secure future supply and capacity and may need to continue to do so.\nWe have expanded our supplier relationships to build redundancy and resilience in our operations to provide long-term manufacturing capacity aligned with growing customer demand. Our supply chain is mainly concentrated in the Asia-Pacific region. We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 37013,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 13",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "architectures and\nnew transistor designs to deliver additional performance and efficiency gains. We believe we are one of three companies (the others being\nTSMC and Samsung) investing in 2nm lithography and next-generation transistor architectures to deliver continued improvements in\nperformance and efficiency for semiconductor logic chips. Leading-edge foundries seek to amortize these investments over extended\nperiods, initially seeking to maximize volume and pricing on leading-edge designs that benefit from the most performant transistors and\nlater prioritizing ease of design and cost optimization as technologies mature. We intend to address these trends through continued\ninvestment in our leading-edge process technologies, packaging innovation and ecosystem partnerships to enable next-generation\ncompute solutions.\nCompetition\nIntel Foundry competitors include semiconductor foundries that deliver wafers and packaging technologies from fabrication plants located\nprimarily in Asia. Our primary competitor in leading-edge semiconductor process technology is TSMC, which holds a leading position in\nmanufacturing at scale for the most advanced nodes. We also compete directly with Samsung in this market. Other Intel Foundry\ncompetitors include GlobalFoundries, UMC and SMIC, which primarily focus on mature process technologies.\nAll Other\nOur \"all other\" category includes the results of operations from non-reportable segments, start-up businesses that support our initiatives,\nand historical results of operations from divested businesses. A summary of the largest businesses within this category for 2025, 2024 and\n2023 includes:\n▪ Mobileye, a publicly-traded company and a global leader in driving assistance and self-driving solutions with a product portfolio\ndesigned to encompass the entire stack required for assisted and"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33297,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "for various tiles or an entire product where advantageous for cost, performance, schedule or other considerations. This approach provides flexibility and scale, including in recent years the ability to offer products at the most performant end of the spectrum where comparable internal process technologies were not yet available. We expect to continue to use TSMC and other third-party foundry suppliers for various key tiles in a number of current and future products.\nOur Business | 10\nTable of Contents\nFoundry\nWe manufacture the majority of our CCG and DCAI semiconductor products internally and market semiconductor manufacturing offerings to external customers through our Intel Foundry business, which is comprised of our technology development, manufacturing and foundry services groups. We are one of only a few companies in the world with the process technology and manufacturing capabilities required to produce leading-edge semiconductor logic chips, and we are the only company that conducts both leading-edge logic semiconductor process technology R&D and manufacturing in the U.S.\nThe manufacture of semiconductor products has two primary steps:\n▪ wafer fabrication, which takes place in the clean rooms of our fabs, whereby a semiconductor chip design is implemented in silicon wafers using the process technology node for which a chip has been designed and the fab has been equipped to implement. Intel Foundry’s process technologies are differentiated from one another and the process technologies of competing foundries based upon the characteristics of the node, including performance, power efficiency, and cost-effectiveness, and generally improve with each successive node."
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 32124,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "0001045810-26-000021",
+      "text": "a variety of components, our suppliers are responsible for procurement of most raw materials used in the production of our products. As a result, we can focus our resources on product design, quality assurance, marketing, and customer support. In periods of growth, we may place non-cancellable inventory orders for certain product components in advance of our historical lead times, pay premiums, or provide deposits to secure future supply and capacity and may need to continue to do so.\nWe have expanded our supplier relationships to build redundancy and resilience in our operations to provide long-term manufacturing capacity aligned with growing customer demand. While currently our supply chain is mainly concentrated in Asia, we are expanding into the U.S. and Latin America. We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers. We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung. We utilize CoWoS technology for semiconductor packaging. We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.\nCompetition\nThe market for our products is intensely competitive and is characterized by rapid technological change and evolving industry standards. We believe that the principal competitive factors in this market are performance, breadth of product offerings, access to customers and partners and distribution channels, software support, conformity to industry standard APIs, manufacturing capabilities, processor pricing, and"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 33283,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "The capital intensity of leading-edge semiconductor manufacturing has increased significantly in recent years, particularly with advanced nodes utilizing EUV lithography, limiting competition to only a few manufacturers with sufficient scale. Historically, improvements in performance, power efficiency and cost-effectiveness were achieved primarily through transistor scaling to increase density. While scaling continues at advanced nodes, manufacturers now complement it with innovations such as advanced packaging, chiplet architectures and new transistor designs to deliver additional performance and efficiency gains. We believe we are one of three companies (the others being TSMC and Samsung) investing in 2nm lithography and next-generation transistor architectures to deliver continued improvements in performance and efficiency for semiconductor logic chips. Leading-edge foundries seek to amortize these investments over extended periods, initially seeking to maximize volume and pricing on leading-edge designs that benefit from the most performant transistors and later prioritizing ease of design and cost optimization as technologies mature. We intend to address these trends through continued investment in our leading-edge process technologies, packaging innovation and ecosystem partnerships to enable next-generation compute solutions.\nCompetition\nIntel Foundry competitors include semiconductor foundries that deliver wafers and packaging technologies from fabrication plants located primarily in Asia. Our primary competitor in leading-edge semiconductor process technology is TSMC, which holds a leading position in manufacturing at scale for the most advanced nodes. We also compete directly with Samsung in this market. Other Intel Foundry competitors include GlobalFoundries, UMC and SMIC, which primarily focus on mature process technologies.\nOur Business | 7\nTable of Contents\nAll"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 37027,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 17",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "majority of our CCG and DCAI semiconductor products internally and market semiconductor manufacturing offerings\nto external customers through our Intel Foundry business, which is comprised of our technology development, manufacturing and foundry\nservices groups. We are one of only a few companies in the world with the process technology and manufacturing capabilities required to\nproduce leading-edge semiconductor logic chips, and we are the only company that conducts both leading-edge logic semiconductor\nprocess technology R&D and manufacturing in the U.S.\nThe manufacture of semiconductor products has two primary steps:\n▪ wafer fabrication, which takes place in the clean rooms of our fabs, whereby a semiconductor chip design is implemented in\nsilicon wafers using the process technology node for which a chip has been designed and the fab has been equipped to\nimplement. Intel Foundry’'s process technologies are differentiated from one another and the process technologies of competing\nfoundries based upon the characteristics of the node, including performance, power efficiency, and cost-effectiveness, and\ngenerally improve with each successive node. Each process technology node is developed, tested, ramped to high-volume\nproduction and continuously optimized; and\n▪ packaging, assembly and test, which typically takes place in other dedicated facilities, whereby the individual semiconductor\nchips, or die, are separated from the silicon wafer, assembled with any other die needed to complete the product or system, and\npackaged into a product for customers, with testing at multiple steps in the process. With the increased industry use of\ndisaggregated design architectures utilizing interconnected chiplets optimized for specific"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 32394,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1. Business",
+      "source": "0001045810-25-000023",
+      "text": "Microsoft Corporation, or Microsoft;\n• suppliers of Arm-based CPUs and companies that incorporate hardware and software for CPUs as part of their internal solutions or platforms, such as Amazon, Huawei, and Microsoft;\n• suppliers of hardware and software for SoC products that are used in servers or embedded into automobiles, autonomous machines, and gaming devices, such as Ambarella, Inc., AMD, Broadcom, Inc., or Broadcom, Intel, Qualcomm Incorporated, Renesas Electronics Corporation, and Samsung, or companies with internal teams designing SoC products for their own products and services, such as Tesla, Inc.; and\n• networking products consisting of switches, network adapters (including DPUs), and cable solutions (including optical modules) include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc., Hewlett Packard Enterprise Company, Huawei, Intel, Lumentum Holdings Inc., and Marvell Technology, Inc. as well as internal teams of system vendors and large cloud services companies.\nPatents and Proprietary Rights\nWe rely primarily on a combination of patents, trademarks, trade secrets, employee and third-party nondisclosure agreements, and licensing arrangements to protect our IP in the United States and internationally. Our currently issued patents have expiration dates from February 2025 to June 2045. We have numerous patents issued, allowed, and pending in the United States and in foreign jurisdictions. Our patents and pending patent applications primarily relate to our products and the technology used in connection with our products. We also rely on international treaties, organizations, and foreign laws to protect our IP. The laws of certain foreign countries in which our products are"
+    }
+  ],
+  "answer": "NVDA utilizes Samsung to manufacture their semiconductor wafers. 1 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "The companies that say they use Samsung to manufacture their chips are NVDA and INTC. NVDA states in E1 and E5 that they utilize Samsung Electronics Co., Ltd., or Samsung, to produce their semiconductor wafers. INTC states in E3 and E6 that they compete directly with Samsung in the leading-edge semiconductor process technology market.",
+  "facts": [
+    {
+      "text": "NVDA utilizes Samsung to manufacture their semiconductor wafers",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E5"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2025-01-26, Item 1. Business, 0001045810-25-000023",
+        "NVDA 10-K, period 2026-01-25, Item 1. Business, 0001045810-26-000021"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 0.97"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.974,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "inventory",
+      "label": "period",
+      "a": {
+        "eid": "E2",
+        "text": "of growth, we may place non-cancellable inventory orders for certain product components in advance of our historical lead times, pay premiums, or provide deposits to secure future supply and capacity and may need to continue to do so.",
+        "source": "NVDA 10-K, period 2025-01-26, Item 1. Business, 0001045810-25-000023"
+      },
+      "b": {
+        "eid": "E5",
+        "text": "In periods of growth, we may place non-cancellable inventory orders for certain product components in advance of our historical lead times, pay premiums, or provide deposits to secure future supply and capacity and may need to continue to do so.",
+        "source": "NVDA 10-K, period 2026-01-25, Item 1. Business, 0001045810-26-000021"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [
+    "Which companies say they use Samsung to manufacture their chips?"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3121,
+    "output": 200,
+    "output_per_s": 84.3
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "1 claim(s) not supported"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "INTC competes directly with Samsung in the leading-edge semiconductor process technology market",
+      "type": "fact",
+      "evidence": [
+        "E3",
+        "E6"
+      ],
+      "sources": [
+        "INTC annual report PDF, period 2025-12-27, page 13, INTC_FY2025_annual_report.pdf",
+        "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "NLI contradiction 0.97"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.002,
+      "contradiction": 0.972,
+      "contradiction_scored": [
+        "Intel Foundry competitors include semiconductor foundries that deliver wafers and packaging technologies from fabrication plants located",
+        "Other Intel Foundry",
+        "Intel Foundry competitors include semiconductor foundries that deliver wafers and packaging technologies from fabrication plants located primarily in Asia.",
+        "Other Intel Foundry competitors include GlobalFoundries, UMC and SMIC, which primarily focus on mature process technologies."
+      ]
+    }
+  ],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.016,
+    "generation_s": 5.347,
+    "verifier_s": 0.09,
+    "retry_s": 0.0,
+    "contradiction_s": 0.012,
+    "total_s": 5.465
+  }
+}

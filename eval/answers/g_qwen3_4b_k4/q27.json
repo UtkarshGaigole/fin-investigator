@@ -1,0 +1,134 @@
+{
+  "query_id": "q27",
+  "question": "Microsoft 10-K, Item 1B 'Unresolved Staff Comments': anything still open?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 4,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30996,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 1A",
+      "source": "0001193125-26-323660",
+      "text": "other operational changes necessary to respond to changing conditions and to establish new relationships with worker representatives.\n28\nPART I\nItem 1B, 1C\nITEM 1B. UNRESOLVED STAFF COMMENTS\nWe have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2026 that remain unresolved.\nITEM 1C. CYBERSECURITY\nRISK MANAGEMENT AND STRATEGY\nMicrosoft plays a central role in the world’s digital ecosystem. We have made it a top corporate priority to protect the computing environment used by our customers and employees and to support the resiliency of our cloud infrastructure and services, products, devices, and our internal corporate resources from determined adversaries. In response to the evolving cybersecurity threat landscape, we launched the Secure Future Initiative (“SFI”) in November 2023 and expanded the scope of SFI in May 2024. The SFI focuses our business strategy and efforts on continual improvement in cybersecurity protection.\nWe operate a cybersecurity program and governance framework designed to protect our computing environments against cybersecurity threats, and we have controls, policies, and procedures to identify, manage, and mitigate cybersecurity threats. Annually, we assess our cybersecurity program’s alignment with applicable industry standards. We also undertake integrated planning and preparedness activities to support business continuity and operational resiliency. We assess our program's effectiveness through a range of validation activities, which may include tabletop simulations, production environment tests, penetration and vulnerability tests, red team exercises, and other"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 31245,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 1A",
+      "source": "0000950170-25-100235",
+      "text": "a union. The unionization of significant employee populations could result in higher costs and other operational changes necessary to respond to changing conditions and to establish new relationships with worker representatives.\n29\nPART I\nItem 1B, 1C\nITEM 1B. UNRESOLVED STAFF COMMENTS\nWe have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2025 that remain unresolved.\nITEM 1C. CYBERSECURITY\nRISK MANAGEMENT AND STRATEGY\nMicrosoft plays a central role in the world’s digital ecosystem. We have made it the top corporate priority to protect the computing environment used by our customers and employees and to support the resiliency of our cloud infrastructure and services, products, devices, and our internal corporate resources from determined adversaries. In response to the evolving cybersecurity threat landscape, we launched the Secure Future Initiative (“SFI”) in November 2023 and expanded the scope of SFI in May 2024. The SFI focuses our business strategy and efforts on continual improvement in cybersecurity protection, and is aligned around three security principles:\n• Secure by Design: Security comes first when designing any product or service.\n• Secure by Default: Security protections are enabled and enforced by default, require no extra effort, and are not optional.\n• Secure Operations: Security controls and monitoring will continuously be improved to meet current and future threats.\nWe operate a cybersecurity program and governance framework designed to protect our computing environments"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 31255,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "PART II",
+      "source": "0000950170-25-100235",
+      "text": "4(a)(2) thereof because the issuance of securities did not involve a public offering.\n33\nPART II\nItem 6\nITEM 6. [RESERVED]\n34\nPART II\nItem 7\nITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the reader understand the results of operations and financial condition of Microsoft Corporation. MD&A is provided as a supplement to, and should be read in conjunction with, our consolidated financial statements and the accompanying Notes to Financial Statements (Part II, Item 8 of this Form 10-K). This section generally discusses the results of our operations for the year ended June 30, 2025 compared to the year ended June 30, 2024. For a discussion of the year ended June 30, 2024 compared to the year ended June 30, 2023, please refer to Part II, Item 7, “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in our Annual Report on Form 10-K for the year ended June 30, 2024 and our Form 8-K filed on December 3, 2024.\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and tools, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31396,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 15",
+      "source": "0000950170-25-100235",
+      "text": "Policy | 10-K | 6/30/2024 | 19.2 | 7/30/2024\n19.3 | Insider Trading Compliance and Preclearance Policies for Section 16 Officers and Directors of Microsoft | 10-K | 6/30/2024 | 19.3 | 7/30/2024\n21 | Subsidiaries of Registrant | X\n23.1 | Consent of Independent Registered Public Accounting Firm | X\n31.1 | Certification of Chief Executive Officer Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | X\n31.2 | Certification of Chief Financial Officer Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | X\n32.1** | Certification of Chief Executive Officer Pursuant to Section 906 of the Sarbanes-Oxley Act of 2002 | X\n98\nPART IV\nItem 15\nIncorporated by Reference\nExhibit Number | Exhibit Description | Filed Herewith | Form | Period Ending | Exhibit | Filing Date\n32.2** | Certification of Chief Financial Officer Pursuant to Section 906 of the Sarbanes-Oxley Act of 2002 | X\n97.1* | Microsoft Corporation Executive Compensation Recovery Policy | 10-K | 6/30/2024 | 97.1 | 7/30/2024\n101.INS | Inline XBRL Instance Document—the instance document does not appear in the Interactive Data File as its XBRL tags are embedded within the Inline XBRL document | X\n101.SCH | Inline XBRL Taxonomy Extension Schema With Embedded Linkbase Documents | X\n104 | Cover page formatted as Inline XBRL and contained in Exhibit 101 | X\n* Indicates a management contract or compensatory plan or arrangement.\n** Furnished, not filed.\n99\nPART IV\nItem 16\nITEM 16. FORM 10-K SUMMARY"
+    }
+  ],
+  "answer": "Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of fiscal year 2025 that remain unresolved. Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of fiscal year 2026 that remain unresolved.",
+  "draft_answer": "Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of fiscal year 2025 or 2026 that remain unresolved. This is stated in both E2 and E1 for fiscal years 2025 and 2026 respectively.",
+  "facts": [
+    {
+      "text": "Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of fiscal year 2025 that remain unresolved",
+      "type": "fact",
+      "evidence": [
+        "E2"
+      ],
+      "sources": [
+        "MSFT 10-K, period 2025-06-30, Item 1A, 0000950170-25-100235"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.01,
+      "contradiction": 0.141,
+      "contradiction_scored": [
+        "We have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2025 that remain unresolved."
+      ]
+    },
+    {
+      "text": "Microsoft has received no written comments regarding periodic or current reports from the SEC staff that were issued 180 days or more preceding the end of fiscal year 2026 that remain unresolved",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "MSFT 10-K, period 2026-06-30, Item 1A, 0001193125-26-323660"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.01,
+      "contradiction": 0.144,
+      "contradiction_scored": [
+        "We have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2026 that remain unresolved."
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 1918,
+    "output": 230,
+    "output_per_s": 88.4
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.013,
+    "generation_s": 5.229,
+    "verifier_s": 0.069,
+    "retry_s": 0.0,
+    "contradiction_s": 0.006,
+    "total_s": 5.318
+  }
+}

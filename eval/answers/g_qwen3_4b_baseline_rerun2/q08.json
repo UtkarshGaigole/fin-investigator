@@ -1,0 +1,161 @@
+{
+  "query_id": "q08",
+  "question": "Did Intel sell off part of its programmable-chip business in 2025?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37352,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 113",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "other half will be forfeited and cancelled.\nESG Environmental, social, and governance\nEU European Union\nEUV Extreme ultraviolet lithography\nExchange Act Securities Exchange Act of 1934\nFab Semiconductor manufacturing / wafer fabrication facilities\n2024 Form 10-K Annual Report on Form 10-K for the year ended December 28, 2024\nFPGA Field-programmable gate array\nGPU Graphics processing unit\nGlobalFoundries GlobalFoundries Inc.\nGRI Global Reporting Initiative\nHigh-NA EUV High Numerical Aperture Extreme Ultraviolet\nHPC High-performance computing\nIDM Integrated device manufacturer, a semiconductor company that both designs and builds chips\nIntel Intel Corporation\nIMS Nanofabrication GmbH, a business within Intel Foundry that develops and produces electron-beam systems\nIMS\nfor the semiconductor industry\nInternet of Things Internet of Things market in which certain Intel and Mobileye products are sold\nIP Intellectual property\nIPO Initial public offering\nIPU Infrastructure processing unit, a programmable networking device designed to enable cloud and communication\nservice providers to reduce overhead and free up performance for CPUs\nMaaS Mobility as a service\nMD&A Management's Discussion and Analysis\nMentee Robotics Mentee Robotics Ltd.\nMG&A Marketing, general, and administrative\nNAND NAND flash memory\nNEX Networking and Edge operating segment\nnm Nanometer\nNPU Neural processing unit\nNVIDIA NVIDIA Corporation\nODM Original design manufacturer\nOECD Organization for Economic Co-operation and Development\nOEM Original equipment manufacturer\noneAPI Open, cross-architecture programming model that frees developers to use a single code base across multiple\narchitectures\nPC Personal computer\nPowerVia Intel's backside power delivery technology that routes power connections to the back side of the chip through\ndedicated vias,"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 33636,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "with our CHIPS Act Secure Enclave agreement with the U.S. Government. If Escrowed Shares are not released from escrow at the end of the performance period, half of the shares will be released to the DOC with no consideration and the other half will be forfeited and cancelled.\nESG | Environmental, social, and governance\nEU | European Union\nEUV | Extreme ultraviolet lithography\nExchange Act | Securities Exchange Act of 1934\nFab | Semiconductor manufacturing / wafer fabrication facilities\n2024 Form 10-K | Annual Report on Form 10-K for the year ended December 28, 2024\nFPGA | Field-programmable gate array\nGPU | Graphics processing unit\nGlobalFoundries | GlobalFoundries Inc.\nGRI | Global Reporting Initiative\nHigh-NA EUV | High Numerical Aperture Extreme Ultraviolet\nHPC | High-performance computing\nIDM | Integrated device manufacturer, a semiconductor company that both designs and builds chips\nIntel | Intel Corporation\nIMS | IMS Nanofabrication GmbH, a business within Intel Foundry that develops and produces electron-beam systems for the semiconductor industry\nInternet of Things | Internet of Things market in which certain Intel and Mobileye products are sold\nIP | Intellectual property\nIPO | Initial public offering\nIPU | Infrastructure processing unit, a programmable networking device designed to enable cloud and communication service providers to reduce overhead and free up performance for CPUs\nMaaS | Mobility as a service\nMD&A | Management's Discussion and Analysis\nMentee Robotics | Mentee Robotics Ltd.\nMG&A | Marketing, general, and administrative\nNAND | NAND flash memory\nNEX | Networking and Edge"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33278,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "2025, we completed the divestiture of 51% of Altera. As of that date, Altera's results of operations were no longer included in our consolidated or segment results. Altera's financial results were reported within our \"all other\" category for all periods presented through September 11, 2025. There are no changes to our Consolidated Financial Statements or segment results for any prior periods resulting from the Altera transaction, which is further described below.\nIntel Products\nIntel Products consists substantially of the design, development, marketing, sale, support and servicing of CPUs and related products. Intel Products is composed of two operating segments: CCG and DCAI.\nCCG\nOverview\nCCG delivers platforms and processors that power PCs and edge devices, enabling enhanced performance, connectivity and user experiences for consumer and commercial markets, with capabilities that also support retail, industrial robotics and AI ecosystems at the edge. Our direct customers include distributors and OEMs that design and sell PCs and related devices. Our platforms and processors are included in products sold to consumers and to commercial enterprises across industries such as education, healthcare, finance and government. We address demand for desktops, notebooks and emerging AI PCs, while expanding into edge computing markets through partnerships with solution providers and independent software vendors.\nMarket Trends\nThe PC market in 2025 was driven by a hardware refresh cycle, increased demand for and adoption of AI PCs and expanding PC adoption outside the U.S. End-of-support for Windows 10 and aging devices from the COVID era drove PC refresh activity, while"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33634,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "in Q3 2024 with respect to reducing operating expenses, reducing capital expenditures and reducing cost of sales while enabling Intel's new operating model and continuing to fund investments in Intel's core strategy\n2025 Restructuring Plan | Transformational initiative announced and subsequently approved in Q2 2025 by our management to lower expenses, streamline our organizational structure and reduce management layers across functions while reallocating resources toward our core client and server businesses by reducing investment in lower-priority programs and initiatives\n5G | The fifth-generation mobile network, which brings dramatic improvements in network speeds and latency, and which we view as a transformative technology and opportunity for many industries\nAI | Artificial intelligence\nAI PC | Artificial intelligence personal computer\nAltera | Altera Corporation, a business offering programmable semiconductors, primarily FPGAs, and related products for a broad range of applications.\nAMD | Advanced Micro Devices, Inc.\nAMIC | Advanced Manufacturing Investment Credit\nApollo | Apollo Global Management, Inc.\nApple | Apple Inc.\nARM | Advanced RISC machine\nASIC | Application-specific integrated circuit\nASP | Average selling price\nBEPS | Base erosion and profit shifting\nBroadcom | Broadcom Inc.\nBrookfield | Brookfield Asset Management\nCAGR | Compound annual growth rate\nCCG | Client Computing Group operating segment\nCDP | A nonprofit organization that runs a global disclosure system for investors, companies, cities, states, and regions to manage their environmental impacts\nCEO | Chief executive officer\nCHIPS Act | Creating Helpful Incentives to Produce Semiconductors for America Act\nCIO | Chief Information Officer\nCISO"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 33275,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "future years. While we have few external customers to date, developing an external foundry business is a key long-term strategy for our business and one that we aim to have more success with as we move to more advanced nodes.\nAn external foundry business is built on the principle of trust. We recognize that delivering high-quality, reliable and high-yield manufacturing services is essential to earning and retaining external foundry customers. Our foundry offerings include four components: wafer fabrication, advanced packaging, chiplet integration and design enablement services. In 2025, we ramped Intel 18A into high-volume production and are seeking to establish it as our first significant node for government and enterprise foundry customers. We enhanced operational processes and quality systems to meet the rigorous standards expected in the foundry industry, and continued investing in ecosystem enablement to make our manufacturing network accessible to third-party external customers, including support for industry-standard EDA tools, process design kits and a broad portfolio of foundation IP that customers can utilize as a part of their designs. We are actively seeking customers for our future Intel 14A node, which is our first node designed from inception as an offering to external customers.\nExpanding Our Market Opportunities\nWe aim to leverage our engineering and design expertise to develop purpose-built ASICs and GPUs for customers to address the expanding variety of AI-driven compute workloads. In 2025, we unified our horizontal engineering functions into a central engineering group to drive efficiencies across foundational IP development, test chip design, EDA"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 37365,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 120",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "1/31/2025\nWarrant and Common Stock Agreement, dated\nAugust 22, 2025 by and between Intel Corporation\n10.20†t and the United States Department of Commerce 8-K 000-06217 10.1 8/25/2025\n10.21†t Implementing Amendment to Direct Funding\nAgreement, dated August 27, 2025, by and between\nIntel Corporation and the United States Department\nof Commerce. 8-K 000-06217 10.1 8/29/2025\n10.22†t Retirement and Separation Agreement between\nIntel Corporation and Patrick Gelsinger, dated\nDecember 1, 2024 10-K 000-06217 10.20 1/31/2025\n10.23†t\nIntel Corporation Executive Severance Plan 10-Q 000-06217 10.3 8/2/2024\n10.24†t Intel Corporation Form of Restricted Stock Unit\nGrant Agreement under the 2006 Equity Incentive\nPlan (for annual performance-based RSUs granted\nto senior executives on or after January 1, 2025) 10-Q 000-06217 10.1 04/25/2025\n10.25†t Intel Corporation Form of Restricted Stock Unit\nGrant Agreement under the 2006 Equity Incentive\nPlan (for annual RSUs granted to senior executives\non or after January 1, 2025) 10-Q 000-06217 10.2 04/25/2025\n10.26†t Intel Corporation Form of Restricted Stock Unit\nGrant Agreement under the 2006 Equity Incentive\nPlan (for annual performance-based RSUs granted\nto Lip-Bu Tan) 10-Q 000-06217 10.3 04/25/2025\n10.27†t Intel Corporation Form of Option Agreement under\nthe 2006 Equity Incentive Plan (for annual stock\noptions granted to Lip-Bu Tan) 10-Q 000-06217 10.4 04/25/2025\n10.28†t Intel Corporation Restricted Stock Unit Agreement\nunder the 2006 Equity Incentive Plan (for new hire\nperformance-based RSUs granted to Lip-Bu Tan on\nMarch 18, 2025) 10-Q 000-06217 10.5 04/25/2025\n10.29†t Intel Corporation Option Agreement under the 2006\nEquity Incentive Plan (for new hire performance-\nbased stock"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 33309,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "discussion centers on this significant portion of our business.\nCustomers\nWe design, market, sell and service CPUs and other semiconductor solutions substantially through our Intel Products business that are manufactured by our Intel Foundry business and other suppliers and are incorporated in computing and related end products and services, and utilized globally by consumers, enterprises, governments and educational organizations. We sell our products primarily to OEMs, ODMs and CSPs. ODMs provide design and manufacturing services to branded and unbranded private-label resellers. In addition, our customers include other manufacturers and service providers, such as industrial and communication equipment manufacturers and CSPs who buy our products through distributor, reseller, retail and OEM channels throughout the world. For information on customers who accounted for greater than 10% of our consolidated net revenue, see \"Note 3: Operating Segments\" within Notes to Consolidated Financial Statements.\nOur worldwide reseller sales channel consists of thousands of indirect customers—systems builders that purchase Intel processors and other products from our distributors. Certain of our microprocessors and other products are also available in direct retail outlets.\nSales Arrangements\nOur products are sold through distribution channels throughout the world. Sales of our products are frequently made via purchase order acknowledgments that contain standard terms and conditions covering matters such as pricing, payment terms and warranties, as well as indemnities for issues specific to our products, such as patent and copyright indemnities. Because our customers generally order from us on a purchase order basis, they can typically cancel, change or delay product"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 34518,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "section not recorded",
+      "source": "0000050863-25-000179",
+      "text": "private placements to support our strategic investments in advanced manufacturing, AI infrastructure, and long-term growth initiatives:\n▪ on August 18, 2025, we entered into an agreement with SoftBank Group to issue and sell to SoftBank Group 87 million shares of our common stock at $23.00 per share, representing an aggregate cash purchase price of $2.0 billion. The issuance and sale of the shares was completed on September 26, 2025; and\n▪ on September 15, 2025, we entered into an agreement with NVIDIA to issue and sell to NVIDIA 215 million shares of our common stock at $23.28 per share for an aggregate cash purchase price of $5.0 billion. The closing of the issuance and sale, which represents a standalone transaction, remains subject to customary closing conditions.\nMD&A | 29\nTable of Contents\nRestructuring Actions and Other Charges\n2025\nIn Q2 2025, we initiated an enterprise-wide initiative to fundamentally transform our culture and the way in which we operate, which is designed to simplify the way we do business and drive transparency and accountability across the company. As part of this transformation, we implemented the 2025 Restructuring Plan to lower expenses, streamline our organizational structure and reduce management layers across functions while reallocating resources toward our core client and server businesses by reducing investment in lower-priority programs and initiatives. We expect these headcount reduction initiatives will reduce our core Intel workforce by approximately 15% by the end of fiscal 2025, as compared to our Q2 2025 ending employee headcount. In YTD"
+    }
+  ],
+  "answer": "Intel completed the divestiture of 51% of Altera in 2025.",
+  "draft_answer": "Yes, Intel sold off part of its programmable-chip business in 2025. E3 states that in 2025, Intel completed the divestiture of 51% of Altera, which is a business offering programmable semiconductors, primarily FPGAs.",
+  "facts": [
+    {
+      "text": "Intel completed the divestiture of 51% of Altera in 2025",
+      "type": "fact",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.003,
+      "contradiction": 0.011,
+      "contradiction_scored": [
+        "2025, we completed the divestiture of 51% of Altera."
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3583,
+    "output": 137,
+    "output_per_s": 80.6
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.014,
+    "generation_s": 4.824,
+    "verifier_s": 0.024,
+    "retry_s": 0.0,
+    "contradiction_s": 0.011,
+    "total_s": 4.873
+  }
+}

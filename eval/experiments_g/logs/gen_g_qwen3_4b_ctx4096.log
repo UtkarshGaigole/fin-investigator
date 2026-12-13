@@ -1,0 +1,58 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 3721.45it/s]
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights:  96%|#########6| 102/106 [00:00<00:00, 1006.09it/s]Loading weights: 100%|##########| 106/106 [00:00<00:00, 1045.55it/s]
+warm-up 6.3s (not counted); model qwen3:4b, num_ctx 4096, top_k 8, max_retries 1, seed 42
+[1/50] q01 6.6s decision=partial retried=False abstain=False claims=2 flags=0
+[2/50] q02 6.2s decision=abstain retried=False abstain=True claims=0 flags=3
+[3/50] q03 27.6s decision=abstain retried=True abstain=True claims=0 flags=2
+[4/50] q04 5.1s decision=accept retried=False abstain=False claims=1 flags=0
+[5/50] q05 5.5s decision=accept retried=False abstain=False claims=1 flags=0
+[6/50] q06 23.3s decision=abstain retried=True abstain=True claims=0 flags=2
+[7/50] q07 9.1s decision=partial retried=False abstain=False claims=4 flags=0
+[8/50] q08 5.6s decision=partial retried=False abstain=False claims=1 flags=0
+[9/50] q09 244.2s decision=abstain retried=False abstain=True claims=0 flags=1
+[10/50] q10 40.3s decision=abstain retried=True abstain=True claims=0 flags=2
+[11/50] q11 31.7s decision=abstain retried=True abstain=True claims=0 flags=2
+[12/50] q12 24.2s decision=abstain retried=True abstain=True claims=0 flags=2
+[13/50] q13 8.5s decision=partial retried=False abstain=False claims=1 flags=0
+[14/50] q14 9.0s decision=partial retried=False abstain=False claims=2 flags=0
+[15/50] q15 5.1s decision=partial retried=False abstain=False claims=1 flags=0
+[16/50] q16 21.1s decision=abstain retried=True abstain=True claims=0 flags=2
+[17/50] mq01 244.2s decision=abstain retried=False abstain=True claims=0 flags=1
+[18/50] mq02 62.0s decision=abstain retried=True abstain=True claims=0 flags=2
+[19/50] mq03 4.9s decision=accept retried=False abstain=False claims=1 flags=1
+[20/50] mq04 20.0s decision=abstain retried=True abstain=True claims=0 flags=2
+[21/50] q21 244.2s decision=abstain retried=False abstain=True claims=0 flags=1
+[22/50] q22 128.3s decision=abstain retried=True abstain=True claims=0 flags=0
+[23/50] q23 47.0s decision=abstain retried=True abstain=True claims=0 flags=2
+[24/50] q24 3.1s decision=abstain retried=False abstain=True claims=0 flags=0
+[25/50] q25 36.2s decision=abstain retried=True abstain=True claims=0 flags=2
+[26/50] q26 25.6s decision=abstain retried=True abstain=True claims=0 flags=0
+[27/50] q27 6.6s decision=accept retried=False abstain=False claims=2 flags=0
+[28/50] q28 21.5s decision=abstain retried=True abstain=True claims=0 flags=2
+[29/50] q29 6.0s decision=accept retried=False abstain=False claims=1 flags=0
+[30/50] q30 22.0s decision=abstain retried=True abstain=True claims=0 flags=2
+[31/50] q31 13.7s decision=partial retried=False abstain=False claims=2 flags=0
+[32/50] q32 17.3s decision=abstain retried=True abstain=True claims=0 flags=2
+[33/50] q33 86.6s decision=abstain retried=True abstain=True claims=0 flags=2
+[34/50] q34 36.0s decision=abstain retried=True abstain=True claims=0 flags=2
+[35/50] q35 73.2s decision=abstain retried=True abstain=True claims=0 flags=2
+[36/50] q36 4.8s decision=accept retried=False abstain=False claims=1 flags=0
+[37/50] q37 13.1s decision=abstain retried=True abstain=True claims=0 flags=2
+[38/50] q38 4.0s decision=abstain retried=False abstain=True claims=0 flags=0
+[39/50] q39 4.9s decision=abstain retried=False abstain=True claims=0 flags=0
+[40/50] q40 104.3s decision=abstain retried=True abstain=True claims=0 flags=0
+[41/50] q41 10.5s decision=abstain retried=False abstain=True claims=0 flags=2
+[42/50] q42 34.0s decision=abstain retried=True abstain=True claims=0 flags=2
+[43/50] q43 7.3s decision=abstain retried=False abstain=True claims=0 flags=2
+[44/50] q44 17.0s decision=abstain retried=True abstain=True claims=0 flags=2
+[45/50] q45 14.4s decision=abstain retried=True abstain=True claims=0 flags=2
+[46/50] q46 7.0s decision=partial retried=False abstain=False claims=1 flags=0
+[47/50] q47 244.2s decision=abstain retried=False abstain=True claims=0 flags=1
+[48/50] q48 3.3s decision=abstain retried=False abstain=True claims=0 flags=0
+[49/50] q49 257.0s decision=abstain retried=True abstain=True claims=0 flags=1
+[50/50] q50 4.1s decision=abstain retried=False abstain=True claims=0 flags=0
+
+50 questions -> eval\answers\g_qwen3_4b_ctx4096
+latency total: median 17.17s, p90 244.16s
+decisions: accept 6, partial 8, retrieve_more 0, abstain 36; questions with a retry round 24
+abstentions 36, flagged claims (no valid citation) 0, JSON failures 0, Ollama call failures 5

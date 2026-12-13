@@ -1,0 +1,74 @@
+{
+  "query_id": "q48",
+  "question": "How many Vera Rubin systems will NVIDIA ship in calendar 2027?",
+  "model": "qwen3:1.7b",
+  "config": {
+    "model": "qwen3:1.7b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "NVIDIA will ship 12 Vera Rubin systems in calendar 2027.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "The number of Vera Rubin systems shipped in other calendar years.",
+    "Details about the production schedule or any changes in the number of systems shipped.",
+    "Information about any potential changes in the number of systems shipped due to market conditions or other factors."
+  ],
+  "abstain": true,
+  "dropped_citations": [
+    {
+      "claim": 0,
+      "eid": "E1"
+    }
+  ],
+  "flags": [
+    "1 claim(s) without a valid citation",
+    "1 invalid citation(s) removed"
+  ],
+  "tokens": {
+    "prompt": 258,
+    "output": 143,
+    "output_per_s": 185.9
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "retry: no new evidence found; coverage gap remains after the retry",
+    "no supported claim for NVDA",
+    "no supported claim"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "NVIDIA will ship 12 Vera Rubin systems in calendar 2027.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.003,
+    "generation_s": 3.111,
+    "verifier_s": 0.0,
+    "retry_s": 2.852,
+    "contradiction_s": 0.0,
+    "total_s": 5.967
+  }
+}

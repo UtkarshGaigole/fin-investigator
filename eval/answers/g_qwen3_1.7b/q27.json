@@ -1,0 +1,245 @@
+{
+  "query_id": "q27",
+  "question": "Microsoft 10-K, Item 1B 'Unresolved Staff Comments': anything still open?",
+  "model": "qwen3:1.7b",
+  "config": {
+    "model": "qwen3:1.7b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30996,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 1A",
+      "source": "0001193125-26-323660",
+      "text": "other operational changes necessary to respond to changing conditions and to establish new relationships with worker representatives.\n28\nPART I\nItem 1B, 1C\nITEM 1B. UNRESOLVED STAFF COMMENTS\nWe have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2026 that remain unresolved.\nITEM 1C. CYBERSECURITY\nRISK MANAGEMENT AND STRATEGY\nMicrosoft plays a central role in the world’s digital ecosystem. We have made it a top corporate priority to protect the computing environment used by our customers and employees and to support the resiliency of our cloud infrastructure and services, products, devices, and our internal corporate resources from determined adversaries. In response to the evolving cybersecurity threat landscape, we launched the Secure Future Initiative (“SFI”) in November 2023 and expanded the scope of SFI in May 2024. The SFI focuses our business strategy and efforts on continual improvement in cybersecurity protection.\nWe operate a cybersecurity program and governance framework designed to protect our computing environments against cybersecurity threats, and we have controls, policies, and procedures to identify, manage, and mitigate cybersecurity threats. Annually, we assess our cybersecurity program’s alignment with applicable industry standards. We also undertake integrated planning and preparedness activities to support business continuity and operational resiliency. We assess our program's effectiveness through a range of validation activities, which may include tabletop simulations, production environment tests, penetration and vulnerability tests, red team exercises, and other"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 31245,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 1A",
+      "source": "0000950170-25-100235",
+      "text": "a union. The unionization of significant employee populations could result in higher costs and other operational changes necessary to respond to changing conditions and to establish new relationships with worker representatives.\n29\nPART I\nItem 1B, 1C\nITEM 1B. UNRESOLVED STAFF COMMENTS\nWe have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2025 that remain unresolved.\nITEM 1C. CYBERSECURITY\nRISK MANAGEMENT AND STRATEGY\nMicrosoft plays a central role in the world’s digital ecosystem. We have made it the top corporate priority to protect the computing environment used by our customers and employees and to support the resiliency of our cloud infrastructure and services, products, devices, and our internal corporate resources from determined adversaries. In response to the evolving cybersecurity threat landscape, we launched the Secure Future Initiative (“SFI”) in November 2023 and expanded the scope of SFI in May 2024. The SFI focuses our business strategy and efforts on continual improvement in cybersecurity protection, and is aligned around three security principles:\n• Secure by Design: Security comes first when designing any product or service.\n• Secure by Default: Security protections are enabled and enforced by default, require no extra effort, and are not optional.\n• Secure Operations: Security controls and monitoring will continuously be improved to meet current and future threats.\nWe operate a cybersecurity program and governance framework designed to protect our computing environments"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 31255,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "PART II",
+      "source": "0000950170-25-100235",
+      "text": "4(a)(2) thereof because the issuance of securities did not involve a public offering.\n33\nPART II\nItem 6\nITEM 6. [RESERVED]\n34\nPART II\nItem 7\nITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the reader understand the results of operations and financial condition of Microsoft Corporation. MD&A is provided as a supplement to, and should be read in conjunction with, our consolidated financial statements and the accompanying Notes to Financial Statements (Part II, Item 8 of this Form 10-K). This section generally discusses the results of our operations for the year ended June 30, 2025 compared to the year ended June 30, 2024. For a discussion of the year ended June 30, 2024 compared to the year ended June 30, 2023, please refer to Part II, Item 7, “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in our Annual Report on Form 10-K for the year ended June 30, 2024 and our Form 8-K filed on December 3, 2024.\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and tools, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31396,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 15",
+      "source": "0000950170-25-100235",
+      "text": "Policy | 10-K | 6/30/2024 | 19.2 | 7/30/2024\n19.3 | Insider Trading Compliance and Preclearance Policies for Section 16 Officers and Directors of Microsoft | 10-K | 6/30/2024 | 19.3 | 7/30/2024\n21 | Subsidiaries of Registrant | X\n23.1 | Consent of Independent Registered Public Accounting Firm | X\n31.1 | Certification of Chief Executive Officer Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | X\n31.2 | Certification of Chief Financial Officer Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | X\n32.1** | Certification of Chief Executive Officer Pursuant to Section 906 of the Sarbanes-Oxley Act of 2002 | X\n98\nPART IV\nItem 15\nIncorporated by Reference\nExhibit Number | Exhibit Description | Filed Herewith | Form | Period Ending | Exhibit | Filing Date\n32.2** | Certification of Chief Financial Officer Pursuant to Section 906 of the Sarbanes-Oxley Act of 2002 | X\n97.1* | Microsoft Corporation Executive Compensation Recovery Policy | 10-K | 6/30/2024 | 97.1 | 7/30/2024\n101.INS | Inline XBRL Instance Document—the instance document does not appear in the Interactive Data File as its XBRL tags are embedded within the Inline XBRL document | X\n101.SCH | Inline XBRL Taxonomy Extension Schema With Embedded Linkbase Documents | X\n104 | Cover page formatted as Inline XBRL and contained in Exhibit 101 | X\n* Indicates a management contract or compensatory plan or arrangement.\n** Furnished, not filed.\n99\nPART IV\nItem 16\nITEM 16. FORM 10-K SUMMARY"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30905,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "section not recorded",
+      "source": "0001193125-26-323660",
+      "text": "based on the closing sale price as reported on the NASDAQ National Market System. As of July 23, 2026, there were 7,425,545,491 shares of common stock outstanding.\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the definitive Proxy Statement to be delivered to shareholders in connection with the Annual Meeting of Shareholders to be held on December 8, 2026 are incorporated by reference into Part III.\nMICROSOFT CORPORATION\nFORM 10-K\nFor the Fiscal Year Ended June 30, 2026\nINDEX\nPage\nPART I\nItem 1. | Business | 3\nInformation about our Executive Officers | 12\nItem 1A. | Risk Factors | 14\nItem 1B. | Unresolved Staff Comments | 29\nItem 1C. | Cybersecurity | 29\nItem 2. | Properties | 31\nItem 3. | Legal Proceedings | 31\nItem 4. | Mine Safety Disclosures | 31\nPART II\nItem 5. | Market for Registrant’s Common Equity, Related Stockholder Matters, and Issuer Purchases of Equity Securities | 32\nItem 6. | [Reserved] | 33\nItem 7. | Management’s Discussion and Analysis of Financial Condition and Results of Operations | 34\nItem 7A. | Quantitative and Qualitative Disclosures About Market Risk | 49\nItem 8. | Financial Statements and Supplementary Data | 50\nItem 9. | Changes in and Disagreements with Accountants on Accounting and Financial Disclosure | 89\nItem 9A. | Controls and Procedures | 89\nReport of Management on Internal Control over Financial Reporting | 89\nReport of Independent Registered Public Accounting Firm | 90\nItem 9B. | Other Information |"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 30907,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 1",
+      "source": "0001193125-26-323660",
+      "text": "Securities Exchange Act of 1934. Forward-looking statements may appear throughout this report, including the following sections: “Business” (Part I, Item 1 of this Form 10-K), “Risk Factors” (Part I, Item 1A of this Form 10-K), and “Management’s Discussion and Analysis of Financial Condition and Results of Operations” (Part II, Item 7 of this Form 10-K). These forward-looking statements generally are identified by the words “believe,” “project,” “expect,” “anticipate,” “estimate,” “intend,” “strategy,” “future,” “opportunity,” “plan,” “may,” “should,” “will,” “would,” “could,” “will be,” “will continue,” “will likely result,” and similar expressions. Forward-looking statements are based on current expectations and assumptions that are subject to risks and uncertainties that may cause actual results to differ materially. We describe risks and uncertainties that could cause actual results and events to differ materially in “Risk Factors,” “Management’s Discussion and Analysis of Financial Condition and Results of Operations,” and “Quantitative and Qualitative Disclosures About Market Risk” (Part II, Item 7A of this Form 10-K). Readers are cautioned not to place undue reliance on forward-looking statements, which speak only as of the date they are made. We undertake no obligation to update or revise publicly any forward-looking statements, whether because of new information, future events, or otherwise.\nPART I\nITEM 1. BUSINESS\nGENERAL\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly. Our mission is to empower every person and every organization on the planet to achieve more.\nWe develop and support a broad portfolio of"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 31159,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 1",
+      "source": "0000950170-25-100235",
+      "text": "Securities Exchange Act of 1934. Forward-looking statements may appear throughout this report, including the following sections: “Business” (Part I, Item 1 of this Form 10-K), “Risk Factors” (Part I, Item 1A of this Form 10-K), and “Management’s Discussion and Analysis of Financial Condition and Results of Operations” (Part II, Item 7 of this Form 10-K). These forward-looking statements generally are identified by the words “believe,” “project,” “expect,” “anticipate,” “estimate,” “intend,” “strategy,” “future,” “opportunity,” “plan,” “may,” “should,” “will,” “would,” “will be,” “will continue,” “will likely result,” and similar expressions. Forward-looking statements are based on current expectations and assumptions that are subject to risks and uncertainties that may cause actual results to differ materially. We describe risks and uncertainties that could cause actual results and events to differ materially in “Risk Factors,” “Management’s Discussion and Analysis of Financial Condition and Results of Operations,” and “Quantitative and Qualitative Disclosures About Market Risk” (Part II, Item 7A of this Form 10-K). Readers are cautioned not to place undue reliance on forward-looking statements, which speak only as of the date they are made. We undertake no obligation to update or revise publicly any forward-looking statements, whether because of new information, future events, or otherwise.\nPART I\nITEM 1. BUSINESS\nGENERAL\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly. Our mission is to empower every person and every organization on the planet to achieve more.\nWe develop and support a broad portfolio of technology"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 31005,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-26-323660",
+      "text": "our consolidated financial statements and the accompanying Notes to Financial Statements (Part II, Item 8 of this Form 10-K). This section generally discusses the results of our operations for the year ended June 30, 2026 compared to the year ended June 30, 2025. For a discussion of the year ended June 30, 2025 compared to the year ended June 30, 2024, please refer to Part II, Item 7, “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in our Annual Report on Form 10-K for the year ended June 30, 2025.\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and applications, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from fiscal year 2026 compared with fiscal year 2025 included:\n• Microsoft Cloud revenue increased 27% to $214.4 billion.\n• Commercial remaining performance obligation increased 84% to"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 31394,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 15",
+      "source": "0000950170-25-100235",
+      "text": "4.15 | 11/6/2023\n4.26 | Description of Securities | 10-K | 6/30/2024 | 4.26 | 7/30/2024\n10.1* | Microsoft Corporation 2001 Stock Plan | 10-Q | 9/30/2016 | 10.1 | 10/20/2016\n10.2* | Microsoft Corporation Employee Stock Purchase Plan | DEF14A | Annex A | 10/14/2021\n10.3* | Microsoft Corporation Deferred Compensation Plan | 10-K | 6/30/2024 | 10.5 | 7/30/2024\n10.4* | Microsoft Corporation 2017 Stock Plan | DEF14A | Annex C | 10/16/2017\n10.5* | Form of Stock Award Agreement Under the Microsoft Corporation 2017 Stock Plan | 10-Q | 3/31/2018 | 10.26 | 4/26/2018\n10.6* | Form of Performance Stock Award Agreement Under the Microsoft Corporation 2017 Stock Plan | 10-Q | 3/31/2018 | 10.27 | 4/26/2018\n10.7 | Amended and Restated Officers’ Indemnification Trust Agreement between Microsoft Corporation and The Bank of New York Mellon Trust Company, N.A., as trustee | X\n97\nPART IV\nItem 15\nIncorporated by Reference\nExhibit Number | Exhibit Description | Filed Herewith | Form | Period Ending | Exhibit | Filing Date\n10.8 | Form of Indemnification Agreement and Amended and Restated Directors’ Indemnification Trust Agreement between Microsoft Corporation and The Bank of New York Mellon Trust Company, N.A., as trustee | X\n10.9* | Microsoft Corporation Deferred Compensation Plan for Non-Employee Directors | 10-Q | 12/31/2017 | 10.14 | 1/31/2018\n10.10* | Microsoft Corporation Executive Incentive Plan | 8-K | 10.1 | 9/19/2018\n10.11* | Microsoft Corporation Executive Incentive Plan | 10-Q | 9/30/2016 | 10.17 | 10/20/2016\n10.12*"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 37880,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "Item 8.01. Other Events",
+      "source": "0001193125-26-436149",
+      "text": "incorporated herein by reference.\nThe information included in this Form 8-K is presented for informational purposes only in connection with the segment reporting changes\ndescribed above and does not amend or restate our audited consolidated financial statements, which were included in our 2026 Form 10-K.\nThis Form 8-K does not reflect events occurring after we filed our 2026 Form 10-K and does not modify or update the disclosures therein in\nany way, other than to illustrate the impact of the segment changes as described above. For developments subsequent to the filing of the\n2026 Form 10-K, refer to our Quarterly Report on Form 10-Q for the quarter ended September 30, 2026. This Form 8-K should be read in\nconjunction with the 2026 Form 10-K and our Quarterly Report on Form 10-Q for the quarter ended September 30, 2026.\nItem 9.01. Financial Statements and Exhibits\n(d) Exhibits:\n23.1 Consent of Independent Registered Public Accounting Firm\n99.1 Updates, where applicable, to Part I, Item 1. Business, Part II, Item 7. Management’s Discussion and Analysis of Financial\nCondition and Results of Operations, and Part II, Item 8. Financial Statements and Supplementary Data, from Microsoft’s\nAnnual Report on Form 10-K for the year ended June 30, 2026, as filed with the Securities and Exchange Commission on\nJuly 29, 2026\n101.INS Inline XBRL Instance Document–the instance document does not appear in the Interactive Data File as its XBRL tags are\nembedded within the Inline XBRL document\n101.SCH Inline XBRL Taxonomy Extension Schema with Embedded Linkbase"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 31936,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2025-09-30",
+      "location": "ITEM 2. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-25-256321",
+      "text": "and “Risk Factors” (Part II, Item 1A of this Form 10-Q). These forward-looking statements generally are identified by the words “believe,” “project,” “expect,” “anticipate,” “estimate,” “intend,” “strategy,” “future,” “opportunity,” “plan,” “may,” “should,” “will,” “would,” “will be,” “will continue,” “will likely result,” and similar expressions. Forward-looking statements are based on current expectations and assumptions that are subject to risks and uncertainties that may cause actual results to differ materially. We describe risks and uncertainties that could cause actual results and events to differ materially in “Management’s Discussion and Analysis of Financial Condition and Results of Operations,” “Quantitative and Qualitative Disclosures About Market Risk” (Part I, Item 3 of this Form 10-Q), and “Risk Factors”. We undertake no obligation to update or revise publicly any forward-looking statements, whether because of new information, future events, or otherwise.\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended to help the reader understand the results of operations and financial condition of Microsoft Corporation. MD&A is provided as a supplement to, and should be read in conjunction with, our Annual Report on Form 10-K for the year ended June 30, 2025, and our consolidated financial statements and the accompanying Notes to Financial Statements (Part I, Item 1 of this Form 10-Q).\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 31151,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 15",
+      "source": "0001193125-26-323660",
+      "text": "Policy | X\n19.2 | Restricted Trading Window Policy | X\n19.3 | Insider Trading Compliance and Preclearance Policies for Section 16 Officers and Directors of Microsoft | X\n21 | Subsidiaries of Registrant | X\n23.1 | Consent of Independent Registered Public Accounting Firm | X\n31.1 | Certification of Chief Executive Officer Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | X\n31.2 | Certification of Chief Financial Officer Pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 | X\n32.1** | Certification of Chief Executive Officer Pursuant to Section 906 of the Sarbanes-Oxley Act of 2002 | X\n32.2** | Certification of Chief Financial Officer Pursuant to Section 906 of the Sarbanes-Oxley Act of 2002 | X\n97.1* | Microsoft Corporation Executive Compensation Recovery Policy | X\n98\nPART IV\nItem 15\nIncorporated by Reference\nExhibit Number | Exhibit Description | Filed Herewith | Form | Period Ending | Exhibit | Filing Date\n101.INS | Inline XBRL Instance Document—the instance document does not appear in the Interactive Data File as its XBRL tags are embedded within the Inline XBRL document | X\n101.SCH | Inline XBRL Taxonomy Extension Schema With Embedded Linkbase Documents | X\n104 | Cover page formatted as Inline XBRL and contained in Exhibit 101 | X\n* Indicates a management contract or compensatory plan or arrangement.\n** Furnished, not filed.\n99\nPART IV\nItem 16\nITEM 16. FORM 10-K SUMMARY\nNone.\n100\nSIGNATURES\nPursuant to the requirements of Section 13"
+    }
+  ],
+  "answer": "Microsoft 10-K, Item 1B 'Unresolved Staff Comments' indicates that there are no unresolved staff comments from the SEC regarding periodic or current reports issued 180 days or more preceding the end of fiscal year 2026. 1 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "Microsoft 10-K, Item 1B 'Unresolved Staff Comments' indicates that there are no unresolved staff comments from the SEC regarding periodic or current reports issued 180 days or more preceding the end of fiscal year 2026. The evidence shows that no such comments were received for 2026, and similar statements apply for 2025. The absence of unresolved comments suggests that the SEC did not raise any concerns related to staff representation or operational changes in those years.",
+  "facts": [
+    {
+      "text": "Microsoft 10-K, Item 1B 'Unresolved Staff Comments' indicates that there are no unresolved staff comments from the SEC regarding periodic or current reports issued 180 days or more preceding the end of fiscal year 2026.",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "sources": [
+        "MSFT 10-K, period 2026-06-30, Item 1A, 0001193125-26-323660",
+        "MSFT 10-K, period 2025-06-30, Item 1A, 0000950170-25-100235",
+        "MSFT 10-K, period 2026-06-30, section not recorded, 0001193125-26-323660"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.004,
+      "contradiction": 0.416,
+      "contradiction_scored": [
+        "We have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2026 that remain unresolved.",
+        "We have received no written comments regarding our periodic or current reports from the staff of the Securities and Exchange Commission that were issued 180 days or more preceding the end of our fiscal year 2025 that remain unresolved."
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "Whether the SEC's lack of comments relates to specific operational changes or representation issues",
+    "The exact nature of the operational changes or representation issues that were not raised",
+    "If there are any unresolved comments for fiscal year 2026"
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 5586,
+    "output": 356,
+    "output_per_s": 144.1
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "retry: 4 new evidence item(s) added; coverage gap closed",
+    "1 claim(s) not supported"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "Microsoft 10-K, Item 1B 'Unresolved Staff Comments' indicates that there are no unresolved staff comments from the SEC regarding periodic or current reports issued 180 days or more preceding the end of fiscal year 2025.",
+      "type": "fact",
+      "evidence": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "sources": [
+        "MSFT 10-K, period 2025-06-30, PART II, 0000950170-25-100235",
+        "MSFT 10-K, period 2025-06-30, Item 15, 0000950170-25-100235",
+        "MSFT 10-K, period 2026-06-30, section not recorded, 0001193125-26-323660"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "number 180 not in the cited evidence"
+      ],
+      "numbers_matched": false,
+      "entailment": 0.001,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.018,
+    "generation_s": 4.119,
+    "verifier_s": 0.243,
+    "retry_s": 4.794,
+    "contradiction_s": 0.018,
+    "total_s": 9.193
+  }
+}

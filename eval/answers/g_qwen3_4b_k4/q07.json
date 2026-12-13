@@ -1,0 +1,186 @@
+{
+  "query_id": "q07",
+  "question": "What does NVIDIA say about U.S. government limits on where it is allowed to sell its AI chips?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 4,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32204,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000021",
+      "text": "further subject a wider range of our products to export restrictions and licensing requirements, negatively impacting our business and financial results. In the event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing requirements.\nFor example, the USG already imposed license conditions that limit the ability of foreign firms to create and offer as a service large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and potential liability, negatively impact demand for our products, and could have a material impact on our business, operating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in the future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features in our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging customers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not include such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in popularity with developers worldwide."
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 36831,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 1A. Risk Factors",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "a\nservice large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain\ncountries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could\ndisable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such\ngovernment mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and\npotential liability, negatively impact demand for our products, and could have a material impact on our business,\noperating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in\nthe future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features\nin our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging\ncustomers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not\ninclude such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in popularity with developers worldwide. Any regulatory control or\nother restriction that limits our ability to provide products and services that support third-party applications and models,\nincluding applications built on foundation models originating in China such as DeepSeek, Qwen, or KIMMI, could have a\nmaterial impact on our business, operating results, and financial condition.\nThe USG already imposed export controls restricting certain gaming GPUs, and if the USG expands such controls to\nrestrict additional gaming products, it"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33040,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-04-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-26-000052",
+      "text": "at any time and further subject a wider range of our products to export restrictions and licensing requirements, negatively impacting our business and financial results. In the event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing requirements.\nFor example, the USG already imposed license conditions that limit the ability of foreign firms to create and offer as a service large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and potential liability, negatively impact demand for our products, and could have a material impact on our business, operating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in the future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features in our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging customers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not include such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33164,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2025-10-26",
+      "location": "Item 1A. Risk Factors",
+      "source": "0001045810-25-000230",
+      "text": "large-scale GPU clusters, such as imposing license conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. Such government mandates in chip designs could introduce system vulnerabilities and expose us to significant risk and potential liability, negatively impact demand for our products, and could have a material impact on our business, operating results, and financial condition. Even if not enacted into binding legislation, draft bills have impacted and may in the future negatively impact our business. For example, following U.S. legislative proposals calling for mandatory features in our chips, China’s government publicly questioned whether our H20 products have built-in vulnerabilities, discouraging customers from purchasing our products. We provided a public response explaining that our GPUs, including H20, do not include such built-in vulnerabilities, and will respond to any follow-up questions we receive.\nOpen-source foundation models are rapidly growing in popularity with developers worldwide. Any regulatory control or other restriction that limits our ability to provide products and services that support third-party applications and models, including applications built on foundation models originating in China such as DeepSeek, Qwen, or KIMMI, could have a material impact on our business, operating results, and financial condition.\nThe USG already imposed export controls restricting certain gaming GPUs, and if the USG expands such controls to restrict additional gaming products, it may disrupt"
+    }
+  ],
+  "answer": "The U.S. government has imposed license conditions that limit foreign firms from creating and offering large-scale GPU clusters as a service, particularly by restricting exports to certain countries. 2 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "NVIDIA states that the U.S. government has already imposed license conditions that limit foreign firms from creating and offering large-scale GPU clusters as a service, particularly by restricting exports to certain countries. These conditions may include requiring chip tracking and throttling mechanisms that could disable GPUs if unauthorized system configuration, use, or location is detected. NVIDIA also notes that draft bills have impacted their business and they have publicly responded to concerns about potential vulnerabilities in their H20 products.",
+  "facts": [
+    {
+      "text": "The U.S. government has imposed license conditions that limit foreign firms from creating and offering large-scale GPU clusters as a service, particularly by restricting exports to certain countries.",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-Q, period 2026-04-26, Item 1A. Risk Factors, 0001045810-26-000052",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 1.00"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.997,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "inventory",
+      "label": "period",
+      "a": {
+        "eid": "E1",
+        "text": "In the event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing requirements.",
+        "source": "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021"
+      },
+      "b": {
+        "eid": "E3",
+        "text": "In the event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing requirements.",
+        "source": "NVDA 10-Q, period 2026-04-26, Item 1A. Risk Factors, 0001045810-26-000052"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 1657,
+    "output": 334,
+    "output_per_s": 89.7
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "2 claim(s) not supported"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "The U.S. government may impose additional conditions such as requiring chip tracking and throttling mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected.",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-Q, period 2026-04-26, Item 1A. Risk Factors, 0001045810-26-000052",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.08 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.082,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "NVIDIA has publicly responded to concerns about potential vulnerabilities in their H20 products, stating that their GPUs do not include such built-in vulnerabilities.",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2026-01-25, Item 1A. Risk Factors, 0001045810-26-000021",
+        "NVDA annual report PDF, period 2026-01-25, Item 1A. Risk Factors, NVDA_FY2026_annual_report.pdf",
+        "NVDA 10-Q, period 2026-04-26, Item 1A. Risk Factors, 0001045810-26-000052",
+        "NVDA 10-Q, period 2025-10-26, Item 1A. Risk Factors, 0001045810-25-000230"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.01 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.012,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.015,
+    "generation_s": 6.233,
+    "verifier_s": 0.266,
+    "retry_s": 0.0,
+    "contradiction_s": 0.006,
+    "total_s": 6.52
+  }
+}

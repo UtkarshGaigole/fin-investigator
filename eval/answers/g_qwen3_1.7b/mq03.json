@@ -1,0 +1,206 @@
+{
+  "query_id": "mq03",
+  "question": "Did Microsoft's commercial remaining performance obligation rise or fall between June 30 and September 30, 2026?",
+  "model": "qwen3:1.7b",
+  "config": {
+    "model": "qwen3:1.7b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37753,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 23",
+      "source": "0001193125-26-427876",
+      "text": "provided as a supplement to, and should be read in conjunction with, our consolidated financial statements\nand the accompanying Notes to Financial Statements. This section generally discusses the results of our operations\nfor the year ended June 30, 2026 compared to the year ended June 30, 2025. For a discussion of the year ended\nJune 30, 2025 compared to the year ended June 30, 2024, please refer to “Management’s Discussion and Analysis of\nFinancial Condition and Results of Operations” in our Annual Report on Form 10-K for the year ended June 30, 2025.\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available\nbroadly and doing so responsibly, with a mission to empower every person and every organization on the planet to\nachieve more. We create platforms and applications, powered by AI, that deliver innovative solutions that meet the\nevolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and\nbusinesses; licensing and supporting an array of software products; delivering relevant online advertising to a global\naudience; and designing and selling devices. Our most significant expenses are related to compensating employees;\nsupporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing,\nmarketing, and selling our other products and services; and income taxes.\nHighlights from fiscal year 2026 compared with fiscal year 2025 included:\n• Microsoft Cloud revenue increased 27% to $214.4 billion.\n• Commercial remaining performance obligation increased 84% to"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 31005,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-26-323660",
+      "text": "our consolidated financial statements and the accompanying Notes to Financial Statements (Part II, Item 8 of this Form 10-K). This section generally discusses the results of our operations for the year ended June 30, 2026 compared to the year ended June 30, 2025. For a discussion of the year ended June 30, 2025 compared to the year ended June 30, 2024, please refer to Part II, Item 7, “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in our Annual Report on Form 10-K for the year ended June 30, 2025.\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and applications, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from fiscal year 2026 compared with fiscal year 2025 included:\n• Microsoft Cloud revenue increased 27% to $214.4 billion.\n• Commercial remaining performance obligation increased 84% to"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 32052,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-07-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-323632",
+      "text": "| $14.13 | 32% | 22% | $0.24 | 30% | 21%\nSegment Revenue Constant Currency Reconciliation\nThree Months Ended June 30,\n2026 | 2025 | Percentage Change Y/Y | Percentage Change Y/Y\n($ in millions) | As Reported (GAAP) | As Reported (GAAP) | GAAP | Constant Currency Impact | Constant Currency\nProductivity and Business Processes | $37,847 | $33,112 | 14% | $244 | 14%\nIntelligent Cloud | $39,306 | $29,878 | 32% | $80 | 31%\nMore Personal Computing | $12,854 | $13,451 | (4)% | $67 | (5)%\nSelected Product and Service Information Constant Currency Reconciliation\nThree Months Ended June 30, 2026\nPercentage Change Y/Y (GAAP) | Constant Currency Impact | Percentage Change Y/Y Constant Currency\nMicrosoft Cloud revenue | 27% | 0% | 27%\nCommercial remaining performance obligation | 84% | 0% | 84%\nMicrosoft 365 Commercial cloud revenue | 14% | 0% | 14%\nMicrosoft 365 Consumer cloud revenue | 24% | (2)% | 22%\nLinkedIn revenue | 12% | (2)% | 10%\nDynamics 365 revenue | 13% | (1)% | 12%\nAzure and other cloud services revenue | 43% | 0% | 43%\nWindows OEM and Devices revenue | (7)% | 0% | (7)%\nXBOX content and services revenue | (10)% | 0% | (10)%\nSearch advertising revenue excluding traffic acquisition costs | 10% | (1)% | 9%\nAbout Microsoft\nMicrosoft (Nasdaq “MSFT” @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers."
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31462,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "Item 2",
+      "source": "0001193125-26-436133",
+      "text": "services.\nCommercial remaining performance obligation | Commercial portion of revenue (comprising Azure, Microsoft 365 commercial cloud, Server products, Microsoft 365 commercial products, Industry solutions, and Frontier and support services) allocated to remaining performance obligations, which includes unearned revenue and amounts that will be invoiced and recognized as revenue in future periods\nMicrosoft Cloud revenue and revenue growth | Revenue from Azure, Microsoft 365 commercial cloud, and Industry solutions cloud\nMicrosoft Cloud gross margin percentage | Gross margin percentage for our Microsoft Cloud business\nAzure revenue growth | Revenue from Azure, comprising consumption-based services across non-GPU workloads, including compute, data and analytics, storage, networking, and security; and GPU workloads, including GPU infrastructure-as-a-service and Foundry\nMicrosoft 365 commercial cloud revenue growth | Revenue from Microsoft 365 commercial subscriptions and services, GitHub cloud and other cloud-based developer services, Microsoft 365 Copilot, GitHub Copilot, and security offerings including Agent 365 and Security Copilot\nMicrosoft 365 commercial seat growth | The number of Microsoft 365 commercial seats and GitHub cloud seats at end of period where seats are paid users covered by a Microsoft 365 commercial subscription or GitHub subscription\nMicrosoft 365 consumer cloud revenue growth | Revenue from Microsoft 365 consumer subscriptions and other consumer services\nIndustry solutions cloud revenue growth | Revenue from LinkedIn Talent Solutions and Sales Solutions, Dynamics 365 (including a set of intelligent, cloud-based applications across ERP, CRM, Service, Power Apps, and Power Automate), and Healthcare and Life Sciences cloud\nDevices and Consumer\nMetrics related to our Devices and Consumer"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 31456,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "ITEM 2. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-26-436133",
+      "text": "delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from the first quarter of fiscal year 2027 compared with the first quarter of fiscal year 2026 included:\n• Commercial remaining performance obligation increased 73% to $677 billion.\n• Microsoft Cloud revenue increased 30% to $63.9 billion.\n• Azure revenue increased 48%.\n• Microsoft 365 commercial cloud revenue increased 17%.\n• Microsoft 365 consumer cloud revenue increased 17%.\n• Industry solutions cloud revenue increased 10%.\n• Search and advertising revenue excluding traffic acquisition costs increased 12%.\n• XBOX content and services revenue decreased 2%.\n• Windows OEM and devices revenue decreased 22%.\n28\nPART I\nItem 2\nIndustry Trends and Opportunities\nOur industry is dynamic and highly competitive, with frequent changes in both technologies and business models. Each industry shift is an opportunity to conceive new products, new technologies, or new ideas that can further transform the industry and our business. At Microsoft, we push the boundaries of what is possible through a broad range of research and development activities that seek to identify and address the changing demands of customers and users, industry trends, and competitive forces.\nWe have a long-term strategic partnership with OpenAI which was originally established in 2019. We continue to build on our shared vision to advance AI responsibly"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32033,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-10-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-436122",
+      "text": "| 19% | -\nOperating income | $45,915 | - | $37,961 | - | 21% | - | $(297) | 22% | -\nNet income | $36,629 | $36,422 | $27,747 | $30,833 | 32% | 18% | $(242) | 33% | 19%\nDiluted earnings per share | $4.92 | $4.89 | $3.72 | $4.13 | 32% | 18% | $(0.03) | 33% | 19%\nSegment Revenue Constant Currency Reconciliation\nThree Months Ended September 30,\n2026 | 2025 | Percentage Change Y/Y | Percentage Change Y/Y\n($ in millions) | As Reported (GAAP) | As Reported (GAAP) | GAAP | Constant Currency Impact | Constant Currency\nAgents and Infra | $76,795 | $61,672 | 25% | $(290) | 25%\nDevices and Consumer | $15,484 | $16,001 | (3)% | $(19) | (3)%\nWe have recast certain prior period amounts to conform to the way we internally manage and monitor our business, which reflects the fiscal year 2027 changes to our segments announced in September 2026.\nSelected Product and Service Information Constant Currency Reconciliation\nThree Months Ended September 30, 2026\nPercentage Change Y/Y (GAAP) | Constant Currency Impact | Percentage Change Y/Y Constant Currency\nCommercial remaining performance obligation | 73% | 0% | 73%\nMicrosoft Cloud revenue | 30% | 1% | 31%\nAzure revenue | 48% | 0% | 48%\nMicrosoft 365 commercial cloud revenue | 17% | 1% | 18%\nMicrosoft 365 consumer cloud revenue | 17% | (1)% | 16%\nIndustry solutions cloud revenue | 10% |"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 32069,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-04-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-191457",
+      "text": "$31,778 | $31,792 | $25,824 | $26,407 | 23% | 20% | $740 | 20% | 18%\nDiluted Earnings per Share | $4.27 | $4.27 | $3.46 | $3.54 | 23% | 21% | $0.10 | 21% | 18%\nSegment Revenue Constant Currency Reconciliation\nThree Months Ended March 31,\n2026 | 2025 | Percentage Change Y/Y | Percentage Change Y/Y\n($ in millions) | As Reported (GAAP) | As Reported (GAAP) | GAAP | Constant Currency Impact | Constant Currency\nProductivity and Business Processes | $35,013 | $29,944 | 17% | $1,325 | 13%\nIntelligent Cloud | $34,681 | $26,751 | 30% | $506 | 28%\nMore Personal Computing | $13,192 | $13,371 | (1)% | $235 | (3)%\nSelected Product and Service Information Constant Currency Reconciliation\nThree Months Ended March 31, 2026\nPercentage Change Y/Y (GAAP) | Constant Currency Impact | Percentage Change Y/Y Constant Currency\nMicrosoft Cloud revenue | 29% | (4)% | 25%\nCommercial remaining performance obligation | 99% | 0% | 99%\nMicrosoft 365 Commercial cloud revenue | 19% | (4)% | 15%\nMicrosoft 365 Consumer cloud revenue | 33% | (4)% | 29%\nLinkedIn revenue | 12% | (3)% | 9%\nDynamics 365 revenue | 22% | (5)% | 17%\nAzure and other cloud services revenue | 40% | (1)% | 39%\nWindows OEM and Devices revenue | (2)% | (1)% | (3)%\nXbox content and services revenue | (5)% | (2)% | (7)%\nSearch advertising revenue excluding traffic acquisition costs | 12% | (3)%"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 31401,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "section not recorded",
+      "source": "0001193125-26-436133",
+      "text": "stock, as of the latest practicable date.\nClass | Outstanding as of October 22, 2026\nCommon Stock, $ 0.00000625 par value per share | 7,426,194,552 shares\nMICROSOFT CORPORATION\nFORM 10-Q\nFor the Quarter Ended September 30, 2026\nINDEX\nPage\nPART I. | FINANCIAL INFORMATION\nItem 1. | Financial Statements\na) | Income Statements for the Three Months Ended September 30, 2026 and 2025 | 3\nb) | Comprehensive Income Statements for the Three Months Ended September 30, 2026 and 2025 | 4\nc) | Balance Sheets as of September 30, 2026 and June 30, 2026 | 5\nd) | Cash Flows Statements for the Three Months Ended September 30, 2026 and 2025 | 6\ne) | Stockholders’ Equity Statements for the Three Months Ended September 30, 2026 and 2025 | 7\nf) | Notes to Financial Statements | 8\ng) | Report of Independent Registered Public Accounting Firm | 27\nItem 2. | Management’s Discussion and Analysis of Financial Condition and Results of Operations | 28\nItem 3. | Quantitative and Qualitative Disclosures About Market Risk | 42\nItem 4. | Controls and Procedures | 42\nPART II. | OTHER INFORMATION\nItem 1. | Legal Proceedings | 43\nItem 1A. | Risk Factors | 43\nItem 2. | Unregistered Sales of Equity Securities and Use of Proceeds | 58\nItem 5. | Other Information | 59\nItem 6. | Exhibits | 60\nSIGNATURE | 61\n2\nPART I\nItem 1\nPART I. FINANCIAL INFORMATION\nITEM 1. FINANCIAL STATEMENTS\nINCOME STATEMENTS"
+    }
+  ],
+  "answer": "Commercial remaining performance obligation increased 73% to $677 billion in the first quarter of fiscal year 2027. 1 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "Microsoft's commercial remaining performance obligation increased from $677 billion in the first quarter of fiscal year 2027 to $730 billion in the first quarter of fiscal year 2026, indicating a rise between June 30, 2026, and September 30, 2026.",
+  "facts": [
+    {
+      "text": "Commercial remaining performance obligation increased 73% to $677 billion in the first quarter of fiscal year 2027.",
+      "type": "fact",
+      "evidence": [
+        "E5"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2026-09-30, ITEM 2. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0001193125-26-436133"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.003,
+      "contradiction": 0.0,
+      "contradiction_scored": [
+        "• Commercial remaining performance obligation increased 73% to $677 billion."
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "revenue",
+      "label": "period",
+      "a": {
+        "eid": "E3",
+        "text": "Segment Revenue Constant Currency Reconciliation",
+        "source": "MSFT 8-K, period 2026-07-29, section not recorded, 0001193125-26-323632"
+      },
+      "b": {
+        "eid": "E4",
+        "text": "Commercial remaining performance obligation | Commercial portion of revenue (comprising Azure, Microsoft 365 commercial cloud, Server products, Microsoft 365 commercial products, Industry solutions, and Frontier and support services) allocated to remaining performance obligations, which includes unearned revenue and amounts that will be invoiced and recognized as revenue in future periods",
+        "source": "MSFT 10-Q, period 2026-09-30, Item 2, 0001193125-26-436133"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [
+    "The specific details of the commercial remaining performance obligation for the period June 30, 2026, to September 30, 2026, are not explicitly provided in the evidence.",
+    "The exact figures for the commercial remaining performance obligation for the period June 30, 2026, to September 30, 2026, are not provided in the evidence."
+  ],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3961,
+    "output": 296,
+    "output_per_s": 155.0
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "1 claim(s) not supported"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "Commercial remaining performance obligation increased 84% to $730 billion in the first quarter of fiscal year 2026.",
+      "type": "fact",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "MSFT 8-K, period 2026-07-29, section not recorded, 0001193125-26-323632"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "number 7.3e+11 not in the cited evidence",
+        "period 'first quarter of fiscal year 2026' (fiscal end about 2025-09-29) not in the cited text and not the cited period 2026-07-29",
+        "NLI contradiction 0.98"
+      ],
+      "numbers_matched": false,
+      "entailment": 0.01,
+      "contradiction": 0.975,
+      "contradiction_scored": [
+        "Commercial remaining performance obligation | 84% | 0% | 84%"
+      ]
+    }
+  ],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.013,
+    "generation_s": 4.675,
+    "verifier_s": 0.061,
+    "retry_s": 0.0,
+    "contradiction_s": 0.007,
+    "total_s": 4.756
+  }
+}

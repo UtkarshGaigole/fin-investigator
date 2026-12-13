@@ -1,0 +1,208 @@
+{
+  "query_id": "q31",
+  "question": "how could a warming climate hit AMD's business",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 4,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 35780,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "ITEM 1A. RISK FACTORS",
+      "source": "0000002488-26-000076",
+      "text": "products and negatively impacts our margins. We also face risks of product diversion into restricted markets, including reexports or sales to prohibited end users/end uses. Products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards. Despite our compliance programs and procedures for mitigating these risks through customer and transaction screening, distributor audits, law enforcement and NGO cooperation and export control compliance (including licensing where required), we may not fully eliminate these risks.\n45\nTable of Contents\nClimate change may have an impact on our business.\nClimate change may adversely affect our business, as well as that of our suppliers and customers. Increasing frequency and severity of natural disasters and climate-related events could impact the major regions where we have operations and could disrupt our business and that of our customers and suppliers. Our headquarters and some of our operations and facilities are located in areas that are susceptible to earthquakes and tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, tropical cyclones and other natural disasters. Water and energy availability and reliability in the regions where we have facilities and where our suppliers and customers have operations is important to our business. Certain natural disasters could disrupt our operations and our suppliers’ or customers’ operations, including by disrupting, the availability of energy or water necessary for the operations of our business or those"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 36241,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "ITEM 1A. RISK FACTORS",
+      "source": "0001193125-26-129106",
+      "text": "products, which\nadversely affects demand for our products and negatively impacts our margins. We also face risks of product\ndiversion into restricted markets, including reexports or sales to prohibited end users/end uses. Products acquired\non the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited\nend-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards.\nDespite our compliance programs and procedures for mitigating these risks through customer and transaction\nscreening, distributor audits, law enforcement and NGO cooperation and export control compliance (including\nlicensing where required), we may not fully eliminate these risks.\nClimate change may have an impact on our business.\nClimate change may adversely affect our business, as well as that of our suppliers and customers. Increasing\nfrequency and severity of natural disasters and climate-related events could impact the major regions where we\nhave operations and could disrupt our business and that of our customers and suppliers. Our headquarters and\nsome of our operations and facilities are located in areas that are susceptible to earthquakes and tsunamis,\nwildfires, extreme storms, flooding, extreme heat, drought, freezing, tropical cyclones and other natural disasters.\nWater and energy availability and reliability in the regions where we have facilities and where our suppliers and\n30\ncustomers have operations is important to our business. Certain natural disasters could disrupt our operations and\nour suppliers’ or customers’ operations, including by disrupting, the availability of energy or water necessary for\nthe operations of"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 34789,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 1A. RISK FACTORS",
+      "source": "0000002488-26-000018",
+      "text": "when gray market products enter the market, we and our distribution channels compete with these heavily discounted gray market products, which adversely affects demand for our products and negatively impacts our margins. We also face risks of product diversion into restricted markets, including reexports or sales to prohibited end users/end uses. Products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards. Despite our compliance programs and procedures for mitigating these risks through customer and transaction screening, distributor audits, law enforcement and NGO cooperation and export control compliance (including licensing where required), we may not fully eliminate these risks.\n29\nTable of Contents\nClimate change may have an impact on our business.\nClimate change may adversely affect our business, as well as that of our suppliers and customers. Increasing frequency and severity of natural disasters and climate-related events could impact the major regions where we have operations and could disrupt our business and that of our customers and suppliers. Our headquarters and some of our operations and facilities are located in areas that are susceptible to earthquakes and tsunamis, wildfires, extreme storms, flooding, extreme heat, drought, freezing, tropical cyclones and other natural disasters. Water and energy availability and reliability in the regions where we have facilities and where our suppliers and customers have operations is important to our business. Certain natural disasters could disrupt"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 35092,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "ITEM 1A. RISK FACTORS",
+      "source": "0000002488-25-000012",
+      "text": "on the “gray market.” Our inability to control gray market activities could result in customer satisfaction issues because any time products are purchased outside our authorized distribution channels there is a risk that our customers are buying counterfeit or substandard products, including products that may have been altered, mishandled or damaged, or are used products represented as new. Additionally, products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards. Gray market products result in shadow inventory that is not visible to us, making it difficult to forecast demand accurately. Also, when gray market products enter the market, we and our distribution channels compete with these heavily discounted gray market products, which adversely affects demand for our products and negatively impacts our margins.\n27\nTable of Contents\nClimate change may have a long-term impact on our business.\nClimate change may have an adverse impact on our business and the business of our suppliers and customers. Global climate change may result in certain natural disasters and climate-related events occurring with increasing frequency and severity and its physical impact on the major regions where we have operations has the potential to disrupt our business and those of our customers and suppliers. Our headquarters and some of our operations and facilities are located in areas that are susceptible to earthquakes and tsunamis, wildfires, extreme storms, extreme heat,"
+    }
+  ],
+  "answer": "Water and energy availability in regions where AMD has facilities or suppliers operate is critical to AMD's business. Climate change may adversely affect AMD's business through natural disasters disrupting operations and supply chains. 2 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "Climate change may adversely affect AMD's business through natural disasters disrupting operations and supply chains, as well as impacts on water and energy availability in regions where AMD has facilities or suppliers operate. The evidence states that increasing frequency and severity of natural disasters could disrupt operations and that water and energy availability is critical to AMD's business. Climate change may also impact gray market products and their effects on margins through competition with discounted products.",
+  "facts": [
+    {
+      "text": "Water and energy availability in regions where AMD has facilities or suppliers operate is critical to AMD's business",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-03-28, ITEM 1A. RISK FACTORS, 0000002488-26-000076",
+        "AMD annual report PDF, period 2025-12-27, ITEM 1A. RISK FACTORS, 0001193125-26-129106",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018",
+        "AMD 10-K, period 2024-12-28, ITEM 1A. RISK FACTORS, 0000002488-25-000012"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 0.98"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.981,
+      "contradiction": 0.002,
+      "contradiction_scored": [
+        "Products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards.",
+        "end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards.",
+        "Products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards."
+      ]
+    }
+  ],
+  "inferences": [
+    {
+      "text": "Climate change may adversely affect AMD's business through natural disasters disrupting operations and supply chains",
+      "type": "inference",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-03-28, ITEM 1A. RISK FACTORS, 0000002488-26-000076",
+        "AMD annual report PDF, period 2025-12-27, ITEM 1A. RISK FACTORS, 0001193125-26-129106",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018",
+        "AMD 10-K, period 2024-12-28, ITEM 1A. RISK FACTORS, 0000002488-25-000012"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 0.84"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.837,
+      "contradiction": 0.002,
+      "contradiction_scored": [
+        "Products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards.",
+        "end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards.",
+        "Products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards."
+      ]
+    }
+  ],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 1638,
+    "output": 334,
+    "output_per_s": 89.8
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "2 claim(s) not supported"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "Increasing frequency and severity of natural disasters could disrupt AMD's operations and those of suppliers and customers",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-03-28, ITEM 1A. RISK FACTORS, 0000002488-26-000076",
+        "AMD annual report PDF, period 2025-12-27, ITEM 1A. RISK FACTORS, 0001193125-26-129106",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018",
+        "AMD 10-K, period 2024-12-28, ITEM 1A. RISK FACTORS, 0000002488-25-000012"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.10 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.105,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards.",
+        "end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards.",
+        "Products acquired on the gray market or through other unauthorized channels are at higher risk of being re-sold to prohibited end-users, misused, and deployed for uses that do not align with AMD’s ethics, values or compliance standards."
+      ]
+    },
+    {
+      "text": "Climate change may impact gray market products and their effects on margins through competition with discounted products",
+      "type": "inference",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "sources": [
+        "AMD 10-Q, period 2026-03-28, ITEM 1A. RISK FACTORS, 0000002488-26-000076",
+        "AMD annual report PDF, period 2025-12-27, ITEM 1A. RISK FACTORS, 0001193125-26-129106",
+        "AMD 10-K, period 2025-12-27, ITEM 1A. RISK FACTORS, 0000002488-26-000018",
+        "AMD 10-K, period 2024-12-28, ITEM 1A. RISK FACTORS, 0000002488-25-000012"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.003,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.02,
+    "generation_s": 6.34,
+    "verifier_s": 0.254,
+    "retry_s": 0.0,
+    "contradiction_s": 0.006,
+    "total_s": 6.62
+  }
+}

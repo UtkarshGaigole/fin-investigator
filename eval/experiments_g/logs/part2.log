@@ -1,0 +1,15 @@
+== g_qwen3_4b_baseline_rerun start 00:13:54 
+== g_qwen3_4b_baseline_rerun exit 0 00:21:23
+== g_qwen3_4b_k4 start 00:21:27 --top-k 4
+== g_qwen3_4b_k4 exit 0 00:27:32
+== g_qwen3_4b_k12 start 00:27:36 --top-k 12
+== g_qwen3_4b_k12 exit 0 00:40:51
+== g_qwen3_4b_ctx4096 start 00:40:54 --num-ctx 4096
+== g_qwen3_4b_ctx4096 exit 0 01:19:37
+== g_qwen3_1.7b start 01:19:41 --model qwen3:1.7b
+== g_qwen3_1.7b exit 0 01:25:45
+== g_qwen3_8b start 01:25:48 --model qwen3:8b
+== g_qwen3_8b exit 0 01:35:38
+== part2 done 01:35:38
+== g_qwen3_4b_baseline_rerun2 start 01:35:46 
+== g_qwen3_4b_baseline_rerun2 exit 0 01:42:57

@@ -1,0 +1,137 @@
+{
+  "query_id": "q23",
+  "question": "Microsoft's earnings release says Agents and Infra revenue grew 25%. Does the 10-Q segment note support that?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 4,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37912,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF",
+      "source": "0001193125-26-436149",
+      "text": "were positively impacted by net gains from investments in OpenAI, which resulted in an\nincrease in net income and diluted EPS of $5.0 billion and $0.67, respectively. Fiscal year 2025 net income and diluted EPS were negatively\nimpacted by net losses from investments in OpenAI, which resulted in a decrease in net income and diluted EPS of $3.6 billion and $0.49,\nrespectively.\nFiscal Year 2025 Compared with Fiscal Year 2024\nRevenue increased $36.6 billion or 15% driven by growth in Agents and Infra. Agents and Infra revenue increased driven by Azure and\nMicrosoft 365 commercial cloud. Devices and Consumer revenue increased driven by Search and advertising and XBOX.\nCost of revenue increased $13.7 billion or 19% driven by growth in Agents and Infra.\nGross margin increased $22.9 billion or 13% with growth across both of our segments.\n• Gross margin percentage decreased slightly driven by Agents and Infra, offset in part by Devices and Consumer.\n• Microsoft Cloud gross margin percentage decreased to 69% driven by the impact of scaling our AI infrastructure, offset in part\nby efficiency gains in Azure.\nOperating expenses increased $3.8 billion or 6% driven by investments in cloud and AI engineering and XBOX, including the impact of the\nActivision Blizzard acquisition.\nOperating income increased $19.1 billion or 17% with growth across both of our segments.\nSEGMENT RESULTS OF OPERATIONS\nPercentage Percentage\nChange 2026 Change 2025\n(In millions, except percentages) 2026 2025 2024 Versus 2025 Versus 2024\nAgents and Infra\nRevenue $ 268,127 $ 218,783 $"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 32029,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-10-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-436122",
+      "text": "$4.13 | 32% | 33% | $(0.44) | 18% | 19%\n*Impact from OpenAI adjusts for the impact from investments in OpenAI\nBusiness Highlights\nRevenue in Agents and Infra was $76.8 billion and increased 25%, with the following business highlights:\n• Commercial remaining performance obligation increased 73% to $677 billion\n• Microsoft Cloud revenue was $63.9 billion and increased 30% (up 31% in constant currency)\n• Azure revenue increased 48%\n• Microsoft 365 commercial cloud revenue increased 18% (up 19% in constant currency) on an adjusted basis, normalized for a 1-point benefit from in-period revenue recognition in the prior year, and increased 17% (up 18% in constant currency) on a reported basis\n• Microsoft 365 consumer cloud revenue increased 17% (up 16% in constant currency)\n• Industry solutions cloud revenue increased 10%\nRevenue in Devices and Consumer was $15.5 billion and decreased 3%, with the following business highlights:\n• Search and advertising revenue excluding traffic acquisition costs increased 12%\n• XBOX content and services revenue decreased 2% (down 1% in constant currency)\n• Windows OEM and Devices revenue decreased 22%\nMicrosoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027.\nBusiness Outlook\nMicrosoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings conference call and webcast.\nQuarterly Highlights, Product Releases, and Customer Stories\nEvery quarter Microsoft delivers hundreds of products, services, and enhancements. These releases are driven by years of significant research and"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 31464,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "Item 2",
+      "source": "0001193125-26-436133",
+      "text": "| $92,279 | $77,673 | 19%\nGross margin | 62,559 | 53,630 | 17%\nOperating income | 45,915 | 37,961 | 21%\nNet income | 36,629 | 27,747 | 32%\nDiluted earnings per share | 4.92 | 3.72 | 32%\nAdjusted net income (non-GAAP) | 36,422 | 30,833 | 18%\nAdjusted diluted earnings per share (non-GAAP) | 4.89 | 4.13 | 18%\nAdjusted net income and adjusted diluted earnings per share (“EPS”) are non-GAAP financial measures. These non-GAAP financial measures exclude net gains and losses from investments in OpenAI. Refer to the Non-GAAP Financial Measures section below for a reconciliation of our financial results reported in accordance with GAAP to non-GAAP financial results.\nThree Months Ended September 30, 2026 Compared with Three Months Ended September 30, 2025\nRevenue increased $14.6 billion or 19% driven by growth in Agents and Infra. Agents and Infra revenue increased driven by Azure. Devices and Consumer revenue decreased driven by Windows OEM and devices, offset in part by growth in Search and advertising.\nCost of revenue increased $5.7 billion or 24% driven by growth in Agents and Infra.\nGross margin increased $8.9 billion or 17%.\n• Microsoft Cloud gross margin percentage decreased to 66% driven by sales mix shift to Azure, offset in part by product-level margin improvements, primarily in Azure.\nOperating expenses increased $975 million or 6% driven by continued investments in research and development compute capacity and talent. Total company headcount decreased 2%.\nOperating income increased $8.0 billion or 21% driven by growth"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 31465,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "location": "Item 2",
+      "source": "0001193125-26-436133",
+      "text": "by sales mix shift to Azure, offset in part by product-level margin improvements, primarily in Azure.\nOperating expenses increased $975 million or 6% driven by continued investments in research and development compute capacity and talent. Total company headcount decreased 2%.\nOperating income increased $8.0 billion or 21% driven by growth in Agents and Infra. Operating income percentage increased slightly driven by strong revenue growth, platform efficiency gains, and focused investments across our portfolio, offset in part by sales mix shift to Azure.\nCurrent year net income and diluted EPS were positively impacted by net gains from investments in OpenAI, which resulted in an increase in net income and diluted EPS of $207 million and $0.03, respectively. Prior year net income and diluted EPS were negatively impacted by net losses from investments in OpenAI, which resulted in a decrease in net income and diluted EPS of $3.1 billion and $0.41, respectively.\n32\nPART I\nItem 2\nSEGMENT RESULTS OF OPERATIONS\n(In millions, except percentages) | Three Months Ended September 30, | Percentage Change\n2026 | 2025\nAgents and Infra\nRevenue | $76,795 | $61,672 | 25%\nCost of revenue | 23,887 | 17,701 | 35%\nOperating expenses | 12,350 | 11,253 | 10%\nOperating income | $40,558 | $32,718 | 24%\nDevices and Consumer\nRevenue | $15,484 | $16,001 | (3%)\nCost of revenue | 5,833 | 6,342 | (8%)\nOperating expenses | 4,294 | 4,416 | (3%)\nOperating income | $5,357 | $5,243 | 2%\nTotal\nRevenue | $92,279 |"
+    }
+  ],
+  "answer": "Agents and Infra revenue grew 25% in the period ending September 30, 2026. 1 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "Yes, the 10-Q segment note supports that Agents and Infra revenue grew 25%. E2 states that 'Revenue in Agents and Infra was $76.8 billion and increased 25%' and E4 confirms the 25% growth in Agents and Infra revenue for the period ending September 30, 2026.",
+  "facts": [
+    {
+      "text": "Agents and Infra revenue grew 25% in the period ending September 30, 2026",
+      "type": "fact",
+      "evidence": [
+        "E4"
+      ],
+      "sources": [
+        "MSFT 10-Q, period 2026-09-30, Item 2, 0001193125-26-436133"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.011,
+      "contradiction": 0.0,
+      "contradiction_scored": [
+        "Revenue | $76,795 | $61,672 | 25%"
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 2121,
+    "output": 199,
+    "output_per_s": 87.2
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "1 claim(s) not supported"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "Agents and Infra revenue increased 25% in the fiscal year 2026",
+      "type": "fact",
+      "evidence": [
+        "E2"
+      ],
+      "sources": [
+        "MSFT 8-K, period 2026-10-28, section not recorded, 0001193125-26-436122"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "period 'fiscal year 2026' (fiscal end about 2026-06-30) not in the cited text and not the cited period 2026-10-28"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.002,
+      "contradiction": 0.0,
+      "contradiction_scored": [
+        "Revenue in Agents and Infra was $76.8 billion and increased 25%, with the following business highlights:"
+      ]
+    }
+  ],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.02,
+    "generation_s": 5.064,
+    "verifier_s": 0.069,
+    "retry_s": 0.0,
+    "contradiction_s": 0.002,
+    "total_s": 5.155
+  }
+}

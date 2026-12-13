@@ -1,0 +1,186 @@
+{
+  "query_id": "q01",
+  "question": "What does Intel's 10-K say under 'Item 1C. Cybersecurity' about who leads its cybersecurity program and who that person reports to?",
+  "model": "qwen3:8b",
+  "config": {
+    "model": "qwen3:8b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37196,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 60",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "Cybersecurity reviews by the Audit & Finance Committee or the Board of Directors generally occur at\nleast twice annually, or more frequently as determined to be necessary or advisable. A number of Intel directors have experience in\nassessing and managing cybersecurity risk.\nOur cybersecurity program is run by our CISO, who reports to our CIO. Our CISO is informed about and monitors prevention, detection,\nmitigation and remediation efforts through regular communication and reporting from professionals in the information security team—\nmany of whom hold cybersecurity certifications such as a Certified Information Systems Security Professional or Certified Information\nSecurity Manager—and through the use of technological tools and software and results from third-party audits. Our CISO has extensive\nexperience assessing and managing cybersecurity programs and cybersecurity risk. Our CISO has served in that position since 2015 and,\nbefore Intel, was the Chief Security Officer at McAfee and the Chief Information Officer and CISO for the U.S. House of Representatives.\nOur CISO regularly reports directly to the Audit & Finance Committee or the Board of Directors on our cybersecurity program and efforts\nto prevent, detect, mitigate and remediate issues. In addition, we have an escalation process in place to inform senior management and\nthe Board of Directors of material issues.\nDisclosure Pursuant to Section 13(r) of the Securities Exchange Act of 1934\nSection 13(r) of the Exchange Act requires an issuer to disclose certain information in its periodic reports if it or any of its affiliates\nknowingly engaged in certain activities, transactions or"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 33467,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "upon our suppliers, including: maintaining an effective security management program; abiding by information handling and asset management requirements; and notifying us in the event of any known or suspected cyber incident.\nOur Board of Directors has ultimate oversight of cybersecurity risk, which it manages as part of our enterprise risk management program. That program is utilized in making decisions with respect to company priorities, resource allocations and oversight structures. The Board of Directors is assisted by the Audit & Finance Committee, which regularly reviews our cybersecurity program with management and reports to the Board of Directors. Cybersecurity reviews by the Audit & Finance Committee or the Board of Directors generally occur at least twice annually, or more frequently as determined to be necessary or advisable. A number of Intel directors have experience in assessing and managing cybersecurity risk.\nOur cybersecurity program is run by our CISO, who reports to our CIO. Our CISO is informed about and monitors prevention, detection, mitigation and remediation efforts through regular communication and reporting from professionals in the information security team—many of whom hold cybersecurity certifications such as a Certified Information Systems Security Professional or Certified Information Security Manager—and through the use of technological tools and software and results from third-party audits. Our CISO has extensive experience assessing and managing cybersecurity programs and cybersecurity risk. Our CISO has served in that position since 2015 and, before Intel, was the Chief Security Officer at McAfee and the Chief Information Officer and CISO for the U.S. House"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 33850,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "A number of Intel directors have experience in assessing and managing cybersecurity risk.\nOur cybersecurity program is run by our Chief Information Security Officer (CISO), who reports to our Executive Vice President and Chief Technology Officer (CTO). Our CISO is informed about and monitors prevention, detection, mitigation, and remediation efforts through regular communication and reporting from professionals in the information security team—many of whom hold cybersecurity certifications such as a Certified Information Systems Security Professional or Certified Information Security Manager—and through the use of technological tools and software and results from third-party audits. Our CISO and CTO have extensive experience assessing and managing cybersecurity programs and cybersecurity risk. Our CISO has served in that position since 2015 and, before Intel, was the Chief Security Officer at McAfee and the Chief Information Officer and CISO for the US House of Representatives. Our CTO joined Intel in 2021 and was previously Senior Vice President and CTO at VMware, with responsibility for product security. Our CISO and CTO regularly report directly to the Audit & Finance Committee or the Board of Directors on our cybersecurity program and efforts to prevent, detect, mitigate, and remediate issues. In addition, we have an escalation process in place to inform senior management and the Board of Directors of material issues.\nRisk Factors and Other Key Information | 48\nTable of Contents\nProperties\nAs of December 28, 2024, our major facilities consisted of:\n(Square Feet in Millions) | United States | Other Countries | Total\nOwned facilities |"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 33849,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2024-12-28",
+      "location": "section not recorded",
+      "source": "0000050863-25-000009",
+      "text": "security awareness training for employees; mechanisms to detect and monitor unusual network activity; and containment and incident response tools. We actively engage with industry groups for benchmarking and awareness of best practices. We monitor issues that are internally discovered or externally reported and have processes to assess those issues for potential cybersecurity impact or risk. We also have a process in place to manage cybersecurity risks associated with third-party service providers. We impose security requirements upon our suppliers, including: maintaining an effective security management program; abiding by information handling and asset management requirements; and notifying us in the event of any known or suspected cyber incident.\nOur Board of Directors has ultimate oversight of cybersecurity risk, which it manages as part of our enterprise risk management program. That program is utilized in making decisions with respect to company priorities, resource allocations, and oversight structures. The Board of Directors is assisted by the Audit & Finance Committee, which regularly reviews our cybersecurity program with management and reports to the Board of Directors. Cybersecurity reviews by the Audit & Finance Committee or the Board of Directors generally occur at least twice annually, or more frequently as determined to be necessary or advisable. A number of Intel directors have experience in assessing and managing cybersecurity risk.\nOur cybersecurity program is run by our Chief Information Security Officer (CISO), who reports to our Executive Vice President and Chief Technology Officer (CTO). Our CISO is informed about and monitors prevention, detection, mitigation, and remediation efforts"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 37193,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 59",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "repurchase program.\nOther Key Information intel 53\nRule 10b5-1 Trading Arrangements\nOur directors and officers (as defined in Rule 16a-1 under the Exchange Act) may from time to time enter into plans or other\narrangements for the purchase or sale of our shares that are intended to satisfy the affirmative defense conditions of Rule 10b5-–11(c) or\nmay represent a non-Rule 10b5-1 trading arrangement under the Exchange Act. During the quarter ended December 27, 2025, no such\nplans or arrangements were adopted or terminated, including by modification.\nCybersecurity\nWe face significant and persistent cybersecurity risks as a developer of leading-edge manufacturing processes and widely utilized\nsemiconductor products. We are committed to maintaining robust governance and oversight of cybersecurity risks and to implementing\nmechanisms, controls, technologies and processes designed to help us assess, identify and manage these risks. See \"Risk Factors\" for\nmore information on our cybersecurity risks and product vulnerability risks. While we have not, as of the date of this Form 10-K,\nexperienced a cybersecurity threat or incident that resulted in a material adverse impact to our business or operations, there can be no\nguarantee that we will not experience such an incident in the future. We have seen an increase in cyberattack volume, frequency and\nsophistication. Our cybersecurity program and governance approach are designed to protect our network and information systems, and\nwe have policies, procedures, processes and controls in place to identify, manage and respond to risks from cybersecurity threats. We\nseek to detect and investigate unauthorized attempts"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 33468,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "and software and results from third-party audits. Our CISO has extensive experience assessing and managing cybersecurity programs and cybersecurity risk. Our CISO has served in that position since 2015 and, before Intel, was the Chief Security Officer at McAfee and the Chief Information Officer and CISO for the U.S. House of Representatives. Our CISO regularly reports directly to the Audit & Finance Committee or the Board of Directors on our cybersecurity program and efforts to prevent, detect, mitigate and remediate issues. In addition, we have an escalation process in place to inform senior management and the Board of Directors of material issues.\nDisclosure Pursuant to Section 13(r) of the Securities Exchange Act of 1934\nSection 13(r) of the Exchange Act requires an issuer to disclose certain information in its periodic reports if it or any of its affiliates knowingly engaged in certain activities, transactions or dealings with individuals or entities subject to specific US economic sanctions during the reporting period, even when the activities, transactions or dealings are conducted in compliance with applicable law. On March 2, 2021, the U.S. Secretary of State designated the Federal Security Service of the Russian Federation (FSB) as a party subject to one such sanction. Though Intel has suspended sales in Russia, there may be a need to file documents or engage with FSB as Intel winds up our local Russian offices. All such dealings are explicitly authorized by General License 1B issued by the U.S. Department of the Treasury's Office of Foreign Assets"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 37195,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 60",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "implementing\neffective and efficient controls, technologies and other processes to assess, identify, manage and address material cybersecurity threats,\nrisks and incidents. These include, among other things: annual and ongoing security awareness training for employees; mechanisms to\ndetect and monitor unusual network activity; and containment and incident response tools. We actively engage with industry groups for\nbenchmarking and awareness of best practices. We monitor issues that are internally discovered or externally reported and have\nprocesses to assess those issues for potential cybersecurity impact or risk. We also have a process in place to manage cybersecurity\nrisks associated with third-party service providers. We impose security requirements upon our suppliers, including: maintaining an\neffective security management program; abiding by information handling and asset management requirements; and notifying us in the\nevent of any known or suspected cyber incident.\nOur Board of Directors has ultimate oversight of cybersecurity risk, which it manages as part of our enterprise risk management program.\nThat program is utilized in making decisions with respect to company priorities, resource allocations and oversight structures. The Board\nof Directors is assisted by the Audit & Finance Committee, which regularly reviews our cybersecurity program with management and\nreports to the Board of Directors. Cybersecurity reviews by the Audit & Finance Committee or the Board of Directors generally occur at\nleast twice annually, or more frequently as determined to be necessary or advisable. A number of Intel directors have experience in\nassessing and managing cybersecurity risk.\nOur cybersecurity program is run by our CISO,"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 33654,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "Chief Executive Officer and the Chief Financial Officer pursuant to Rule 13a-14(b) of the Exchange Act and 18 U.S.C. Section 1350 | X\n97.1 † | Intel Corporation Compensation Recoupment Policy, effective October 2, 2023 | 10-K | 000-06217 | 97.1 | 1/26/2024\n101 | Inline XBRL Document Set for the Consolidated Financial Statements and accompanying notes in Financial Statements and Supplemental Details | X\n104 | Cover Page Interactive Data File - formatted in Inline XBRL and included as Exhibit 101 | X\n† Management contracts or compensation plans or arrangements in which directors or executive officers are eligible to participate.\n†† Portions of this exhibit have been omitted pursuant to an order granting confidential treatment.\n^ Schedules and certain portions of this exhibit have been omitted pursuant to Item 601(a)(5)-(6) and Item 601(b)(10)(iv) of Regulation S-K.\nSupplemental Details | 115\nForm 10-K Cross-Reference Index\nItem Number | Item\nPart I\nItem 1. | Business:\nGeneral development of business | Pages 3 - 5 , 18\nDescription of business | Pages 3 - 24 , 33 , 52 , 72 - 75\nAvailable information | Page 2\nItem 1A. | Risk Factors | Pages 37 - 51\nItem 1B. | Unresolved Staff Comments | None\nItem 1C. | Cybersecurity | Page 54\nItem 2. | Properties | Pages 11 , 32\nItem 3. | Legal Proceedings | Pages 102 - 105\nItem 4. | Mine Safety Disclosures | None\nPart II\nItem 5. | Market for Registrant's Common Equity,"
+    }
+  ],
+  "answer": "The cybersecurity program is run by the Chief Information Security Officer (CISO). The CISO reports to the Executive Vice President and Chief Technology Officer (CTO).",
+  "draft_answer": "Intel's 10-K under 'Item 1C. Cybersecurity' states that the cybersecurity program is run by the Chief Information Security Officer (CISO), who reports to the Executive Vice President and Chief Technology Officer (CTO).",
+  "facts": [
+    {
+      "text": "The cybersecurity program is run by the Chief Information Security Officer (CISO).",
+      "type": "fact",
+      "evidence": [
+        "E3",
+        "E4",
+        "E7"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009",
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009",
+        "INTC annual report PDF, period 2025-12-27, page 60, INTC_FY2025_annual_report.pdf"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 0.99"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.994,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "The CISO reports to the Executive Vice President and Chief Technology Officer (CTO).",
+      "type": "fact",
+      "evidence": [
+        "E3",
+        "E4",
+        "E7"
+      ],
+      "sources": [
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009",
+        "INTC 10-K, period 2024-12-28, section not recorded, 0000050863-25-000009",
+        "INTC annual report PDF, period 2025-12-27, page 60, INTC_FY2025_annual_report.pdf"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "NLI entailment 1.00"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.996,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3173,
+    "output": 177,
+    "output_per_s": 55.9
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.487,
+    "generation_s": 6.717,
+    "verifier_s": 0.419,
+    "retry_s": 0.0,
+    "contradiction_s": 0.013,
+    "total_s": 7.641
+  }
+}

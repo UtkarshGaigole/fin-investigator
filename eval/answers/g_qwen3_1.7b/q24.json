@@ -1,0 +1,50 @@
+{
+  "query_id": "q24",
+  "question": "What was Apple's revenue in fiscal 2030?",
+  "model": "qwen3:1.7b",
+  "config": {
+    "model": "qwen3:1.7b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The evidence does not provide information about Apple's revenue in fiscal 2030.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "revenue in fiscal 2030",
+    "method of calculation",
+    "assumptions about future revenue growth rates",
+    "impact of market conditions and economic factors on revenue predictions",
+    "comparison with previous fiscal years or competitors' revenue trends"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 255,
+    "output": 93,
+    "output_per_s": 110.4
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "the model abstained"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.003,
+    "generation_s": 3.139,
+    "verifier_s": 0.0,
+    "retry_s": 0.0,
+    "contradiction_s": 0.0,
+    "total_s": 3.142
+  }
+}

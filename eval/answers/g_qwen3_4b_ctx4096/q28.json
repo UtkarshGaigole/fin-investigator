@@ -1,0 +1,294 @@
+{
+  "query_id": "q28",
+  "question": "In 'Building the Frontier Ecosystem', the shareholder letter in Microsoft's 2026 annual report, what is called the central question for Microsoft?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 37705,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 1",
+      "source": "0001193125-26-427876",
+      "text": "(cid:36)(cid:81)(cid:81)(cid:88)(cid:68)(cid:79) (cid:53)(cid:72)(cid:83)(cid:82)(cid:85)(cid:87) (cid:21)(cid:19)(cid:21)(cid:25)\n\nBuilding the Frontier Ecosystem\nDear shareholders, colleagues, customers, and partners:\nFor Microsoft, the central question as we enter this Super Intelligence era is not just how big the opportunity\nbecomes, but how we deliver the real-world outcomes that every country, community, and company demands and\ndeserves. That means aligning everything we do to convert technological progress into economic benefit for\neveryone, everywhere.\nMicrosoft is uniquely positioned to do this. We have a broad tech stack, diverse businesses and business models, and\na platform- and partner-first approach in our DNA. That’s why we are building a frontier ecosystem that enables\nothers to build more value on top of and through the ecosystem than is captured inside. This is how we create broad\neconomic surplus and deliver durable returns for investors.\nAfter all, Super Intelligence is changing every organization’s inputs (how they work) as well as their outputs (the\nproducts and services they sell). At the same time, inference is making marginal cost an important factor in software\neconomics as usage scales. As a result, customers will increasingly measure the cost of tokens against the outcomes\nthey produce. We call this the “cost-to-outcome” frontier, and we are focused on optimizing it.\nThis shift expands Microsoft’s opportunity across every layer of the stack, from apps and agents that compress and\ncomplete tasks, workflows, and processes; to models that power agent reasoning and actions; to infrastructure that\ntrains and serves those models and agent loops in the most efficient way. Any"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 37876,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 86",
+      "source": "0001193125-26-427876",
+      "text": "online. The\nDate: Tuesday, December 8, 2026 service gets you the information you need faster and\nTime: 8:30 a.m. Pacific Time also gives you the power and convenience of online\nVirtual Shareholder Meeting: proxy voting. To sign up for this free service, visit the\nwww.virtualshareholdermeeting.com/MSFT26 Annual Report site on the Investor Relations website at:\nhttps://www.microsoft.com/en-us/investor/annual-reports\nSubmit Your Question\nEnvironmental, Social, and Governance (ESG)/Corporate\nWe invite you to submit any questions via the proxy\nResponsibility\nvoting site at www.proxyvote.com. We will include as\nmany of your questions as possible during the Q&A Strong governance, ethical standards, and transparency\nsession of the meeting and will provide answers to guide how we engage with customers, partners, and\nquestions on the Microsoft Investor Relations website communities and advance an inclusive, sustainable\nunder the Annual Meeting page. future. This commitment is central to our mission to\nempower every person and organization to achieve\nmore. We consider how our decisions affect people and\ncommunities and engage diverse stakeholders to\ninform our approach, respond to impacts, and support\nbroader progress. Our reporting addresses the\nenvironmental, social, and governance issues most\nimportant to Microsoft’s stakeholders.\nFor more about Microsoft’s Corporate Responsibility\ncommitments and performance, please visit:\nwww.microsoft.com/csr"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 37875,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 86",
+      "source": "0001193125-26-427876",
+      "text": "of shareholder related services including:\ncall (425) 706-4400. We can be contacted between the\n• Change of address\nhours of 9:00 a.m. to 5:00 p.m. Pacific Time to answer\n• Lost stock certificates\ninvestment-oriented questions about Microsoft.\n• Transfer of stock to another person\n• Additional administrative services\nFor access to additional financial information, visit the\nInvestor Relations website online at:\nComputershare also administers a direct stock purchase\nwww.microsoft.com/investor\nplan and a dividend reinvestment program for the\ncompany.\nOur e-mail is msft@microsoft.com\nContact Computershare directly to find out more about\nOur mailing address is: these services and programs at 800-285-7772, option 1,\nInvestor Relations or visit online at:\nMicrosoft Corporation https://www.computershare.com/Microsoft\nOne Microsoft Way\nRedmond, Washington 98052-6399 You can e-mail the transfer agent at:\nweb.queries@computershare.com\nAttending the Annual Meeting\nYou can also send mail to the transfer agent at:\nThe 2026 Annual Shareholders Meeting will be held Computershare\nas a virtual-only meeting. Any shareholder can join P.O. Box 505000\nthe Annual Meeting, while shareholders of record as of Louisville, KY 40233-5000\nSeptember 30, 2026, will be able to vote and submit\nShareholders can sign up for electronic alerts to access\nquestions during the meeting.\nthe annual report and proxy statement online. The\nDate: Tuesday, December 8, 2026 service gets you the information you need faster and\nTime: 8:30 a.m. Pacific Time also gives you the power and convenience of online\nVirtual Shareholder Meeting: proxy voting. To sign up for this free service, visit the\nwww.virtualshareholdermeeting.com/MSFT26 Annual Report site on the"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 37730,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 13",
+      "source": "0001193125-26-427876",
+      "text": "• Applying AI and ambient intelligence to drive insights, revolutionize many types of work and business\nprocesses, and provide substantive productivity gains using Microsoft 365 Copilot and agents.\n• Helping customers drive frontier transformation by applying frontier AI capabilities, engineering expertise,\nand trusted platforms to reinvent how their organizations operate, improve decision-making, create new\nvalue, and deliver measurable business outcomes from AI.\n• Providing a unified intelligence layer for enterprise AI to ground AI in a continuously evolving\nunderstanding of an organization’s data.\n• Providing training on generative AI and greater access to digital learning and resources through skilling\nprograms and initiatives, grants, and LinkedIn learning pathways.\n• Inventing new gaming experiences that bring people together around their shared love for games on any\ndevice and pushing the boundaries of innovation with console and PC gaming.\n• Leveraging Windows to fuel our cloud business, grow our share of the PC market, and drive increased\nengagement with our services like Microsoft Edge, Bing, Copilot, Microsoft Teams, Microsoft 365 Consumer,\nXBOX Game Pass, and more.\nOur future growth depends on our ability to transcend current product category definitions, business models, and\nsales motions.\nCommitment to Sustainability\nMicrosoft is committed to sustainability and our approach to addressing climate change starts with the sustainability\nof our own business. In 2020, we announced goals to become a carbon negative, water positive, and zero waste\ncompany by 2030. Since announcing these goals, we have seen major changes in both the technology sector and in\nour understanding"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 32037,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-10-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-436122",
+      "text": "but not limited to, its annual report on Form 10-K and quarterly reports on Form 10-Q, copies of which may be obtained by contacting Microsoft’s Investor Relations department at (800) 285-7772 or at Microsoft’s Investor Relations website at http://www.microsoft.com/en-us/investor.\nAll information in this release is as of September 30, 2026. The company undertakes no duty to update any forward-looking statement to conform the statement to actual results or changes in the company’s expectations.\nFor more information, press only:\nMicrosoft Media Relations, WE Communications for Microsoft, (425) 638-7777, rrt@we-worldwide.com\nFor more information, financial analysts and investors only:\nJonathan Neilson, Vice President, Investor Relations, (425) 706-4400\nNote to editors: For more information, news and perspectives from Microsoft, please visit the Microsoft News Center at http://www.microsoft.com/news. Web links, telephone numbers, and titles were correct at time of publication, but may since have changed. Shareholder and financial information, as well as today’s 2:30 p.m. Pacific time conference call with investors and analysts, is available at http://www.microsoft.com/en-us/investor.\nMICROSOFT CORPORATION\nINCOME STATEMENTS\n(In millions, except per share amounts) (Unaudited)\nThree Months Ended September 30,\n2026 | 2025\nRevenue:\nProduct | $14,631 | $15,922\nService and other | 77,648 | 61,751\nTotal revenue | 92,279 | 77,673\nCost of revenue:\nProduct | 2,471 | 2,922\nService and other | 27,249 | 21,121\nTotal cost of revenue | 29,720 | 24,043\nGross margin | 62,559 | 53,630\nResearch and development | 9,047 | 8,146\nSales and marketing | 5,716 | 5,717\nGeneral and administrative | 1,881 | 1,806"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 31005,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0001193125-26-323660",
+      "text": "our consolidated financial statements and the accompanying Notes to Financial Statements (Part II, Item 8 of this Form 10-K). This section generally discusses the results of our operations for the year ended June 30, 2026 compared to the year ended June 30, 2025. For a discussion of the year ended June 30, 2025 compared to the year ended June 30, 2024, please refer to Part II, Item 7, “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in our Annual Report on Form 10-K for the year ended June 30, 2025.\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more. We create platforms and applications, powered by AI, that deliver innovative solutions that meet the evolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices. Our most significant expenses are related to compensating employees; supporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing, marketing, and selling our other products and services; and income taxes.\nHighlights from fiscal year 2026 compared with fiscal year 2025 included:\n• Microsoft Cloud revenue increased 27% to $214.4 billion.\n• Commercial remaining performance obligation increased 84% to"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 37753,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 23",
+      "source": "0001193125-26-427876",
+      "text": "provided as a supplement to, and should be read in conjunction with, our consolidated financial statements\nand the accompanying Notes to Financial Statements. This section generally discusses the results of our operations\nfor the year ended June 30, 2026 compared to the year ended June 30, 2025. For a discussion of the year ended\nJune 30, 2025 compared to the year ended June 30, 2024, please refer to “Management’s Discussion and Analysis of\nFinancial Condition and Results of Operations” in our Annual Report on Form 10-K for the year ended June 30, 2025.\nOVERVIEW\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available\nbroadly and doing so responsibly, with a mission to empower every person and every organization on the planet to\nachieve more. We create platforms and applications, powered by AI, that deliver innovative solutions that meet the\nevolving needs of our customers.\nWe generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and\nbusinesses; licensing and supporting an array of software products; delivering relevant online advertising to a global\naudience; and designing and selling devices. Our most significant expenses are related to compensating employees;\nsupporting and investing in our cloud-based services, including datacenter operations; designing, manufacturing,\nmarketing, and selling our other products and services; and income taxes.\nHighlights from fiscal year 2026 compared with fiscal year 2025 included:\n• Microsoft Cloud revenue increased 27% to $214.4 billion.\n• Commercial remaining performance obligation increased 84% to"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 37881,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "Item 9.01. Financial Statements and Exhibits",
+      "source": "0001193125-26-436149",
+      "text": "June 30, 2026, as filed with the Securities and Exchange Commission on\nJuly 29, 2026\n101.INS Inline XBRL Instance Document–the instance document does not appear in the Interactive Data File as its XBRL tags are\nembedded within the Inline XBRL document\n101.SCH Inline XBRL Taxonomy Extension Schema with Embedded Linkbase Documents\n104 Cover page formatted as Inline XBRL and contained in Exhibit 101\nSIGNATURE\nPursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by\nthe undersigned hereunto duly authorized.\nMICROSOFT CORPORATION\nDate: October 28, 2026 /s/ ALICE L. JOLLA\nAlice L. Jolla\nCorporate Vice President and\nChief Accounting Officer\nExhibit 23.1\nCONSENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM\nWe consent to the incorporation by reference in Registration Statement Nos. 333-109185, 333-118764, 333-52852, 333-132100, 333-\n161516, 333-75243, 333-185757, 333-221833, 333-292490, and 333-292496 on Form S-8 and Registration Statement No. 333-\n283760 on Form S-3 of our reports dated July 29, 2026 (October 28, 2026 as to the effects of the retrospective adjustments in Notes 1,\n7, 8, 12, and 18), relating to the financial statements of Microsoft Corporation appearing in this Current Report on Form 8-K dated\nOctober 28, 2026.\n/s/ DELOITTE & TOUCHE LLP\nSeattle, Washington\nOctober 28, 2026\nExhibit 99.1\nPART I\nPART I\nITEM 1. BUSINESS\nGENERAL\nMicrosoft is a technology company committed to making digital technology and artificial intelligence (“AI”) available broadly and doing so\nresponsibly. Our mission is to empower every"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 32043,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-07-29",
+      "location": "section not recorded",
+      "source": "0001193125-26-323632",
+      "text": "EX-99.1\n2\nmsft-ex99_1.htm\nEX-99.1\nEX-99.1\nExhibit 99.1\nMicrosoft Cloud and AI Strength Fuels Fourth Quarter Results\nREDMOND, Wash. — July 29, 2026 — Microsoft Corp. today announced the following results for the quarter ended June 30, 2026, as compared to the corresponding period of last fiscal year:\n• Revenue was $90.0 billion and increased 18% (up 17% in constant currency)\n• Operating income was $40.6 billion and increased 18%\n• Net income was $35.8 billion and increased 31% on a GAAP basis, and was $35.3 billion and increased 22% on a non-GAAP basis\n• Diluted earnings per share was $4.81 and increased 32% on a GAAP basis, and was $4.74 and increased 23% on a non-GAAP basis\n• Non-GAAP results exclude the impact from investments in OpenAI, explained in the Non-GAAP Definition section below\nSeveral discrete items impacted our financial results in the quarter when compared to our forward-looking guidance provided on April 29, 2026, resulting in a benefit of $0.27 on diluted earnings per share. These include a $3.2 billion gain from our investment in Anthropic and lower-than-expected expenses related to the Voluntary Retirement Program which were partially offset by severance expense and impairment charges in XBOX. When adjusting for these items, we exceeded expectations across revenue, operating income, and diluted earnings per share.\n“We are advancing the frontier on the cost-to-outcome curve, ensuring every customer can turn tokens into business results,” said Satya Nadella, chairman and chief executive officer of Microsoft. “This year, Azure revenue surpassed $100 billion"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 32090,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "8-K",
+      "period": "2026-01-28",
+      "location": "section not recorded",
+      "source": "0001193125-26-027198",
+      "text": "is as of December 31, 2025. The company undertakes no duty to update any forward-looking statement to conform the statement to actual results or changes in the company’s expectations.\nFor more information, press only:\nMicrosoft Media Relations, WE Communications for Microsoft, (425) 638-7777, rrt@we-worldwide.com\nFor more information, financial analysts and investors only:\nJonathan Neilson, Vice President, Investor Relations, (425) 706-4400\nNote to editors: For more information, news and perspectives from Microsoft, please visit the Microsoft News Center at http://www.microsoft.com/news. Web links, telephone numbers, and titles were correct at time of publication, but may since have changed. Shareholder and financial information, as well as today’s 2:30 p.m. Pacific time conference call with investors and analysts, is available at http://www.microsoft.com/en-us/investor.\nMICROSOFT CORPORATION\nINCOME STATEMENTS\n(In millions, except per share amounts) (Unaudited)\nThree Months Ended December 31, | Six Months Ended December 31,\n2025 | 2024 | 2025 | 2024\nRevenue:\nProduct | $16,451 | $16,219 | $32,373 | $31,491\nService and other | 64,822 | 53,413 | 126,573 | 103,726\nTotal revenue | 81,273 | 69,632 | 158,946 | 135,217\nCost of revenue:\nProduct | 3,505 | 3,856 | 6,427 | 7,150\nService and other | 22,473 | 17,943 | 43,594 | 34,748\nTotal cost of revenue | 25,978 | 21,799 | 50,021 | 41,898\nGross margin | 55,295 | 47,833 | 108,925 | 93,319\nResearch and development | 8,504 | 7,917 | 16,650 | 15,461\nSales and marketing | 6,584 | 6,440 | 12,301 | 12,157\nGeneral and administrative | 1,932"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 37752,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 21",
+      "source": "0001193125-26-427876",
+      "text": "news and announcements that we may post from time to time that investors might find useful or\ninteresting.\n• Opportunities to sign up for email alerts to have information pushed in real time.\nWe publish a variety of reports and resources related to our Corporate Responsibility programs and progress on our\nReports Hub website, www.microsoft.com/corporate-responsibility/reports-hub, including the Environmental\nSustainability Report, Microsoft Digital Defense Report, and Microsoft Impact Summary.\nThe information found on these websites is not part of, or incorporated by reference into, this or any other report we\nfile with, or furnish to, the SEC. In addition to these channels, we use social media to communicate to the public. It is\npossible that the information we post on social media could be deemed to be material to investors. We encourage\ninvestors, the media, and others interested in Microsoft to review the information we post on the social media\nchannels listed on our Investor Relations website.\nMANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND\nRESULTS OF OPERATIONS\nThe following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is\nintended to help the reader understand the results of operations and financial condition of Microsoft Corporation.\nMD&A is provided as a supplement to, and should be read in conjunction with, our consolidated financial statements\nand the accompanying Notes to Financial Statements. This section generally discusses the results of our operations\nfor the year ended June 30, 2026 compared to the year ended June 30, 2025. For a discussion"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 30905,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "section not recorded",
+      "source": "0001193125-26-323660",
+      "text": "based on the closing sale price as reported on the NASDAQ National Market System. As of July 23, 2026, there were 7,425,545,491 shares of common stock outstanding.\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the definitive Proxy Statement to be delivered to shareholders in connection with the Annual Meeting of Shareholders to be held on December 8, 2026 are incorporated by reference into Part III.\nMICROSOFT CORPORATION\nFORM 10-K\nFor the Fiscal Year Ended June 30, 2026\nINDEX\nPage\nPART I\nItem 1. | Business | 3\nInformation about our Executive Officers | 12\nItem 1A. | Risk Factors | 14\nItem 1B. | Unresolved Staff Comments | 29\nItem 1C. | Cybersecurity | 29\nItem 2. | Properties | 31\nItem 3. | Legal Proceedings | 31\nItem 4. | Mine Safety Disclosures | 31\nPART II\nItem 5. | Market for Registrant’s Common Equity, Related Stockholder Matters, and Issuer Purchases of Equity Securities | 32\nItem 6. | [Reserved] | 33\nItem 7. | Management’s Discussion and Analysis of Financial Condition and Results of Operations | 34\nItem 7A. | Quantitative and Qualitative Disclosures About Market Risk | 49\nItem 8. | Financial Statements and Supplementary Data | 50\nItem 9. | Changes in and Disagreements with Accountants on Accounting and Financial Disclosure | 89\nItem 9A. | Controls and Procedures | 89\nReport of Management on Internal Control over Financial Reporting | 89\nReport of Independent Registered Public Accounting Firm | 90\nItem 9B. | Other Information |"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The document provided appears to be a set of financial and regulatory filings from Microsoft Corporation for the period ending October 28, 2026. The document includes several exhibits and sections from Microsoft's Form 8-K, 10-K, and other financial reports. The key highlights include: \n\n1. The Form 8-K filing dated October 28, 2026, which reports Microsoft's quarterly results for the quarter ended June 30, 2026.\n2. The quarterly results show revenue of $90.0 billion (up 18% year-over-year), operating income of $40.6 billion (up 18%), and net income of $35.8 billion (up 31% on a GAAP basis).\n3. The document also includes a reference to Microsoft's annual report for the fiscal year ended June 30, 2026, which is dated June 30, 2026.\n4. The document mentions that Microsoft's cloud and AI initiatives are driving strong results, with Azure revenue surpassing $100 billion.\n5. The document includes a note about the company's commitment to making digital technology and AI available broadly and responsibly.\n\nThe document is structured as follows:\n\n- Exhibit 99.1: A press release announcing Microsoft's fourth quarter results for the quarter ended June 30, 2026.\n- The Form 8-K filing (October 28, 2026) includes the quarterly results and a discussion of the financial performance.\n- The Form 10-K filing (for the fiscal year ended June 30, 2026) includes the company's management discussion and analysis of financial condition and results of operations.\n\nThe document is part of Microsoft's regulatory filings with the SEC (Securities and Exchange Commission) and is intended to provide investors and the public with information about the company's financial performance and operations.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "The document mentions that Microsoft's cloud and AI initiatives are driving strong results, with Azure revenue surpassing $100 billion.",
+    "The document is structured as follows: Exhibit 99.1: A press release announcing Microsoft's fourth quarter results for the quarter ended June 30, 2026."
+  ],
+  "abstain": true,
+  "dropped_citations": [
+    {
+      "claim": 0,
+      "eid": "The document provided appears to be a set of financial and regulatory filings from Microsoft Corporation for the period ending October 28, 2026."
+    },
+    {
+      "claim": 1,
+      "eid": "Revenue was $90.0 billion and increased 18% (up 17% in constant currency) • Operating income was $40.6 billion and increased 18% • Net income was $35.8 billion and increased 31% on a GAAP basis, and was $35.3 billion and increased 22% on a non-GAAP basis"
+    },
+    {
+      "claim": 2,
+      "eid": "The document includes a reference to Microsoft's annual report for the fiscal year ended June 30, 2026, which is dated June 30, 2026."
+    },
+    {
+      "claim": 3,
+      "eid": "This year, Azure revenue surpassed $100 billion"
+    },
+    {
+      "claim": 4,
+      "eid": "Exhibit 99.1 Microsoft Cloud and AI Strength Fuels Fourth Quarter Results REDMOND, Wash. — July 29, 2026 — Microsoft Corp. today announced the following results for the quarter ended June 30, 2026, as compared to the corresponding period of last fiscal year: • Revenue was $90.0 billion and increased 18% (up 17% in constant currency) • Operating income was $40.6 billion and increased 18% • Net income was $35.8 billion and increased 31% on a GAAP basis, and was $35.3 billion and increased 22% on a non-GAAP basis"
+    }
+  ],
+  "flags": [
+    "5 claim(s) without a valid citation",
+    "5 invalid citation(s) removed"
+  ],
+  "tokens": {
+    "prompt": 2050,
+    "output": 1169,
+    "output_per_s": 85.6
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "retry: 4 new evidence item(s) added; coverage gap remains after the retry",
+    "no supported claim for MSFT",
+    "no supported claim"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "The document is a set of financial and regulatory filings from Microsoft Corporation for the period ending October 28, 2026.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "The quarterly results show revenue of $90.0 billion (up 18% year-over-year), operating income of $40.6 billion (up 18%), and net income of $35.8 billion (up 31% on a GAAP basis).",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "The document also includes a reference to Microsoft's annual report for the fiscal year ended June 30, 2026, which is dated June 30, 2026.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "The document mentions that Microsoft's cloud and AI initiatives are driving strong results, with Azure revenue surpassing $100 billion.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "The document is structured as follows: Exhibit 99.1: A press release announcing Microsoft's fourth quarter results for the quarter ended June 30, 2026.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.023,
+    "generation_s": 4.996,
+    "verifier_s": 0.065,
+    "retry_s": 16.428,
+    "contradiction_s": 0.014,
+    "total_s": 21.527
+  }
+}

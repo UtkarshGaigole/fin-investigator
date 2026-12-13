@@ -1,0 +1,290 @@
+{
+  "query_id": "q11",
+  "question": "How much did Apple's total net sales grow in fiscal 2026 compared with fiscal 2025?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30380,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000026",
+      "text": "| —% | 35,686 | (4)% | 37,005\nServices (1) | 123,301 | 13% | 109,158 | 14% | 96,169\nTotal net sales | $478,834 | 15% | $416,161 | 6% | $391,035\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\niPhone\niPhone net sales increased during 2026 compared to 2025 due to higher net sales of Pro models.\nMac\nMac net sales increased during 2026 compared to 2025 due to higher net sales of laptops.\niPad\niPad net sales during 2026 compared to 2025 were relatively flat.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales during 2026 compared to 2025 were relatively flat.\nServices\nServices net sales increased during 2026 compared to 2025 primarily due to higher net sales from advertising and cloud services.\nApple Inc. | 2026 Form 10-K | 26\nGross Margin\nProducts and Services gross margin and gross margin percentage for 2026, 2025 and 2024 were as follows (dollars in millions):\n2026 | 2025 | 2024\nGross margin:\nProducts | $139,659 | $112,887 | $109,633\nServices | 93,943 | 82,314 | 71,050\nTotal gross margin | $233,602 | $195,201 | $180,683\nGross margin percentage:\nProducts | 39.3% | 36.8% | 37.2%\nServices | 76.2% | 75.4% | 73.9%\nTotal gross margin percentage | 48.8% | 46.9% | 46.2%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 30379,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000026",
+      "text": "the U.S. dollar had a net favorable year-over-year impact on Europe net sales during 2026.\nGreater China\nGreater China net sales increased during 2026 compared to 2025 primarily due to higher net sales of iPhone and Mac. The strength in the renminbi relative to the U.S. dollar had a favorable year-over-year impact on Greater China net sales during 2026.\nJapan\nJapan net sales increased during 2026 compared to 2025 due to higher net sales of iPhone. The weakness in the yen relative to the U.S. dollar had an unfavorable year-over-year impact on Japan net sales during 2026.\nRest of Asia Pacific\nRest of Asia Pacific net sales increased during 2026 compared to 2025 primarily due to higher net sales of iPhone, Services and Mac.\nApple Inc. | 2026 Form 10-K | 25\nProducts and Services Performance\nThe following table shows net sales by category for 2026, 2025 and 2024 (dollars in millions):\n2026 | Change | 2025 | Change | 2024\niPhone | $254,098 | 21% | $209,586 | 4% | $201,183\nMac | 37,929 | 13% | 33,708 | 12% | 29,984\niPad | 27,929 | —% | 28,023 | 5% | 26,694\nWearables, Home and Accessories | 35,577 | —% | 35,686 | (4)% | 37,005\nServices (1) | 123,301 | 13% | 109,158 | 14% | 96,169\nTotal net sales | $478,834 | 15% | $416,161 | 6% | $391,035\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30437,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-26-000026",
+      "text": ")\nSelling and marketing | ( 9,802 ) | ( 4,341 ) | ( 2,351 ) | ( 854 ) | ( 1,291 ) | — | ( 18,639 )\nGeneral and administrative | — | — | — | — | — | ( 7,458 ) | ( 7,458 )\nOperating income/(loss) | $67,656 | $41,790 | $27,082 | $12,454 | $13,062 | $( 38,828 ) | $123,216\nApple Inc. | 2026 Form 10-K | 52\nThe following tables show net sales for 2026, 2025 and 2024 and long-lived assets as of September 26, 2026 and September 27, 2025 for countries that individually accounted for 10% or more of the respective totals, as well as aggregate amounts for the remaining countries (in millions):\n2026 | 2025 | 2024\nNet sales:\nU.S. | $167,746 | $151,790 | $142,196\nChina (1) | 82,378 | 64,377 | 66,952\nOther countries | 228,710 | 199,994 | 181,887\nTotal net sales | $478,834 | $416,161 | $391,035\n(1)China includes Hong Kong and Taiwan.\n2026 | 2025\nLong-lived assets:\nU.S. | $41,386 | $40,274\nOther countries | 10,698 | 9,560\nTotal long-lived assets | $52,084 | $49,834\nApple Inc. | 2026 Form 10-K | 53\nReport of Independent Registered Public Accounting Firm\nTo the Shareholders and the Board of Directors of Apple Inc.\nOpinion on the Financial Statements\nWe have audited the accompanying consolidated balance sheets of Apple Inc. (the “Company”) as of September 26, 2026 and September 27, 2025, the related consolidated statements of"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 30391,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-26-000026",
+      "text": "ended September 26, 2026, September 27, 2025 and September 28, 2024 | 33\nConsolidated Balance Sheets as of September 26, 2026 and September 27, 2025 | 34\nConsolidated Statements of Shareholders’ Equity for the years ended September 26, 2026, September 27, 2025 and September 28, 2024 | 35\nConsolidated Statements of Cash Flows for the years ended September 26, 2026, September 27, 2025 and September 28, 2024 | 36\nNotes to Consolidated Financial Statements | 37\nReports of Independent Registered Public Accounting Firm | 54\nAll financial statement schedules have been omitted, since the required information is not applicable or is not present in amounts sufficient to require submission of the schedule, or because the information required is included in the consolidated financial statements and accompanying notes.\nApple Inc. | 2026 Form 10-K | 31\nApple Inc.\nCONSOLIDATED STATEMENTS OF OPERATIONS\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)\nYears Ended\nSeptember 26, 2026 | September 27, 2025 | September 28, 2024\nNet sales:\nProducts | $355,533 | $307,003 | $294,866\nServices | 123,301 | 109,158 | 96,169\nTotal net sales | 478,834 | 416,161 | 391,035\nCost of sales:\nProducts | 215,874 | 194,116 | 185,233\nServices | 29,358 | 26,844 | 25,119\nTotal cost of sales | 245,232 | 220,960 | 210,352\nGross margin | 233,602 | 195,201 | 180,683\nOperating expenses:\nResearch and development | 45,765 | 34,550 | 31,370\nSelling, general and administrative | 29,774 | 27,601 | 26,097\nTotal"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 30404,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-26-000026",
+      "text": "or has the responsibility for ensuring acceptability of the product. For third-party applications sold through the App Store, the Company does not obtain control of the product before transferring it to the customer. Therefore, the Company accounts for all third-party application–related sales on a net basis by recognizing in Services net sales only the commission it retains.\nApple Inc. | 2026 Form 10-K | 38\nThe following table shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for 2026, 2025 and 2024 (in millions):\n2026 | 2025 | 2024\niPhone | $254,098 | $209,586 | $201,183\nMac | 37,929 | 33,708 | 29,984\niPad | 27,929 | 28,023 | 26,694\nWearables, Home and Accessories | 35,577 | 35,686 | 37,005\nServices (1) | 123,301 | 109,158 | 96,169\nTotal net sales | $478,834 | $416,161 | $391,035\nPortion of total net sales that was included in deferred revenue as of the beginning of the period | $8,717 | $8,229 | $7,728\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\nThe Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment (refer to Note 14, “Segment Information and Geographic Data”) for 2026, 2025 and 2024, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales. In addition, in 2026, Services revenue represented a moderately lower proportion of net sales in Greater"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 30378,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000026",
+      "text": "measures. Trade and other international disputes can have an adverse impact on the overall macroeconomic environment and result in shifts and reductions in consumer spending and negative consumer sentiment for the Company’s products and services, all of which can further adversely affect the Company’s business, results of operations and financial condition.\nSegment Operating Performance\nThe following table shows net sales by reportable segment for 2026, 2025 and 2024 (dollars in millions):\n2026 | Change | 2025 | Change | 2024\nAmericas | $198,083 | 11% | $178,353 | 7% | $167,045\nEurope | 127,604 | 15% | 111,032 | 10% | 101,328\nGreater China | 82,378 | 28% | 64,377 | (4)% | 66,952\nJapan | 30,908 | 8% | 28,703 | 15% | 25,052\nRest of Asia Pacific | 39,861 | 18% | 33,696 | 10% | 30,658\nTotal net sales | $478,834 | 15% | $416,161 | 6% | $391,035\nAmericas\nAmericas net sales increased during 2026 compared to 2025 due to higher net sales of iPhone, Services and Mac.\nEurope\nEurope net sales increased during 2026 compared to 2025 primarily due to higher net sales of iPhone, Services and Mac. The strength in foreign currencies relative to the U.S. dollar had a net favorable year-over-year impact on Europe net sales during 2026.\nGreater China\nGreater China net sales increased during 2026 compared to 2025 primarily due to higher net sales of iPhone and Mac. The strength in the renminbi relative to the U.S. dollar had a favorable"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 30434,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-26-000026",
+      "text": "Greater China, Japan and Rest of Asia Pacific. Americas includes both North and South America. Europe includes European countries, as well as India, the Middle East and Africa. Greater China includes China mainland, Hong Kong and Taiwan. Rest of Asia Pacific includes Australia, New Zealand and those Asian countries not included in the Company’s other reportable segments. Although the reportable segments provide similar hardware and software products and similar services, each one is managed separately to better align with the location of the Company’s customers and distribution partners and the unique market dynamics of each geographic region.\nThe CODM uses segment net sales and operating income information to make certain decisions, such as product and service pricing, and to decide how to allocate resources related to sales activities and marketing investments. Net sales for geographic segments are generally based on the location of customers and sales through the Company’s retail stores located in those geographic locations. Operating income for each segment consists of net sales to third parties, related cost of sales, and operating expenses directly attributable to the segment. The information provided to the CODM for purposes of making decisions and assessing segment performance excludes asset information.\nThe following tables show information by reportable segment for 2026, 2025 and 2024 (in millions):\n2026\nAmericas | Europe | Greater China | Japan | Rest of Asia Pacific | Corporate | Total\nNet sales | $198,083 | $127,604 | $82,378 | $30,908 | $39,861 | $— | $478,834\nCost of sales"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 30435,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-26-000026",
+      "text": "tables show information by reportable segment for 2026, 2025 and 2024 (in millions):\n2026\nAmericas | Europe | Greater China | Japan | Rest of Asia Pacific | Corporate | Total\nNet sales | $198,083 | $127,604 | $82,378 | $30,908 | $39,861 | $— | $478,834\nCost of sales | ( 101,321 ) | ( 64,387 ) | ( 44,362 ) | ( 15,203 ) | ( 19,959 ) | — | ( 245,232 )\nResearch and development | — | — | — | — | — | ( 45,765 ) | ( 45,765 )\nSelling and marketing | ( 10,754 ) | ( 5,119 ) | ( 2,690 ) | ( 1,055 ) | ( 1,516 ) | — | ( 21,134 )\nGeneral and administrative | — | — | — | — | — | ( 8,640 ) | ( 8,640 )\nOperating income/(loss) | $86,008 | $58,098 | $35,326 | $14,650 | $18,386 | $( 54,405 ) | $158,063\n2025\nAmericas | Europe | Greater China | Japan | Rest of Asia Pacific | Corporate | Total\nNet sales | $178,353 | $111,032 | $64,377 | $28,703 | $33,696 | $— | $416,161\nCost of sales | ( 95,699 ) | ( 58,617 ) | ( 35,141 ) | ( 13,779 ) | ( 17,724 ) | — | ( 220,960 )\nResearch and development | — | — | — | — | — | ( 34,550 ) | ( 34,550 )\nSelling"
+    },
+    {
+      "eid": "E9",
+      "kind": "fact",
+      "chunk_id": null,
+      "fact_id": 21255,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2026-09-26",
+      "location": "XBRL",
+      "source": "0000320193-26-000026",
+      "text": "Apple Inc. revenue (RevenueFromContractWithCustomerExcludingAssessedTax), 2025-09-28 to 2026-09-26: 478,834 million USD (XBRL, 10-K 0000320193-26-000026)"
+    },
+    {
+      "eid": "E10",
+      "kind": "fact",
+      "chunk_id": null,
+      "fact_id": 21249,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "XBRL",
+      "source": "0000320193-26-000026",
+      "text": "Apple Inc. revenue (RevenueFromContractWithCustomerExcludingAssessedTax), 2024-09-29 to 2025-09-27: 416,161 million USD (XBRL, 10-K 0000320193-26-000026)"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 30797,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-12-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000006",
+      "text": "during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPhone and Services.\nApple Inc. | Q1 2026 Form 10-Q | 14\nProducts and Services Performance\nThe following table shows net sales by category for the three months ended December 27, 2025 and December 28, 2024 (dollars in millions):\nThree Months Ended\nDecember 27, 2025 | December 28, 2024 | Change\niPhone | $85,269 | $69,138 | 23%\nMac | 8,386 | 8,987 | (7)%\niPad | 8,595 | 8,088 | 6%\nWearables, Home and Accessories | 11,493 | 11,747 | (2)%\nServices | 30,013 | 26,340 | 14%\nTotal net sales | $143,756 | $124,300 | 16%\niPhone\niPhone net sales increased during the first quarter of 2026 compared to the same quarter in 2025 due to higher net sales of Pro models.\nMac\nMac net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of laptops and desktops.\niPad\niPad net sales increased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to higher net sales of iPad and iPad Pro, partially offset by lower net sales of iPad mini®.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during the first quarter of 2026 compared to the same quarter in 2025 primarily due to lower net sales of Wearables.\nServices\nServices net sales increased during the first"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 37520,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "annual report PDF",
+      "period": "2026-09-26",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "AAPL_FY2026_10K.pdf",
+      "text": "— $ 391,035\nCost of sales (89,587) (55,197) (37,519) (11,744) (16,305) — (210,352)\nResearch and development — — — — — (31,370) (31,370)\nSelling and marketing (9,802) (4,341) (2,351) (854) (1,291) — (18,639)\nGeneral and administrative — — — — — (7,458) (7,458)\nOperating income/(loss) $ 67,656 $ 41,790 $ 27,082 $ 12,454 $ 13,062 $ (38,828) $ 123,216\nThe following tables show net sales for 2026, 2025 and 2024 and long-lived assets as of September 26, 2026 and\nSeptember 27, 2025 for countries that individually accounted for 10% or more of the respective totals, as well as aggregate\namounts for the remaining countries (in millions):\n2026 2025 2024\nNet sales:\nU.S. $ 167,746 $ 151,790 $ 142,196\nChina (1) 82,378 64,377 66,952\nOther countries 228,710 199,994 181,887\nTotal net sales $ 478,834 $ 416,161 $ 391,035\n(1) China includes Hong Kong and Taiwan.\n2026 2025\nLong-lived assets:\nU.S. $ 41,386 $ 40,274\nOther countries 10,698 9,560\nTotal long-lived assets $ 52,084 $ 49,834\nReport of Independent Registered Public Accounting Firm\nTo the Shareholders and the Board of Directors of Apple Inc.\nOpinion on the Financial Statements\nWe have audited the accompanying consolidated balance sheets of Apple Inc. (the “Company”) as of September 26, 2026 and\nSeptember 27, 2025, the related consolidated statements of operations, comprehensive income, shareholders’ equity and cash\nflows for each of the three years in the period ended September 26, 2026, and the related notes (collectively referred to as the\n“financial statements”). In our opinion, the"
+    },
+    {
+      "eid": "E13",
+      "kind": "chunk",
+      "chunk_id": 30733,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-03-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000013",
+      "text": "during the second quarter of 2026 compared to the second quarter of 2025 primarily due to higher net sales of Accessories and Wearables. Year-over-year Wearables, Home and Accessories net sales during the first six months of 2026 were relatively flat.\nServices\nServices net sales increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to higher net sales from advertising, the App Store® and cloud services.\nApple Inc. | Q2 2026 Form 10-Q | 15\nGross Margin\nProducts and Services gross margin and gross margin percentage for the three- and six-month periods ended March 28, 2026 and March 29, 2025, were as follows (dollars in millions):\nThree Months Ended | Six Months Ended\nMarch 28, 2026 | March 29, 2025 | March 28, 2026 | March 29, 2025\nGross margin:\nProducts | $31,029 | $24,684 | $77,294 | $63,197\nServices | 23,752 | 20,183 | 46,718 | 39,945\nTotal gross margin | $54,781 | $44,867 | $124,012 | $103,142\nGross margin percentage:\nProducts | 38.7% | 35.9% | 39.9% | 37.9%\nServices | 76.7% | 75.7% | 76.6% | 75.4%\nTotal gross margin percentage | 49.3% | 47.1% | 48.6% | 47.0%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during the second quarter and first six months of 2026 compared to the same periods in 2025 primarily due to a different mix of products and strength in foreign currencies relative to the U.S. dollar, partially offset"
+    },
+    {
+      "eid": "E14",
+      "kind": "chunk",
+      "chunk_id": 30663,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-26-000020",
+      "text": "2025 primarily due to lower net sales of iPad mini® and iPad Air®. Year-over-year iPad net sales increased during the first nine months of 2026 primarily due to higher net sales of iPad, partially offset by lower net sales of iPad mini.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 due to higher net sales of Accessories and Wearables.\nServices\nServices net sales increased during the third quarter and first nine months of 2026 compared to the same periods in 2025 primarily due to higher net sales from advertising and cloud services.\nApple Inc. | Q3 2026 Form 10-Q | 15\nGross Margin\nProducts and Services gross margin and gross margin percentage for the three- and nine-month periods ended June 27, 2026 and June 28, 2025, were as follows (dollars in millions):\nThree Months Ended | Nine Months Ended\nJune 27, 2026 | June 28, 2025 | June 27, 2026 | June 28, 2025\nGross margin:\nProducts | $31,525 | $22,993 | $108,819 | $86,190\nServices | 23,245 | 20,725 | 69,963 | 60,670\nTotal gross margin | $54,770 | $43,718 | $178,782 | $146,860\nGross margin percentage:\nProducts | 40.1% | 34.5% | 39.9% | 36.9%\nServices | 75.6% | 75.6% | 76.3% | 75.5%\nTotal gross margin percentage | 50.1% | 46.5% | 49.1% | 46.8%\nProducts Gross Margin\nProducts gross margin and gross margin percentage increased during"
+    },
+    {
+      "eid": "E15",
+      "kind": "chunk",
+      "chunk_id": 30544,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-25-000079",
+      "text": "and Accessories | 35,686 | (4)% | 37,005 | (7)% | 39,845\nServices (1) | 109,158 | 14% | 96,169 | 13% | 85,200\nTotal net sales | $416,161 | 6% | $391,035 | 2% | $383,285\n(1)Services net sales include amortization of the deferred value of services bundled in the sales price of certain products.\niPhone\niPhone net sales increased during 2025 compared to 2024 due to higher net sales of Pro models.\nMac\nMac net sales increased during 2025 compared to 2024 primarily due to higher net sales of laptops and desktops.\niPad\niPad net sales increased during 2025 compared to 2024 primarily due to higher net sales of iPad Air, iPad mini and iPad, partially offset by lower net sales of iPad Pro.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during 2025 compared to 2024 primarily due to lower net sales of Accessories and Wearables.\nServices\nServices net sales increased during 2025 compared to 2024 primarily due to higher net sales from advertising, the App Store and cloud services.\nApple Inc. | 2025 Form 10-K | 23\nGross Margin\nProducts and Services gross margin and gross margin percentage for 2025, 2024 and 2023 were as follows (dollars in millions):\n2025 | 2024 | 2023\nGross margin:\nProducts | $112,887 | $109,633 | $108,803\nServices | 82,314 | 71,050 | 60,345\nTotal gross margin | $195,201 | $180,683 | $169,148\nGross margin percentage:\nProducts | 36.8% | 37.2% | 36.5%\nServices | 75.4% |"
+    },
+    {
+      "eid": "E16",
+      "kind": "chunk",
+      "chunk_id": 30600,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-25-000079",
+      "text": ") | — | ( 18,260 )\nGeneral and administrative | — | — | — | — | — | ( 6,672 ) | ( 6,672 )\nOperating income/(loss) | $60,508 | $36,098 | $30,328 | $11,888 | $12,066 | $( 36,587 ) | $114,301\nApple Inc. | 2025 Form 10-K | 47\nThe following tables show net sales for 2025, 2024 and 2023 and long-lived assets as of September 27, 2025 and September 28, 2024 for countries that individually accounted for 10% or more of the respective totals, as well as aggregate amounts for the remaining countries (in millions):\n2025 | 2024 | 2023\nNet sales:\nU.S. | $151,790 | $142,196 | $138,573\nChina (1) | 64,377 | 66,952 | 72,559\nOther countries | 199,994 | 181,887 | 172,153\nTotal net sales | $416,161 | $391,035 | $383,285\n2025 | 2024\nLong-lived assets:\nU.S. | $40,274 | $35,664\nChina (1) | 3,617 | 4,797\nOther countries | 5,943 | 5,219\nTotal long-lived assets | $49,834 | $45,680\n(1)China includes Hong Kong and Taiwan.\nApple Inc. | 2025 Form 10-K | 48\nReport of Independent Registered Public Accounting Firm\nTo the Shareholders and the Board of Directors of Apple Inc.\nOpinion on the Financial Statements\nWe have audited the accompanying consolidated balance sheets of Apple Inc. (the “Company”) as of September 27, 2025 and September 28, 2024, the related consolidated statements of operations, comprehensive income, shareholders’ equity and cash flows for each of the three years in the period"
+    },
+    {
+      "eid": "E17",
+      "kind": "chunk",
+      "chunk_id": 30848,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-06-28",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0000320193-25-000073",
+      "text": "8,097 | (9)% | 26,673 | 27,963 | (5)%\nServices | 27,423 | 24,213 | 13% | 80,408 | 71,197 | 13%\nTotal net sales | $94,036 | $85,777 | 10% | $313,695 | $296,105 | 6%\niPhone\niPhone net sales increased during the third quarter and first nine months of 2025 compared to the same periods in 2024 due to higher net sales of Pro models.\nMac\nMac net sales increased during the third quarter and first nine months of 2025 compared to the same periods in 2024 due to higher net sales of both laptops and desktops.\niPad\niPad net sales decreased during the third quarter of 2025 compared to the third quarter of 2024 due to lower net sales of iPad Pro®, partially offset by higher net sales of all other iPad models. iPad net sales increased during the first nine months of 2025 compared to the same period in 2024 due primarily to higher net sales of iPad Air®.\nWearables, Home and Accessories\nWearables, Home and Accessories net sales decreased during the third quarter and first nine months of 2025 compared to the same periods in 2024 due primarily to lower net sales of Wearables and Accessories.\nServices\nServices net sales increased during the third quarter and first nine months of 2025 compared to the same periods in 2024 due primarily to higher net sales from advertising, the App Store® and cloud services.\nApple Inc. | Q3 2025 Form 10-Q | 15\nGross Margin\nProducts and"
+    },
+    {
+      "eid": "E18",
+      "kind": "chunk",
+      "chunk_id": 30827,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2025-06-28",
+      "location": "Item 1. Financial Statements",
+      "source": "0000320193-25-000073",
+      "text": "sales that was previously deferred, for the three- and nine-month periods ended June 28, 2025 and June 29, 2024 (in millions):\nThree Months Ended | Nine Months Ended\nJune 28, 2025 | June 29, 2024 | June 28, 2025 | June 29, 2024\niPhone ® | $44,582 | $39,296 | $160,561 | $154,961\nMac ® | 8,046 | 7,009 | 24,982 | 22,240\niPad ® | 6,581 | 7,162 | 21,071 | 19,744\nWearables, Home and Accessories | 7,404 | 8,097 | 26,673 | 27,963\nServices | 27,423 | 24,213 | 80,408 | 71,197\nTotal net sales | $94,036 | $85,777 | $313,695 | $296,105\nPortion of total net sales that was included in deferred revenue as of the beginning of the period | $4,015 | $3,405 | $6,958 | $6,541\nThe Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment in Note 10, “Segment Information and Geographic Data” for the three- and nine-month periods ended June 28, 2025 and June 29, 2024, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales.\nAs of June 28, 2025 and September 28, 2024, the Company had total deferred revenue of $13.6 billion and $12.8 billion, respectively. As of June 28, 2025, the Company expects 66% of total deferred revenue to be realized in less than a year, 23% within one-to-two years, 9% within two-to-three years and 2% in greater than three years.\nApple Inc. | Q3 2025 Form 10-Q"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The question is asking for the gross margin percentage for services in 2025. Let me analyze the provided information to find this value.\n\nFrom the text, I can see a section labeled 'Gross Margin Products and Services gross margin and gross margin percentage for 2025, 2024 and 2023 were as follows (dollars in millions):'\n\nHere's the relevant data:\n\n```\n2025 | 2024 | 2023\nGross margin: Products | $112,887 | $109,633 | $108,803\nServices | 82,314 | 71,050 | 60,345\nTotal gross margin | $195,201 | $180,683 | $169,148\nGross margin percentage: Products | 36.8% | 37.2% | 36.5%\nServices | 75.4% |\n```\n\nWait, the services gross margin percentage for 2025 is listed as 75.4%. Let me double-check if there's any other information that might contradict this.\n\nI see that the text also mentions in the 10-Q form: 'Gross Margin Products and Services' but it doesn't provide the percentage for services in 2025 there. The 10-K form provides the gross margin percentages.\n\nSo, based on the information provided, the gross margin percentage for services in 2025 is 75.4%.\n\nActually, let me check the formatting again. The text shows:\n\n```\nGross margin percentage: Products | 36.8% | 37.2% | 36.5%\nServices | 75.4% |\n```\n\nThis indicates that the services gross margin percentage for 2025 is 75.4%. The percentage for 2024 and 2023 are not provided in the text, but the question is specifically asking for 2025.\n\nSo the answer is 75.4%.\n\nWait, I need to be careful here. The text shows the services gross margin percentage for 2025 as 75.4%, but let me check if there's any other information that might be relevant.\n\nActually, looking at the text more carefully, I see that the services gross margin percentage for 2025 is listed as 75.4%. The text shows:\n\n```\nGross margin percentage: Products | 36.8% | 37.2% | 36.5%\nServices | 75.4% |\n```\n\nThis means that the services gross margin percentage for 2025 is 75.4%. The percentage for 2024 and 2023 are not provided in the text, but the question is specifically asking for 2025.\n\nSo the answer is 75.4%.\n\nActually, I think I made a mistake in my interpretation. Let me re-read the text carefully.\n\nThe text says: 'Gross margin percentage: Products | 36.8% | 37.2% | 36.5% Services | 75.4% |'\n\nThis means that the services gross margin percentage for 2025 is 75.4%. The percentages for 2024 and 2023 are not provided in the text, but the question is specifically asking for 2025.\n\nSo the answer is 75.4%.\n\nWait, I think I need to be more precise. Let me check if there's any other information that might be relevant.\n\nLooking at the text again, I see that the services gross margin percentage for 2025 is listed as 75.4%. The text shows:\n\n```\nGross margin percentage: Products | 36.8% | 37.2% | 36.5%\nServices | 75.4% |\n```\n\nThis means that the services gross margin percentage for 2025 is 75.4%. The percentages for 2024 and 2023 are not provided in the text, but the question is specifically asking for 2025.\n\nSo the answer is 75.4%.\n\nActually, I think I've confirmed it multiple times. The services gross margin percentage for 2025 is 75.4%.\n\nLet me check one more time to be absolutely sure.\n\nThe text says: 'Gross margin percentage: Products | 36.8% | 37.2% | 36.5% Services | 75.4% |'\n\nThis is a table with columns for 2025, 2024, and 2023. The services gross margin percentage for 2025 is 75.4%.\n\nYes, I'm confident that the answer is 75.4%.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "The text shows the services gross margin percentage for 2025 as 75.4%, but the percentages for 2024 and 2023 are not provided in the text."
+  ],
+  "abstain": true,
+  "dropped_citations": [
+    {
+      "claim": 0,
+      "eid": "Gross margin percentage: Products | 36.8% | 37.2% | 36.5%\nServices | 75.4% |"
+    }
+  ],
+  "flags": [
+    "1 claim(s) without a valid citation",
+    "1 invalid citation(s) removed"
+  ],
+  "tokens": {
+    "prompt": 2050,
+    "output": 1327,
+    "output_per_s": 85.2
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "retry: 8 new evidence item(s) added; coverage gap remains after the retry",
+    "no supported claim for AAPL",
+    "no supported comparison",
+    "no supported claim"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "The gross margin percentage for services in 2025 is 75.4%.",
+      "type": "fact",
+      "evidence": [],
+      "sources": [],
+      "unsupported_citation": true,
+      "verdict": "unsupported",
+      "reasons": [
+        "no valid citation"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.0,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "retried": true,
+  "latency": {
+    "retrieval_s": 0.077,
+    "generation_s": 12.771,
+    "verifier_s": 0.0,
+    "retry_s": 18.89,
+    "contradiction_s": 0.009,
+    "total_s": 31.747
+  }
+}

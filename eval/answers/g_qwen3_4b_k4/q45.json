@@ -1,0 +1,156 @@
+{
+  "query_id": "q45",
+  "question": "Unit shipments or pricing: which drove AMD's 2025 Client processor growth, and do the original 10-K and the 10-K/A disagree?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 4,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 38003,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K/A",
+      "period": "2025-12-27",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-26-000021",
+      "text": "this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in Part II, Item 7 of our Annual Report on Form 10-K for the fiscal year ended December 28, 2024.\nBeginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one reportable segment to align with how we manage our business. All prior period segment data were retrospectively adjusted.\nOverview\nIn 2025, we delivered strong annual revenue growth with net revenue increasing 34% to $34.6 billion, compared to $25.8 billion in 2024. This growth was driven by the performance of our Data Center and Client and Gaming segments. Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC™ processors and AMD Instinct™ MI350 Series GPUs. Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom game consoles SoCs and Radeon™ gaming GPUs. The increase in annual net revenue was partially offset by a decrease in net revenue in our Embedded segment. Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024, as certain end market demand remained mixed.\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix partially offset by approximately"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 34845,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+      "source": "0000002488-26-000018",
+      "text": "and 2023 that are not included in this Form 10-K can be found in “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in Part II, Item 7 of our Annual Report on Form 10-K for the fiscal year ended December 28, 2024.\nBeginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one reportable segment to align with how we manage our business. All prior period segment data were retrospectively adjusted.\nOverview\nIn 2025, we delivered strong annual revenue growth with net revenue increasing 34% to $34.6 billion, compared to $25.8 billion in 2024. This growth was driven by the performance of our Data Center and Client and Gaming segments. Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC™ processors and AMD Instinct™ MI350 Series GPUs. Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom game consoles SoCs and Radeon™ gaming GPUs. The increase in annual net revenue was partially offset by a decrease in net revenue in our Embedded segment. Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024, as certain end market demand remained mixed.\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 36317,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND",
+      "source": "0001193125-26-129106",
+      "text": "The increase was primarily driven by strong demand for our AMD EPYC™ processors and AMD Instinct™\nGPU accelerators.\nData Center operating income was $3.6 billion in 2025, compared to operating income of $3.5 billion in 2024.\nThe increase in operating income was primarily due to higher revenue, partially offset by higher cost of sales,\napproximately $440 million of net inventory and related charges associated with the U.S. government export\ncontrol on AMD Instinct™ MI308 Data Center GPU products and higher operating expenses.\nClient and Gaming\nClient and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of\n$9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024,\nprimarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of\nprocessors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\n53\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024.\nThe increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon™ gaming\nGPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in\n2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of\nsales and operating expenses.\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 35894,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-Q",
+      "period": "2025-09-27",
+      "location": "PART I. FINANCIAL INFORMATION",
+      "source": "0000002488-25-000166",
+      "text": "and related charges associated with the U.S. government export control on AMD Instinct MI308 GPU product and higher operating expenses, partially offset by higher revenue.\nClient and Gaming\nClient and Gaming net revenue of $4.0 billion for the three months ended September 27, 2025 increased by 73%, compared to net revenue of $2.3 billion for the prior year period. Client and Gaming net revenue of $10.6 billion for the nine months ended September 27, 2025 increased by 57%, compared to net revenue of $6.8 billion for the prior year period.\n27\nTable of Contents\nClient revenue for the three months ended September 27, 2025 was $2.8 billion, up 46% from the prior year period, primarily driven by a 38% increase in average selling price, and a 4% increase in unit shipments of AMD Ryzen desktop and mobile processors. Client revenue for the nine months ended September 27, 2025 was $7.5 billion, up 59% from the prior year period, primarily driven by a 41% increase in average selling price and a 13% increase in unit shipments of AMD Ryzen desktop and mobile processors.\nGaming revenue for the three months ended September 27, 2025 was $1.3 billion, up 181% from the prior year period. Gaming revenue for the nine months ended September 27, 2025 was $3.1 billion, up 51% from the prior year period. The increase in both periods was primarily driven by higher semi-custom revenue and strong demand of our Radeon gaming GPUs.\nClient and Gaming operating income was $867 million"
+    }
+  ],
+  "answer": "Client and Gaming segment net revenue increased by 51% in 2025, driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors. 1 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "The 2025 Client and Gaming segment revenue growth of 51% was driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors, as stated in E3. The 10-K and 10-K/A both report the same segment data with retrospective adjustments for the 2025 segment reorganization, so they do not disagree on the drivers of growth.",
+  "facts": [],
+  "inferences": [
+    {
+      "text": "Client and Gaming segment net revenue increased by 51% in 2025, driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of processors",
+      "type": "inference",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "AMD annual report PDF, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND, 0001193125-26-129106"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.002,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Client and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of",
+        "Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024,",
+        "primarily driven by a 15% increase in unit shipments of processors and a 31% increase in average selling price of",
+        "Gaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024."
+      ]
+    }
+  ],
+  "conflicts": [],
+  "explained_differences": [
+    {
+      "metric": "operating expenses",
+      "label": "period",
+      "a": {
+        "eid": "E3",
+        "text": "control on AMD Instinct™ MI308 Data Center GPU products and higher operating expenses.",
+        "source": "AMD annual report PDF, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND, 0001193125-26-129106"
+      },
+      "b": {
+        "eid": "E4",
+        "text": "government export control on AMD Instinct MI308 GPU product and higher operating expenses, partially offset by higher revenue.",
+        "source": "AMD 10-Q, period 2025-09-27, PART I. FINANCIAL INFORMATION, 0000002488-25-000166"
+      },
+      "reason": "period"
+    }
+  ],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 2047,
+    "output": 253,
+    "output_per_s": 88.1
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "1 claim(s) not supported"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "The 10-K and 10-K/A both report the same segment data with retrospective adjustments for the 2025 segment reorganization",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "sources": [
+        "AMD 10-K/A, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000021",
+        "AMD 10-K, period 2025-12-27, ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS, 0000002488-26-000018"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.002,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    }
+  ],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.015,
+    "generation_s": 5.524,
+    "verifier_s": 0.076,
+    "retry_s": 0.0,
+    "contradiction_s": 0.011,
+    "total_s": 5.627
+  }
+}

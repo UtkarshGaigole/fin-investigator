@@ -1,0 +1,143 @@
+{
+  "query_id": "q38",
+  "question": "Which companies does NVIDIA name as competitors for its networking products?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 36740,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "sector entities. We work with industry leaders to help build or transform their applications and data center infrastructure.\nSome of our direct customers include original equipment manufacturers, or OEMs, original device manufacturers, or\n5\nODMs, system integrators and distributors which we partner with to help bring our products to market. We also have\npartnerships in automotive, healthcare, financial services, manufacturing, retail, and technology among others, to\naccelerate the adoption of AI.\nAt the foundation of the NVIDIA accelerated computing platform are our GPUs, which excel at parallel workloads such as\nthe training and inferencing of neural networks. These Data Center systems are extreme co-designed with the GPU, CPU,\nNVLink switch, DPU, NIC, and scale-out networking along with software stacks and algorithms to deliver data center-scale\ncomputing solutions.\nWhile our approach starts with powerful chips, what makes it a full-stack computing platform is our large body of\nsoftware, including the CUDA development platform, the CUDA-X collection of acceleration libraries, AI models and\ntraining data sets, APIs, SDKs, and domain-specific application frameworks.\nIn addition to software delivered to customers as an integral part of our data center computing and networking platform,\nwe offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise-grade AI software and NVIDIA vGPU\nsoftware for graphics-rich virtual desktops and workstations.\nIn fiscal year 2025, we launched the NVIDIA Blackwell architecture, a full set of data center scale infrastructure that\nincludes GPUs, CPUs, DPUs, interconnects, switch chips and systems, and networking adapters. Blackwell excels at\nprocessing cutting"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 36738,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "buildings and products. In addition, generative and agentic AI is expanding the market for our workstation-class GPUs, as\nmore enterprise customers develop and deploy AI applications with their data on-premises.\nHeadquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in\nDelaware in April 1998.\nOur Businesses\nWe report our business results in two segments.\nThe Compute & Networking segment includes our Data Center accelerated computing and networking platforms and AI\nsolutions and software, and Automotive platforms and autonomous and electric vehicle solutions including software.\nThe Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise\nworkstation graphics.\nOur Markets\nWe specialize in markets where our computing and AI infrastructure platforms can provide tremendous acceleration for\napplications. These platforms incorporate processors, interconnects, software, algorithms, systems, and services to\ndeliver unique value. Our platforms address four large markets where our expertise is critical: Data Center, Gaming,\nProfessional Visualization, and Automotive.\nData Center\nThe NVIDIA Data Center platform is focused on accelerating compute-intensive workloads, such as AI, data processing,\ngraphics, robotics, and scientific computing, delivering superior total cost of ownership relative to conventional CPU-only\napproaches. It is deployed in cloud, hyperscale, on-premises and edge data centers. The platform consists of data center\ncompute and networking infrastructure offerings typically delivered to customers as rack-scale systems, subsystems, or\nmodules, along with software and services.\nOur Data Center infrastructure systems include supercomputing platforms and servers, bringing together our higher\nperformance, energy efficient GPUs, CPUs, interconnects,"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 32113,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "0001045810-26-000021",
+      "text": "startups, and public sector entities. We work with industry leaders to help build or transform their applications and data center infrastructure. Some of our direct customers include original equipment manufacturers, or OEMs, original device manufacturers, or\n5\nTable of Contents\nODMs, system integrators and distributors which we partner with to help bring our products to market. We also have partnerships in automotive, healthcare, financial services, manufacturing, retail, and technology among others, to accelerate the adoption of AI.\nAt the foundation of the NVIDIA accelerated computing platform are our GPUs, which excel at parallel workloads such as the training and inferencing of neural networks. These Data Center systems are extreme co-designed with the GPU, CPU, NVLink switch, DPU, NIC, and scale-out networking along with software stacks and algorithms to deliver data center-scale computing solutions.\nWhile our approach starts with powerful chips, what makes it a full-stack computing platform is our large body of software, including the CUDA development platform, the CUDA-X collection of acceleration libraries, AI models and training data sets, APIs, SDKs, and domain-specific application frameworks.\nIn addition to software delivered to customers as an integral part of our data center computing and networking platform, we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise-grade AI software and NVIDIA vGPU software for graphics-rich virtual desktops and workstations.\nIn fiscal year 2025, we launched the NVIDIA Blackwell architecture, a full set of data center scale infrastructure that includes GPUs, CPUs, DPUs, interconnects, switch chips and systems, and networking"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 32111,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "0001045810-26-000021",
+      "text": "movies or designing buildings and products. In addition, generative and agentic AI is expanding the market for our workstation-class GPUs, as more enterprise customers develop and deploy AI applications with their data on-premises.\nHeadquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.\nOur Businesses\nWe report our business results in two segments.\nThe Compute & Networking segment includes our Data Center accelerated computing and networking platforms and AI solutions and software, and Automotive platforms and autonomous and electric vehicle solutions including software.\nThe Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics.\nOur Markets\nWe specialize in markets where our computing and AI infrastructure platforms can provide tremendous acceleration for applications. These platforms incorporate processors, interconnects, software, algorithms, systems, and services to deliver unique value. Our platforms address four large markets where our expertise is critical: Data Center, Gaming, Professional Visualization, and Automotive.\nData Center\nThe NVIDIA Data Center platform is focused on accelerating compute-intensive workloads, such as AI, data processing, graphics, robotics, and scientific computing, delivering superior total cost of ownership relative to conventional CPU-only approaches. It is deployed in cloud, hyperscale, on-premises and edge data centers. The platform consists of data center compute and networking infrastructure offerings typically delivered to customers as rack-scale systems, subsystems, or modules, along with software and services.\nOur Data Center infrastructure systems include supercomputing platforms and servers, bringing together our higher performance, energy efficient"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 32393,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2025-01-26",
+      "location": "Item 1. Business",
+      "source": "0001045810-25-000023",
+      "text": "or may provide better performance or additional features not provided by our products. In addition, it is possible that new competitors or alliances among competitors could emerge and acquire significant market share.\nA significant source of competition comes from companies that provide or intend to provide GPUs, CPUs, DPUs, embedded SoCs, and other accelerated, AI computing processor products, and providers of semiconductor-based high-performance interconnect products based on InfiniBand, Ethernet, Fibre Channel, and proprietary technologies. Some of our competitors may have greater marketing, financial, distribution and manufacturing resources than we do and may be more able to adapt to customers or technological changes. We expect an increasingly competitive environment in the future.\nOur current competitors include:\n• suppliers and licensors of hardware and software for discrete and integrated GPUs, custom chips and other accelerated computing solutions, including solutions offered for AI, such as Advanced Micro Devices, Inc., or AMD, Huawei Technologies Co. Ltd., or Huawei, and Intel Corporation, or Intel;\n• large cloud services companies with internal teams designing hardware and software that incorporate accelerated or AI computing functionality as part of their internal solutions or platforms, such as Alibaba Group, Alphabet Inc., Amazon, Inc., or Amazon, Baidu, Inc., Huawei, and Microsoft Corporation, or Microsoft;\n• suppliers of Arm-based CPUs and companies that incorporate hardware and software for CPUs as part of their internal solutions or platforms, such as Amazon, Huawei, and Microsoft;\n• suppliers of hardware and software for SoC products that are used in servers or embedded into automobiles,"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 36862,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "graphics and the scale of the gaming market, NVIDIA has leveraged its GPU\narchitecture to create platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twin\napplications. NVIDIA is now a data center scale AI infrastructure company reshaping all industries.\nOur two operating segments are \"Compute & Networking\" and \"Graphics.\" Refer to Note 16 of the Notes to the\nConsolidated Financial Statements in Part IV, Item 15 of this Annual Report on Form 10-K for additional information.\nHeadquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in\nDelaware in April 1998.\nRecent Developments, Future Objectives and Challenges\nRevenue growth in fiscal year 2026 was driven by data center compute and networking platforms for accelerated\ncomputing and AI solutions. Our Blackwell architectures represented the majority of our Data Center revenue.\nThe availability of data centers, energy, and capital to support the buildout of NVIDIA AI infrastructure by our customers\nand partners is crucial, and any shortage of these or other necessary resources could impact our future revenue and\nfinancial performance. Expanding energy capacity to meet demand is a complex, multi-year process that involves\nsignificant regulatory, technical, and construction challenges. In addition, access to capital can be particularly constrained\nfor less-capitalized companies, which may face difficulties securing financing for large-scale infrastructure projects.\nThese limitations could delay customer and partner deployments or reduce the scale of accelerated computing and AI\nadoption.\nWe continue to execute Data Center compute product introductions, bringing new advanced architectures"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 34722,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0000002488-26-000018",
+      "text": "design tools, completeness of applicable software solutions, security and stability, brand recognition and availability. Competition is expected to remain intense, driven by rapid technological change, evolving standards, shifting customer preferences, product obsolescence, and frequent product launches from both established and new competitors.\nCompetition in Data Center Segment\nIn the Data Center segment, we compete primarily against Intel Corporation (Intel) and Nvidia Corporation (Nvidia with our CPU, GPU DPU and AI NIC server products. In addition, we compete against Altera with our FPGA and adaptive SoC server products. A variety of smaller fabless silicon companies offer proprietary accelerator solutions and Arm®-based CPUs targeting data center use cases. In addition, some of our customers are internally developing their own data center microprocessor products and accelerator products which could impact the available market for our products.\nCompetition in Client and Gaming Segment\nOur primary competitor in the supply of CPUs and APUs is Intel. A variety of companies provide or have developed Arm-based microprocessors and platforms which could lead to further adoption of Arm-based PC solutions.\n9\nTable of Contents\nOur principal competitor in the supply of discrete graphics is Nvidia, who is the discrete GPU market share leader, and Intel, who manufactures and sells integrated graphics processors and gaming-focused discrete GPUs. With respect to integrated graphics, higher unit shipments of our APUs and Intel’s integrated graphics may drive computer manufacturers to reduce the number of systems they build paired with discrete graphics components, particularly for notebooks, because they may offer satisfactory graphics"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 36174,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0001193125-26-129106",
+      "text": "ownership), size (or form factor), selling price, cost, adherence to\nindustry standards (and the creation of open industry standards), level of integration, software and hardware\ncompatibility, ease of use and functionality of software design tools, completeness of applicable software\nsolutions, security and stability, brand recognition and availability. Competition is expected to remain intense,\ndriven by rapid technological change, evolving standards, shifting customer preferences, product obsolescence,\nand frequent product launches from both established and new competitors.\nCompetition in Data Center Segment\nIn the Data Center segment, we compete primarily against Intel Corporation (Intel) and Nvidia Corporation\n(Nvidia with our CPU, GPU DPU and AI NIC server products. In addition, we compete against Altera with our\nFPGA and adaptive SoC server products. A variety of smaller fabless silicon companies offer proprietary\naccelerator solutions and Arm®-based CPUs targeting data center use cases. In addition, some of our customers\nare internally developing their own data center microprocessor products and accelerator products which could\nimpact the available market for our products.\nCompetition in Client and Gaming Segment\nOur primary competitor in the supply of CPUs and APUs is Intel. A variety of companies provide or have\ndeveloped Arm-based microprocessors and platforms which could lead to further adoption of Arm-based PC\nsolutions.\nOur principal competitor in the supply of discrete graphics is Nvidia, who is the discrete GPU market share\nleader, and Intel, who manufactures and sells integrated graphics processors and gaming-focused discrete GPUs.\nWith respect to integrated graphics, higher unit shipments of our APUs and"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "The evidence does not explicitly name competitors for NVIDIA's networking products. The evidence mentions competitors in general for NVIDIA's business, but does not specify which companies NVIDIA names as competitors for its networking products.",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [
+    "Which companies does NVIDIA name as competitors for its networking products?"
+  ],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 3174,
+    "output": 81,
+    "output_per_s": 84.7
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "the model abstained"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.024,
+    "generation_s": 4.004,
+    "verifier_s": 0.0,
+    "retry_s": 0.0,
+    "contradiction_s": 0.013,
+    "total_s": 4.041
+  }
+}

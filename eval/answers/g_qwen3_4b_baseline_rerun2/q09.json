@@ -1,0 +1,190 @@
+{
+  "query_id": "q09",
+  "question": "What was NVIDIA's revenue in its most recent quarter?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 8,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32698,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000101",
+      "text": "| 1,105 | 4,173 | 3,134\nTotal revenue | $115,844 | $57,006 | $293,681 | $147,811\n(1) Prior to the third quarter of fiscal year 2026, revenue by geographic area was reported based on the billing location of our customers, which often reflected a customer’s centralized invoicing location, even though our products were almost always shipped elsewhere. We believe changing to revenue based upon the location of our customers’ headquarters provides a better representation of the geographic profile of our revenue than our previous presentation.\n(2) United States is comprised of large, global OEMs, hyperscalers, CSPs, and their fulfillment partners that build NVIDIA GPUs and networking products into complete server systems. Our top five direct United States-headquartered customers represented 76% and 85% of our United States revenue in the third quarter of fiscal years 2027 and 2026, respectively, and 79% and 83% of our United States revenue for the first nine months of fiscal years 2027 and 2026, respectively. This row also includes revenue from a non-top-five customer headquartered in the United States with a restricted parent company.\n(3) Taiwan is comprised of large ODMs and OEMs that build NVIDIA GPUs and networking products into complete server systems, laptops, and gaming systems. Our top five direct Taiwan-headquartered customers represented 91% and 92% of our Taiwan revenue in the third quarter of fiscal years 2027 and 2026, respectively, and 82% and 89% of our Taiwan revenue for the first nine months of fiscal years 2027 and 2026, respectively.\n(4) China (including"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 32697,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000101",
+      "text": "$91,052\nWe refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, frontier labs, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, neoclouds, frontier labs, enterprises, and public sector entities. Our revenue is concentrated among a limited number of direct and indirect customers, and this trend may continue.\n24\nNVIDIA Corporation and Subsidiaries\nNotes to Condensed Consolidated Financial Statements (Continued)\n(Unaudited)\nRevenue by geographic region is designated based on the location of the headquarters of direct customers. The end customer and shipping location may be different from our direct customers’ headquarters location.\nThree Months Ended | Nine Months Ended\nOct 25, 2026 | Oct 26, 2025 | Oct 25, 2026 | Oct 26, 2025\n(In millions)\nGeographic Revenue based upon Customer Headquarters Location (1):\nUnited States (2) | $72,899 | $39,177 | $196,742 | $97,759\nTaiwan (3) | 30,295 | 13,751 | 69,286 | 30,301\nChina (including Hong Kong) (4) | 11,050 | 2,973 | 23,480 | 16,617\nOther (5) | 1,600 | 1,105 | 4,173 | 3,134\nTotal revenue | $115,844 | $57,006 | $293,681 | $147,811\n(1) Prior to the third quarter of fiscal year 2026, revenue by geographic area was reported based on the billing location of our customers, which often reflected a customer’s centralized invoicing location, even though"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 32694,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000101",
+      "text": "segment, and costs or expenses that are leveraged across our unified architecture and therefore allocated between our two segments. Our CODM reviews expenses on a consolidated basis, and expenses attributable to each segment are not regularly provided to our CODM.\nThe Compute & Networking segment includes our Data Center accelerated computing and networking platforms and AI solutions and software, and automotive platforms and autonomous and electric vehicle solutions including software.\nThe Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics.\nCertain expenses are not allocated to either Compute & Networking or Graphics for purposes of making operating decisions or assessing financial performance. These expenses include stock-based compensation expense, corporate infrastructure and support costs, acquisition-related and other costs, and other non-recurring charges and benefits that our CODM deems to be enterprise in nature.\nOur CODM does not review any information regarding total assets on a reportable segment basis. There are no intersegment transactions. The accounting policies for segment reporting are the same as for our consolidated financial statements. The table below presents details of our reportable segments.\n23\nNVIDIA Corporation and Subsidiaries\nNotes to Condensed Consolidated Financial Statements (Continued)\n(Unaudited)\nCompute & Networking | Graphics | Total\n(In millions)\nThree Months Ended Oct 25, 2026\nRevenue | $105,970 | $9,874 | $115,844\nOther segment items (1) | 30,634 | 4,538 | 35,172\nOperating income | $75,336 | $5,336 | $80,672\nThree Months Ended Oct 26, 2025\nRevenue | $50,908 | $6,098 | $57,006"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 32695,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000101",
+      "text": "| Graphics | Total\n(In millions)\nThree Months Ended Oct 25, 2026\nRevenue | $105,970 | $9,874 | $115,844\nOther segment items (1) | 30,634 | 4,538 | 35,172\nOperating income | $75,336 | $5,336 | $80,672\nThree Months Ended Oct 26, 2025\nRevenue | $50,908 | $6,098 | $57,006\nOther segment items (1) | 15,187 | 3,552 | 18,739\nOperating income | $35,721 | $2,546 | $38,267\nNine Months Ended Oct 25, 2026\nRevenue | $268,820 | $24,861 | $293,681\nOther segment items (1) | 77,453 | 12,685 | 90,138\nOperating income | $191,367 | $12,176 | $203,543\nNine Months Ended Oct 26, 2025\nRevenue | $131,828 | $15,983 | $147,811\nOther segment items (1) | 45,689 | 9,555 | 55,244\nOperating income | $86,139 | $6,428 | $92,567\n(1) Other segment items primarily include product costs and inventory provisions, compensation and benefits excluding stock-based compensation expense, computing infrastructure expenses, and engineering development costs.\nDepreciation and amortization expense attributable to our Compute & Networking segment was $732 million and $439 million for the third quarter, and $1.9 billion and $1.1 billion for the first nine months, of fiscal years 2027 and 2026, respectively. Depreciation and amortization expense attributable to our Graphics segment was $211 million and $175 million for the third quarter, and $609 million and $426 million for the first nine months, of fiscal years 2027 and 2026, respectively. Acquisition-related intangible amortization expense is not allocated to either Compute & Networking or Graphics for purposes of making operating"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 32640,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Part II. Other Information",
+      "source": "0001045810-26-000101",
+      "text": "Accordingly, investors should monitor these channels, in addition to following our press releases, SEC filings and public conference calls and webcasts. This list may be updated from time to time. The information we post through these channels is not a part of this Quarterly Report on Form 10-Q.\n2\nPart I. Financial Information\nItem 1. Financial Statements (Unaudited)\nNVIDIA Corporation and Subsidiaries\nCondensed Consolidated Statements of Income\n(In millions, except per share data)\n(Unaudited)\nThree Months Ended | Nine Months Ended\nOct 25, 2026 | Oct 26, 2025 | Oct 25, 2026 | Oct 26, 2025\nRevenue | $115,844 | $57,006 | $293,681 | $147,811\nCost of revenue | 29,168 | 15,157 | 73,705 | 45,441\nGross profit | 86,676 | 41,849 | 219,976 | 102,370\nOperating expenses\nResearch and development | 7,454 | 4,705 | 20,829 | 12,985\nSales, general and administrative | 1,702 | 1,134 | 4,356 | 3,297\nTotal operating expenses | 9,156 | 5,839 | 25,185 | 16,282\nOperating income | 77,520 | 36,010 | 194,791 | 86,088\nOther income, net | 1,497 | 1,926 | 25,636 | 4,964\nIncome before income tax | 79,017 | 37,936 | 220,427 | 91,052\nIncome tax expense | 13,730 | 6,026 | 37,130 | 13,945\nNet income | $65,287 | $31,910 | $183,297 | $77,107\nNet income per share:\nBasic | $2.71 | $1.31 | $7.58 | $3.16\nDiluted | $2.70 | $1.30 | $7.55 | $3.14\nWeighted average shares used in per share computation:\nBasic | 24,106 |"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 32722,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0001045810-26-000101",
+      "text": "$8,408 | $5,839 | 9% | 57%\nOperating income | $77,520 | $63,734 | $36,010 | 22% | 115%\nNet income | $65,287 | $59,688 | $31,910 | 9% | 105%\nNet income per diluted share | $2.70 | $2.46 | $1.30 | 10% | 108%\nWe specialize in markets where our computing platforms can provide tremendous acceleration for applications. These platforms incorporate processors, interconnects, software, algorithms, systems, and services to deliver unique value. Our platforms address large markets where our expertise is critical: Data Center and Edge Computing.\nThree Months Ended | Quarter-over-Quarter Change | Year-over-Year Change\nOct 25, 2026 | Jul 26, 2026 | Oct 26, 2025\n($ in millions)\nRevenue by Market Platform (1) (2)\nData Center | $107,610 | $89,023 | $51,215 | 21% | 110%\nHyperscale | 60,136 | 48,710 | 35,140 | 23% | 71%\nAI Clouds, Industrial, & Enterprise | 47,474 | 40,313 | 16,075 | 18% | 195%\nEdge Computing | 8,234 | 7,198 | 5,791 | 14% | 42%\nTotal revenue | $115,844 | $96,221 | $57,006 | 20% | 103%\n(1) In the first quarter of fiscal year 2027, we changed our presentation of revenue by market platform, and the comparable periods were recast.\n(2) During the second quarter of fiscal year 2027, we reclassified a company from ACIE to Hyperscale due to a change in its business model and recast the prior period revenue associated with this company.\nRevenue was $115.8 billion, up 103% from a year ago and"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 32701,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Item 1. Financial Statements (Unaudited)",
+      "source": "0001045810-26-000101",
+      "text": "Three Months Ended | Nine Months Ended\nOct 25, 2026 | Oct 26, 2025 | Oct 25, 2026 | Oct 26, 2025\n(In millions)\nRevenue by Market Platform\nData Center | $107,610 | $51,215 | $271,879 | $131,423\nHyperscale | 60,136 | 35,140 | 151,897 | 81,568\nAI Clouds, Industrial, & Enterprise | 47,474 | 16,075 | 119,982 | 49,855\nEdge Computing | 8,234 | 5,791 | 21,802 | 16,388\nTotal revenue | $115,844 | $57,006 | $293,681 | $147,811\nNote 14 - Leases\nOur lease obligations primarily consist of operating leases for our data centers and offices, with lease periods expiring between fiscal years 2027 and 2075.\nFuture minimum lease obligations under our non-cancelable lease agreements as of October 25, 2026, were as follows:\nOperating Lease Obligations\n(In millions)\nFiscal Year:\nRemainder of 2027 | $213\n2028 | 810\n2029 | 810\n2030 | 750\n2031 | 685\n2032 and thereafter | 5,165\nTotal | 8,433\nLess imputed interest | 2,091\nPresent value of net future minimum lease payments | 6,342\nLess short-term operating lease liabilities | 565\nLong-term operating lease liabilities | $5,777\nAs of October 25, 2026, our operating leases had a weighted average remaining lease term of 11.1 years and a weighted average discount rate of 4.84%. As of January 25, 2026, our operating leases had a weighted average remaining lease term of 8.8 years and a weighted average discount rate of 4.38%.\nOperating lease costs were $234 million and $122 million for the third quarter,"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 32725,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
+      "source": "0001045810-26-000101",
+      "text": "1.5 | 2.0 | 1.5 | 2.2\nTotal operating expenses | 7.9 | 10.3 | 8.6 | 11.0\nOperating income | 66.9 | 63.1 | 66.3 | 58.3\nOther income, net | 1.3 | 3.4 | 8.7 | 3.4\nIncome before income tax | 68.2 | 66.5 | 75.0 | 61.7\nIncome tax expense | 11.9 | 10.6 | 12.6 | 9.4\nNet income | 56.3% | 55.9% | 62.4% | 52.3%\nRevenue and Reportable Segments\nRevenue by Reportable Segments\nThree Months Ended | Nine Months Ended\nOct 25, 2026 | Oct 26, 2025 | $ Change | % Change | Oct 25, 2026 | Oct 26, 2025 | $ Change | % Change\n($ in millions)\nCompute & Networking | $105,970 | $50,908 | $55,062 | 108% | $268,820 | $131,828 | $136,992 | 104%\nGraphics | 9,874 | 6,098 | 3,776 | 62% | 24,861 | 15,983 | 8,878 | 56%\nTotal | $115,844 | $57,006 | $58,838 | 103% | $293,681 | $147,811 | $145,870 | 99%\nOperating Income by Reportable Segments\nThree Months Ended | Nine Months Ended\nOct 25, 2026 | Oct 26, 2025 | $ Change | % Change | Oct 25, 2026 | Oct 26, 2025 | $ Change | % Change\n($ in millions)\nCompute & Networking | $75,336 | $35,721 | $39,615 | 111% | $191,367 | $86,139 | $105,228 | 122%\nGraphics | 5,336 | 2,546 | 2,790 | 110% | 12,176 | 6,428 | 5,748 | 89%\nTotal |"
+    },
+    {
+      "eid": "E9",
+      "kind": "fact",
+      "chunk_id": null,
+      "fact_id": 81728,
+      "company": "NVDA",
+      "form": "10-Q",
+      "period": "2026-10-25",
+      "location": "XBRL",
+      "source": "0001045810-26-000101",
+      "text": "NVIDIA Corporation revenue (Revenues), 2026-07-27 to 2026-10-25: 115,844 million USD (XBRL, 10-Q 0001045810-26-000101)"
+    }
+  ],
+  "answer": "NVIDIA's most recent quarter revenue was $115,844 million.",
+  "draft_answer": "NVIDIA's most recent quarter revenue was $115,844 million (Q3 2026).",
+  "facts": [
+    {
+      "text": "NVIDIA's most recent quarter revenue was $115,844 million",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "sources": [
+        "NVDA 10-Q, period 2026-10-25, Item 1. Financial Statements (Unaudited), 0001045810-26-000101",
+        "NVDA 10-Q, period 2026-10-25, Item 1. Financial Statements (Unaudited), 0001045810-26-000101",
+        "NVDA 10-Q, period 2026-10-25, Item 1. Financial Statements (Unaudited), 0001045810-26-000101",
+        "NVDA 10-Q, period 2026-10-25, Item 1. Financial Statements (Unaudited), 0001045810-26-000101",
+        "NVDA 10-Q, period 2026-10-25, Part II. Other Information, 0001045810-26-000101",
+        "NVDA 10-Q, period 2026-10-25, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0001045810-26-000101",
+        "NVDA 10-Q, period 2026-10-25, Item 1. Financial Statements (Unaudited), 0001045810-26-000101",
+        "NVDA 10-Q, period 2026-10-25, Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations, 0001045810-26-000101",
+        "NVDA 10-Q, period 2026-10-25, XBRL, 0001045810-26-000101"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.003,
+      "contradiction": 0.001,
+      "contradiction_scored": [
+        "Total revenue | $115,844 | $57,006 | $293,681 | $147,811",
+        "Total revenue | $115,844 | $57,006 | $293,681 | $147,811"
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 5000,
+    "output": 130,
+    "output_per_s": 76.7
+  },
+  "decision": "accept",
+  "decision_reasons": [],
+  "uncertain_claims": [],
+  "rejected_claims": [],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.095,
+    "generation_s": 5.272,
+    "verifier_s": 0.068,
+    "retry_s": 0.0,
+    "contradiction_s": 0.068,
+    "total_s": 5.504
+  }
+}

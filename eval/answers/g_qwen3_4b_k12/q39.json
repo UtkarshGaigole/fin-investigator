@@ -1,0 +1,268 @@
+{
+  "query_id": "q39",
+  "question": "Qualcomm: which corpus companies list it as a rival?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 12,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 32126,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "10-K",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "0001045810-26-000021",
+      "text": "proprietary technologies. Some of our competitors may have greater marketing, financial, distribution and manufacturing resources than we do and may be more able to adapt to customers or technological changes. We expect an increasingly competitive environment in the future.\nOur current competitors include:\n• suppliers and licensors of hardware and software for discrete and integrated GPUs, custom chips and other accelerated computing solutions, including solutions offered for AI, such as Advanced Micro Devices, Inc., or AMD, Huawei Technologies Co. Ltd., or Huawei, and Intel Corporation, or Intel;\n• large cloud services companies with internal teams designing hardware and software that incorporate accelerated or AI computing functionality as part of their internal solutions or platforms, such as Alibaba Group, Alphabet Inc., Amazon, Inc., or Amazon, Baidu, Inc., Huawei, and Microsoft Corporation, or Microsoft;\n• suppliers of Arm-based CPUs and companies that incorporate hardware and software for CPUs as part of their internal solutions or platforms, such as Amazon, Huawei, and Microsoft;\n• suppliers of hardware and software for SoC products that are used in servers or embedded into automobiles, autonomous machines, and gaming devices, such as Ambarella, Inc., AMD, Broadcom, Intel, Qualcomm Incorporated, Renesas Electronics Corporation, and Samsung, or companies with internal teams designing SoC products for their own products and services, such as Tesla, Inc.; and\n• networking products consisting of switches, network adapters (including DPUs), and cable solutions (including optical modules) include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc., Hewlett Packard Enterprise Company, Huawei, Intel, Lumentum Holdings"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 37009,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 12",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "contributed to higher demand. Individual users sought powerful, energy-efficient systems for\nproductivity and entertainment, while enterprises modernized fleets to improve employee productivity and security. Additionaly,\neducational institutions increased PC adoption, particularly in international markets. We believe AIl integration will remain a key\ndifferentiator, and we are aiming to address these trends through our latest and future generations of Intel Core Ultra processors designed\nto enable advanced AIl capabilities and high performance.\nCompetition\nCCG's primary competitor is AMD, which like us designs processors based on the x86 architecture. Client CPUs utilizing the x86\narchitecture remain the foundational computing platform for the majority of PCs, enabling a heterogeneous environment from which a\ndeep and extensive software ecosystem has developed. We also face significant competition from companies that design processors\nbased on the ARM architecture, such as Apple with its M series products, Qualcomm with its Snapdragon products and MediaTek with its\nKompanio products. We operate in a highly competitive market and expect this environment to further intensify in 2026.\nDCAI\nOverview\nDCAI delivers workload-optimized solutions based upon our x86 architecture for data centers, including CPUs, AIl accelerators, NICs,\nIPUs, and custom ASICs, enabling performance and scalability for cloud, enterprise, telecommunication and HPC environments. Our\ndirect customers include global CSP/hyperscalers and OEMs. Our OEM customers, in turn, sell to multinational corporations, small- and\nmedium-sized enterprises, independent hardware and software vendors, systems integrators, communications service providers and\ngovernment entities. Our DCAI offerings are designed to support key workloads such as AI, analytics and networking"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 37735,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "annual report PDF",
+      "period": "2026-06-30",
+      "location": "page 15",
+      "source": "0001193125-26-427876",
+      "text": "and\nPower Automate.\nCompetition\nCompetitors to Office include software and global application vendors, web-based and mobile application\ncompanies, AI-first application companies, as well as local application developers. We compete by providing secure,\nintegrated industry-specific, and easy-to-use productivity and collaboration tools and services that create\ncomprehensive solutions and work well with technologies our customers already have both on-premises or in the\ncloud.\nWindows faces competition from various software products and from alternative platforms and devices. Microsoft\nDefender for Endpoint competes with endpoint security solution providers.\nOur Enterprise Mobility + Security offerings compete with products from a range of competitors including identity\nvendors, security solution vendors, and numerous other security point solution vendors.\nLinkedIn faces competition from online professional networks; recruiting, talent management, and human resource\nservices companies; job boards; companies that provide learning and development products and services; online and\noffline outlets that generate revenue from advertisers and marketers; and online and offline outlets for companies\nwith lead generation and customer intelligence and insights.\nDynamics competes with cloud-based and on-premises business solution providers.\nIntelligent Cloud\nOur Intelligent Cloud segment consists of our public, private, and hybrid server products and cloud services that\npower modern business and developers. This segment primarily comprises:\n• Server products and cloud services, including Azure and other cloud services, comprising cloud and AI\nconsumption-based services, GitHub cloud services, Health and Life Sciences cloud services (formerly\nNuance Healthcare cloud services), virtual desktop offerings, and other cloud services; and Server products,\ncomprising SQL Server, Windows Server, Visual Studio, System"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 37117,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 43",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "companies offering platform products, such as AMD\nand Qualcomm; accelerator products such as GPUs, including those offered by NVIDIA and AMD; other accelerator products such as\nASICs, application-specific standard products and FPGAs; memory and storage products; connectivity and networking products; and\nother semiconductor products. Some of these competitors have developed or utilize competing computing architectures and platforms,\nsuch as the ARM architecture, and these architectures and platforms can produce beneficial network effects for competitors when an\necosystem of customers and application developers for such architectures and platforms grows at scale. ARM-based products and the\nARM ecosystem have seen increased development and adoption in recent years. We also compete with internally developed\nsemiconductors from OEMs, cloud service providers, and others, some of whom are customers. Some of these customers vertically\nintegrate their own semiconductor designs with their software assets and/or customize their designs for specific computing workloads. For\nexample, in 2020, Apple introduced PC products utilizing its own internally developed ARM-based semiconductor designs in place of our\nclient CPUs, and we face increasing competition from Apple's products and ecosystem. More recently, a number of hyperscaler customers\nhave increasingly developed their in-house semiconductor design capabilities and moved to using custom or semi-custom products.\nMost of our competitors rely on third-party foundries, such as TSMC or Samsung, for the manufacture and assembly and test of their\nsemiconductor components and products. Manufacturing process and assembly and test improvements introduced by such foundries\nhave contributed, and may continue to contribute, to increasingly competitive offerings by"
+    },
+    {
+      "eid": "E5",
+      "kind": "chunk",
+      "chunk_id": 37116,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "page 43",
+      "source": "INTC_FY2025_annual_report.pdf",
+      "text": "also to the other information set forth in this Form 10-K, including in the MD&A and Financial Statements and\nSupplemental Details sections.\nWe are in a highly competitive and rapidly changing industry.\nThe industry in which we operate is highly competitive and subject to rapid technological, geopolitical and market developments; changes\nin industry standards; changes in customer and end-user needs, expectations and preferences; and frequent product introductions and\nimprovements. When we do not anticipate or respond to these developments, our competitive position can weaken and our products or\ntechnologies can become uncompetitive or obsolete. Our competitive environment has intensified in recent years, and we expect it to\ncontinue to do so in the future, including as a result of the proliferation of AIl and high demand for AI-related products and services. In\naddition, many of our competitors have substantially greater financial resources than us. If we are not able to compete effectively, or if our\nexternal foundry strategy is unsuccessful, our financial results will be adversely affected, including through reduced revenue and gross\nmargin, and we may be required to accelerate the write-down of the value of certain assets.\nWe face intense competition across our product portfolio. Our competitors include companies offering platform products, such as AMD\nand Qualcomm; accelerator products such as GPUs, including those offered by NVIDIA and AMD; other accelerator products such as\nASICs, application-specific standard products and FPGAs; memory and storage products; connectivity and networking products; and\nother semiconductor products. Some of these competitors have developed"
+    },
+    {
+      "eid": "E6",
+      "kind": "chunk",
+      "chunk_id": 33388,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "substantially greater financial resources than us. If we are not able to compete effectively, or if our external foundry strategy is unsuccessful, our financial results will be adversely affected, including through reduced revenue and gross margin, and we may be required to accelerate the write-down of the value of certain assets.\nWe face intense competition across our product portfolio. Our competitors include companies offering platform products, such as AMD and Qualcomm; accelerator products such as GPUs, including those offered by NVIDIA and AMD; other accelerator products such as ASICs, application-specific standard products and FPGAs; memory and storage products; connectivity and networking products; and other semiconductor products. Some of these competitors have developed or utilize competing computing architectures and platforms, such as the ARM architecture, and these architectures and platforms can produce beneficial network effects for competitors when an ecosystem of customers and application developers for such architectures and platforms grows at scale. ARM-based products and the ARM ecosystem have seen increased development and adoption in recent years. We also compete with internally developed semiconductors from OEMs, cloud service providers, and others, some of whom are customers. Some of these customers vertically integrate their own semiconductor designs with their software assets and/or customize their designs for specific computing workloads. For example, in 2020, Apple introduced PC products utilizing its own internally developed ARM-based semiconductor designs in place of our client CPUs, and we face increasing competition from Apple's products and ecosystem. More recently, a number of hyperscaler customers have increasingly developed"
+    },
+    {
+      "eid": "E7",
+      "kind": "chunk",
+      "chunk_id": 33279,
+      "fact_id": null,
+      "company": "INTC",
+      "form": "10-K",
+      "period": "2025-12-27",
+      "location": "section not recorded",
+      "source": "0000050863-26-000011",
+      "text": "providers and independent software vendors.\nMarket Trends\nThe PC market in 2025 was driven by a hardware refresh cycle, increased demand for and adoption of AI PCs and expanding PC adoption outside the U.S. End-of-support for Windows 10 and aging devices from the COVID era drove PC refresh activity, while the introduction of AI PC capabilities also contributed to higher demand. Individual users sought powerful, energy-efficient systems for productivity and entertainment, while enterprises modernized fleets to improve employee productivity and security. Additionally, educational institutions increased PC adoption, particularly in international markets. We believe AI integration will remain a key differentiator, and we are aiming to address these trends through our latest and future generations of Intel Core Ultra processors designed to enable advanced AI capabilities and high performance.\nCompetition\nCCG's primary competitor is AMD, which like us designs processors based on the x86 architecture. Client CPUs utilizing the x86 architecture remain the foundational computing platform for the majority of PCs, enabling a heterogeneous environment from which a deep and extensive software ecosystem has developed. We also face significant competition from companies that design processors based on the ARM architecture, such as Apple with its M series products, Qualcomm with its Snapdragon products and MediaTek with its Kompanio products. We operate in a highly competitive market and expect this environment to further intensify in 2026.\nDCAI\nOverview\nDCAI delivers workload-optimized solutions based upon our x86 architecture for data centers, including CPUs, AI accelerators, NICs, IPUs, and custom ASICs, enabling performance and"
+    },
+    {
+      "eid": "E8",
+      "kind": "chunk",
+      "chunk_id": 36753,
+      "fact_id": null,
+      "company": "NVDA",
+      "form": "annual report PDF",
+      "period": "2026-01-25",
+      "location": "Item 1. Business",
+      "source": "NVDA_FY2026_annual_report.pdf",
+      "text": "and manufacturing resources than we do and may be\nmore able to adapt to customers or technological changes. We expect an increasingly competitive environment in the\nfuture.\nOur current competitors include:\n• suppliers and licensors of hardware and software for discrete and integrated GPUs, custom chips and other\naccelerated computing solutions, including solutions offered for AI, such as Advanced Micro Devices, Inc., or\nAMD, Huawei Technologies Co. Ltd., or Huawei, and Intel Corporation, or Intel;\n• large cloud services companies with internal teams designing hardware and software that incorporate\naccelerated or AI computing functionality as part of their internal solutions or platforms, such as Alibaba Group,\nAlphabet Inc., Amazon, Inc., or Amazon, Baidu, Inc., Huawei, and Microsoft Corporation, or Microsoft;\n• suppliers of Arm-based CPUs and companies that incorporate hardware and software for CPUs as part of their\ninternal solutions or platforms, such as Amazon, Huawei, and Microsoft;\n• suppliers of hardware and software for SoC products that are used in servers or embedded into automobiles,\nautonomous machines, and gaming devices, such as Ambarella, Inc., AMD, Broadcom, Intel, Qualcomm\nIncorporated, Renesas Electronics Corporation, and Samsung, or companies with internal teams designing SoC\nproducts for their own products and services, such as Tesla, Inc.; and\n• networking products consisting of switches, network adapters (including DPUs), and cable solutions (including\noptical modules) include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc., Hewlett Packard\nEnterprise Company, Huawei, Intel, Lumentum Holdings Inc., and Marvell Technology, Inc, as well as internal\nteams of system"
+    },
+    {
+      "eid": "E9",
+      "kind": "chunk",
+      "chunk_id": 36175,
+      "fact_id": null,
+      "company": "AMD",
+      "form": "annual report PDF",
+      "period": "2025-12-27",
+      "location": "ITEM 1. BUSINESS",
+      "source": "0001193125-26-129106",
+      "text": "further adoption of Arm-based PC\nsolutions.\nOur principal competitor in the supply of discrete graphics is Nvidia, who is the discrete GPU market share\nleader, and Intel, who manufactures and sells integrated graphics processors and gaming-focused discrete GPUs.\nWith respect to integrated graphics, higher unit shipments of our APUs and Intel’s integrated graphics may drive\ncomputer manufacturers to reduce the number of systems they build paired with discrete graphics components,\nparticularly for notebooks, because they may offer satisfactory graphics performance for most mainstream PC\nusers at a lower cost. We are the market share leader in semi-custom game console products, where graphics\nperformance is critical.\nCompetition in Embedded Segment\nWe expect continued competition from our primary FPGA competitors such as Altera, Lattice Semiconductor\nCorporation and Microsemi Corporation, and from ASSP vendors such as Broadcom Corporation, Marvell\nTechnology Group, Ltd., Analog Devices, Texas Instruments Incorporated, NXP Semiconductors N.V.,\nQualcomm Incorporated and NVIDIA. In addition, we expect continued competition from the ASIC market,\nwhich has been ongoing since the inception of FPGAs. Intel is our main competitor for embedded CPUs. Other\ncompetitors include manufacturers of high-density programmable logic products characterized by FPGA-type\narchitectures; high-volume and low-cost FPGAs as programmable replacements for ASICs and ASSPs; ASICs\nand ASSPs with incremental amounts of embedded programmable logic; high-speed, low-density CPLDs; high-\nperformance DSP devices; products with embedded processors; products with embedded multi-gigabit\ntransceivers; discrete general-purpose GPUs targeting data center and automotive applications; and other new or\nemerging programmable logic products.\nResearch and Development\nWe focus"
+    },
+    {
+      "eid": "E10",
+      "kind": "chunk",
+      "chunk_id": 30925,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 1",
+      "source": "0001193125-26-323660",
+      "text": "our technology platform enables accelerated delivery of digital advertising solutions. In addition to first-party tools, we have several partnerships with companies through which we provide and monetize search offerings. Growth depends on our ability to attract new users, understand intent, and match intent with relevant content on advertising offerings.\nCompetition\nWindows faces competition from various software products and from alternative platforms and devices. We believe Windows competes effectively by giving customers choice, value, flexibility, security, an easy-to-use interface, and compatibility with a broad range of hardware and software applications, including those that enable productivity.\nDevices face competition from various computer, tablet, and hardware manufacturers who offer a unique combination of high-quality industrial design and innovative technologies across various price points. Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs.\nXBOX and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings.\nOur Search advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users.\nHUMAN CAPITAL RESOURCES\nAs of June 30, 2026, we employed approximately 223,000"
+    },
+    {
+      "eid": "E11",
+      "kind": "chunk",
+      "chunk_id": 31177,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2025-06-30",
+      "location": "Item 1",
+      "source": "0000950170-25-100235",
+      "text": "Microsoft Copilot is a digital companion designed to inform, entertain, and inspire. Our Microsoft Edge browser and Bing search engine with Copilot are key tools to enable user acquisition and engagement, while our technology platform enables accelerated delivery of digital advertising solutions. In addition to first-party tools, we have several partnerships with companies through which we provide and monetize search offerings. Growth depends on our ability to attract new users, understand intent, and match intent with relevant content on advertising offerings.\nCompetition\nWindows faces competition from various software products and from alternative platforms and devices. We believe Windows competes effectively by giving customers choice, value, flexibility, security, an easy-to-use interface, and compatibility with a broad range of hardware and software applications, including those that enable productivity.\nDevices face competition from various computer, tablet, and hardware manufacturers who offer a unique combination of high-quality industrial design and innovative technologies across various price points. Many of these manufacturers are also current or potential partners and customers, including our Windows OEMs.\nXbox and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. We also compete with other providers of entertainment services such as video streaming platforms. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises"
+    },
+    {
+      "eid": "E12",
+      "kind": "chunk",
+      "chunk_id": 30916,
+      "fact_id": null,
+      "company": "MSFT",
+      "form": "10-K",
+      "period": "2026-06-30",
+      "location": "Item 1",
+      "source": "0001193125-26-323660",
+      "text": "on-premises business solutions for financial management, enterprise resource planning (“ERP”), customer relationship management (“CRM”), and supply chain management, as well as agentic AI and other low code application development platforms, for small and medium businesses, large organizations, and divisions of global enterprises. Dynamics revenue is driven by the number of users licensed and applications consumed, expansion of average revenue per user, and the continued shift to Dynamics 365, a unified set of cloud-based intelligent business applications, including our low code development platforms, such as Power Apps and Power Automate.\nCompetition\nCompetitors to Office include software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers. We compete by providing secure, integrated industry-specific, and easy-to-use productivity and collaboration tools and services that create comprehensive solutions and work well with technologies our customers already have both on-premises or in the cloud.\nWindows faces competition from various software products and from alternative platforms and devices. Microsoft Defender for Endpoint competes with endpoint security solution providers.\nOur Enterprise Mobility + Security offerings compete with products from a range of competitors including identity vendors, security solution vendors, and numerous other security point solution vendors.\nLinkedIn faces competition from online professional networks; recruiting, talent management, and human resource services companies; job boards; companies that provide learning and development products and services; online and offline outlets that generate revenue from advertisers and marketers; and online and offline outlets for companies with lead generation and customer intelligence and insights.\nDynamics"
+    }
+  ],
+  "answer": "The documents do not contain enough evidence to answer this question.",
+  "draft_answer": "Qualcomm is listed as a rival by NVDA (E1, E8), Intel (E2, E4, E5, E6, E7), and Microsoft (E10, E11, E12).",
+  "facts": [],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": true,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 4563,
+    "output": 206,
+    "output_per_s": 79.1
+  },
+  "decision": "abstain",
+  "decision_reasons": [
+    "no supported claim"
+  ],
+  "uncertain_claims": [
+    {
+      "text": "NVDA lists Qualcomm as a rival",
+      "type": "fact",
+      "evidence": [
+        "E1",
+        "E8"
+      ],
+      "sources": [
+        "NVDA 10-K, period 2026-01-25, Item 1. Business, 0001045810-26-000021",
+        "NVDA annual report PDF, period 2026-01-25, Item 1. Business, NVDA_FY2026_annual_report.pdf"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.002,
+      "contradiction": 0.0,
+      "contradiction_scored": []
+    },
+    {
+      "text": "Intel lists Qualcomm as a rival",
+      "type": "fact",
+      "evidence": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "sources": [
+        "INTC annual report PDF, period 2025-12-27, page 12, INTC_FY2025_annual_report.pdf",
+        "INTC annual report PDF, period 2025-12-27, page 43, INTC_FY2025_annual_report.pdf",
+        "INTC annual report PDF, period 2025-12-27, page 43, INTC_FY2025_annual_report.pdf",
+        "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011",
+        "INTC 10-K, period 2025-12-27, section not recorded, 0000050863-26-000011"
+      ],
+      "unsupported_citation": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "no number matched and NLI entailment 0.00 < 0.5"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.002,
+      "contradiction": 0.005,
+      "contradiction_scored": [
+        "differentiator, and we are aiming to address these trends through our latest and future generations of Intel Core Ultra processors designed"
+      ]
+    }
+  ],
+  "rejected_claims": [
+    {
+      "text": "Microsoft lists Qualcomm as a rival",
+      "type": "fact",
+      "evidence": [
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "sources": [
+        "MSFT 10-K, period 2026-06-30, Item 1, 0001193125-26-323660",
+        "MSFT 10-K, period 2025-06-30, Item 1, 0000950170-25-100235",
+        "MSFT 10-K, period 2026-06-30, Item 1, 0001193125-26-323660"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "NLI contradiction 0.95"
+      ],
+      "numbers_matched": null,
+      "entailment": 0.003,
+      "contradiction": 0.953,
+      "contradiction_scored": [
+        "Microsoft Copilot is a digital companion designed to inform, entertain, and inspire.",
+        "Our Microsoft Edge browser and Bing search engine with Copilot are key tools to enable user acquisition and engagement, while our technology platform enables accelerated delivery of digital advertising solutions.",
+        "Microsoft Defender for Endpoint competes with endpoint security solution providers."
+      ]
+    }
+  ],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.017,
+    "generation_s": 6.173,
+    "verifier_s": 0.165,
+    "retry_s": 0.0,
+    "contradiction_s": 0.04,
+    "total_s": 6.395
+  }
+}

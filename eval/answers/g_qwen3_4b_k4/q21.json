@@ -1,0 +1,161 @@
+{
+  "query_id": "q21",
+  "question": "Is Apple's 'Other non-current assets' for September 27, 2025 the same in the FY2025 10-K and the June 2026 10-Q?",
+  "model": "qwen3:4b",
+  "config": {
+    "model": "qwen3:4b",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "top_k_evidence": 4,
+    "timeout_s": 120
+  },
+  "evidence": [
+    {
+      "eid": "E1",
+      "kind": "chunk",
+      "chunk_id": 30632,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 1. Financial Statements",
+      "source": "0000320193-26-000020",
+      "text": "Vendor non-trade receivables | 27,509 | 33,180\nInventories | 11,092 | 5,718\nOther current assets | 17,420 | 14,585\nTotal current assets | 149,818 | 147,957\nNon-current assets:\nMarketable securities | 84,118 | 77,723\nProperty, plant and equipment, net | 51,431 | 49,834\nIntangible assets, net | 20,342 | 11,093\nOther non-current assets | 77,557 | 72,634\nTotal non-current assets | 233,448 | 211,284\nTotal assets | $383,266 | $359,241\nLIABILITIES AND SHAREHOLDERS’ EQUITY:\nCurrent liabilities:\nAccounts payable | $64,525 | $69,860\nOther current liabilities | 62,259 | 66,387\nDeferred revenue | 9,538 | 9,055\nCommercial paper | 1,997 | 7,979\nTerm debt | 11,007 | 12,350\nTotal current liabilities | 149,326 | 165,631\nNon-current liabilities:\nTerm debt | 71,340 | 78,328\nOther non-current liabilities | 55,080 | 41,549\nTotal non-current liabilities | 126,420 | 119,877\nTotal liabilities | 275,746 | 285,508\nCommitments and contingencies\nShareholders’ equity:\nCommon stock and additional paid-in capital, $ 0.00001 par value: 50,400,000 shares authorized; 14,608,963 and 14,773,260 shares issued and outstanding, respectively | 100,702 | 93,568\nRetained earnings/(Accumulated deficit) | 11,326 | ( 14,264 )\nAccumulated other comprehensive loss | ( 4,508 ) | ( 5,571 )\nTotal shareholders’ equity | 107,520 | 73,733\nTotal liabilities and shareholders’ equity | $383,266 | $359,241\nSee accompanying Notes to Condensed Consolidated Financial Statements.\nApple Inc. | Q3 2026 Form 10-Q | 3\nApple Inc.\nCONDENSED CONSOLIDATED STATEMENTS OF SHAREHOLDERS’ EQUITY (Unaudited)\n(In millions, except per-share amounts)\nThree Months Ended | Nine Months Ended\nJune 27, 2026"
+    },
+    {
+      "eid": "E2",
+      "kind": "chunk",
+      "chunk_id": 30580,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-25-000079",
+      "text": "and equipment by major asset class and accumulated depreciation as of September 27, 2025 and September 28, 2024 (in millions):\n2025 | 2024\nLand and buildings | $27,337 | $24,690\nMachinery, equipment and internal-use software | 83,420 | 80,205\nLeasehold improvements | 15,091 | 14,233\nGross property, plant and equipment | 125,848 | 119,128\nAccumulated depreciation | ( 76,014 ) | ( 73,448 )\nTotal property, plant and equipment, net | $49,834 | $45,680\nDepreciation expense on property, plant and equipment was $8.0 billion, $8.2 billion and $8.5 billion during 2025, 2024 and 2023, respectively.\nApple Inc. | 2025 Form 10-K | 39\nNote 6 – Consolidated Financial Statement Details\nThe following tables show the Company’s consolidated financial statement details as of September 27, 2025 and September 28, 2024 (in millions):\nOther Non-Current Assets\n2025 | 2024\nDeferred tax assets | $20,777 | $19,499\nOther non-current assets | 62,950 | 55,335\nTotal other non-current assets | $83,727 | $74,834\nOther Current Liabilities\n2025 | 2024\nIncome taxes payable | $13,016 | $26,601\nAccrued distribution and marketing | 8,919 | 7,679\nOther current liabilities | 44,452 | 44,024\nTotal other current liabilities | $66,387 | $78,304\nNote 7 – Income Taxes\nEuropean Commission State Aid Decision\nOn August 30, 2016, the Commission announced its decision that Ireland granted state aid to the Company by providing tax opinions in 1991 and 2007 concerning the tax allocation of profits of the Irish branches of two subsidiaries of the Company (“State Aid Decision”). The"
+    },
+    {
+      "eid": "E3",
+      "kind": "chunk",
+      "chunk_id": 30559,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-K",
+      "period": "2025-09-27",
+      "location": "Item 8. Financial Statements and Supplementary Data",
+      "source": "0000320193-25-000079",
+      "text": "$98,016 | $96,652\nSee accompanying Notes to Consolidated Financial Statements.\nApple Inc. | 2025 Form 10-K | 30\nApple Inc.\nCONSOLIDATED BALANCE SHEETS\n(In millions, except number of shares, which are reflected in thousands, and par value)\nSeptember 27, 2025 | September 28, 2024\nASSETS:\nCurrent assets:\nCash and cash equivalents | $35,934 | $29,943\nMarketable securities | 18,763 | 35,228\nAccounts receivable, net | 39,777 | 33,410\nVendor non-trade receivables | 33,180 | 32,833\nInventories | 5,718 | 7,286\nOther current assets | 14,585 | 14,287\nTotal current assets | 147,957 | 152,987\nNon-current assets:\nMarketable securities | 77,723 | 91,479\nProperty, plant and equipment, net | 49,834 | 45,680\nOther non-current assets | 83,727 | 74,834\nTotal non-current assets | 211,284 | 211,993\nTotal assets | $359,241 | $364,980\nLIABILITIES AND SHAREHOLDERS’ EQUITY:\nCurrent liabilities:\nAccounts payable | $69,860 | $68,960\nOther current liabilities | 66,387 | 78,304\nDeferred revenue | 9,055 | 8,249\nCommercial paper | 7,979 | 9,967\nTerm debt | 12,350 | 10,912\nTotal current liabilities | 165,631 | 176,392\nNon-current liabilities:\nTerm debt | 78,328 | 85,750\nOther non-current liabilities | 41,549 | 45,888\nTotal non-current liabilities | 119,877 | 131,638\nTotal liabilities | 285,508 | 308,030\nCommitments and contingencies\nShareholders’ equity:\nCommon stock and additional paid-in capital, $ 0.00001 par value: 50,400,000 shares authorized; 14,773,260 and 15,116,786 shares issued and outstanding, respectively | 93,568 | 83,276\nAccumulated deficit | ( 14,264 ) | ( 19,154 )\nAccumulated other comprehensive loss | ( 5,571"
+    },
+    {
+      "eid": "E4",
+      "kind": "chunk",
+      "chunk_id": 30645,
+      "fact_id": null,
+      "company": "AAPL",
+      "form": "10-Q",
+      "period": "2026-06-27",
+      "location": "Item 1. Financial Statements",
+      "source": "0000320193-26-000020",
+      "text": "or fair value hedges.\nApple Inc. | Q3 2026 Form 10-Q | 8\nThe notional amounts of the Company’s outstanding derivative instruments as of June 27, 2026 and September 27, 2025, were as follows (in millions):\nJune 27, 2026 | September 27, 2025\nDerivative instruments designated as accounting hedges:\nForeign exchange contracts | $61,313 | $62,647\nInterest rate contracts | $10,625 | $12,875\nDerivative instruments not designated as accounting hedges:\nForeign exchange contracts | $64,053 | $109,079\nAs of June 27, 2026 and September 27, 2025, the carrying amount of the Company’s current and non-current term debt subject to fair value hedges was $10.4 billion and $12.6 billion, respectively.\nAccounts Receivable\nTrade Receivables\nAs of both June 27, 2026 and September 27, 2025, the Company had one customer that represented 10% or more of total trade receivables, which accounted for 18% and 12%, respectively. The Company’s third-party cellular network carriers accounted for 27% and 34% of total trade receivables as of June 27, 2026 and September 27, 2025, respectively. The Company requires third-party credit support or collateral from certain customers to limit credit risk.\nVendor Non-Trade Receivables\nThe Company has non-trade receivables from certain of its manufacturing vendors resulting from the sale of components to these vendors who manufacture subassemblies or assemble final products for the Company. The Company purchases these components directly from suppliers. The Company does not reflect the sale of these components in products net sales. Rather, the Company recognizes any gain on these sales as a"
+    }
+  ],
+  "answer": "Apple's 'Other non-current assets' for September 27, 2025 is $83,727 million in the FY2025 10-K. 2 claim(s) were removed because the evidence does not support them.",
+  "draft_answer": "Apple's 'Other non-current assets' for September 27, 2025 is $83,727 million in the FY2025 10-K and $72,634 million in the June 2026 10-Q, so they are not the same.",
+  "facts": [
+    {
+      "text": "Apple's 'Other non-current assets' for September 27, 2025 is $83,727 million in the FY2025 10-K",
+      "type": "fact",
+      "evidence": [
+        "E3"
+      ],
+      "sources": [
+        "AAPL 10-K, period 2025-09-27, Item 8. Financial Statements and Supplementary Data, 0000320193-25-000079"
+      ],
+      "unsupported_citation": false,
+      "verdict": "supported",
+      "reasons": [
+        "numbers found in the cited evidence"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.069,
+      "contradiction": 0.002,
+      "contradiction_scored": [
+        "Other non-current assets | 83,727 | 74,834"
+      ]
+    }
+  ],
+  "inferences": [],
+  "conflicts": [],
+  "explained_differences": [],
+  "missing": [],
+  "abstain": false,
+  "dropped_citations": [],
+  "flags": [],
+  "tokens": {
+    "prompt": 2834,
+    "output": 310,
+    "output_per_s": 84.3
+  },
+  "decision": "partial",
+  "decision_reasons": [
+    "2 claim(s) not supported"
+  ],
+  "uncertain_claims": [],
+  "rejected_claims": [
+    {
+      "text": "Apple's 'Other non-current assets' for September 27, 2026 is $72,634 million in the June 2026 10-Q",
+      "type": "fact",
+      "evidence": [
+        "E1"
+      ],
+      "sources": [
+        "AAPL 10-Q, period 2026-06-27, Item 1. Financial Statements, 0000320193-26-000020"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "period 'September 27, 2026' (fiscal end about 2026-09-27) not in the cited text and not the cited period 2026-06-27"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.085,
+      "contradiction": 0.013,
+      "contradiction_scored": [
+        "Other non-current assets | 77,557 | 72,634"
+      ]
+    },
+    {
+      "text": "Apple's 'Other non-current assets' for September 27, 2025 ($83,727 million) is not the same as for September 27, 2026 ($72,634 million)",
+      "type": "inference",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "sources": [
+        "AAPL 10-Q, period 2026-06-27, Item 1. Financial Statements, 0000320193-26-000020",
+        "AAPL 10-K, period 2025-09-27, Item 8. Financial Statements and Supplementary Data, 0000320193-25-000079"
+      ],
+      "unsupported_citation": false,
+      "verdict": "unsupported",
+      "reasons": [
+        "period 'September 27, 2026' (fiscal end about 2026-09-27) not in the cited text and not the cited period 2025-09-27, 2026-06-27"
+      ],
+      "numbers_matched": true,
+      "entailment": 0.046,
+      "contradiction": 0.053,
+      "contradiction_scored": [
+        "Marketable securities | 84,118 | 77,723",
+        "Other non-current assets | 77,557 | 72,634"
+      ]
+    }
+  ],
+  "retried": false,
+  "latency": {
+    "retrieval_s": 0.014,
+    "generation_s": 6.943,
+    "verifier_s": 0.213,
+    "retry_s": 0.0,
+    "contradiction_s": 0.002,
+    "total_s": 7.172
+  }
+}
