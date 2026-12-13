@@ -56,7 +56,7 @@ Sources: `data/processed/investigator.db` (read-only counts, 13 Dec); `scripts/i
 | Evaluation questions | 50 (set 1: q01–q25 incl. mq01–mq04; set 2: q26–q50); exact 7, semantic 8, temporal 8, relational 7, multi_hop 9, contradiction 6, unanswerable 5 | `eval/queries.csv` |
 | Questions with gold evidence | 48 (24 per set) | `eval/queries.csv` |
 | Gold answers checked by the author | 50 / 50 (`verified_by`) | `eval/queries.csv`, `eval/review_set1.md`, `eval/review_set2.md` |
-| Pooled relevance judgments | 225 rows (113 set 1, 112 set 2); author-verified 136; set 1: 35 of 38 "yes" and 47 of 75 "no" verified | `eval/pooled_judgments.csv`, `docs/ai_usage_log.md` |
+| Pooled relevance judgments | 225 rows (113 set 1, 112 set 2); author-verified 136; set 1: 36 of 38 "yes" and 60 of 75 "no" verified; set 2: 40 of 112 (all "yes") | `eval/pooled_judgments.csv`, `docs/ai_usage_log.md` |
 | Training questions (question-type classifier) | 420 (60 per type), 29 of 449 removed by the leak check, highest remaining similarity 0.848 | `train/README.md` |
 | Human check of training labels | 70 labels: agreement 92.9%, Cohen's kappa 0.92, weakest type semantic | `train/README.md` |
 | Contradiction pairs | 46: 38 real, 8 synthetic; all 38 real verified | `eval/contradiction_pairs_draft.csv` |
@@ -232,6 +232,41 @@ Lenient all 48: 0.750 / 0.512 → 0.729 / 0.508.
 11 of 50 questions are split; 3 change, all worse (q32 loses its evidence through a false split on "than"; mq01, q43
 drop 1–2 ranks). Source: session log 12 Dec; `docs/ai_usage_log.md`; `docs/failure_analysis.md` §5; saved in
 `eval/results/retrieval_router_fixed_tfidf_facts.txt` and `eval/results/retrieval_multistep.txt`.
+
+### Sensitivity: verified judgments only — all methods, 13 Dec
+
+`python scripts/eval_retrieval.py --verified-only` uses only the 136 judgment rows marked `verified = yes`; the
+official numbers above use all 225. A single value means no change.
+
+| strict: R@10 / MRR, official → verified-only | set 1 (24) | set 2 (24) | all 48 |
+|---|---|---|---|
+| BM25, stop words kept | 0.333 / 0.206 | 0.375 / 0.286 → 0.375 / 0.171 | 0.354 / 0.246 → 0.354 / 0.189 |
+| BM25, stop words removed | 0.375 / 0.245 | 0.375 / 0.281 → 0.333 / 0.188 | 0.375 / 0.263 → 0.354 / 0.216 |
+| dense (bge-small) | 0.625 / 0.399 | 0.542 / 0.298 → 0.458 / 0.202 | 0.583 / 0.348 → 0.542 / 0.301 |
+| RRF | 0.583 / 0.400 | 0.458 / 0.276 → 0.417 / 0.209 | 0.521 / 0.338 → 0.500 / 0.304 |
+| router frozen (official) | 0.667 / 0.437 | 0.542 / 0.325 → 0.500 / 0.259 | 0.604 / 0.381 → 0.583 / 0.348 |
+| router fixed | 0.667 / 0.437 | 0.542 / 0.325 → 0.500 / 0.259 | 0.604 / 0.381 → 0.583 / 0.348 |
+| router fixed + TF-IDF | 0.667 / 0.480 | 0.583 / 0.343 → 0.500 / 0.263 | 0.625 / 0.411 → 0.583 / 0.371 |
+| router fixed + TF-IDF + facts | 0.750 / 0.492 | 0.708 / 0.483 → 0.625 / 0.403 | 0.729 / 0.487 → 0.688 / 0.447 |
+| router + multi-step | 0.750 / 0.491 | 0.667 / 0.475 → 0.583 / 0.398 | 0.708 / 0.483 → 0.667 / 0.445 |
+
+| lenient: R@10 / MRR, official → verified-only | set 1 (24) | set 2 (24) | all 48 |
+|---|---|---|---|
+| BM25, stop words kept | 0.375 / 0.275 | 0.375 / 0.286 | 0.375 / 0.281 |
+| BM25, stop words removed | 0.417 / 0.287 | 0.375 / 0.281 | 0.396 / 0.284 |
+| dense (bge-small) | 0.667 / 0.440 | 0.542 / 0.298 → 0.500 / 0.272 | 0.604 / 0.369 → 0.583 / 0.356 |
+| RRF | 0.667 / 0.440 | 0.458 / 0.276 → 0.458 / 0.275 | 0.562 / 0.358 |
+| router frozen (official) | 0.750 / 0.493 | 0.542 / 0.325 | 0.646 / 0.409 |
+| router fixed | 0.750 / 0.493 | 0.542 / 0.325 | 0.646 / 0.409 |
+| router fixed + TF-IDF | 0.750 / 0.536 | 0.583 / 0.343 → 0.542 / 0.336 | 0.667 / 0.439 → 0.646 / 0.436 |
+| router fixed + TF-IDF + facts | 0.792 / 0.542 | 0.708 / 0.483 → 0.667 / 0.476 | 0.750 / 0.512 → 0.729 / 0.509 |
+| router + multi-step | 0.792 / 0.541 | 0.667 / 0.475 → 0.625 / 0.468 | 0.729 / 0.508 → 0.708 / 0.504 |
+
+Set-2 retrieval scores use 112 relevance judgments, of which 72 were AI-drafted and not hand-verified (89 of all
+225). The true set-2 score lies between the verified-only figure (lower bound) and the official one (upper bound);
+e.g. frozen router, strict Recall@10: 0.500–0.542. The ranking of the methods is similar under both. (All 72
+unverified set-2 rows are "yes" judgments, so dropping them can only lower a score. Set 1 is unchanged.)
+Source: `eval/results/retrieval_verified_only.txt` (official run repeated alongside; identical to the saved files).
 
 ### Retrieval experiments of requirement G (chunk size, embedding model, exact vs HNSW)
 

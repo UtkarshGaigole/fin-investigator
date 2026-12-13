@@ -19,8 +19,10 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
 - **Choice:** SEC EDGAR filings of Apple, Microsoft, NVIDIA, Intel, AMD (all five kept).
 - **Reason:** free lawful access without keys; XBRL gives auditor-tagged numbers as independent ground truth; natural
   period / scope / terminology confounds (different fiscal years, segments, GAAP vs non-GAAP). Healthcare rejected
-  (needs domain expertise to verify), recruitment rejected (personal data). Why all five instead of two:
-  [reason not recorded].
+  (needs domain expertise to verify), recruitment rejected (personal data). Why all five instead of two (recorded
+  13 Dec from memory): one industry, so shared entities and relations (e.g. TSMC, OpenAI) and cross-company
+  comparisons; different fiscal calendars (NVIDIA, Microsoft, Apple vs calendar years) to test period handling; more
+  contradiction candidates; still a manageable volume.
 - **Limitation:** few genuine contradictions in audited filings; long, table-heavy documents; 5 large US tech
   companies only.
 - **Evaluated by:** corpus inspection (`scripts/inspect_store.py`); results summary §1.
@@ -32,7 +34,10 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
   AMD 10-K/A.
 - **Reason:** 4 10-Qs so that Microsoft's original (pre-recast) figures are in the corpus (correction in the AI log);
   the 10-K/A is a real documented correction (transposed Client percentages) usable as a genuine conflict
-  (`docs/provenance.md`). Results 8-Ks only: [reason not recorded].
+  (`docs/provenance.md`). Results 8-Ks only (recorded 13 Dec from memory): the earnings
+  releases (EX-99.1) repeat the quarterly numbers of the 10-Qs, so they give real cross-document comparisons and
+  contradiction candidates (press release vs filing); other 8-Ks are mostly procedural and would add volume without
+  value for the requirements.
 - **Limitation:** "most recent" depends on the download date.
 - **Evaluated by:** evaluation questions q45, contradiction pairs (results summary §7).
 
@@ -98,7 +103,9 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
   document pair compared.
 - **Reason:** containment because a 10-K inside a longer annual report has low Jaccard (Apple pair 0.49–0.52,
   containment 0.85); every document pair compared because LSH is tuned to Jaccard and there are only ~1,600 pairs.
-  Why written from scratch rather than with a library: [reason not recorded].
+  Why written from scratch rather than with a library (recorded 13 Dec from memory): not required; my own choice, kept after
+  discussing a rollback, so that I can explain how near-duplicate detection works; a library (e.g. datasketch) would
+  have worked.
 - **Limitation:** 5-word shingles miss lightly edited copies (planted 5% edits: recall 0/50 at 0.8, LSH candidates 49/50);
   near-duplicates are detected but not yet used to diversify retrieval (failure analysis §2).
 - **Evaluated by:** `scripts/eval_dedup.py`: planted duplicates, estimate vs exact Jaccard, known Apple pair (§4).
@@ -109,7 +116,9 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
 - **Choice:** standard-library BM25 (k1 1.5, b 0.75, Lucene IDF), incremental add, atomic save; rebuild only when
   chunks are deleted.
 - **Reason:** Lucene's IDF is never negative; deletes force a rebuild because removed chunks cannot be taken out of
-  the statistics cheaply. Why from scratch: [reason not recorded].
+  the statistics cheaply. Why from scratch (recorded 13 Dec from memory): an exam requirement (B5/B6: at least one
+  retrieval algorithm from scratch, with its maths); BM25 because it is the standard lexical baseline and its formula
+  can be explained and tested by hand.
 - **Limitation:** hyphenated words split (except numbers and form names).
 - **Evaluated by:** worked 3-chunk example, same ranking as `rank_bm25`, incremental = full build (tests); EXP-001.
 
@@ -162,7 +171,9 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
   question; return the newest filed value and the chunks of that filing showing the number; join the router with
   weight 2 only when company + metric + period are all found.
 - **Reason:** most numeric questions are answered exactly by XBRL; the newest filed value handles recasts (older
-  values kept). Metric table written without tuning on the test questions. Why weight 2: [reason not recorded].
+  values kept). Metric table written without tuning on the test questions. Why weight 2 (recorded 13 Dec from memory): so that the
+  official XBRL value outranks text passages when company, metric and period are all found in the question; set
+  equal to the BM25 exact-term weight (2.0) for simplicity; not tuned.
 - **Limitation:** "restructuring" picks Intel's `RestructuringCharges` (3,969) rather than the note total (4,294); not
   swapped because that would be a fix made after seeing a test result. Free cash flow is not tagged by any company.
 - **Evaluated by:** EXP-008 (strict R@10 0.625 → 0.729).
@@ -171,7 +182,8 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
 - **Alternatives:** LLM decomposition; rule-based split by companies, periods and comparison words.
 - **Choice:** rule-based split; each sub-question searched with the router + facts; results interleaved. Not used for
   the answer's evidence; shown in the app's "Multi-step trace".
-- **Reason:** [reason not recorded] for rules over an LLM; in the ablation it gave no gain (the router + facts
+- **Reason:** rules over an LLM (recorded 13 Dec from memory): the "minimal version first" rule; deterministic and testable;
+  no extra LLM call per sub-question on a laptop. In the ablation it gave no gain (the router + facts
   already found both sides).
 - **Limitation:** false split on "than" (q32 loses its evidence).
 - **Evaluated by:** EXP-009; evidence-dependency test (§10).
@@ -213,7 +225,9 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
 - **Choice:** chunk classifier with balanced class weights, document type = majority vote, labels from stored
   metadata, leave-one-company-out evaluation; Apple's PDF labelled 10-K.
 - **Reason:** balanced weights because a 10-K has ~170 chunks and a press release ~9; Apple's PDF metadata says
-  "10-K as filed". Why a minimal version: [reason not recorded].
+  "10-K as filed". Why a minimal version (recorded 13 Dec from memory): the deadline and the "minimal version first" rule;
+  the brief requires the tasks to be performed, not a quality level; the minimal version was measured, and the
+  measurement decided its role.
 - **Limitation:** 10-K, 10-Q and annual report blur together (document accuracy 0.737, chunk 0.490); "other" never
   predicted; stored `doc_class` comes from a model trained on the same documents.
 - **Evaluated by:** leave-one-company-out (§5).
@@ -221,7 +235,9 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
 ### D22 NER and relations: pretrained spaCy + sentence patterns
 - **Choice:** `en_core_web_sm`, no training; patterns for reports / acquires / partners_with; document company as
   subject when no ORG precedes the trigger; table rows with "|" skipped.
-- **Reason:** [reason not recorded] (the AI log calls it the "minimal" version of A4/A5).
+- **Reason** (recorded 13 Dec from memory): the deadline and the "minimal version first" rule (the AI log calls it the
+  "minimal" version of A4/A5); the brief requires the tasks to be performed, not a quality level; the minimal version
+  was measured, and the measurement decided its role (relations are not used as answer facts).
 - **Limitation:** precision 0.175 on 40 hand-labelled relations: table text without "|", bullet fragments as ORG,
   loose triggers, changes read as totals.
 - **Evaluated by:** random sample of 40 relations labelled by the author (§6).
@@ -254,8 +270,10 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
   E1..En, JSON schema with fact/inference claims citing E-ids; one retry on invalid JSON or a failed call.
 - **Reason:** think off for speed and clean JSON; num_ctx 8192 because Ollama's default context silently truncates
   the prompt; seed because temperature 0 alone gave different outputs (config comments). Req. G confirmed k = 8,
-  num_ctx 8192 and the 4B model (1.7B and 8B scored lower on the automatic score). Why qwen3:4b initially:
-  [reason not recorded].
+  num_ctx 8192 and the 4B model (1.7B and 8B scored lower on the automatic score). Why qwen3:4b initially (recorded
+  13 Dec from memory): free and local (no paid API); fits the 8 GB GPU with an 8K context (model 3.9 GB); JSON output
+  support (Ollama's schema-constrained format); Qwen3 has 1.7B / 4B / 8B in one family, so a clean model-size
+  experiment; FinBERT rejected (an encoder, cannot generate answers).
 - **Limitation:** output is reproducible only on the same Ollama version; the truncation warning reads the
   post-truncation token count.
 - **Evaluated by:** answer quality (§10), req. G (§11).
@@ -284,7 +302,9 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
 ### D28 One retry round on a coverage gap
 - **Choice:** if a company named in the question has no supported claim, or a comparison has no supported inference,
   retrieve once more (one sub-query per missing company), regenerate, verify again (`max_retries: 1`).
-- **Reason:** [reason not recorded].
+- **Reason** (recorded 13 Dec from memory): each round costs another generation (median 6.1 s in the official run;
+  whole answer median 8.7 s, §12); a fixed limit avoids endless loops; minimal version first. Kept after the
+  ablation, which showed a small gain.
 - **Limitation:** the second answer replaces the first, so supported claims can be lost (mq01, q41).
 - **Evaluated by:** seeded retry ablation (§9): helped 4, hurt 2, false abstention 12/45 → 10/45.
 
@@ -323,6 +343,8 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
   uploads marked `uploaded` so only they can be removed; spaCy loaded only on upload; free RAM shown with a warning
   below 2 GB; warm-up button sends the same options as the answer call (num_ctx, temperature, seed, keep_alive 60m).
 - **Reason:** removal must never delete evaluation documents; 2 GB because run2 crashed at 2.1 GB free; the warm-up
-  without num_ctx loaded the model at 4,096 so the first question had to reload it. Why Streamlit: [reason not recorded].
+  without num_ctx loaded the model at 4,096 so the first question had to reload it. Why Streamlit (recorded 13 Dec from memory):
+  pure Python (no web front-end to write); the quickest way to a working UI; the brief says a simple interface is
+  sufficient.
 - **Limitation:** memory: 5.2 GB for the app plus 3.9 GB for the model on a 15.2 GB laptop.
 - **Evaluated by:** browser test on an isolated database copy (§13); `tests/test_demo.py`.

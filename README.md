@@ -137,7 +137,7 @@ overwritten.
 | # | command | needs | output |
 |---|---|---|---|
 | 1 | `python -m pytest -q` | – | 120 tests |
-| 2 | `python scripts/eval_retrieval.py` | store | BM25 (stop words kept / removed), dense, RRF, 4 router versions, multi-step; strict and lenient; set 1 / set 2 / all (EXP-001…009) |
+| 2 | `python scripts/eval_retrieval.py` | store | BM25 (stop words kept / removed), dense, RRF, 4 router versions, multi-step; strict and lenient; set 1 / set 2 / all (EXP-001…009). `--verified-only`: sensitivity check with verified judgments only (`eval/results/retrieval_verified_only.txt`) |
 | 3 | `python scripts/eval_dedup.py` | store | near-duplicate pairs, planted duplicates, estimate accuracy |
 | 4 | `python scripts/train_doc_classifier.py` | store | document classifier (leave-one-company-out) |
 | 5 | `python scripts/train_query_classifier.py` | GPU recommended | TF-IDF vs DistilBERT vs bge-small, 3 seeds |
@@ -232,6 +232,52 @@ models/                      trained classifiers (not in git)
 | LLM | Ollama 0.40.21 (official run, 12 Dec 2026), 0.40.22 (later runs); `qwen3:4b`, id 359d7dd4bcda |
 | Seeds | 42 everywhere (generation, sampling, MinHash, classifiers; DistilBERT/bge-small also 43, 44) |
 | Hardware | RTX 5050 Laptop GPU 8 GB, AMD Ryzen 9 8940HX, 15.2 GB RAM |
+
+Tag `v1.0-evaluated` (commit 5e439cf) marks the evaluated system: every reported result was produced with this
+version; later commits change only the app's presentation and the documentation, and add the optional
+`--verified-only` sensitivity check. All results use `config/config.yaml` as committed at that tag; experiments that
+vary a setting (router versions, contradiction v2, requirement G) set it in their scripts or on scratch copies and
+leave the config unchanged.
+
+## Credits and licences
+
+External models and libraries used. A licence is given only where it was checked in the installed package metadata
+or the model card / model files in the local cache.
+
+**Models**
+
+| model | used for | licence |
+|---|---|---|
+| `BAAI/bge-small-en-v1.5` | dense retrieval, question-type classifier, leak checks | MIT (model card) |
+| `BAAI/bge-base-en-v1.5` | requirement G, embedding comparison | MIT (model card) |
+| `sentence-transformers/all-MiniLM-L6-v2` | requirement G, embedding comparison | Apache-2.0 (model card) |
+| `cross-encoder/nli-deberta-v3-small` | NLI in the verifier and the contradiction module | see the model card |
+| `distilbert-base-uncased` | question-type classifier comparison | see the model card |
+| `qwen3:4b` (also `qwen3:1.7b`, `qwen3:8b` in requirement G), via Ollama | answer generation | Apache-2.0 (licence file shipped with the Ollama model) |
+| spaCy `en_core_web_sm` 3.8.0 | named entities | MIT (package metadata) |
+
+**Software and libraries** (versions in `requirements.txt`; licences from the package metadata)
+
+| package | licence |
+|---|---|
+| torch | BSD-3-Clause |
+| sentence-transformers | Apache-2.0 |
+| transformers | Apache-2.0 |
+| spaCy | MIT |
+| scikit-learn | BSD-3-Clause |
+| numpy | BSD-3-Clause (with bundled 0BSD, MIT, Zlib, CC0-1.0 parts) |
+| pandas | BSD-3-Clause |
+| streamlit | Apache-2.0 |
+| pdfplumber | MIT |
+| beautifulsoup4 | MIT |
+| lxml | BSD-3-Clause |
+| PyYAML | MIT |
+| requests | Apache-2.0 |
+| psutil | BSD-3-Clause |
+| faiss-cpu | MIT |
+| rank-bm25 (reference check only) | Apache-2.0 |
+| pytest | MIT |
+| Ollama (runtime) | not verified locally (no licence file in the installation) |
 
 ## Data and licensing
 

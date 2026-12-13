@@ -15,10 +15,12 @@ Hand judgments (eval/pooled_judgments.csv) refine both: every evidence piece is 
 alternatives is enough; a chunk judged yes is an alternative for the piece of the same company, a chunk judged
 no never counts.
 
-Usage:  python scripts/eval_retrieval.py [k] [--rebuild] [--cpu]
-  k          results per question (default 10)
-  --rebuild  delete the saved indexes first, to time a build from scratch (all chunks encoded)
-  --cpu      dense model on the CPU even if a GPU is available
+Usage:  python scripts/eval_retrieval.py [k] [--rebuild] [--cpu] [--verified-only]
+  k                results per question (default 10)
+  --rebuild        delete the saved indexes first, to time a build from scratch (all chunks encoded)
+  --cpu            dense model on the CPU even if a GPU is available
+  --verified-only  sensitivity check: use only judgment rows with verified = yes (the official default uses all
+                   rows); saved as eval/results/retrieval_verified_only.txt
 """
 from __future__ import annotations
 
@@ -103,7 +105,7 @@ def judged_chunk_ids(store: MetadataStore, j: dict) -> set[int]:
             if contains(norm(text), quote)}
 
 
-def apply_judgments(store: MetadataStore, rows: list[dict], path: Path) -> int:
+def apply_judgments(store: MetadataStore, rows: list[dict], path: Path, verified_only: bool = False) -> int:
     """Fold the hand judgments (eval/pooled_judgments.csv) into every piece's set of alternatives.
 
     Each evidence piece stays required; any one of its alternatives in the top k finds it. A chunk judged
@@ -112,6 +114,7 @@ def apply_judgments(store: MetadataStore, rows: list[dict], path: Path) -> int:
     If a question has several pieces from that company, the row's 'piece' column (1 = first piece in
     gold_evidence) must say which one, else this stops: one chunk must not complete several required pieces.
     Judged chunks are found again by their quote after re-chunking (judged_chunk_ids).
+    verified_only: skip rows whose 'verified' column is not 'yes' (sensitivity check; default: all rows).
     Returns how many judgment rows were used.
     """
     if not path.exists():
@@ -120,6 +123,8 @@ def apply_judgments(store: MetadataStore, rows: list[dict], path: Path) -> int:
     used = 0
     with open(path, encoding="utf-8", newline="") as fh:
         for j in csv.DictReader(fh):
+            if verified_only and (j.get("verified") or "").strip().lower() != "yes":
+                continue
             chunk_ids = judged_chunk_ids(store, j)
             if not chunk_ids:
                 print(f"WARNING {j['query_id']}: judged chunk {j['chunk_id']} not found, not even by its quote; ignored")
@@ -164,16 +169,16 @@ def apply_judgments(store: MetadataStore, rows: list[dict], path: Path) -> int:
     return used
 
 
-def load_questions(store: MetadataStore) -> list[dict]:
+def load_questions(store: MetadataStore, verified_only: bool = False) -> list[dict]:
     """The eval questions with their gold chunks under both scorings (computed once, used by every method)."""
     with open(ROOT / "eval" / "queries.csv", encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
     for row in rows:
         for scoring in GOLD_SQL:
             row[scoring] = gold_chunks(store, row["gold_evidence"], scoring)
-    used = apply_judgments(store, rows, ROOT / "eval" / "pooled_judgments.csv")
+    used = apply_judgments(store, rows, ROOT / "eval" / "pooled_judgments.csv", verified_only)
     if used:
-        print(f"Hand judgments used: {used} (eval/pooled_judgments.csv)")
+        print(f"Hand judgments used: {used} (eval/pooled_judgments.csv{', verified = yes only' if verified_only else ''})")
     return rows
 
 
@@ -235,6 +240,7 @@ def main() -> None:
     args = sys.argv[1:]
     rebuild = "--rebuild" in args  # time a build from scratch instead of loading the saved indexes
     device = "cpu" if "--cpu" in args else None  # None = GPU if available
+    verified_only = "--verified-only" in args  # sensitivity check; the official numbers use every judgment row
     k = int(next((a for a in args if a.isdigit()), 10))
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = load_config()
@@ -243,7 +249,7 @@ def main() -> None:
     if rebuild:
         cfg["paths"]["bm25_index"].unlink(missing_ok=True)
         cfg["paths"]["dense_index"].unlink(missing_ok=True)
-    questions = load_questions(store)
+    questions = load_questions(store, verified_only)
 
     t0 = time.perf_counter()
     index = bm25.load_or_build(store, cfg["paths"]["bm25_index"], bm["k1"], bm["b"])

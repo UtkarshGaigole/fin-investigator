@@ -1,0 +1,1400 @@
+# python scripts/eval_retrieval.py --verified-only (k=10), run 13 Dec 2026 on commit d35d7fc (+ the --verified-only option).
+# SENSITIVITY CHECK, not the official result: only the 136 of 225 rows of eval/pooled_judgments.csv with verified = yes
+# are used (set 1: 36 yes + 60 no of 113 rows; set 2: 40 of 112 rows, all yes). The official numbers (all 225 rows)
+# are in the other retrieval_*.txt files; the official run was repeated alongside this one and its score tables matched them line for line.
+# Questions scored are the same (set 1: 24, set 2: 24, all: 48); only the hand-judged alternatives change.
+#
+# Difference from the official numbers, per method (official -> verified-only (difference)):
+# strict: official -> verified-only (difference); Recall@10 | MRR
+# method                                                                  set 1                              set 2                                all
+# BM25, stop words kept                      0.333->0.333 (+0.000) | 0.206->0.206 (+0.000)  0.375->0.375 (+0.000) | 0.286->0.171 (-0.115)  0.354->0.354 (+0.000) | 0.246->0.189 (-0.057)
+# BM25, stop words removed                   0.375->0.375 (+0.000) | 0.245->0.245 (+0.000)  0.375->0.333 (-0.042) | 0.281->0.188 (-0.093)  0.375->0.354 (-0.021) | 0.263->0.216 (-0.047)
+# Dense bge-small-en-v1.5                    0.625->0.625 (+0.000) | 0.399->0.399 (+0.000)  0.542->0.458 (-0.084) | 0.298->0.202 (-0.096)  0.583->0.542 (-0.041) | 0.348->0.301 (-0.047)
+# RRF                                        0.583->0.583 (+0.000) | 0.400->0.400 (+0.000)  0.458->0.417 (-0.041) | 0.276->0.209 (-0.067)  0.521->0.500 (-0.021) | 0.338->0.304 (-0.034)
+# Router frozen + rules                      0.667->0.667 (+0.000) | 0.437->0.437 (+0.000)  0.542->0.500 (-0.042) | 0.325->0.259 (-0.066)  0.604->0.583 (-0.021) | 0.381->0.348 (-0.033)
+# Router fixed + rules                       0.667->0.667 (+0.000) | 0.437->0.437 (+0.000)  0.542->0.500 (-0.042) | 0.325->0.259 (-0.066)  0.604->0.583 (-0.021) | 0.381->0.348 (-0.033)
+# Router fixed + tfidf                       0.667->0.667 (+0.000) | 0.480->0.480 (+0.000)  0.583->0.500 (-0.083) | 0.343->0.263 (-0.080)  0.625->0.583 (-0.042) | 0.411->0.371 (-0.040)
+# Router fixed + tfidf + facts               0.750->0.750 (+0.000) | 0.492->0.492 (+0.000)  0.708->0.625 (-0.083) | 0.483->0.403 (-0.080)  0.729->0.688 (-0.041) | 0.487->0.447 (-0.040)
+# Router fixed+tfidf+facts + multi-step      0.750->0.750 (+0.000) | 0.491->0.491 (+0.000)  0.667->0.583 (-0.084) | 0.475->0.398 (-0.077)  0.708->0.667 (-0.041) | 0.483->0.445 (-0.038)
+#
+# lenient: official -> verified-only (difference); Recall@10 | MRR
+# method                                                                  set 1                              set 2                                all
+# BM25, stop words kept                      0.375->0.375 (+0.000) | 0.275->0.275 (+0.000)  0.375->0.375 (+0.000) | 0.286->0.286 (+0.000)  0.375->0.375 (+0.000) | 0.281->0.281 (+0.000)
+# BM25, stop words removed                   0.417->0.417 (+0.000) | 0.287->0.287 (+0.000)  0.375->0.375 (+0.000) | 0.281->0.281 (+0.000)  0.396->0.396 (+0.000) | 0.284->0.284 (+0.000)
+# Dense bge-small-en-v1.5                    0.667->0.667 (+0.000) | 0.440->0.440 (+0.000)  0.542->0.500 (-0.042) | 0.298->0.272 (-0.026)  0.604->0.583 (-0.021) | 0.369->0.356 (-0.013)
+# RRF                                        0.667->0.667 (+0.000) | 0.440->0.440 (+0.000)  0.458->0.458 (+0.000) | 0.276->0.275 (-0.001)  0.562->0.562 (+0.000) | 0.358->0.358 (+0.000)
+# Router frozen + rules                      0.750->0.750 (+0.000) | 0.493->0.493 (+0.000)  0.542->0.542 (+0.000) | 0.325->0.325 (+0.000)  0.646->0.646 (+0.000) | 0.409->0.409 (+0.000)
+# Router fixed + rules                       0.750->0.750 (+0.000) | 0.493->0.493 (+0.000)  0.542->0.542 (+0.000) | 0.325->0.325 (+0.000)  0.646->0.646 (+0.000) | 0.409->0.409 (+0.000)
+# Router fixed + tfidf                       0.750->0.750 (+0.000) | 0.536->0.536 (+0.000)  0.583->0.542 (-0.041) | 0.343->0.336 (-0.007)  0.667->0.646 (-0.021) | 0.439->0.436 (-0.003)
+# Router fixed + tfidf + facts               0.792->0.792 (+0.000) | 0.542->0.542 (+0.000)  0.708->0.667 (-0.041) | 0.483->0.476 (-0.007)  0.750->0.729 (-0.021) | 0.512->0.509 (-0.003)
+# Router fixed+tfidf+facts + multi-step      0.792->0.792 (+0.000) | 0.541->0.541 (+0.000)  0.667->0.625 (-0.042) | 0.475->0.468 (-0.007)  0.729->0.708 (-0.021) | 0.508->0.504 (-0.004)
+#
+# Full output follows. Timings vary between runs.
+
+Hand judgments used: 136 (eval/pooled_judgments.csv, verified = yes only)
+
+=== BM25 k1=1.5 b=0.75, remove_query_stopwords=false, 7772 chunks ===
+Index loaded/updated in 0.27s
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    3      1/1             1      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    1      1/1             1      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                 -      0/1             -      0/1 
+q07    semantic                 -      0/1             -      0/1 
+q08    semantic                 -      0/1             -      0/1 
+q09    temporal                 -      0/1             9      1/1 
+q10    temporal                 -      0/1             -      0/1 
+q11    temporal                 2      1/1             2      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      1/3             1      1/3 
+q14    relational               2      2/3             2      2/3 
+q15    relational               -      0/2             -      0/2 
+q16    relational               -      0/2             -      0/2 
+mq01   multi_hop                -      0/2             -      0/2 
+mq02   multi_hop               10      1/3             2      1/3 
+mq03   multi_hop                -      0/2             -      0/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            -      0/3             -      0/3 
+q22    contradiction            -      0/2             -      0/2 
+q23    contradiction            -      0/2             -      0/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    4      1/1             4      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 -      0/1             -      0/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 4      1/1             2      1/1 
+q32    semantic                 -      0/1             -      0/1 
+q33    temporal                 -      0/1             -      0/1 
+q34    temporal                 -      0/1             -      0/1 
+q35    temporal                 -      0/1             -      0/1 
+q36    temporal                 1      1/1             1      1/1 
+q37    relational               4      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               -      0/3             -      0/3 
+q40    multi_hop                -      0/2             -      0/2 
+q41    multi_hop                9      1/2             1      1/2 
+q42    multi_hop                -      0/2             -      0/2 
+q43    multi_hop                9      1/2             9      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            1      2/3             1      2/3 
+q46    contradiction            -      0/3             -      0/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             7      1/1             1      1/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.000  0.000        0.000        0.000
+                exact            4      0.750  0.458        0.750        0.750
+                multi_hop        4      0.250  0.025        0.083        0.000
+                relational       4      0.500  0.375        0.250        0.000
+                semantic         4      0.000  0.000        0.000        0.000
+                temporal         4      0.500  0.375        0.500        0.500
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.333  0.206        0.264        0.208
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.333        0.222        0.000
+                exact            3      0.667  0.417        0.667        0.667
+                multi_hop        5      0.400  0.044        0.200        0.000
+                relational       3      0.333  0.083        0.333        0.333
+                semantic         4      0.250  0.062        0.250        0.250
+                temporal         4      0.250  0.250        0.250        0.250
+                unanswerable     2      0.500  0.071        0.500        0.500
+                ALL             24      0.375  0.171        0.319        0.250
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.167  0.167        0.111        0.000
+                 exact            7      0.714  0.440        0.714        0.714
+                 multi_hop        9      0.333  0.036        0.148        0.000
+                 relational       7      0.429  0.250        0.286        0.143
+                 semantic         8      0.125  0.031        0.125        0.125
+                 temporal         8      0.375  0.312        0.375        0.375
+                 unanswerable     3      0.333  0.048        0.333        0.333
+                 ALL             48      0.354  0.189        0.292        0.229
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.000  0.000        0.000        0.000
+                 exact            4      0.750  0.750        0.750        0.750
+                 multi_hop        4      0.250  0.125        0.083        0.000
+                 relational       4      0.500  0.375        0.250        0.000
+                 semantic         4      0.000  0.000        0.000        0.000
+                 temporal         4      0.750  0.403        0.750        0.750
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.375  0.275        0.306        0.250
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.333  0.333        0.222        0.000
+                 exact            3      0.667  0.417        0.667        0.667
+                 multi_hop        5      0.400  0.222        0.200        0.000
+                 relational       3      0.333  0.333        0.333        0.333
+                 semantic         4      0.250  0.125        0.250        0.250
+                 temporal         4      0.250  0.250        0.250        0.250
+                 unanswerable     2      0.500  0.500        0.500        0.500
+                 ALL             24      0.375  0.286        0.319        0.250
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.167  0.167        0.111        0.000
+                  exact            7      0.714  0.607        0.714        0.714
+                  multi_hop        9      0.333  0.179        0.148        0.000
+                  relational       7      0.429  0.357        0.286        0.143
+                  semantic         8      0.125  0.062        0.125        0.125
+                  temporal         8      0.500  0.326        0.500        0.500
+                  unanswerable     3      0.333  0.333        0.333        0.333
+                  ALL             48      0.375  0.281        0.312        0.250
+
+Answering 50 questions: 0.43s (8.5 ms per question)
+
+=== BM25 k1=1.5 b=0.75, remove_query_stopwords=true, 7772 chunks ===
+Index loaded/updated in 0.27s
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    6      1/1             6      1/1 
+q02    exact                   10      1/1            10      1/1 
+q03    exact                    1      1/1             1      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                 -      0/1             -      0/1 
+q07    semantic                 -      0/1             -      0/1 
+q08    semantic                 -      0/1             -      0/1 
+q09    temporal                 -      0/1             -      0/1 
+q10    temporal                 -      0/1             -      0/1 
+q11    temporal                 1      1/1             1      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      2/3             1      2/3 
+q14    relational               1      1/3             1      2/3 
+q15    relational               -      0/2             -      0/2 
+q16    relational               -      0/2             -      0/2 
+mq01   multi_hop                -      0/2             -      0/2 
+mq02   multi_hop                -      0/3             2      1/3 
+mq03   multi_hop                -      0/2             -      0/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            8      2/3             8      2/3 
+q22    contradiction            -      0/2             -      0/2 
+q23    contradiction            -      0/2             -      0/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    4      1/1             4      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 -      0/1             -      0/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 2      1/1             1      1/1 
+q32    semantic                 -      0/1             -      0/1 
+q33    temporal                 -      0/1             -      0/1 
+q34    temporal                 -      0/1             -      0/1 
+q35    temporal                 -      0/1             -      0/1 
+q36    temporal                 1      1/1             1      1/1 
+q37    relational               3      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               -      0/3             -      0/3 
+q40    multi_hop                -      0/2             -      0/2 
+q41    multi_hop                -      0/2             1      1/2 
+q42    multi_hop                -      0/2             -      0/2 
+q43    multi_hop                6      1/2             6      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            1      3/3             1      3/3 
+q46    contradiction            -      0/3             -      0/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             4      1/1             3      1/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.042        0.222        0.000
+                exact            4      1.000  0.442        1.000        1.000
+                multi_hop        4      0.000  0.000        0.000        0.000
+                relational       4      0.500  0.500        0.250        0.000
+                semantic         4      0.000  0.000        0.000        0.000
+                temporal         4      0.500  0.500        0.500        0.500
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.375  0.245        0.319        0.250
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.333        0.333        0.333
+                exact            3      0.667  0.417        0.667        0.667
+                multi_hop        5      0.200  0.033        0.100        0.000
+                relational       3      0.333  0.111        0.333        0.333
+                semantic         4      0.250  0.125        0.250        0.250
+                temporal         4      0.250  0.250        0.250        0.250
+                unanswerable     2      0.500  0.125        0.500        0.500
+                ALL             24      0.333  0.188        0.312        0.292
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.333  0.188        0.278        0.167
+                 exact            7      0.857  0.431        0.857        0.857
+                 multi_hop        9      0.111  0.019        0.056        0.000
+                 relational       7      0.429  0.333        0.286        0.143
+                 semantic         8      0.125  0.062        0.125        0.125
+                 temporal         8      0.375  0.375        0.375        0.375
+                 unanswerable     3      0.333  0.083        0.333        0.333
+                 ALL             48      0.354  0.216        0.316        0.271
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.333  0.042        0.222        0.000
+                 exact            4      1.000  0.567        1.000        1.000
+                 multi_hop        4      0.250  0.125        0.083        0.000
+                 relational       4      0.500  0.500        0.333        0.000
+                 semantic         4      0.000  0.000        0.000        0.000
+                 temporal         4      0.500  0.500        0.500        0.500
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.417  0.287        0.347        0.250
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.333  0.333        0.333        0.333
+                 exact            3      0.667  0.417        0.667        0.667
+                 multi_hop        5      0.400  0.233        0.200        0.000
+                 relational       3      0.333  0.333        0.333        0.333
+                 semantic         4      0.250  0.250        0.250        0.250
+                 temporal         4      0.250  0.250        0.250        0.250
+                 unanswerable     2      0.500  0.167        0.500        0.500
+                 ALL             24      0.375  0.281        0.333        0.292
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.333  0.188        0.278        0.167
+                  exact            7      0.857  0.502        0.857        0.857
+                  multi_hop        9      0.333  0.185        0.148        0.000
+                  relational       7      0.429  0.429        0.333        0.143
+                  semantic         8      0.125  0.125        0.125        0.125
+                  temporal         8      0.375  0.375        0.375        0.375
+                  unanswerable     3      0.333  0.111        0.333        0.333
+                  ALL             48      0.396  0.284        0.340        0.271
+
+Answering 50 questions: 0.13s (2.5 ms per question)
+
+=== Dense BAAI/bge-small-en-v1.5 on cuda, exact search, 7772 chunks ===
+Loaded saved embeddings + model in 6.1s (0 encoded; --rebuild times a full encode)
+Chunks over the 512-token limit (end cut off): 56 of 7772 (0.7%)
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    7      1/1             2      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    1      1/1             1      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                 1      1/1             1      1/1 
+q07    semantic                 1      1/1             1      1/1 
+q08    semantic                 7      1/1             7      1/1 
+q09    temporal                 -      0/1             -      0/1 
+q10    temporal                 -      0/1             -      0/1 
+q11    temporal                 1      1/1             1      1/1 
+q12    temporal                 3      1/1             3      1/1 
+q13    relational               1      2/3             1      2/3 
+q14    relational               1      2/3             1      2/3 
+q15    relational               1      1/2             1      1/2 
+q16    relational               5      1/2             5      1/2 
+mq01   multi_hop                -      0/2             -      0/2 
+mq02   multi_hop                -      0/3             -      0/3 
+mq03   multi_hop                -      0/2             7      1/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            4      2/3             4      2/3 
+q22    contradiction            2      2/2             2      2/2 
+q23    contradiction            2      2/2             2      2/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    5      1/1             5      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 1      1/1             1      1/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 4      1/1             1      1/1 
+q32    semantic                 -      0/1             -      0/1 
+q33    temporal                 5      1/1             5      1/1 
+q34    temporal                 -      0/1             -      0/1 
+q35    temporal                 3      1/1             3      1/1 
+q36    temporal                 -      0/1             -      0/1 
+q37    relational               1      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               8      1/3             8      1/3 
+q40    multi_hop                -      0/2             -      0/2 
+q41    multi_hop                3      2/2             1      2/2 
+q42    multi_hop                -      0/2             -      0/2 
+q43    multi_hop                4      1/2             4      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            6      1/3             6      1/3 
+q46    contradiction            -      0/3             4      1/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             -      0/1             -      0/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      1.000  0.417        0.889        0.667
+                exact            4      0.750  0.411        0.750        0.750
+                multi_hop        4      0.000  0.000        0.000        0.000
+                relational       4      1.000  0.800        0.583        0.000
+                semantic         4      0.750  0.536        0.750        0.750
+                temporal         4      0.500  0.333        0.500        0.500
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.625  0.399        0.542        0.417
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.056        0.111        0.000
+                exact            3      0.667  0.400        0.667        0.667
+                multi_hop        5      0.400  0.117        0.300        0.200
+                relational       3      0.667  0.375        0.444        0.333
+                semantic         4      0.500  0.312        0.500        0.500
+                temporal         4      0.500  0.133        0.500        0.500
+                unanswerable     2      0.000  0.000        0.000        0.000
+                ALL             24      0.458  0.202        0.382        0.333
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.667  0.236        0.500        0.333
+                 exact            7      0.714  0.406        0.714        0.714
+                 multi_hop        9      0.222  0.065        0.167        0.111
+                 relational       7      0.857  0.618        0.524        0.143
+                 semantic         8      0.625  0.424        0.625        0.625
+                 temporal         8      0.500  0.233        0.500        0.500
+                 unanswerable     3      0.000  0.000        0.000        0.000
+                 ALL             48      0.542  0.301        0.462        0.375
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      1.000  0.417        0.889        0.667
+                 exact            4      0.750  0.625        0.750        0.750
+                 multi_hop        4      0.250  0.036        0.125        0.000
+                 relational       4      1.000  0.800        0.583        0.000
+                 semantic         4      0.750  0.536        0.750        0.750
+                 temporal         4      0.500  0.333        0.500        0.500
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.667  0.440        0.562        0.417
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.667  0.139        0.222        0.000
+                 exact            3      0.667  0.400        0.667        0.667
+                 multi_hop        5      0.400  0.250        0.300        0.200
+                 relational       3      0.667  0.375        0.444        0.333
+                 semantic         4      0.500  0.500        0.500        0.500
+                 temporal         4      0.500  0.133        0.500        0.500
+                 unanswerable     2      0.000  0.000        0.000        0.000
+                 ALL             24      0.500  0.272        0.396        0.333
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.833  0.278        0.556        0.333
+                  exact            7      0.714  0.529        0.714        0.714
+                  multi_hop        9      0.333  0.155        0.222        0.111
+                  relational       7      0.857  0.618        0.524        0.143
+                  semantic         8      0.625  0.518        0.625        0.625
+                  temporal         8      0.500  0.233        0.500        0.500
+                  unanswerable     3      0.000  0.000        0.000        0.000
+                  ALL             48      0.583  0.356        0.479        0.375
+
+Answering 50 questions: 0.48s (9.6 ms per question)
+
+=== RRF (BM25 + dense), k=60, top 100 from each ===
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    3      1/1             2      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    1      1/1             1      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                 7      1/1             7      1/1 
+q07    semantic                 1      1/1             1      1/1 
+q08    semantic                 -      0/1             -      0/1 
+q09    temporal                 -      0/1             -      0/1 
+q10    temporal                 -      0/1             -      0/1 
+q11    temporal                 1      1/1             1      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      3/3             1      3/3 
+q14    relational               2      3/3             2      3/3 
+q15    relational               1      1/2             1      1/2 
+q16    relational               2      2/2             2      2/2 
+mq01   multi_hop                -      0/2             -      0/2 
+mq02   multi_hop                -      0/3             6      1/3 
+mq03   multi_hop                -      0/2             8      1/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            1      2/3             1      2/3 
+q22    contradiction            8      1/2             8      1/2 
+q23    contradiction            2      2/2             2      2/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    2      1/1             2      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 -      0/1             -      0/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 3      1/1             1      1/1 
+q32    semantic                 -      0/1             -      0/1 
+q33    temporal                 7      1/1             7      1/1 
+q34    temporal                 -      0/1             -      0/1 
+q35    temporal                 5      1/1             5      1/1 
+q36    temporal                 -      0/1             -      0/1 
+q37    relational               1      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               1      3/3             1      3/3 
+q40    multi_hop                -      0/2             -      0/2 
+q41    multi_hop                6      1/2             1      1/2 
+q42    multi_hop                -      0/2             -      0/2 
+q43    multi_hop                2      1/2             2      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            6      3/3             6      3/3 
+q46    contradiction            -      0/3             -      0/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             -      0/1            10      1/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      1.000  0.542        0.722        0.333
+                exact            4      0.750  0.458        0.750        0.750
+                multi_hop        4      0.000  0.000        0.000        0.000
+                relational       4      1.000  0.750        0.875        0.750
+                semantic         4      0.500  0.286        0.500        0.500
+                temporal         4      0.500  0.500        0.500        0.500
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.583  0.400        0.528        0.458
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.056        0.333        0.333
+                exact            3      0.667  0.500        0.667        0.667
+                multi_hop        5      0.400  0.133        0.200        0.000
+                relational       3      0.667  0.667        0.667        0.667
+                semantic         4      0.250  0.083        0.250        0.250
+                temporal         4      0.500  0.086        0.500        0.500
+                unanswerable     2      0.000  0.000        0.000        0.000
+                ALL             24      0.417  0.209        0.375        0.333
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.667  0.299        0.528        0.333
+                 exact            7      0.714  0.476        0.714        0.714
+                 multi_hop        9      0.222  0.074        0.111        0.000
+                 relational       7      0.857  0.714        0.786        0.714
+                 semantic         8      0.375  0.185        0.375        0.375
+                 temporal         8      0.500  0.293        0.500        0.500
+                 unanswerable     3      0.000  0.000        0.000        0.000
+                 ALL             48      0.500  0.304        0.451        0.396
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      1.000  0.542        0.722        0.333
+                 exact            4      0.750  0.625        0.750        0.750
+                 multi_hop        4      0.500  0.073        0.208        0.000
+                 relational       4      1.000  0.750        0.875        0.750
+                 semantic         4      0.500  0.286        0.500        0.500
+                 temporal         4      0.500  0.500        0.500        0.500
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.667  0.440        0.562        0.458
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.333  0.056        0.333        0.333
+                 exact            3      0.667  0.500        0.667        0.667
+                 multi_hop        5      0.400  0.300        0.200        0.000
+                 relational       3      0.667  0.667        0.667        0.667
+                 semantic         4      0.250  0.250        0.250        0.250
+                 temporal         4      0.500  0.086        0.500        0.500
+                 unanswerable     2      0.500  0.050        0.500        0.500
+                 ALL             24      0.458  0.275        0.417        0.375
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.667  0.299        0.528        0.333
+                  exact            7      0.714  0.571        0.714        0.714
+                  multi_hop        9      0.444  0.199        0.204        0.000
+                  relational       7      0.857  0.714        0.786        0.714
+                  semantic         8      0.375  0.268        0.375        0.375
+                  temporal         8      0.500  0.293        0.500        0.500
+                  unanswerable     3      0.333  0.033        0.333        0.333
+                  ALL             48      0.562  0.358        0.490        0.417
+
+Answering 50 questions: 0.64s (12.8 ms per question)
+
+=== Router frozen + rules (weighted RRF + company/date filters) ===
+OFFICIAL RESULT. Set 1 is in-sample: the rules were designed with those questions in view; set 2 was written after the rules were frozen (docs/adr/ADR-009).
+
+q01    bm25=2 dense=1 | companies INTC | date - | why: exact terms ["'Item 1C. Cybersecurity'", 'Item 1C', '10-K']; companies ['INTC']
+q02    bm25=2 dense=1 | companies NVDA | date years [2025, 2026] | why: exact terms ["'Human Capital Management'", '10-K']; companies ['NVDA']; years [2025, 2026]
+q03    bm25=2 dense=1 | companies AAPL | date years [2026] | why: exact terms ["'indirect distribution channels'"]; companies ['AAPL']; years [2026]
+q04    bm25=2 dense=1 | companies MSFT | date years [2026] | why: exact terms ["'Agents and Infra'", 'Note 16', '10-Q']; companies ['MSFT']; years [2026]
+q05    bm25=0.5 dense=1 | companies AMD | date - | why: companies ['AMD']
+q06    bm25=0.5 dense=1 | companies AAPL | date - | why: companies ['AAPL']
+q07    bm25=0.5 dense=1 | companies NVDA | date - | why: companies ['NVDA']
+q08    bm25=0.5 dense=1 | companies INTC | date years [2025] | why: companies ['INTC']; years [2025]
+q09    bm25=0.5 dense=1 | companies NVDA | date from {'NVDA': '2026-10-25'} | why: companies ['NVDA']; most recent 10-Q
+q10    bm25=0.5 dense=1 | companies MSFT | date from {'MSFT': '2026-09-30'} | why: companies ['MSFT']; most recent 10-Q
+q11    bm25=0.5 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: companies ['AAPL']; years [2024, 2025, 2026]
+q12    bm25=2 dense=1 | companies INTC | date years [2025, 2026] | why: exact terms ['GAAP']; companies ['INTC']; years [2025, 2026]
+q13    bm25=2 dense=1 | companies all | date - | why: exact terms ['TSMC']
+q14    bm25=2 dense=1 | companies all | date from {'AAPL': '2026-09-26', 'MSFT': '2026-06-30', 'NVDA': '2026-01-25', 'INTC': '2025-12-27', 'AMD': '2025-12-27'} | why: exact terms ['10-K']; most recent 10-K
+q15    bm25=0.5 dense=1 | companies all | date - | why: no rule fired
+q16    bm25=0.5 dense=1 | companies NVDA,AMD | date from {'NVDA': '2026-10-25', 'AMD': '2026-09-26'} | why: companies ['NVDA', 'AMD']; most recent 10-Q
+mq01   bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026, 2027] | why: companies ['MSFT']; years [2025, 2026, 2027]
+mq02   bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026] | why: companies ['MSFT']; years [2025, 2026]
+mq03   bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: companies ['MSFT']; years [2026]
+mq04   bm25=0.5 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: companies ['AAPL']; years [2024, 2025, 2026]
+q21    bm25=2 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: exact terms ["'Other non-current assets'", '10-K', '10-Q']; companies ['AAPL']; years [2024, 2025, 2026]
+q22    bm25=2 dense=1 | companies NVDA | date years [2026, 2027] | why: exact terms ['10-Q']; companies ['NVDA']; years [2026, 2027]
+q23    bm25=2 dense=1 | companies MSFT | date - | why: exact terms ['10-Q', '25%']; companies ['MSFT']
+q24    bm25=0.5 dense=1 | companies AAPL | date years [2029, 2030] | why: companies ['AAPL']; years [2029, 2030]
+q25    bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: companies ['MSFT']; years [2026]
+q26    bm25=2 dense=1 | companies AMD | date from {'AMD': '2026-09-26'} | why: exact terms ["'Item 2. Properties'", 'Item 2', '10-K']; companies ['AMD']; most recent 10-Q
+q27    bm25=2 dense=1 | companies MSFT | date - | why: exact terms ["'Unresolved Staff Comments'", 'Item 1B', '10-K']; companies ['MSFT']
+q28    bm25=2 dense=1 | companies MSFT | date years [2026] | why: exact terms ["'Building the Frontier Ecosystem'"]; companies ['MSFT']; years [2026]
+q29    bm25=0.5 dense=1 | companies AAPL | date - | why: companies ['AAPL']
+q30    bm25=0.5 dense=1 | companies INTC | date - | why: companies ['INTC']
+q31    bm25=0.5 dense=1 | companies AMD | date - | why: companies ['AMD']
+q32    bm25=0.5 dense=1 | companies MSFT | date - | why: companies ['MSFT']
+q33    bm25=0.5 dense=1 | companies AAPL | date years [2026] | why: companies ['AAPL']; years [2026]
+q34    bm25=0.5 dense=1 | companies INTC | date years [2026] | why: companies ['INTC']; years [2026]
+q35    bm25=0.5 dense=1 | companies NVDA | date years [2026] | why: companies ['NVDA']; years [2026]
+q36    bm25=0.5 dense=1 | companies AMD | date years [2026] | why: companies ['AMD']; years [2026]
+q37    bm25=0.5 dense=1 | companies INTC | date - | why: companies ['INTC']
+q38    bm25=0.5 dense=1 | companies all | date - | why: no rule fired
+q39    bm25=0.5 dense=1 | companies all | date - | why: no rule fired
+q40    bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026] | why: companies ['MSFT']; years [2025, 2026]
+q41    bm25=0.5 dense=1 | companies all | date years [2025, 2026] | why: years [2025, 2026]
+q42    bm25=0.5 dense=1 | companies NVDA | date years [2026] | why: companies ['NVDA']; years [2026]
+q43    bm25=0.5 dense=1 | companies INTC | date years [2025, 2026] | why: companies ['INTC']; years [2025, 2026]
+q44    bm25=0.5 dense=1 | companies AMD | date years [2025, 2026] | why: companies ['AMD']; years [2025, 2026]
+q45    bm25=2 dense=1 | companies AMD | date years [2025] | why: exact terms ['10-K', '10-K']; companies ['AMD']; years [2025]
+q46    bm25=2 dense=1 | companies MSFT | date years [2024, 2025] | why: exact terms ["'Depreciation, amortization, and other'"]; companies ['MSFT']; years [2024, 2025]
+q47    bm25=2 dense=1 | companies INTC | date - | why: exact terms ['10-Q']; companies ['INTC']
+q48    bm25=0.5 dense=1 | companies NVDA | date years [2027] | why: companies ['NVDA']; years [2027]
+q49    bm25=0.5 dense=1 | companies AAPL | date years [2025, 2026] | why: companies ['AAPL']; years [2025, 2026]
+q50    bm25=2 dense=1 | companies AMD | date - | why: exact terms ['FPGA']; companies ['AMD']
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    2      1/1             1      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    1      1/1             1      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                10      1/1            10      1/1 
+q07    semantic                 1      1/1             1      1/1 
+q08    semantic                 3      1/1             3      1/1 
+q09    temporal                 4      1/1             4      1/1 
+q10    temporal                 -      0/1             -      0/1 
+q11    temporal                 1      1/1             1      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      3/3             1      3/3 
+q14    relational               1      3/3             1      3/3 
+q15    relational               1      1/2             1      1/2 
+q16    relational               1      2/2             1      2/2 
+mq01   multi_hop                -      0/2             -      0/2 
+mq02   multi_hop                -      0/3             7      1/3 
+mq03   multi_hop                -      0/2             5      1/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            3      2/3             3      2/3 
+q22    contradiction            7      2/2             7      2/2 
+q23    contradiction            3      2/2             3      2/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    1      1/1             1      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 6      1/1             6      1/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 3      1/1             1      1/1 
+q32    semantic                 7      1/1             7      1/1 
+q33    temporal                 3      1/1             3      1/1 
+q34    temporal                 -      0/1             -      0/1 
+q35    temporal                 4      1/1             4      1/1 
+q36    temporal                 -      0/1             -      0/1 
+q37    relational               1      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               1      3/3             1      3/3 
+q40    multi_hop                -      0/2             -      0/2 
+q41    multi_hop                4      2/2             1      2/2 
+q42    multi_hop                -      0/2             -      0/2 
+q43    multi_hop                2      1/2             2      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            4      3/3             4      3/3 
+q46    contradiction            -      0/3             6      1/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             -      0/1             -      0/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      1.000  0.270        0.889        0.667
+                exact            4      0.750  0.500        0.750        0.750
+                multi_hop        4      0.000  0.000        0.000        0.000
+                relational       4      1.000  1.000        0.875        0.750
+                semantic         4      0.750  0.358        0.750        0.750
+                temporal         4      0.750  0.562        0.750        0.750
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.667  0.437        0.632        0.583
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.083        0.333        0.333
+                exact            3      0.667  0.667        0.667        0.667
+                multi_hop        5      0.400  0.150        0.300        0.200
+                relational       3      0.667  0.667        0.667        0.667
+                semantic         4      0.750  0.161        0.750        0.750
+                temporal         4      0.500  0.146        0.500        0.500
+                unanswerable     2      0.000  0.000        0.000        0.000
+                ALL             24      0.500  0.259        0.479        0.458
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.667  0.177        0.611        0.500
+                 exact            7      0.714  0.571        0.714        0.714
+                 multi_hop        9      0.222  0.083        0.167        0.111
+                 relational       7      0.857  0.857        0.786        0.714
+                 semantic         8      0.750  0.260        0.750        0.750
+                 temporal         8      0.625  0.354        0.625        0.625
+                 unanswerable     3      0.000  0.000        0.000        0.000
+                 ALL             48      0.583  0.348        0.556        0.521
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      1.000  0.270        0.889        0.667
+                 exact            4      0.750  0.750        0.750        0.750
+                 multi_hop        4      0.500  0.086        0.208        0.000
+                 relational       4      1.000  1.000        0.875        0.750
+                 semantic         4      0.750  0.358        0.750        0.750
+                 temporal         4      0.750  0.562        0.750        0.750
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.750  0.493        0.667        0.583
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.667  0.139        0.444        0.333
+                 exact            3      0.667  0.667        0.667        0.667
+                 multi_hop        5      0.400  0.300        0.300        0.200
+                 relational       3      0.667  0.667        0.667        0.667
+                 semantic         4      0.750  0.327        0.750        0.750
+                 temporal         4      0.500  0.146        0.500        0.500
+                 unanswerable     2      0.000  0.000        0.000        0.000
+                 ALL             24      0.542  0.325        0.493        0.458
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.833  0.204        0.667        0.500
+                  exact            7      0.714  0.714        0.714        0.714
+                  multi_hop        9      0.444  0.205        0.259        0.111
+                  relational       7      0.857  0.857        0.786        0.714
+                  semantic         8      0.750  0.343        0.750        0.750
+                  temporal         8      0.625  0.354        0.625        0.625
+                  unanswerable     3      0.000  0.000        0.000        0.000
+                  ALL             48      0.646  0.409        0.580        0.521
+
+Answering 50 questions: 0.52s (10.4 ms per question)
+
+=== Router fixed + rules (weighted RRF + company/date filters) ===
+POST-HOC: 3 rule bugs found on set 2 fixed after seeing set 2; its set 2 scores are not held-out.
+
+q01    bm25=2 dense=1 | companies INTC | date - | why: exact terms ["'Item 1C. Cybersecurity'", 'Item 1C', '10-K']; companies ['INTC']
+q02    bm25=2 dense=1 | companies NVDA | date years [2025, 2026] | why: exact terms ["'Human Capital Management'", '10-K']; companies ['NVDA']; years [2025, 2026]
+q03    bm25=2 dense=1 | companies AAPL | date years [2026] | why: exact terms ["'indirect distribution channels'"]; companies ['AAPL']; years [2026]
+q04    bm25=2 dense=1 | companies MSFT | date years [2026] | why: exact terms ["'Agents and Infra'", 'Note 16', '10-Q']; companies ['MSFT']; years [2026]
+q05    bm25=0.5 dense=1 | companies AMD | date - | why: companies ['AMD']
+q06    bm25=0.5 dense=1 | companies AAPL | date - | why: companies ['AAPL']
+q07    bm25=0.5 dense=1 | companies NVDA | date - | why: companies ['NVDA']
+q08    bm25=0.5 dense=1 | companies INTC | date years [2025] | why: companies ['INTC']; years [2025]
+q09    bm25=0.5 dense=1 | companies NVDA | date from {'NVDA': '2026-10-25'} | why: companies ['NVDA']; most recent 10-Q
+q10    bm25=0.5 dense=1 | companies MSFT | date from {'MSFT': '2026-09-30'} | why: companies ['MSFT']; most recent 10-Q
+q11    bm25=0.5 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: companies ['AAPL']; years [2024, 2025, 2026]
+q12    bm25=2 dense=1 | companies INTC | date years [2025, 2026] | why: exact terms ['GAAP']; companies ['INTC']; years [2025, 2026]
+q13    bm25=2 dense=1 | companies all | date - | why: exact terms ['TSMC']
+q14    bm25=2 dense=1 | companies all | date from {'AAPL': '2026-09-26', 'MSFT': '2026-06-30', 'NVDA': '2026-01-25', 'INTC': '2025-12-27', 'AMD': '2025-12-27'} | why: exact terms ['10-K']; most recent 10-K
+q15    bm25=0.5 dense=1 | companies all | date - | why: no rule fired
+q16    bm25=0.5 dense=1 | companies NVDA,AMD | date from {'NVDA': '2026-10-25', 'AMD': '2026-09-26'} | why: companies ['NVDA', 'AMD']; most recent 10-Q
+mq01   bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026, 2027] | why: companies ['MSFT']; years [2025, 2026, 2027]
+mq02   bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026] | why: companies ['MSFT']; years [2025, 2026]
+mq03   bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: companies ['MSFT']; years [2026]
+mq04   bm25=0.5 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: companies ['AAPL']; years [2024, 2025, 2026]
+q21    bm25=2 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: exact terms ["'Other non-current assets'", '10-K', '10-Q']; companies ['AAPL']; years [2024, 2025, 2026]
+q22    bm25=2 dense=1 | companies NVDA | date years [2026, 2027] | why: exact terms ['10-Q']; companies ['NVDA']; years [2026, 2027]
+q23    bm25=2 dense=1 | companies MSFT | date - | why: exact terms ['10-Q', '25%']; companies ['MSFT']
+q24    bm25=0.5 dense=1 | companies AAPL | date years [2029, 2030] | why: companies ['AAPL']; years [2029, 2030]
+q25    bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: companies ['MSFT']; years [2026]
+q26    bm25=2 dense=1 | companies AMD | date from {'AMD': '2025-12-27'} | why: exact terms ["'Item 2. Properties'", 'Item 2', '10-K']; companies ['AMD']; most recent 10-K
+q27    bm25=2 dense=1 | companies MSFT | date - | why: exact terms ["'Unresolved Staff Comments'", 'Item 1B', '10-K']; companies ['MSFT']
+q28    bm25=2 dense=1 | companies MSFT | date years [2026] | why: exact terms ["'Building the Frontier Ecosystem'"]; companies ['MSFT']; years [2026]
+q29    bm25=0.5 dense=1 | companies AAPL | date - | why: companies ['AAPL']
+q30    bm25=0.5 dense=1 | companies INTC | date - | why: companies ['INTC']
+q31    bm25=0.5 dense=1 | companies AMD | date - | why: companies ['AMD']
+q32    bm25=0.5 dense=1 | companies MSFT | date - | why: companies ['MSFT']
+q33    bm25=0.5 dense=1 | companies AAPL | date years [2026] | why: companies ['AAPL']; years [2026]
+q34    bm25=0.5 dense=1 | companies INTC | date years [2026] | why: companies ['INTC']; years [2026]
+q35    bm25=0.5 dense=1 | companies NVDA | date years [2026] | why: companies ['NVDA']; years [2026]
+q36    bm25=0.5 dense=1 | companies AMD | date years [2026] | why: companies ['AMD']; years [2026]
+q37    bm25=0.5 dense=1 | companies INTC | date - | why: companies ['INTC']
+q38    bm25=0.5 dense=1 | companies NVDA | date - | why: companies ['NVDA']
+q39    bm25=0.5 dense=1 | companies all | date - | why: no rule fired
+q40    bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026] | why: companies ['MSFT']; years [2025, 2026]
+q41    bm25=0.5 dense=1 | companies AAPL | date years [2025, 2026] | why: companies ['AAPL']; years [2025, 2026]
+q42    bm25=0.5 dense=1 | companies NVDA | date years [2026] | why: companies ['NVDA']; years [2026]
+q43    bm25=0.5 dense=1 | companies INTC | date years [2025, 2026] | why: companies ['INTC']; years [2025, 2026]
+q44    bm25=0.5 dense=1 | companies AMD | date years [2025, 2026] | why: companies ['AMD']; years [2025, 2026]
+q45    bm25=2 dense=1 | companies AMD | date years [2025] | why: exact terms ['10-K', '10-K']; companies ['AMD']; years [2025]
+q46    bm25=2 dense=1 | companies MSFT | date years [2024, 2025] | why: exact terms ["'Depreciation, amortization, and other'"]; companies ['MSFT']; years [2024, 2025]
+q47    bm25=2 dense=1 | companies INTC | date - | why: exact terms ['10-Q']; companies ['INTC']
+q48    bm25=0.5 dense=1 | companies NVDA | date years [2027] | why: companies ['NVDA']; years [2027]
+q49    bm25=0.5 dense=1 | companies AAPL | date years [2025, 2026] | why: companies ['AAPL']; years [2025, 2026]
+q50    bm25=2 dense=1 | companies AMD | date - | why: exact terms ['FPGA']; companies ['AMD']
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    2      1/1             1      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    1      1/1             1      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                10      1/1            10      1/1 
+q07    semantic                 1      1/1             1      1/1 
+q08    semantic                 3      1/1             3      1/1 
+q09    temporal                 4      1/1             4      1/1 
+q10    temporal                 -      0/1             -      0/1 
+q11    temporal                 1      1/1             1      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      3/3             1      3/3 
+q14    relational               1      3/3             1      3/3 
+q15    relational               1      1/2             1      1/2 
+q16    relational               1      2/2             1      2/2 
+mq01   multi_hop                -      0/2             -      0/2 
+mq02   multi_hop                -      0/3             7      1/3 
+mq03   multi_hop                -      0/2             5      1/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            3      2/3             3      2/3 
+q22    contradiction            7      2/2             7      2/2 
+q23    contradiction            3      2/2             3      2/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    1      1/1             1      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 6      1/1             6      1/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 3      1/1             1      1/1 
+q32    semantic                 7      1/1             7      1/1 
+q33    temporal                 3      1/1             3      1/1 
+q34    temporal                 -      0/1             -      0/1 
+q35    temporal                 4      1/1             4      1/1 
+q36    temporal                 -      0/1             -      0/1 
+q37    relational               1      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               1      3/3             1      3/3 
+q40    multi_hop                -      0/2             -      0/2 
+q41    multi_hop                4      2/2             1      2/2 
+q42    multi_hop                -      0/2             -      0/2 
+q43    multi_hop                2      1/2             2      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            4      3/3             4      3/3 
+q46    contradiction            -      0/3             6      1/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             -      0/1             -      0/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      1.000  0.270        0.889        0.667
+                exact            4      0.750  0.500        0.750        0.750
+                multi_hop        4      0.000  0.000        0.000        0.000
+                relational       4      1.000  1.000        0.875        0.750
+                semantic         4      0.750  0.358        0.750        0.750
+                temporal         4      0.750  0.562        0.750        0.750
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.667  0.437        0.632        0.583
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.083        0.333        0.333
+                exact            3      0.667  0.667        0.667        0.667
+                multi_hop        5      0.400  0.150        0.300        0.200
+                relational       3      0.667  0.667        0.667        0.667
+                semantic         4      0.750  0.161        0.750        0.750
+                temporal         4      0.500  0.146        0.500        0.500
+                unanswerable     2      0.000  0.000        0.000        0.000
+                ALL             24      0.500  0.259        0.479        0.458
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.667  0.177        0.611        0.500
+                 exact            7      0.714  0.571        0.714        0.714
+                 multi_hop        9      0.222  0.083        0.167        0.111
+                 relational       7      0.857  0.857        0.786        0.714
+                 semantic         8      0.750  0.260        0.750        0.750
+                 temporal         8      0.625  0.354        0.625        0.625
+                 unanswerable     3      0.000  0.000        0.000        0.000
+                 ALL             48      0.583  0.348        0.556        0.521
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      1.000  0.270        0.889        0.667
+                 exact            4      0.750  0.750        0.750        0.750
+                 multi_hop        4      0.500  0.086        0.208        0.000
+                 relational       4      1.000  1.000        0.875        0.750
+                 semantic         4      0.750  0.358        0.750        0.750
+                 temporal         4      0.750  0.562        0.750        0.750
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.750  0.493        0.667        0.583
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.667  0.139        0.444        0.333
+                 exact            3      0.667  0.667        0.667        0.667
+                 multi_hop        5      0.400  0.300        0.300        0.200
+                 relational       3      0.667  0.667        0.667        0.667
+                 semantic         4      0.750  0.327        0.750        0.750
+                 temporal         4      0.500  0.146        0.500        0.500
+                 unanswerable     2      0.000  0.000        0.000        0.000
+                 ALL             24      0.542  0.325        0.493        0.458
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.833  0.204        0.667        0.500
+                  exact            7      0.714  0.714        0.714        0.714
+                  multi_hop        9      0.444  0.205        0.259        0.111
+                  relational       7      0.857  0.857        0.786        0.714
+                  semantic         8      0.750  0.343        0.750        0.750
+                  temporal         8      0.625  0.354        0.625        0.625
+                  unanswerable     3      0.000  0.000        0.000        0.000
+                  ALL             48      0.646  0.409        0.580        0.521
+
+Answering 50 questions: 0.49s (9.8 ms per question)
+
+=== Router fixed + tfidf (weighted RRF + company/date filters) ===
+POST-HOC fixes + question-type classifier (TF-IDF, trained on train/query_types.csv) sets the weights.
+
+q01    bm25=2 dense=1 | companies INTC | date - | why: type exact (tfidf); companies ['INTC']
+q02    bm25=0.5 dense=1 | companies NVDA | date years [2025, 2026] | why: type unanswerable (tfidf); companies ['NVDA']; years [2025, 2026]
+q03    bm25=0.5 dense=1 | companies AAPL | date years [2026] | why: type temporal (tfidf); companies ['AAPL']; years [2026]
+q04    bm25=2 dense=1 | companies MSFT | date years [2026] | why: type exact (tfidf); companies ['MSFT']; years [2026]
+q05    bm25=0.5 dense=1 | companies AMD | date - | why: type semantic (tfidf); companies ['AMD']
+q06    bm25=0.5 dense=1 | companies AAPL | date - | why: type semantic (tfidf); companies ['AAPL']
+q07    bm25=0.5 dense=1 | companies NVDA | date - | why: type semantic (tfidf); companies ['NVDA']
+q08    bm25=0.5 dense=1 | companies INTC | date years [2025] | why: type unanswerable (tfidf); companies ['INTC']; years [2025]
+q09    bm25=0.5 dense=1 | companies NVDA | date from {'NVDA': '2026-10-25'} | why: type temporal (tfidf); companies ['NVDA']; most recent 10-Q
+q10    bm25=0.5 dense=1 | companies MSFT | date from {'MSFT': '2026-09-30'} | why: type temporal (tfidf); companies ['MSFT']; most recent 10-Q
+q11    bm25=0.5 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: type temporal (tfidf); companies ['AAPL']; years [2024, 2025, 2026]
+q12    bm25=0.5 dense=1 | companies INTC | date years [2025, 2026] | why: type temporal (tfidf); companies ['INTC']; years [2025, 2026]
+q13    bm25=0.5 dense=1 | companies all | date - | why: type relational (tfidf)
+q14    bm25=0.5 dense=1 | companies all | date from {'AAPL': '2026-09-26', 'MSFT': '2026-06-30', 'NVDA': '2026-01-25', 'INTC': '2025-12-27', 'AMD': '2025-12-27'} | why: type relational (tfidf); most recent 10-K
+q15    bm25=0.5 dense=1 | companies all | date - | why: type relational (tfidf)
+q16    bm25=0.5 dense=1 | companies NVDA,AMD | date from {'NVDA': '2026-10-25', 'AMD': '2026-09-26'} | why: type temporal (tfidf); companies ['NVDA', 'AMD']; most recent 10-Q
+mq01   bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026, 2027] | why: type multi_hop (tfidf); companies ['MSFT']; years [2025, 2026, 2027]
+mq02   bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026] | why: type relational (tfidf); companies ['MSFT']; years [2025, 2026]
+mq03   bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: type multi_hop (tfidf); companies ['MSFT']; years [2026]
+mq04   bm25=0.5 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: type multi_hop (tfidf); companies ['AAPL']; years [2024, 2025, 2026]
+q21    bm25=0.5 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: type contradiction (tfidf); companies ['AAPL']; years [2024, 2025, 2026]
+q22    bm25=0.5 dense=1 | companies NVDA | date years [2026, 2027] | why: type contradiction (tfidf); companies ['NVDA']; years [2026, 2027]
+q23    bm25=0.5 dense=1 | companies MSFT | date - | why: type contradiction (tfidf); companies ['MSFT']
+q24    bm25=0.5 dense=1 | companies AAPL | date years [2029, 2030] | why: type unanswerable (tfidf); companies ['AAPL']; years [2029, 2030]
+q25    bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: type unanswerable (tfidf); companies ['MSFT']; years [2026]
+q26    bm25=2 dense=1 | companies AMD | date from {'AMD': '2025-12-27'} | why: type exact (tfidf); companies ['AMD']; most recent 10-K
+q27    bm25=2 dense=1 | companies MSFT | date - | why: type exact (tfidf); companies ['MSFT']
+q28    bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: type contradiction (tfidf); companies ['MSFT']; years [2026]
+q29    bm25=0.5 dense=1 | companies AAPL | date - | why: type semantic (tfidf); companies ['AAPL']
+q30    bm25=2 dense=1 | companies INTC | date - | why: type exact (tfidf); companies ['INTC']
+q31    bm25=0.5 dense=1 | companies AMD | date - | why: type semantic (tfidf); companies ['AMD']
+q32    bm25=0.5 dense=1 | companies MSFT | date - | why: type semantic (tfidf); companies ['MSFT']
+q33    bm25=0.5 dense=1 | companies AAPL | date years [2026] | why: type temporal (tfidf); companies ['AAPL']; years [2026]
+q34    bm25=0.5 dense=1 | companies INTC | date years [2026] | why: type multi_hop (tfidf); companies ['INTC']; years [2026]
+q35    bm25=0.5 dense=1 | companies NVDA | date years [2026] | why: type temporal (tfidf); companies ['NVDA']; years [2026]
+q36    bm25=0.5 dense=1 | companies AMD | date years [2026] | why: type temporal (tfidf); companies ['AMD']; years [2026]
+q37    bm25=0.5 dense=1 | companies INTC | date - | why: type relational (tfidf); companies ['INTC']
+q38    bm25=0.5 dense=1 | companies NVDA | date - | why: type relational (tfidf); companies ['NVDA']
+q39    bm25=0.5 dense=1 | companies all | date - | why: type relational (tfidf)
+q40    bm25=0.5 dense=1 | companies MSFT | date years [2025, 2026] | why: type multi_hop (tfidf); companies ['MSFT']; years [2025, 2026]
+q41    bm25=0.5 dense=1 | companies AAPL | date years [2025, 2026] | why: type temporal (tfidf); companies ['AAPL']; years [2025, 2026]
+q42    bm25=0.5 dense=1 | companies NVDA | date years [2026] | why: type multi_hop (tfidf); companies ['NVDA']; years [2026]
+q43    bm25=0.5 dense=1 | companies INTC | date years [2025, 2026] | why: type multi_hop (tfidf); companies ['INTC']; years [2025, 2026]
+q44    bm25=0.5 dense=1 | companies AMD | date years [2025, 2026] | why: type temporal (tfidf); companies ['AMD']; years [2025, 2026]
+q45    bm25=0.5 dense=1 | companies AMD | date years [2025] | why: type multi_hop (tfidf); companies ['AMD']; years [2025]
+q46    bm25=0.5 dense=1 | companies MSFT | date years [2024, 2025] | why: type semantic (tfidf); companies ['MSFT']; years [2024, 2025]
+q47    bm25=0.5 dense=1 | companies INTC | date - | why: type contradiction (tfidf); companies ['INTC']
+q48    bm25=0.5 dense=1 | companies NVDA | date years [2027] | why: type unanswerable (tfidf); companies ['NVDA']; years [2027]
+q49    bm25=0.5 dense=1 | companies AAPL | date years [2025, 2026] | why: type temporal (tfidf); companies ['AAPL']; years [2025, 2026]
+q50    bm25=0.5 dense=1 | companies AMD | date - | why: type unanswerable (tfidf); companies ['AMD']
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    2      1/1             1      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    1      1/1             1      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                10      1/1            10      1/1 
+q07    semantic                 1      1/1             1      1/1 
+q08    semantic                 3      1/1             3      1/1 
+q09    temporal                 4      1/1             4      1/1 
+q10    temporal                 -      0/1             -      0/1 
+q11    temporal                 1      1/1             1      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      3/3             1      3/3 
+q14    relational               1      3/3             1      3/3 
+q15    relational               1      1/2             1      1/2 
+q16    relational               1      2/2             1      2/2 
+mq01   multi_hop                -      0/2             -      0/2 
+mq02   multi_hop                -      0/3             7      1/3 
+mq03   multi_hop                -      0/2             5      1/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            1      2/3             1      2/3 
+q22    contradiction            3      2/2             3      2/2 
+q23    contradiction            2      2/2             2      2/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    1      1/1             1      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 6      1/1             6      1/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 3      1/1             1      1/1 
+q32    semantic                 7      1/1             7      1/1 
+q33    temporal                 3      1/1             3      1/1 
+q34    temporal                 -      0/1             -      0/1 
+q35    temporal                 4      1/1             4      1/1 
+q36    temporal                 -      0/1             -      0/1 
+q37    relational               1      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               1      3/3             1      3/3 
+q40    multi_hop                -      0/2             -      0/2 
+q41    multi_hop                4      2/2             1      2/2 
+q42    multi_hop                -      0/2             -      0/2 
+q43    multi_hop                2      1/2             2      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            3      3/3             3      3/3 
+q46    contradiction            -      0/3             3      1/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             -      0/1             -      0/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      1.000  0.611        0.889        0.667
+                exact            4      0.750  0.500        0.750        0.750
+                multi_hop        4      0.000  0.000        0.000        0.000
+                relational       4      1.000  1.000        0.875        0.750
+                semantic         4      0.750  0.358        0.750        0.750
+                temporal         4      0.750  0.562        0.750        0.750
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.667  0.480        0.632        0.583
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.111        0.333        0.333
+                exact            3      0.667  0.667        0.667        0.667
+                multi_hop        5      0.400  0.150        0.300        0.200
+                relational       3      0.667  0.667        0.667        0.667
+                semantic         4      0.750  0.161        0.750        0.750
+                temporal         4      0.500  0.146        0.500        0.500
+                unanswerable     2      0.000  0.000        0.000        0.000
+                ALL             24      0.500  0.263        0.479        0.458
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.667  0.361        0.611        0.500
+                 exact            7      0.714  0.571        0.714        0.714
+                 multi_hop        9      0.222  0.083        0.167        0.111
+                 relational       7      0.857  0.857        0.786        0.714
+                 semantic         8      0.750  0.260        0.750        0.750
+                 temporal         8      0.625  0.354        0.625        0.625
+                 unanswerable     3      0.000  0.000        0.000        0.000
+                 ALL             48      0.583  0.371        0.556        0.521
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      1.000  0.611        0.889        0.667
+                 exact            4      0.750  0.750        0.750        0.750
+                 multi_hop        4      0.500  0.086        0.208        0.000
+                 relational       4      1.000  1.000        0.875        0.750
+                 semantic         4      0.750  0.358        0.750        0.750
+                 temporal         4      0.750  0.562        0.750        0.750
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.750  0.536        0.667        0.583
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.667  0.222        0.444        0.333
+                 exact            3      0.667  0.667        0.667        0.667
+                 multi_hop        5      0.400  0.300        0.300        0.200
+                 relational       3      0.667  0.667        0.667        0.667
+                 semantic         4      0.750  0.327        0.750        0.750
+                 temporal         4      0.500  0.146        0.500        0.500
+                 unanswerable     2      0.000  0.000        0.000        0.000
+                 ALL             24      0.542  0.336        0.493        0.458
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.833  0.417        0.667        0.500
+                  exact            7      0.714  0.714        0.714        0.714
+                  multi_hop        9      0.444  0.205        0.259        0.111
+                  relational       7      0.857  0.857        0.786        0.714
+                  semantic         8      0.750  0.343        0.750        0.750
+                  temporal         8      0.625  0.354        0.625        0.625
+                  unanswerable     3      0.000  0.000        0.000        0.000
+                  ALL             48      0.646  0.436        0.580        0.521
+
+Answering 50 questions: 0.53s (10.6 ms per question)
+
+=== Router fixed + tfidf + facts (weighted RRF + company/date filters) ===
+ROUTER + FACTS: fixed + tfidf, plus the XBRL number lookup (weight 2) when a question names company + metric + period.
+
+q01    bm25=2 dense=1 | companies INTC | date - | why: type exact (tfidf); companies ['INTC']
+q02    bm25=0.5 dense=1 | companies NVDA | date years [2025, 2026] | why: type unanswerable (tfidf); companies ['NVDA']; years [2025, 2026]
+q03    bm25=0.5 dense=1 facts=2 | companies AAPL | date years [2026] | why: type temporal (tfidf); facts revenue ['AAPL'] ['2026']; companies ['AAPL']; years [2026]
+         facts: AAPL revenue 2025-09-28..2026-09-26 = 478,834,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0000320193-26-000026, 8 chunks)
+q04    bm25=2 dense=1 | companies MSFT | date years [2026] | why: type exact (tfidf); companies ['MSFT']; years [2026]
+q05    bm25=0.5 dense=1 | companies AMD | date - | why: type semantic (tfidf); companies ['AMD']
+q06    bm25=0.5 dense=1 | companies AAPL | date - | why: type semantic (tfidf); companies ['AAPL']
+q07    bm25=0.5 dense=1 | companies NVDA | date - | why: type semantic (tfidf); companies ['NVDA']
+q08    bm25=0.5 dense=1 | companies INTC | date years [2025] | why: type unanswerable (tfidf); companies ['INTC']; years [2025]
+q09    bm25=0.5 dense=1 facts=2 | companies NVDA | date from {'NVDA': '2026-10-25'} | why: type temporal (tfidf); facts revenue ['NVDA'] ['latest']; companies ['NVDA']; most recent 10-Q
+         facts: NVDA revenue 2026-07-27..2026-10-25 = 115,844,000,000.00 USD (Revenues, 0001045810-26-000101, 9 chunks)
+q10    bm25=0.5 dense=1 facts=2 | companies MSFT | date from {'MSFT': '2026-09-30'} | why: type temporal (tfidf); facts revenue ['MSFT'] ['latest']; companies ['MSFT']; most recent 10-Q
+         facts: MSFT revenue 2026-07-01..2026-09-30 = 92,279,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0001193125-26-436133, 7 chunks)
+q11    bm25=0.5 dense=1 facts=2 | companies AAPL | date years [2024, 2025, 2026] | why: type temporal (tfidf); facts revenue ['AAPL'] ['fiscal 2025', 'fiscal 2026']; companies ['AAPL']; years [2024, 2025, 2026]
+         facts: AAPL revenue 2025-09-28..2026-09-26 = 478,834,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0000320193-26-000026, 8 chunks)
+         facts: AAPL revenue 2024-09-29..2025-09-27 = 416,161,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0000320193-26-000026, 7 chunks)
+q12    bm25=0.5 dense=1 | companies INTC | date years [2025, 2026] | why: type temporal (tfidf); companies ['INTC']; years [2025, 2026]
+q13    bm25=0.5 dense=1 | companies all | date - | why: type relational (tfidf)
+q14    bm25=0.5 dense=1 | companies all | date from {'AAPL': '2026-09-26', 'MSFT': '2026-06-30', 'NVDA': '2026-01-25', 'INTC': '2025-12-27', 'AMD': '2025-12-27'} | why: type relational (tfidf); most recent 10-K
+q15    bm25=0.5 dense=1 | companies all | date - | why: type relational (tfidf)
+q16    bm25=0.5 dense=1 facts=2 | companies NVDA,AMD | date from {'NVDA': '2026-10-25', 'AMD': '2026-09-26'} | why: type temporal (tfidf); facts revenue ['NVDA', 'AMD'] ['latest']; companies ['NVDA', 'AMD']; most recent 10-Q
+         facts: NVDA revenue 2026-07-27..2026-10-25 = 115,844,000,000.00 USD (Revenues, 0001045810-26-000101, 9 chunks)
+         facts: AMD revenue 2026-06-28..2026-09-26 = 13,377,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0000002488-26-000191, 5 chunks)
+mq01   bm25=0.5 dense=1 facts=2 | companies MSFT | date years [2025, 2026, 2027] | why: type multi_hop (tfidf); facts revenue ['MSFT'] ['FY2026', 'Q1 FY2027']; companies ['MSFT']; years [2025, 2026, 2027]
+         facts: MSFT revenue 2026-07-01..2026-09-30 = 92,279,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0001193125-26-436133, 7 chunks)
+         facts: MSFT revenue 2025-07-01..2026-06-30 = 331,839,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0001193125-26-323660, 7 chunks)
+mq02   bm25=0.5 dense=1 facts=2 | companies MSFT | date years [2025, 2026] | why: type relational (tfidf); facts revenue ['MSFT'] ['FY2026']; companies ['MSFT']; years [2025, 2026]
+         facts: MSFT revenue 2025-07-01..2026-06-30 = 331,839,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0001193125-26-323660, 7 chunks)
+mq03   bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: type multi_hop (tfidf); companies ['MSFT']; years [2026]
+mq04   bm25=0.5 dense=1 facts=2 | companies AAPL | date years [2024, 2025, 2026] | why: type multi_hop (tfidf); facts revenue ['AAPL'] ['fiscal 2025', 'fiscal 2026']; companies ['AAPL']; years [2024, 2025, 2026]
+         facts: AAPL revenue 2024-09-29..2025-09-27 = 416,161,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0000320193-26-000026, 7 chunks)
+         facts: AAPL revenue 2025-09-28..2026-09-26 = 478,834,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0000320193-26-000026, 8 chunks)
+q21    bm25=0.5 dense=1 | companies AAPL | date years [2024, 2025, 2026] | why: type contradiction (tfidf); companies ['AAPL']; years [2024, 2025, 2026]
+q22    bm25=0.5 dense=1 facts=2 | companies NVDA | date years [2026, 2027] | why: type contradiction (tfidf); facts revenue ['NVDA'] ['Q3 FY2027']; companies ['NVDA']; years [2026, 2027]
+         facts: NVDA revenue 2026-07-27..2026-10-25 = 115,844,000,000.00 USD (Revenues, 0001045810-26-000101, 9 chunks)
+q23    bm25=0.5 dense=1 | companies MSFT | date - | why: type contradiction (tfidf); companies ['MSFT']
+q24    bm25=0.5 dense=1 facts=2 | companies AAPL | date years [2029, 2030] | why: type unanswerable (tfidf); facts revenue ['AAPL'] ['fiscal 2030']; companies ['AAPL']; years [2029, 2030]
+q25    bm25=0.5 dense=1 facts=2 | companies MSFT | date years [2026] | why: type unanswerable (tfidf); facts revenue ['MSFT'] ['September 30, 2026']; companies ['MSFT']; years [2026]
+         facts: MSFT revenue 2026-07-01..2026-09-30 = 92,279,000,000.00 USD (RevenueFromContractWithCustomerExcludingAssessedTax, 0001193125-26-436133, 7 chunks)
+q26    bm25=2 dense=1 | companies AMD | date from {'AMD': '2025-12-27'} | why: type exact (tfidf); companies ['AMD']; most recent 10-K
+q27    bm25=2 dense=1 | companies MSFT | date - | why: type exact (tfidf); companies ['MSFT']
+q28    bm25=0.5 dense=1 | companies MSFT | date years [2026] | why: type contradiction (tfidf); companies ['MSFT']; years [2026]
+q29    bm25=0.5 dense=1 | companies AAPL | date - | why: type semantic (tfidf); companies ['AAPL']
+q30    bm25=2 dense=1 | companies INTC | date - | why: type exact (tfidf); companies ['INTC']
+q31    bm25=0.5 dense=1 | companies AMD | date - | why: type semantic (tfidf); companies ['AMD']
+q32    bm25=0.5 dense=1 | companies MSFT | date - | why: type semantic (tfidf); companies ['MSFT']
+q33    bm25=0.5 dense=1 facts=2 | companies AAPL | date years [2026] | why: type temporal (tfidf); facts dividends ['AAPL'] ['2026']; companies ['AAPL']; years [2026]
+         facts: AAPL dividends 2025-09-28..2026-09-26 = 15,721,000,000.00 USD (PaymentsOfDividends, 0000320193-26-000026, 2 chunks)
+q34    bm25=0.5 dense=1 facts=2 | companies INTC | date years [2026] | why: type multi_hop (tfidf); facts research and development ['INTC'] ['Q3 2026']; companies ['INTC']; years [2026]
+         facts: INTC research and development 2026-06-28..2026-09-26 = 3,490,000,000.00 USD (ResearchAndDevelopmentExpense, 0000050863-26-000191, 3 chunks)
+q35    bm25=0.5 dense=1 | companies NVDA | date years [2026] | why: type temporal (tfidf); companies ['NVDA']; years [2026]
+q36    bm25=0.5 dense=1 | companies AMD | date years [2026] | why: type temporal (tfidf); companies ['AMD']; years [2026]
+q37    bm25=0.5 dense=1 | companies INTC | date - | why: type relational (tfidf); companies ['INTC']
+q38    bm25=0.5 dense=1 | companies NVDA | date - | why: type relational (tfidf); companies ['NVDA']
+q39    bm25=0.5 dense=1 | companies all | date - | why: type relational (tfidf)
+q40    bm25=0.5 dense=1 facts=2 | companies MSFT | date years [2025, 2026] | why: type multi_hop (tfidf); facts buybacks ['MSFT'] ['September 2026 quarter', 'fiscal 2026']; companies ['MSFT']; years [2025, 2026]
+         facts: MSFT buybacks 2026-07-01..2026-09-30 = 4,379,000,000.00 USD (PaymentsForRepurchaseOfCommonStock, 0001193125-26-436133, 1 chunks)
+         facts: MSFT buybacks 2025-07-01..2026-06-30 = 22,271,000,000.00 USD (PaymentsForRepurchaseOfCommonStock, 0001193125-26-323660, 1 chunks)
+q41    bm25=0.5 dense=1 | companies AAPL | date years [2025, 2026] | why: type temporal (tfidf); companies ['AAPL']; years [2025, 2026]
+q42    bm25=0.5 dense=1 facts=2 | companies NVDA | date years [2026] | why: type multi_hop (tfidf); facts research and development ['NVDA'] ['2026']; companies ['NVDA']; years [2026]
+         facts: NVDA research and development 2025-01-27..2026-01-25 = 18,497,000,000.00 USD (ResearchAndDevelopmentExpense, 0001045810-26-000021, 2 chunks)
+q43    bm25=0.5 dense=1 facts=2 | companies INTC | date years [2025, 2026] | why: type multi_hop (tfidf); facts restructuring ['INTC'] ['2025', 'January to September 2026']; companies ['INTC']; years [2025, 2026]
+         facts: INTC restructuring 2025-12-28..2026-09-26 = 3,969,000,000.00 USD (RestructuringCharges, 0000050863-26-000191, 2 chunks)
+         facts: INTC restructuring 2024-12-29..2025-12-27 = 476,000,000.00 USD (RestructuringCharges, 0000050863-26-000011, 1 chunks)
+q44    bm25=0.5 dense=1 | companies AMD | date years [2025, 2026] | why: type temporal (tfidf); companies ['AMD']; years [2025, 2026]
+q45    bm25=0.5 dense=1 | companies AMD | date years [2025] | why: type multi_hop (tfidf); companies ['AMD']; years [2025]
+q46    bm25=0.5 dense=1 | companies MSFT | date years [2024, 2025] | why: type semantic (tfidf); companies ['MSFT']; years [2024, 2025]
+q47    bm25=0.5 dense=1 | companies INTC | date - | why: type contradiction (tfidf); companies ['INTC']
+q48    bm25=0.5 dense=1 | companies NVDA | date years [2027] | why: type unanswerable (tfidf); companies ['NVDA']; years [2027]
+q49    bm25=0.5 dense=1 | companies AAPL | date years [2025, 2026] | why: type temporal (tfidf); companies ['AAPL']; years [2025, 2026]
+q50    bm25=0.5 dense=1 | companies AMD | date - | why: type unanswerable (tfidf); companies ['AMD']
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    2      1/1             1      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    9      1/1             9      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                10      1/1            10      1/1 
+q07    semantic                 1      1/1             1      1/1 
+q08    semantic                 3      1/1             3      1/1 
+q09    temporal                 1      1/1             1      1/1 
+q10    temporal                 7      1/1             7      1/1 
+q11    temporal                 1      1/1             1      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      3/3             1      3/3 
+q14    relational               1      3/3             1      3/3 
+q15    relational               1      1/2             1      1/2 
+q16    relational               2      2/2             2      2/2 
+mq01   multi_hop                9      1/2             9      1/2 
+mq02   multi_hop                -      0/3             -      0/3 
+mq03   multi_hop                -      0/2             5      1/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            1      2/3             1      2/3 
+q22    contradiction            1      1/2             1      1/2 
+q23    contradiction            2      2/2             2      2/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    1      1/1             1      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 6      1/1             6      1/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 3      1/1             1      1/1 
+q32    semantic                 7      1/1             7      1/1 
+q33    temporal                 1      1/1             1      1/1 
+q34    temporal                 1      1/1             1      1/1 
+q35    temporal                 4      1/1             4      1/1 
+q36    temporal                 -      0/1             -      0/1 
+q37    relational               1      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               1      3/3             1      3/3 
+q40    multi_hop                1      2/2             1      2/2 
+q41    multi_hop                4      2/2             1      2/2 
+q42    multi_hop                1      1/2             1      1/2 
+q43    multi_hop                5      1/2             5      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            3      3/3             3      3/3 
+q46    contradiction            -      0/3             3      1/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             -      0/1             -      0/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      1.000  0.833        0.722        0.333
+                exact            4      0.750  0.278        0.750        0.750
+                multi_hop        4      0.250  0.028        0.125        0.000
+                relational       4      1.000  0.875        0.875        0.750
+                semantic         4      0.750  0.358        0.750        0.750
+                temporal         4      1.000  0.786        1.000        1.000
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.750  0.492        0.674        0.583
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.111        0.333        0.333
+                exact            3      0.667  0.667        0.667        0.667
+                multi_hop        5      0.800  0.490        0.600        0.400
+                relational       3      0.667  0.667        0.667        0.667
+                semantic         4      0.750  0.161        0.750        0.750
+                temporal         4      0.750  0.562        0.750        0.750
+                unanswerable     2      0.000  0.000        0.000        0.000
+                ALL             24      0.625  0.403        0.583        0.542
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.667  0.472        0.528        0.333
+                 exact            7      0.714  0.444        0.714        0.714
+                 multi_hop        9      0.556  0.285        0.389        0.222
+                 relational       7      0.857  0.786        0.786        0.714
+                 semantic         8      0.750  0.260        0.750        0.750
+                 temporal         8      0.875  0.674        0.875        0.875
+                 unanswerable     3      0.000  0.000        0.000        0.000
+                 ALL             48      0.688  0.447        0.628        0.562
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      1.000  0.833        0.722        0.333
+                 exact            4      0.750  0.528        0.750        0.750
+                 multi_hop        4      0.500  0.078        0.250        0.000
+                 relational       4      1.000  0.875        0.875        0.750
+                 semantic         4      0.750  0.358        0.750        0.750
+                 temporal         4      1.000  0.786        1.000        1.000
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.792  0.542        0.694        0.583
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.667  0.222        0.444        0.333
+                 exact            3      0.667  0.667        0.667        0.667
+                 multi_hop        5      0.800  0.640        0.600        0.400
+                 relational       3      0.667  0.667        0.667        0.667
+                 semantic         4      0.750  0.327        0.750        0.750
+                 temporal         4      0.750  0.562        0.750        0.750
+                 unanswerable     2      0.000  0.000        0.000        0.000
+                 ALL             24      0.667  0.476        0.597        0.542
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.833  0.528        0.583        0.333
+                  exact            7      0.714  0.587        0.714        0.714
+                  multi_hop        9      0.667  0.390        0.444        0.222
+                  relational       7      0.857  0.786        0.786        0.714
+                  semantic         8      0.750  0.343        0.750        0.750
+                  temporal         8      0.875  0.674        0.875        0.875
+                  unanswerable     3      0.000  0.000        0.000        0.000
+                  ALL             48      0.729  0.509        0.646        0.562
+
+Answering 50 questions: 1.08s (21.7 ms per question)
+
+=== Router + multi-step (decompose by companies / periods / comparison words; each sub-question searched with router fixed + tfidf + facts; results interleaved) ===
+
+q01    1 sub-question
+q02    1 sub-question
+q03    1 sub-question
+q04    1 sub-question
+q05    1 sub-question
+q06    1 sub-question
+q07    1 sub-question
+q08    1 sub-question
+q09    1 sub-question
+q10    1 sub-question
+q11    2 sub-questions
+         1. How much did Apple's total net sales grow in fiscal 2026?
+         2. How much did Apple's total net sales grow in fiscal 2025?
+q12    2 sub-questions
+         1. What was Intel's GAAP gross margin in Q3 2026?
+         2. What was Intel's GAAP gross margin in Q3 2025?
+q13    1 sub-question
+q14    1 sub-question
+q15    1 sub-question
+q16    2 sub-questions
+         1. Compare NVIDIA's revenue in their most recent quarters.
+         2. Compare AMD's revenue in their most recent quarters.
+mq01   2 sub-questions
+         1. Was Microsoft's revenue growth in Q1 FY2027 faster or slower than its growth for full-year?
+         2. Was Microsoft's revenue growth in faster or slower than its growth for full-year FY2026?
+mq02   1 sub-question
+mq03   1 sub-question
+mq04   2 sub-questions
+         1. Did Greater China's share of Apple's net sales rise from fiscal 2025 to the first nine months of?
+         2. Did Greater China's share of Apple's net sales rise from to the first nine months of fiscal 2026?
+q21    3 sub-questions
+         1. Is Apple's 'Other non-current assets' for September 27, 2025 the same in the 10-K and the June 10-Q?
+         2. Is Apple's 'Other non-current assets' for the same in the FY2025 10-K and the June 10-Q?
+         3. Is Apple's 'Other non-current assets' for the same in the 10-K and the June 2026 10-Q?
+q22    1 sub-question
+q23    1 sub-question
+q24    1 sub-question
+q25    1 sub-question
+q26    1 sub-question
+q27    1 sub-question
+q28    1 sub-question
+q29    1 sub-question
+q30    1 sub-question
+q31    1 sub-question
+q32    2 sub-questions
+         1. What does Microsoft say could happen if it builds more cloud and AI capacity
+         2. MSFT customers end up needing?
+q33    1 sub-question
+q34    1 sub-question
+q35    1 sub-question
+q36    1 sub-question
+q37    1 sub-question
+q38    1 sub-question
+q39    1 sub-question
+q40    2 sub-questions
+         1. Did Microsoft spend less on buybacks in the September 2026 quarter than in an average quarter of?
+         2. Did Microsoft spend less on buybacks in the than in an average quarter of fiscal 2026?
+q41    2 sub-questions
+         1. iPhone sales: December 2025 quarter, how big was the drop?
+         2. iPhone sales: June 2026 quarter, how big was the drop?
+q42    1 sub-question
+q43    2 sub-questions
+         1. Are Intel's restructuring and other charges for January to September 2026 bigger than its whole-year figure?
+         2. Are Intel's restructuring and other charges for bigger than its whole-year 2025 figure?
+q44    2 sub-questions
+         1. Compared with all of 2025, where did AMD's Embedded sales stand after nine months of?
+         2. Compared with all of where did AMD's Embedded sales stand after nine months of 2026?
+q45    1 sub-question
+q46    1 sub-question
+q47    1 sub-question
+q48    1 sub-question
+q49    1 sub-question
+q50    1 sub-question
+
+id     type            strict rank/evidence  lenient rank/evidence
+q01    exact                    2      1/1             1      1/1 
+q02    exact                    -      0/1             -      0/1 
+q03    exact                    9      1/1             9      1/1 
+q04    exact                    2      1/1             1      1/1 
+q05    semantic                 -      0/1             -      0/1 
+q06    semantic                10      1/1            10      1/1 
+q07    semantic                 1      1/1             1      1/1 
+q08    semantic                 3      1/1             3      1/1 
+q09    temporal                 1      1/1             1      1/1 
+q10    temporal                 7      1/1             7      1/1 
+q11    temporal                 1      1/1             1      1/1 
+q12    temporal                 1      1/1             1      1/1 
+q13    relational               1      3/3             1      3/3 
+q14    relational               1      3/3             1      3/3 
+q15    relational               1      1/2             1      1/2 
+q16    relational               2      2/2             2      2/2 
+mq01   multi_hop               10      1/2            10      1/2 
+mq02   multi_hop                -      0/3             -      0/3 
+mq03   multi_hop                -      0/2             5      1/2 
+mq04   multi_hop                -      0/4             -      0/4 
+q21    contradiction            1      2/3             1      2/3 
+q22    contradiction            1      1/2             1      1/2 
+q23    contradiction            2      2/2             2      2/2 
+q24    unanswerable              -  no gold             -  no gold
+q25    unanswerable             -      0/1             -      0/1 
+q26    exact                    -      0/1             -      0/1 
+q27    exact                    1      1/1             1      1/1 
+q28    exact                    1      1/1             1      1/1 
+q29    semantic                 6      1/1             6      1/1 
+q30    semantic                 -      0/1             -      0/1 
+q31    semantic                 3      1/1             1      1/1 
+q32    semantic                 -      0/1             -      0/1 
+q33    temporal                 1      1/1             1      1/1 
+q34    temporal                 1      1/1             1      1/1 
+q35    temporal                 4      1/1             4      1/1 
+q36    temporal                 -      0/1             -      0/1 
+q37    relational               1      1/1             1      1/1 
+q38    relational               -      0/1             -      0/1 
+q39    relational               1      3/3             1      3/3 
+q40    multi_hop                1      2/2             1      2/2 
+q41    multi_hop                3      2/2             1      2/2 
+q42    multi_hop                1      1/2             1      1/2 
+q43    multi_hop                7      1/2             7      1/2 
+q44    multi_hop                -      0/2             -      0/2 
+q45    contradiction            3      3/3             3      3/3 
+q46    contradiction            -      0/3             3      1/3 
+q47    contradiction            -      0/2             -      0/2 
+q48    unanswerable              -  no gold             -  no gold
+q49    unanswerable             -      0/1             -      0/1 
+q50    unanswerable             -      0/1             -      0/1 
+(* = some evidence piece is in no stored chunk and is not counted; 'no gold' = question left out)
+
+[strict, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      1.000  0.833        0.722        0.333
+                exact            4      0.750  0.278        0.750        0.750
+                multi_hop        4      0.250  0.025        0.125        0.000
+                relational       4      1.000  0.875        0.875        0.750
+                semantic         4      0.750  0.358        0.750        0.750
+                temporal         4      1.000  0.786        1.000        1.000
+                unanswerable     1      0.000  0.000        0.000        0.000
+                ALL             24      0.750  0.491        0.674        0.583
+
+[strict, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                contradiction    3      0.333  0.111        0.333        0.333
+                exact            3      0.667  0.667        0.667        0.667
+                multi_hop        5      0.800  0.495        0.600        0.400
+                relational       3      0.667  0.667        0.667        0.667
+                semantic         4      0.500  0.125        0.500        0.500
+                temporal         4      0.750  0.562        0.750        0.750
+                unanswerable     2      0.000  0.000        0.000        0.000
+                ALL             24      0.583  0.398        0.542        0.500
+
+[strict, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    6      0.667  0.472        0.528        0.333
+                 exact            7      0.714  0.444        0.714        0.714
+                 multi_hop        9      0.556  0.286        0.389        0.222
+                 relational       7      0.857  0.786        0.786        0.714
+                 semantic         8      0.625  0.242        0.625        0.625
+                 temporal         8      0.875  0.674        0.875        0.875
+                 unanswerable     3      0.000  0.000        0.000        0.000
+                 ALL             48      0.667  0.445        0.608        0.542
+
+[lenient, set 1] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      1.000  0.833        0.722        0.333
+                 exact            4      0.750  0.528        0.750        0.750
+                 multi_hop        4      0.500  0.075        0.250        0.000
+                 relational       4      1.000  0.875        0.875        0.750
+                 semantic         4      0.750  0.358        0.750        0.750
+                 temporal         4      1.000  0.786        1.000        1.000
+                 unanswerable     1      0.000  0.000        0.000        0.000
+                 ALL             24      0.792  0.541        0.694        0.583
+
+[lenient, set 2] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                 contradiction    3      0.667  0.222        0.444        0.333
+                 exact            3      0.667  0.667        0.667        0.667
+                 multi_hop        5      0.800  0.629        0.600        0.400
+                 relational       3      0.667  0.667        0.667        0.667
+                 semantic         4      0.500  0.292        0.500        0.500
+                 temporal         4      0.750  0.562        0.750        0.750
+                 unanswerable     2      0.000  0.000        0.000        0.000
+                 ALL             24      0.625  0.468        0.556        0.500
+
+[lenient, all 50] type             n  Recall@10    MRR  EvRecall@10  Complete@10
+                  contradiction    6      0.833  0.528        0.583        0.333
+                  exact            7      0.714  0.587        0.714        0.714
+                  multi_hop        9      0.667  0.383        0.444        0.222
+                  relational       7      0.857  0.786        0.786        0.714
+                  semantic         8      0.625  0.325        0.625        0.625
+                  temporal         8      0.875  0.674        0.875        0.875
+                  unanswerable     3      0.000  0.000        0.000        0.000
+                  ALL             48      0.708  0.504        0.625        0.542
+
+Answering 50 questions: 1.23s (24.6 ms per question)
+
+=== Ablation: Complete@10, router (fixed + tfidf + facts) vs router + multi-step, all questions ===
+type             n   strict router   strict multi  lenient router  lenient multi
+multi_hop        9           0.222          0.222           0.222          0.222
+relational       7           0.714          0.714           0.714          0.714
+contradiction    6           0.333          0.333           0.333          0.333
