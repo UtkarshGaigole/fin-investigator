@@ -1,24 +1,36 @@
-# Day 1: acquisition + ingestion
-requests>=2.31
-beautifulsoup4>=4.12
-lxml>=5.0
-pdfplumber>=0.11
-PyYAML>=6.0
-pytest>=8.0
-# Retrieval. torch must be the CUDA 12.8 build for RTX 50xx GPUs, installed first:
-#   pip install torch --index-url https://download.pytorch.org/whl/cu128
-torch>=2.7
-sentence-transformers>=5.0
-numpy>=1.26
-# Question-type classifier (scripts/train_query_classifier.py)
-scikit-learn>=1.4
-transformers>=4.40
-# Entities and relations (A4, A5). The model is a separate package:
-#   python -m spacy download en_core_web_sm
-spacy>=3.8
+# Pinned to the versions the results were produced with (Python 3.11.9, Windows 11, Dec 2026).
+# Only packages the code imports are listed; pip installs their dependencies.
+#
+# GPU (optional): install the CUDA build of torch FIRST, then this file (pip keeps it, 2.11.0+cu128 satisfies ==2.11.0):
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# Without that step pip installs the CPU build from PyPI; everything runs, dense encoding is about 7x slower.
+
+# Acquisition and ingestion
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.2.1
+pdfplumber==0.11.11
+PyYAML==6.0.4
+
+# Retrieval, classifiers, NLI, verifier
+torch==2.11.0
+sentence-transformers==6.3.0
+transformers==5.27.0
+numpy==2.4.6
+scikit-learn==1.9.1
+
+# Entities and relations (A4, A5); the spaCy model is a separate wheel
+spacy==3.8.21
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
-# Demo app (app/app.py): streamlit run app/app.py
-streamlit>=1.50
-psutil>=5.9         # free RAM in the app sidebar
-# Later days add: datasets. Each addition is recorded in docs/adr with its reason.
-rank_bm25>=0.2      # tests only: reference to check our own BM25 against
+
+# Demo app (streamlit run app/app.py)
+streamlit==1.68.0
+pandas==3.1.2
+psutil==7.2.2
+
+# Tests
+pytest==9.2.0
+rank-bm25==0.2.2        # reference implementation the from-scratch BM25 is checked against
+
+# Requirement-G approximate-search experiment only (eval/experiments_g/exp_retrieval.py)
+faiss-cpu==1.16.1
