@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import shutil
 import sys
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from investigator.demo import remove_uploaded, upload  # noqa: E402
 from investigator.ingestion.pipeline import ingest_file  # noqa: E402
 from investigator.retrieval.bm25 import BM25Index  # noqa: E402
 from investigator.retrieval.dense import DenseIndex  # noqa: E402
+from investigator.retrieval.facts_lookup import FactsLookup  # noqa: E402
 from investigator.retrieval.router import Router  # noqa: E402
 from investigator.store.metadata_store import MetadataStore  # noqa: E402
 
@@ -100,6 +102,10 @@ def test_upload_is_searchable_and_remove_restores_store_and_indexes(tmp_path):
     for idx in indexes.values():
         idx.add_chunks(rows)
     router = Router(store, cfg["corpus"]["companies"], {"bm25": 2.0, "dense": 1.0}, {"bm25": 0.5, "dense": 1.0})
+    router.facts = facts = FactsLookup(store, cfg["corpus"]["companies"], cfg["retrieval"]["facts"]["metrics"],
+                                       router.company_terms)
+    fact_query = "Apple revenue fiscal 2024"  # the fixture's only 10-K is fiscal_year 2024
+    assert facts.lookup(fact_query) == []
     before = (counts(store), bm25_state(indexes["bm25"]), indexes["dense"].ids.copy(), len(router.doc_chunks))
 
     new = tmp_path / "uploads" / "zebra.txt"
@@ -115,8 +121,13 @@ def test_upload_is_searchable_and_remove_restores_store_and_indexes(tmp_path):
     dup = upload(store, FIXTURES / "sample_10k.html", {}, cfg, indexes, router)
     assert dup["status"] == "exact_duplicate"  # the evaluation document is not marked as uploaded
 
-    assert remove_uploaded(store, indexes, router) == {"documents": 1, "chunks": len(new_chunks)}
-    assert not new.exists()
+    cf = shutil.copy(FIXTURES / "companyfacts.json", new.parent / "companyfacts.json")
+    assert upload(store, Path(cf), {"ticker": "AAPL"}, cfg, indexes, router)["n_facts"] > 0
+    assert [h.value for h in facts.lookup(fact_query)] == [383_285e6]  # same object, reloaded in place
+
+    assert remove_uploaded(store, indexes, router) == {"documents": 2, "chunks": len(new_chunks)}
+    assert not new.exists() and not Path(cf).exists()
+    assert router.facts is facts and facts.lookup(fact_query) == []
     after = (counts(store), bm25_state(indexes["bm25"]), indexes["dense"].ids.copy(), len(router.doc_chunks))
     assert after[0] == before[0] and after[1] == before[1] and after[3] == before[3]
     assert np.array_equal(after[2], before[2])

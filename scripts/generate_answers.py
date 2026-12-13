@@ -54,6 +54,8 @@ def main() -> None:
         cfg["verification"]["max_retries"] = 0
     out_dir = ROOT / "eval" / "answers" / (args.out or g["model"].replace(":", "_").replace("/", "_")
                                            + ("_noretry" if args.no_retry and not args.out else ""))
+    if any(out_dir.glob("*.json")):  # committed runs (some unseeded) cannot be regenerated
+        sys.exit(f"{out_dir.relative_to(ROOT)} already contains answers: pass --out NEW_NAME")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     store = MetadataStore(cfg["paths"]["database"])

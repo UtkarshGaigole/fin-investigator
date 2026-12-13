@@ -9,7 +9,7 @@ import argparse
 import re
 import sys
 import time
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -263,20 +263,24 @@ with tab_cmp:
                                                          fu["candidates"], fu["rrf_k"]),
             "Router": lambda q: routed_search(router, ix, q, 10, fu["candidates"], fu["rrf_k"])[0],
         }
-        results, times = {}, {}
-        for name, fn in methods.items():
-            t0 = time.perf_counter()
-            results[name] = fn(cq)
-            times[name] = time.perf_counter() - t0
-        st.session_state.cmp = (cq, results, times, router.route(cq))
+        try:
+            results, times = {}, {}
+            for name, fn in methods.items():
+                t0 = time.perf_counter()
+                results[name] = fn(cq)
+                times[name] = time.perf_counter() - t0
+            st.session_state.cmp = (cq, results, times, router.route(cq))
+        except Exception as e:  # shown as a message, never as a traceback
+            st.session_state.pop("cmp", None)
+            st.error(f"The search failed: {type(e).__name__}: {e}")
     if st.session_state.get("cmp"):
         cq, results, times, route = st.session_state.cmp
         st.subheader("Router explanation")
         qtype = next((r for r in route.reasons if r.startswith("type ")), "rules (exact terms)")
-        date = (f"most recent from {route.latest_from}" if route.latest_from is not None else
-                f"years {sorted(route.years)}" if route.years else "none")
+        period_filter = (f"most recent from {route.latest_from}" if route.latest_from is not None else
+                         f"years {sorted(route.years)}" if route.years else "none")
         st.markdown(f"- **Query type:** {qtype}\n- **Companies:** {', '.join(route.tickers) if route.tickers else 'all'}"
-                    f"\n- **Period filter:** {date}\n- **Weights:** "
+                    f"\n- **Period filter:** {period_filter}\n- **Weights:** "
                     + ", ".join(f"{m} = {w:g}" for m, w in route.weights.items())
                     + f"\n- **Chunks allowed by the filters:** {'all' if route.allowed is None else len(route.allowed)}"
                     + f"\n- **Rules fired:** {'; '.join(route.reasons) or 'none'}")
@@ -313,6 +317,12 @@ with tab_docs:
         form_type = c2.text_input("Form type (optional)", placeholder="10-K")
         period = c3.text_input("Period of report (optional)", placeholder="YYYY-MM-DD")
         submitted = st.form_submit_button("Ingest")
+    if submitted and period.strip():
+        try:
+            date.fromisoformat(period.strip())
+        except ValueError:
+            st.error("Period must be YYYY-MM-DD")
+            submitted = False  # not ingested
     if submitted and f is not None:
         updir = Path(cfg["paths"]["processed_dir"]) / "uploads"
         updir.mkdir(parents=True, exist_ok=True)

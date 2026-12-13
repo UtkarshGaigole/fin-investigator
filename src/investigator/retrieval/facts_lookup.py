@@ -131,6 +131,7 @@ def find_alias(text: str, aliases: list[tuple[str, str]]) -> tuple[str, str] | N
 
 class FactsLookup:
     def __init__(self, store, companies: list[dict], metrics: dict[str, dict], company_terms: dict[str, list[str]]):
+        self._args = (store, companies, metrics, company_terms)
         self.conn = store.conn
         self.cik = {co["ticker"]: int(co["cik"]) for co in companies}
         self.company_terms = company_terms
@@ -147,6 +148,10 @@ class FactsLookup:
             if f["period_start"]:
                 self.durations[f["cik"]].add((date.fromisoformat(f["period_start"]), date.fromisoformat(f["period_end"])))
         self.fy_anchor = {cik: self._anchor(cik) for cik in self.cik.values()}
+
+    def reload(self) -> None:
+        """Re-read the facts table after uploads or removals. In place: the retriever and the verifier share this object."""
+        self.__init__(*self._args)
 
     def _anchor(self, cik: int) -> tuple[int, date] | None:
         """(fiscal_year, year end) of the company's latest 10-K: the latest end of its full-year facts
@@ -177,7 +182,10 @@ class FactsLookup:
     def _period(self, kind: str, m: re.Match, anchor) -> Period | None:
         g = [x.lower() if x else x for x in m.groups()]
         if kind == "date":
-            return Period("date", date(int(g[2]), MONTHS[g[0]], int(g[1])), text=m.group(0))
+            try:
+                return Period("date", date(int(g[2]), MONTHS[g[0]], int(g[1])), text=m.group(0))
+            except ValueError:  # no such day, e.g. "February 30, 2026"
+                return None
         if kind == "range":
             year = int(g[2])
             start_year = year - 1 if MONTHS[g[0]] > MONTHS[g[1]] else year

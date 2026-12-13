@@ -126,8 +126,12 @@ def test_leak_check_with_the_real_model():
     pytest.importorskip("sentence_transformers")
     from check_leakage import bge_encoder
 
+    try:
+        encoder = bge_encoder("cpu")
+    except OSError as e:  # model not downloaded and no network
+        pytest.skip(f"bge-small not available offline: {e}")
     results = find_leaks(["What was NVIDIA's revenue in the most recent quarter?",
-                          "How does Intel describe waste reduction in its factories?"], EVAL, bge_encoder("cpu"))
+                          "How does Intel describe waste reduction in its factories?"], EVAL, encoder)
     assert results[0]["reason"] and results[0]["eval_index"] == 0  # one word changed: removed
     assert results[1]["reason"] == "" and results[1]["cosine"] < 0.85
 

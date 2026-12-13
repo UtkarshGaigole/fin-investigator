@@ -36,6 +36,8 @@ def main() -> None:
     g, dn = cfg["generation"], cfg["retrieval"]["dense"]
     k = g["top_k_evidence"]
     out_dir = ROOT / "eval" / "answers" / args.out
+    if any(out_dir.glob("*.json")):  # committed runs (some unseeded) cannot be regenerated
+        sys.exit(f"{out_dir.relative_to(ROOT)} already contains answers: pass --out NEW_NAME")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     store = MetadataStore(cfg["paths"]["database"])

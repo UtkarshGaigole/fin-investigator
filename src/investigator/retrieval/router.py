@@ -92,6 +92,8 @@ class Router:
         self.doc_chunks: dict[int, list[int]] = defaultdict(list)
         for chunk_id, doc_id in store.conn.execute("SELECT chunk_id, doc_id FROM chunks"):
             self.doc_chunks[doc_id].append(chunk_id)
+        if self.facts:
+            self.facts.reload()
 
     def route(self, query: str) -> Route:
         r = Route(weights=dict(self.default_weights))

@@ -114,3 +114,10 @@ def test_period_patterns_and_form_names_are_not_years():
     assert found("R&D for January to September 2026 vs the December 2025 quarter") == [
         ("range", "January to September 2026"), ("month_quarter", "December 2025 quarter")]
     assert found("Receivables on October 25, 2026") == [("date", "October 25, 2026")]
+
+
+def test_impossible_date_is_no_period(lookup):
+    facts, _ = lookup
+    q = "What was NVIDIA's revenue on February 30, 2026?"
+    assert facts.periods(q, "NVDA") == []
+    assert facts.lookup(q) == []

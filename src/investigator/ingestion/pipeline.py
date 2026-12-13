@@ -29,13 +29,14 @@ class IngestResult:
 
 def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
                 chunk_words: int = 250, overlap_words: int = 50, dedup: dict | None = None,
-                doc_classifier=None, extractor=None) -> IngestResult:
+                doc_classifier=None, extractor=None, uploaded: bool = False) -> IngestResult:
     """dedup: config.yaml's dedup section; if given, near-duplicates of the new document and its chunks are
     detected right after it is stored (only the new items are signed: incremental, A7).
     doc_classifier: a DocTypeClassifier (classify/doc_type.py); if given, its prediction fills doc_class
     (A2). For a file uploaded without metadata that is the only type the system has.
     extractor: an extraction.relations.Extractor; if given, the new chunks' entities and relations are stored
-    (A4, A5), in the same transaction as the chunks."""
+    (A4, A5), in the same transaction as the chunks.
+    uploaded: mark the document as a demo-app upload (removable), in the same transaction as the document."""
     path = Path(path)
     fmt = (metadata or {}).get("file_format") or detect_format(path)
     facts = []
@@ -55,6 +56,8 @@ def ingest_file(store: MetadataStore, path: Path, metadata: dict | None = None,
         if not is_new:
             log.info("Exact duplicate of doc %s, skipped: %s", doc_id, path.name)
             return IngestResult(str(path), doc_id, "exact_duplicate")
+        if uploaded:
+            store.conn.execute("UPDATE documents SET uploaded = 1 WHERE doc_id = ?", (doc_id,))
 
         n_chunks = 0
         if fmt != "xbrl_json":      # XBRL is structured: stored as facts, not text chunks

@@ -60,10 +60,10 @@ CUDA version. `requirements.txt` pins the exact versions used for the results.
   `pip install -r requirements.txt`.
 - **Hugging Face models** (bge-small-en-v1.5, nli-deberta-v3-small, distilbert-base-uncased) download on first use.
   On Windows a warning about symlinks is harmless (`$env:HF_HUB_DISABLE_SYMLINKS_WARNING = "1"` hides it).
-- **Tests.** 119 tests, all with synthetic fixtures; no downloaded corpus, `models/` folder or Ollama is needed (the
-  LLM calls are mocked). Six tests need a Hugging Face model and skip when it cannot be downloaded
-  (`test_contradiction` NLI test, 3 in `test_dense`, 2 in `test_query_type`). `test_train_split.py::
-  test_leak_check_with_the_real_model` also needs bge-small but fails instead of skipping when offline.
+- **Tests.** 120 tests, all with synthetic fixtures; no downloaded corpus, `models/` folder or Ollama is needed (the
+  LLM calls are mocked). Seven tests need a Hugging Face model and skip when it cannot be downloaded
+  (`test_contradiction` NLI test, 3 in `test_dense`, 2 in `test_query_type`, and `test_train_split.py::
+  test_leak_check_with_the_real_model`).
 
 ## 3. Ollama (answer generation)
 
@@ -136,7 +136,7 @@ overwritten.
 
 | # | command | needs | output |
 |---|---|---|---|
-| 1 | `python -m pytest -q` | – | 119 tests |
+| 1 | `python -m pytest -q` | – | 120 tests |
 | 2 | `python scripts/eval_retrieval.py` | store | BM25 (stop words kept / removed), dense, RRF, 4 router versions, multi-step; strict and lenient; set 1 / set 2 / all (EXP-001…009) |
 | 3 | `python scripts/eval_dedup.py` | store | near-duplicate pairs, planted duplicates, estimate accuracy |
 | 4 | `python scripts/train_doc_classifier.py` | store | document classifier (leave-one-company-out) |

@@ -20,11 +20,8 @@ def upload(store, path: Path, metadata: dict, cfg: dict, indexes: dict, router,
     ch = cfg["chunking"]
     t0 = time.perf_counter()
     res = ingest_file(store, path, metadata, ch["chunk_words"], ch["overlap_words"], cfg["dedup"],
-                      doc_classifier, extractor)
+                      doc_classifier, extractor, uploaded=True)  # an exact duplicate is never marked
     doc_id, added = res.doc_id, res.status == "added"
-    if added:  # an exact duplicate points at an existing (evaluation) document: never mark that one
-        with store.conn:
-            store.conn.execute("UPDATE documents SET uploaded = 1 WHERE doc_id = ?", (doc_id,))
     ingest_s = time.perf_counter() - t0
 
     index_s = 0.0
