@@ -317,3 +317,112 @@ claims from the first round are thrown away, so the round can lose what it alrea
 **What would fix it.** Keep the supported claims of the first round and merge them with the second round's. Never
 let a retry turn a partial answer into an abstention. Trigger retrieval only for a real coverage gap (a company or
 period without evidence), not for a missing comparison claim.
+
+---
+
+## 8. Question-type classifier: the fine-tuned transformers lost to TF-IDF
+
+**What happened.** On validation the fine-tuned encoders were clearly best (macro-F1: bge-small 0.908 ± 0.018,
+DistilBERT 0.868 ± 0.011, TF-IDF 0.767). On the 25 test questions they were clearly worst (macro-F1: TF-IDF 0.797,
+DistilBERT 0.550 ± 0.048, bge-small 0.547 ± 0.039). The encoders called most temporal test questions multi_hop (0–1 of
+4 right; TF-IDF 4 of 4) (`docs/results_summary.md` EXP-007).
+
+**Why.** Distribution shift. The 420 training questions and the validation split were drafted by AI in one uniform
+style; the test questions were written differently. The encoders learned the style as well as the meaning, and the
+validation set came from the same style, so it could not show the problem. TF-IDF uses keywords ("compare", "latest",
+a year) that do not depend on style. The gap is far larger than the variation over three seeds, so it is not a bad
+run.
+
+**What would fix it.** Train on, or at least validate on, human-written questions in the style of real users; add
+paraphrases of each type. Until then the router uses TF-IDF (a post-hoc decision, stated as such).
+
+---
+
+## 9. Retrieval failures beyond multi-step
+
+- **The router's set-1 advantage was partly in-sample.** Strict Recall@10 0.667 on set 1 (rules written while reading
+  it) vs 0.542 on set 2 (written after the freeze), where it only equals dense retrieval (`results_summary.md`
+  EXP-006). Why: rules fit the questions they were written for. Fix: tune routing on a separate development set.
+- **Three router bugs, found on set 2 and still present in the frozen router used by the app.** q26 "latest 10-K" got
+  the latest-10-Q filter; q38 "which companies" removed the named company (NVIDIA); q41 product names ("iPhone") are not
+  mapped to a company. They are fixed only in `router_version: fixed` (post-hoc), which changes no score (EXP-008).
+- **Equal-weight RRF lets BM25's wrong hits push dense's correct ones out** (q08, q15, q22; `docs/decisions.md` D13).
+  Fix: weights per question type, learned on a development set.
+- **The facts lookup lowers some ranks.** q03 drops from rank 1 to 9; q16, q22 and q43 lose rank, mq02 loses its
+  lenient piece (EXP-008). For "restructuring" it takes Intel's `RestructuringCharges` (3,969) instead of the note
+  total (4,294). Why: the facts chunks get weight 2 and push text evidence down; the alias table maps a metric to the
+  first matching concept. Fix: add facts as extra evidence instead of competing for the same top-k slots.
+- **Extraction limits that hurt retrieval and citations.** Intel's filings have no Item headings in the body (95% of
+  its 10-K chunks and 91% of its 10-Q chunks have no section); 743 of 1,484 table-heavy chunks start mid-table
+  (headers in the previous chunk); 56 of 7,715 chunks exceed bge's 512-token limit (`results_summary.md` §1).
+- **Query stop-word removal can drop a useful word** (q01 rank 3 → 6; D11).
+
+---
+
+## 10. Document processing
+
+- **Document classifier.** Leave-one-company-out document accuracy 0.737, chunk accuracy 0.490. Most errors are
+  10-Q → 10-K (7) and 10-K ↔ annual report; "other" is never predicted (`results_summary.md` §5). Why: these forms
+  contain the same financial statements and vocabulary. The stored `doc_class` of the corpus documents comes from a
+  model trained on those same documents, so it is optimistic; only uploads get a truly unseen prediction. Fix:
+  structural features (cover page, "FORM 10-Q", period length) besides vocabulary.
+- **MinHash on lightly edited copies.** Planted copies with 5% of words changed: LSH made 49/50 candidates, but 0/50
+  passed the 0.8 threshold, because 5-word shingles turn a 5% edit into Jaccard ≈ 0.63 (`results_summary.md` §4).
+  The threshold and the edit level do not match. Borderline pair: MSFT 10-Qs Dec 2025 vs Mar 2026 (estimate 0.82,
+  exact 0.79). Fix: shorter shingles or a lower threshold for chunks, chosen on a development set.
+
+---
+
+## 11. Generation
+
+- **The model ignores explicit instructions about periods.** On a development question it called NVIDIA's quarter
+  (ended 25 Oct 2026, Q3 fiscal 2027) "Q3 2026", even after a prompt rule said to use only the period names shown in
+  the evidence. The verifier rejected the claim for its period (`docs/ai_usage_log.md`, answer generation and
+  verifier rows). A prompt cannot guarantee correctness; this is the reason for an independent verifier.
+- **Temperature 0 was not deterministic.** Before the seed was fixed, 11 of 37 questions that never retried gave
+  different answers between runs with identical evidence (`results_summary.md` §9). Fix: a fixed seed (identical runs
+  on Ollama 0.40.21) and a pinned server version (section 6).
+
+---
+
+## 12. App robustness (found in testing and in the code audit; all fixed)
+
+| problem | how it was found | effect if not fixed | fix |
+|---|---|---|---|
+| upload form used a session key that Streamlit reserves | live upload test | every upload showed an error after the document was already stored | form key renamed |
+| warm-up loaded the model without `num_ctx` | `ollama ps` showed context 4096 | the first real question reloaded the model | warm-up sends the generation options |
+| Ollama used ~12.5 GB RAM (parallel slots) | out-of-memory crash of a run | app could crash in the demo | D34 settings: 3.9 GB, 100% GPU |
+| free-text "period" on upload was not validated | code audit | one typo broke every later answer citing that document | ISO date check |
+| uploaded XBRL facts stayed in memory after "remove" | code audit | answers could cite removed numbers while the app said the corpus was restored | facts reload on refresh |
+| an impossible date ("February 30") crashed Ask and Compare | code audit | crash on a typo | invalid dates treated as no period |
+| the upload flag was set in a second transaction | code audit | a failed upload could leave a document in the evaluation corpus | one transaction |
+| scripts could overwrite the frozen answer folder | code audit | the labelled verifier claims would lose their source | scripts stop if the folder has answers |
+
+After the audit fixes, retrieval and contradiction outputs were identical to the saved results (`docs/decisions.md`
+D38).
+
+---
+
+## 13. Evaluation-process issues
+
+These are failures of the evaluation process, not of the system; each was found and corrected or reported.
+
+- **Ground truth drafted by AI, checked by one person.** All 50 questions and reference answers were drafted by AI and
+  verified once by the author; no second checker (`eval/README.md`). A draft gold answer (q01) contained details not in
+  its evidence quote and was corrected (`docs/ai_usage_log.md`).
+- **Unverified relevance judgments.** 89 of 225 were not verified; scores are reported as bounds (D36).
+- **A label definition was too broad.** "Terminology" first included different metrics; after evaluation it was
+  narrowed and c26 changed to none. Both scores are reported (v1 0.913 → 0.935).
+- **A hand edit corrupted a data column.** c45 and c46 were marked synthetic by a manual CSV edit; found in a repo
+  check, fixed, results unchanged.
+- **Documentation described a process that did not happen.** The evaluation README first described questions "written
+  by me" and a second check; it was corrected to the real process.
+- **Early retrieval numbers are not reproducible.** EXP-001 to EXP-004 were measured before the relevance judgments
+  existed; only later, reproducible numbers are reported as results.
+- **The automatic answer score has blind spots.** It counts every number in the reference answer, including context
+  values the question did not ask for, and it misses rounded numbers (agreement with human labels 24/33, reliable only
+  at 0 and 1).
+- **The dependency criterion counts claims.** Duplicated text looks like dependency and a damaged comparison can look
+  like survival (`eval/dependency_test.md`).
+- **The verifier sample is stratified by verdict.** Real-claim rates describe the sample, not how often each verdict
+  occurs.

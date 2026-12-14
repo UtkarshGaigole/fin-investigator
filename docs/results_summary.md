@@ -13,6 +13,7 @@ the file named under its table, or computed from saved outputs (marked *computed
   a question's evidence pieces in the top 10, C@10 (Complete@10) = share of questions with every piece found.
 - One question is worth 0.042 (24 questions), 0.021 (48), 0.036 (28) or 0.022 (45). Most differences below are one
   or two questions.
+- p90 latency = the 46th of the 50 sorted per-question times (nearest rank). Medians are over all 50 questions.
 - *Session log* as a source means the number was printed by the script on the stated date and recorded in the
   development session; the script in its current form prints only the latest configuration.
 
@@ -213,6 +214,23 @@ EvR@10 / C@10 (strict, all 48): frozen 0.562 / 0.521; fixed + TF-IDF 0.573 / 0.5
 
 Source: session log 12 Dec; `docs/ai_usage_log.md` (facts row); saved in
 `eval/results/retrieval_router_{frozen,fixed,fixed_tfidf,fixed_tfidf_facts}.txt`.
+
+### Retrieval by question type (requirement B4) — strict, all 48 questions with evidence
+
+| type | n | router frozen + rules (official design): R@10 / MRR / C@10 | system router (TF-IDF + facts): R@10 / MRR / C@10 |
+|---|---|---|---|
+| exact | 7 | 0.714 / 0.571 / 0.714 | 0.714 / 0.444 / 0.714 |
+| semantic | 8 | 0.750 / 0.343 / 0.750 | 0.750 / 0.343 / 0.750 |
+| temporal | 8 | 0.625 / 0.354 / 0.625 | **0.875 / 0.674 / 0.875** |
+| relational | 7 | 0.857 / 0.857 / 0.714 | 0.857 / 0.786 / 0.714 |
+| multi_hop | 9 | 0.222 / 0.167 / 0.111 | 0.556 / 0.368 / 0.222 |
+| contradiction | 6 | 0.833 / 0.204 / 0.500 | 1.000 / 0.556 / 0.333 |
+| unanswerable (with evidence) | 3 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 |
+| **all** | 48 | 0.604 / 0.381 / 0.521 | 0.729 / 0.487 / 0.562 |
+
+The facts lookup mainly helps temporal and multi_hop questions; exact questions lose MRR. Source:
+`eval/results/retrieval_router_frozen.txt`, `eval/results/retrieval_router_fixed_tfidf_facts.txt` (the system router,
+frozen rules + TF-IDF + facts, gives the same scores as the fixed version, EXP-008).
 
 ### EXP-009 Multi-step retrieval (rule-based decomposition) — ablation, 12 Dec
 
@@ -451,6 +469,17 @@ p90 12.78 s; correct abstention 4/5 (q25 answered), false abstention 9/45. Sourc
 
 Sources: `eval/README.md`; `eval/experiments_g.md` (baseline row); `eval/answer_report.md`.
 
+### Basic RAG baseline run `eval/answers/basic_rag_seed42/` (dense top 8, same generator and prompt, no router, no facts lookup, no verifier, no retry), 12 Dec
+
+| | value |
+|---|---|
+| abstained | 5 of 50: 3 of 5 unanswerable (correct), 2 of 45 answerable (wrong) |
+| claims (no verification, all kept) | 91 |
+| latency median / p90 | 5.9 / 7.9 s (generation median 5.8 s) |
+| prompt tokens median | 3,831 |
+
+*Computed from `eval/answers/basic_rag_seed42/*.json` (14 Dec).* Answer quality: §10.
+
 ### Retry ablation (seeded run1 vs seeded `--no-retry`), 12 Dec
 
 | | no retry | retry (run1) |
@@ -541,7 +570,7 @@ Source: `eval/answer_report.md`.
 
 ### Evidence-dependency test (requirement D) — leave-one-document-out on run1's saved evidence, Ollama 0.40.22, 13 Dec
 
-| | automatic criterion | content reading (by hand) |
+| | automatic criterion (fixed before the run; official) | content reading (AI-assisted analysis, not independently checked by the author) |
 |---|---|---|
 | depends on the combination | **5/18**: q06, q14, q16, q27, q40 | **6/18**: q14, q16, q22, q40, q43, q45 |
 | one document suffices | 13 | 11 |
@@ -633,6 +662,17 @@ Warm-up button (after the fix that sends num_ctx/temperature/seed): model loaded
 `ollama ps`). Streamlit `AppTest` with Ollama: startup 14–20 s; q02 6.7 s (partial), Microsoft vs Apple revenue 8.1 s
 (accept). Source: session logs 12 Dec; commit 4085e0d.
 
+**Later app checks (13 Dec, isolated database copy, real Ollama)**
+
+| check | result |
+|---|---|
+| after the code-audit fixes (commit 5e439cf) | live AppTest 15/15: invalid upload period rejected; upload searchable and removed; uploaded XBRL fact found and removed; impossible date ("February 30") no crash; real database unchanged (62 documents, 0 uploaded) |
+| retrieval and contradiction outputs after the audit fixes | identical to the saved results (apart from timings) |
+| after the visual polish (commit d35d7fc) | browser test: warm-up 2.5 s; Ask "Microsoft vs Apple revenue fiscal 2026" accept in 11.1 s; Compare: all 5 methods; upload of a fictional file: index updated in 0.17 s, found by BM25, removed, then 0 hits |
+| unit tests | 120 pass (offline with an empty model cache: model tests skip) |
+
+Source: session logs 13 Dec; `docs/decisions.md` D38.
+
 ---
 
 ## Open issues found while compiling this file
@@ -640,3 +680,11 @@ Warm-up button (after the fix that sends num_ctx/temperature/seed): model loaded
 - `eval/contradiction_pairs_draft.csv`: c45 and c46 had `synthetic = yes` from commit 2150e4c to 13 Dec, although they
   are real pairs; fixed (`synthetic = no`). `scripts/apply_contradiction_review.py` does not write that column
   (replaying it on the state before 2150e4c leaves `synthetic = no`), so the change came from a hand edit of the CSV.
+- Microsoft's 8-K segment-recast PDF (accession 0001193125-26-436149) is stored with the form type "annual report
+  PDF", the type given to all PDFs, so answers and the dependency test cite it as "MSFT annual report PDF 2026-06-30"
+  (e.g. q04). Its accession and content are correct; only the label is wrong. Not changed, because it would alter the
+  evaluated store.
+- `docs/decisions.md` D18 said "74 'no' judgments not verified"; the correct count is 89 unverified judgments: set 1 2
+  "yes" + 15 "no", set 2 72 "yes" (§2).
+- Output tokens/s median of the official run is 78.3 when computed from the answer files and 78.4 in
+  `eval/experiments_g.md` (different averaging); immaterial.

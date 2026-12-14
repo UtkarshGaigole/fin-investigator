@@ -10,6 +10,16 @@ size, download time, company, form, accession number, filing date, period, licen
 | SEC data.sec.gov APIs | submissions history; XBRL companyfacts | JSON | Same as above; no API key | Checked 2026-12-09 |
 | Company investor-relations websites + SEC EDGAR (one file) | 6 annual-report PDFs, all downloaded on **10 Dec 2026**, saved in `data/raw/pdf/`: (1) `AMD_FY2025_annual_report.pdf` from ir.amd.com (AMD investor relations); (2) `NVDA_FY2026_annual_report.pdf` from s201.q4cdn.com (file host of investor.nvidia.com); (3) `INTC_FY2025_annual_report.pdf` from d1io3yog0oux5.cloudfront.net (file host of intc.com); (4) `AAPL_FY2026_10K.pdf` from s2.q4cdn.com (file host of investor.apple.com); (5) `MSFT_FY2026_annual_report.pdf` from www.sec.gov (EDGAR, form ARS; same report as on microsoft.com, whose site blocks scripts); (6) `MSFT_FY2026_8K_segment_recast.pdf` from microsoft.gcs-web.com (Microsoft investor relations; saved by hand in a web browser). Full URLs in the table "PDF sources" below; URL, SHA-256 and download time of each file in `data/raw/manifest.jsonl` | PDF | Company-published documents, freely downloadable; used locally for academic research and **not redistributed** in this repo | All 6 URLs opened and checked 2026-12-10; each file checked to start with a PDF header |
 
+## How to reproduce the corpus
+1. Set a contact for SEC fair access (required; never committed to git):
+   `export SEC_USER_AGENT="Your Name you@mail.com"` (Windows PowerShell: `$env:SEC_USER_AGENT = "Your Name you@mail.com"`).
+2. `python scripts/download_corpus.py` downloads the SEC filings and XBRL companyfacts with the selection rule in
+   `config/config.yaml` (plus `extra_filings`: the AMD 10-K/A) and writes one manifest line per file.
+3. `python scripts/download_pdfs.py` downloads the PDFs (one manual download, see below).
+4. Compare the SHA-256 values with `data/raw/manifest.jsonl`. Because the rule takes the "most recent" filings, a
+   download on a later date selects newer filings. The manifest lists the accession number of every file in the
+   frozen corpus, so the same filings can be identified and fetched from EDGAR.
+
 ## PDF sources (third format, requirement A1)
 The PDFs are not stored in this repository. To get them, run from the project root:
 
@@ -48,6 +58,39 @@ Notes for evaluation:
 - Download run: 2026-12-10 (`downloaded_at` in `data/raw/manifest.jsonl`; newest filing 2026-12-09). One filing outside the rule was added on 2026-12-12 through `extra_filings` in the config: the AMD 10-K/A (0000002488-26-000021), last document ingested into `data/processed/investigator.db` (2026-12-12 07:53).
 - Selection rule is in `config/config.yaml`; the date of the download run defines "most recent".
 
+## Corpus contents (final store, 13 Dec 2026)
+Counts read from `data/processed/investigator.db`. Periods are the documents' `period_of_report` (for 8-Ks: the
+report date).
+
+| Company | 10-K | 10-Q | 8-K (EX-99.1) | PDF | XBRL JSON | Total | Text periods covered |
+|---|---|---|---|---|---|---|---|
+| Apple | 2 | 4 | 4 | 1 | 1 | 12 | FY2025 10-K (2025-09-27) to 8-K of 2026-11-02 |
+| Microsoft | 2 | 4 | 4 | 2 | 1 | 13 | FY2025 10-K (2025-06-30) to 10-Q of 2026-09-30 / 8-K of 2026-10-28 |
+| NVIDIA | 2 | 4 | 4 | 1 | 1 | 12 | FY2025 10-K (2025-01-26) to 8-K of 2026-11-17 |
+| Intel | 2 | 4 | 4 | 1 | 1 | 12 | FY2024 10-K (2024-12-28) to 10-Q of 2026-09-26 / 8-K of 2026-10-29 |
+| AMD | 2 + 1 10-K/A | 4 | 4 | 1 | 1 | 13 | FY2024 10-K (2024-12-28) to 8-K of 2026-11-03 |
+| **Total** | **11** | **20** | **20** | **6** | **5** | **62** | periods 2024-12-28 to 2026-11-17; filing dates 2025-01-31 to 2026-12-09 |
+
+- Text chunks: **7,772** (250 words, 50 overlap). XBRL facts: **139,104**.
+- The XBRL companyfacts files contain every fact each company has filed in XBRL, so the numeric data reach further
+  back than the text documents.
+- Microsoft's two PDFs are the FY2026 annual report and the 8-K segment recast.
+
+## Derived data in this repository (not raw data)
+These files are derived from the corpus and are committed. They contain short quotes from the filings (evidence
+locators), not whole documents.
+
+| File | What | How it was made |
+|---|---|---|
+| `eval/queries.csv` | 50 evaluation questions with reference answers and evidence | drafted by AI, every reference answer verified by the author (`eval/README.md`) |
+| `eval/pooled_judgments.csv` | 225 relevance judgments | drafted by AI; 136 verified by the author |
+| `eval/contradiction_pairs_draft.csv` | 46 statement pairs | 38 real pairs quoted from filings (all verified by the author); **8 synthetic pairs** written by AI and marked `synthetic = yes` |
+| `train/query_types.csv` | 420 training questions for the question-type classifier | drafted by AI from randomly sampled passages; leak-checked against the evaluation set; 70 labels checked by the author |
+| `eval/relations_sample.csv`, `eval/verifier_claims.csv`, `eval/answer_human.csv` | samples labelled by the author | system output + the author's labels |
+| `eval/answers/` | generated answers of every run | output of the system (`eval/README.md` names the official run) |
+
+Documents uploaded in the demo app are not part of the corpus; they are flagged `uploaded = 1` and can be removed.
+
 ## Why this corpus can demonstrate the requirements
 - Different fiscal year ends (Apple Sep, Microsoft Jun, NVIDIA late Jan, Intel/AMD Dec) → period confounds.
 - Segment vs consolidated reporting and GAAP vs non-GAAP figures → scope and terminology confounds.
@@ -57,7 +100,14 @@ Notes for evaluation:
 
 ## Known limitations and biases
 - 5 large US technology companies only; findings do not generalise to other sectors or smaller firms.
-- Audited filings rarely contradict themselves; part of the contradiction test set will be synthetic and is labelled as such.
+- Audited filings rarely contradict themselves; 8 of the 46 contradiction pairs are therefore synthetic and labelled as such.
 - Company-authored text presents the company favourably (no independent viewpoint).
 - XBRL companyfacts only include standard-taxonomy concepts; company-specific extensions are missing.
 - No personal data beyond executives' names published in public filings.
+- "Most recent" depends on the download date (2026-12-10); a later download selects newer filings.
+- Only 6 PDFs, and most of them contain a 10-K that is also in the corpus as HTML (kept on purpose as near-duplicates).
+- Extraction limits: Intel's filings have no Item headings in the body, so most Intel chunks have no section; PDF
+  tables lose their column structure; table headers can fall into the previous chunk (`docs/adr/ADR-004`).
+- Metadata: Microsoft's 8-K segment recast PDF is stored with the form type "annual report PDF" (the type given to all
+  PDFs); its accession and content are correct.
+- All derived evaluation and training data were drafted by AI and checked by one person (see above).

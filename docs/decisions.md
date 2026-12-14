@@ -197,7 +197,8 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
 - **Reason:** AI-log corrections: "any piece found" overstated multi-evidence questions; strict scoring ignored
   identical text in other filings; many other passages also answer a question; re-chunking would silently drop the
   judgments (audit).
-- **Limitation:** only part of the questions are judged; 74 "no" judgments of set 1/2 not verified by the author.
+- **Limitation:** only part of the questions are judged; 89 of the 225 judgments are not verified by the author
+  (set 1: 2 "yes" + 15 "no"; set 2: 72 "yes"); scores are also reported with verified judgments only (D36).
 - **Evaluated by:** test `test_eval_judgments.py`; re-chunked copy keeps all 113 judgments.
 
 ## Evaluation data
@@ -348,3 +349,86 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
   sufficient.
 - **Limitation:** memory: 5.2 GB for the app plus 3.9 GB for the model on a 15.2 GB laptop.
 - **Evaluated by:** browser test on an isolated database copy (§13); `tests/test_demo.py`.
+
+## Added 14 Dec: decisions not recorded earlier
+
+### D33 Conflicts in an answer come from the contradiction module, not from the LLM
+- **Problem:** requirement E asks for conflicting evidence to be shown separately in every answer; the generator could
+  be asked to list conflicts itself.
+- **Alternatives:** let the LLM list conflicts in its JSON output; run the contradiction module on the evidence.
+- **Choice:** the contradiction module (v1) runs on evidence pairs of the same company that name the same metric (alias
+  table), at most 10 pairs, and only pairs where at least one item is cited by a claim. Label `genuine` → "Conflicts";
+  any other difference label → "Explained differences" with the label as the reason.
+- **Reason** (recorded 14 Dec from memory): the 4B model is not reliable at judging conflicts, while the module was
+  evaluated separately (0.935 on 46 pairs, NLI alone 0.261); restricting to pairs with a cited item keeps uncited,
+  irrelevant comparisons out of the answer.
+- **Limitation:** inherits the module's limits (first table column, NLI on table rows): the false SG&A conflict on a
+  development question; quarter-vs-year pairs still appear as explained differences.
+- **Evaluated by:** contradiction evaluation (results summary §7); development questions (AI usage log, answer
+  generation rows).
+
+### D34 Ollama server settings for memory and the demo
+- **Problem:** Ollama used about 12.5 GB of RAM while the app and a batch job ran, one run crashed with 2.1 GB free,
+  and the model unloaded after 5 minutes idle, so the next question had to reload it.
+- **Alternatives:** keep the defaults; a smaller context; a smaller model; server settings.
+- **Choice:** `OLLAMA_NUM_PARALLEL=1`, `OLLAMA_MAX_LOADED_MODELS=1`, `OLLAMA_KEEP_ALIVE=1h` (user environment
+  variables), plus `keep_alive: 60m` sent with every request.
+- **Reason** (recorded 14 Dec from memory): the system answers one question at a time, so parallel request slots
+  (each reserving its own context memory) are not needed; one loaded model is enough; keep-alive avoids a reload of
+  about a minute in the middle of the demo.
+- **Limitation:** machine-level settings outside the repository (documented in the README); they need an Ollama
+  restart to take effect.
+- **Evaluated by:** `ollama ps` after the change: `qwen3:4b` 3.9 GB, 100% GPU, context 8192; app memory test
+  (results summary §13).
+
+### D35 The app uses the evaluated configuration, not the post-hoc improvements
+- **Problem:** two post-hoc versions score better than the official configuration: the fixed router (three bugs found
+  on set 2) and contradiction v2.
+- **Alternatives:** (A) keep the evaluated configuration in the app; (B) a separate demo configuration with
+  `router_version: fixed`.
+- **Choice:** A. The app runs `router_version: frozen` (+ TF-IDF + facts) and `contradiction_version: v1`; the
+  post-hoc versions stay selectable in the config and are reported separately.
+- **Reason** (recorded 14 Dec from memory): the demo must match the reported results (human labels, verifier
+  evaluation, requirement G and the dependency test were all produced with this configuration); the post-hoc scores
+  come from the same test data that revealed the bugs, so they are optimistic.
+- **Limitation:** the three known router bugs are visible in the app ("latest 10-K", "which companies", product names
+  such as "iPhone").
+- **Evaluated by:** tag `v1.0-evaluated`; EXP-008 and contradiction results show both versions.
+
+### D36 Unverified relevance judgments reported as bounds
+- **Problem:** 89 of 225 pooled relevance judgments (72 of them in set 2, all "yes") were drafted by AI and not
+  verified by the author, but the official retrieval scores use all of them.
+- **Alternatives:** verify the remaining rows; drop them; report the scores both ways.
+- **Choice:** keep all judgments for the official scores, add `--verified-only`, and report the verified-only score as
+  a lower bound and the official score as an upper bound.
+- **Reason** (recorded 14 Dec from memory): set 1 does not change and set 2 drops by at most 0.08 Recall@10 (strict),
+  with a similar drop for every method, so the comparison of methods holds; verifying 72 more rows did not fit the
+  remaining time.
+- **Limitation:** the absolute set-2 retrieval level is uncertain within that range.
+- **Evaluated by:** `eval/results/retrieval_verified_only.txt`; results summary §3 (sensitivity).
+
+### D37 Rules for labelling answer quality
+- **Problem:** labels must be consistent across 50 questions and comparable with the automatic score.
+- **Alternatives:** label by the full gold answer (every value in it); label by what the question asks.
+- **Choice:** judge the final answer only, against what the question asks; context values in the gold answer that the
+  question does not ask for (e.g. the prior-year figure) are not required; a wrong period, a stale number or a wrong
+  company or metric = incorrect; right but incomplete, or one wrong detail = partial; in doubt, the stricter label.
+- **Reason** (recorded 14 Dec from memory): consistency, and a definition of "correct" that matches the user's
+  question rather than the drafting of the gold answer.
+- **Limitation:** one rater; the automatic score counts every gold number, so the two disagree in between (e.g. q09,
+  q16, q33, q34 are correct by this rule but score below 1 automatically).
+- **Evaluated by:** `eval/answer_review.md`, `eval/answer_human.csv`; agreement table (results summary §10, 24/33).
+
+### D38 Release freeze and audit triage
+- **Problem:** changes after the evaluation (audit findings, app polish, documentation) must not silently change the
+  reported results.
+- **Alternatives:** keep changing `main`; freeze and accept only changes that cannot alter results.
+- **Choice:** tag `v1.0-evaluated` (commit 5e439cf) as the evaluated system. From the code audit, fix only issues that
+  break the demo or risk data (upload period validation, facts reload after upload/remove, impossible dates, upload
+  flag in one transaction, protection of answer folders, offline test skip); skip refactors of evaluated code.
+  Presentation changes come after the tag.
+- **Reason** (recorded 14 Dec from memory): every reported number must be reproducible from a named version; a
+  refactor of evaluated code brings risk without benefit before submission.
+- **Limitation:** the skipped refactors (duplicated period check and fact loop, dead code) remain.
+- **Evaluated by:** after the fixes, retrieval and contradiction outputs identical to the saved results (apart from
+  timings); 120 tests; live app test 15/15 on an isolated copy.
