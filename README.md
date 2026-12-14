@@ -233,11 +233,15 @@ models/                      trained classifiers (not in git)
 | Seeds | 42 everywhere (generation, sampling, MinHash, classifiers; DistilBERT/bge-small also 43, 44) |
 | Hardware | RTX 5050 Laptop GPU 8 GB, AMD Ryzen 9 8940HX, 15.2 GB RAM |
 
-Tag `v1.0-evaluated` (commit 5e439cf) marks the evaluated system: every reported result was produced with this
-version; later commits change only the app's presentation and the documentation, and add the optional
-`--verified-only` sensitivity check. All results use `config/config.yaml` as committed at that tag; experiments that
-vary a setting (router versions, contradiction v2, requirement G) set it in their scripts or on scratch copies and
-leave the config unchanged.
+Tag `v1.0-evaluated` (commit 5e439cf) marks the evaluated system. The answer-level results (the official run,
+verifier evaluation, answer quality, requirement G, dependency test) were produced on 12–13 Dec with the same
+configuration and the same generator and verifier logic, before the tag was set. The tag adds only the code-audit
+fixes (upload validation, data safety, crash protection), which do not touch the answer path; after them, the
+retrieval and contradiction evaluations were re-run and gave identical outputs (apart from timings). The answer runs
+cannot be re-run identically on Ollama 0.40.22 (see the note in §3); they are reproducible only on Ollama 0.40.21.
+Later commits change only the app's presentation and the documentation, and add the optional `--verified-only`
+check. All results use `config/config.yaml` as committed; experiments that vary a setting do so in their scripts or
+on scratch copies and leave the config unchanged.
 
 ## Credits and licences
 

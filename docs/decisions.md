@@ -213,12 +213,20 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
 - **Evaluated by:** `tests/test_train_split.py`; 29 of 449 training questions removed; human label check 92.9% (kappa 0.92).
 
 ### D20 Gold-answer verification protocol
-- **Choice:** write the question before looking at system output; record accession, section and quote; cross-check
-  numbers against XBRL; second check on a different day; never edit a gold answer to match output, log corrections.
-- **Reason:** independent ground truth (`eval/README.md`).
-- **Limitation:** all questions were AI-drafted; checked by one person.
-- **Evaluated by:** automatic quote check (every quote found in the corpus); author review sheets
-  `eval/review_set1.md`, `eval/review_set2.md`.
+- **Problem:** independent, checkable ground truth for 50 questions within the deadline.
+- **Alternatives:** write the questions and answers myself; AI drafts verified by me; AI drafts verified by me and a
+  second person.
+- **Choice:** questions, reference answers and evidence quotes drafted by AI (set 2 from plain-text search, without the
+  system's retrieval, after the router freeze; training-source chunks excluded; leak-checked); every evidence quote
+  checked automatically against the corpus; every reference answer verified once by me against the filings
+  (`verified_by`, `verified_on`); numbers of set 2 cross-checked against XBRL; a gold answer is never edited to match
+  system output.
+- **Reason:** time; the automatic quote check and my verification catch wrong evidence and wrong answers
+  (`eval/README.md`, corrected 13 Dec: it first described a process with self-written questions and a second check,
+  which did not happen).
+- **Limitation:** all questions AI-drafted; one checker, no second human check.
+- **Evaluated by:** automatic quote check (every quote found in the corpus); review sheets `eval/review_set1.md`,
+  `eval/review_set2.md`.
 
 ## Classifiers and extraction
 
@@ -427,7 +435,8 @@ Each entry: **Problem** → **Alternatives** → **Choice** → **Reason** → *
   break the demo or risk data (upload period validation, facts reload after upload/remove, impossible dates, upload
   flag in one transaction, protection of answer folders, offline test skip); skip refactors of evaluated code.
   Presentation changes come after the tag.
-- **Reason** (recorded 14 Dec from memory): every reported number must be reproducible from a named version; a
+- **Reason** (recorded 14 Dec from memory): every reported number must trace to a named version (the answer runs cannot be re-run identically on the later
+  Ollama version; see `README.md` §10); a
   refactor of evaluated code brings risk without benefit before submission.
 - **Limitation:** the skipped refactors (duplicated period check and fact loop, dead code) remain.
 - **Evaluated by:** after the fixes, retrieval and contradiction outputs identical to the saved results (apart from
